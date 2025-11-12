@@ -1,0 +1,703 @@
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Exercise 2: Recursive Traversal and Cave Exploration
+ * Sol 328-341 (14 Sols)
+ *
+ * Learning Focus:
+ * - Depth-first exploration of branching structures
+ * - Understanding recursive traversal patterns
+ * - Managing state during recursive calls
+ * - Recognizing when recursion terminates
+ * - Seven common pitfalls with examples and fixes
+ *
+ * Time Estimate: 60-75 minutes
+ * Scaffolding Level: Moderate (40% provided)
+ *
+ * Mars Mission Programming Academy
+ * Lesson 8: Recursion (Cave Networks)
+ *
+ * @author Mars Mission Programming Academy
+ * @version 1.0
+ */
+public class Exercise02 {
+
+    // Track maximum depth reached during exploration
+    private int maxDepthReached = 0;
+
+    public static void main(String[] args) {
+        System.out.println("[SOL 328] CAVE NETWORK EXPLORATION - Recursive Traversal");
+        System.out.println("================================================");
+        System.out.println("Starting from Entry Chamber Alpha...\n");
+
+        Exercise02 mission = new Exercise02();
+
+        // Build a sample cave network
+        CaveNode alpha = mission.buildSampleCaveNetwork();
+
+        System.out.println("[SOL 330] Exploring branch network:");
+        List<String> visited = new ArrayList<>();
+        mission.exploreCave(alpha, 0, visited);
+
+        System.out.println("\nChambers visited: " + visited);
+        System.out.println("Maximum depth reached: " + mission.maxDepthReached + " chambers");
+
+        System.out.println("\n[SOL 335] COMMON PITFALLS SECTION:");
+        System.out.println("================================================");
+        mission.demonstratePitfalls();
+
+        System.out.println("\n================================================");
+        System.out.println("[SOL 341] MISSION STATUS: Cave traversal complete, pitfalls understood");
+        System.out.println("================================================");
+
+        System.out.println("\n=== Exercise 2 Complete ===");
+    }
+
+    // ======================================================================
+    // CAVE NODE DATA STRUCTURE (provided)
+    // ======================================================================
+
+    /**
+     * Represents a chamber in the cave network.
+     * Each chamber has a name, depth, and can connect to other chambers.
+     */
+    public static class CaveNode {
+        private String chamberName;
+        private List<CaveNode> branches;
+
+        /**
+         * Creates a new cave chamber.
+         *
+         * @param name Name of the chamber
+         */
+        public CaveNode(String name) {
+            this.chamberName = name;
+            this.branches = new ArrayList<>();
+        }
+
+        /**
+         * Add a connecting chamber (branch) to this chamber.
+         *
+         * @param branch The chamber that connects to this one
+         */
+        public void addBranch(CaveNode branch) {
+            this.branches.add(branch);
+        }
+
+        /**
+         * Get the name of this chamber.
+         *
+         * @return Chamber name
+         */
+        public String getName() {
+            return chamberName;
+        }
+
+        /**
+         * Get all chambers connected to this one.
+         *
+         * @return List of connected chambers
+         */
+        public List<CaveNode> getBranches() {
+            return branches;
+        }
+
+        /**
+         * Check if this is a dead-end chamber (no branches).
+         *
+         * @return true if no branches exist
+         */
+        public boolean isDeadEnd() {
+            return branches.isEmpty();
+        }
+    }
+
+    // ======================================================================
+    // TODO SECTION: IMPLEMENT THESE RECURSIVE METHODS
+    // ======================================================================
+
+    /**
+     * TODO 2.1, 2.2, 2.3, 2.4, 2.5: Implement depth-first cave exploration
+     *
+     * RECURSION CONCEPT:
+     * Depth-first exploration means we go as deep as possible down one branch
+     * before backtracking to explore other branches. This is perfect for recursion!
+     *
+     * CAVE METAPHOR:
+     * - Each recursive call explores one chamber
+     * - If chamber has branches, recursively explore each one
+     * - If chamber is dead-end (no branches), that's the base case
+     * - Return back up when all branches explored
+     *
+     * TODO 2.1: Implement base case
+     * - Check if chamber is dead-end: chamber.isDeadEnd()
+     * - If so, print "BASE CASE: Dead-end reached" and return
+     * - This prevents infinite recursion!
+     *
+     * TODO 2.2: Implement recursive case
+     * - For each branch in chamber.getBranches()
+     * - Recursively call exploreCave on that branch
+     * - Increase depth by 1 for each deeper call
+     *
+     * TODO 2.3: Track visited chambers
+     * - Add current chamber name to 'visited' list
+     * - This creates record of exploration path
+     * - Helps prevent revisiting same chambers (circular networks)
+     *
+     * TODO 2.4: Return collected data
+     * - This method modifies 'visited' list passed as parameter
+     * - List accumulates chamber names throughout recursion
+     * - Demonstrates how to return data from recursive traversal
+     *
+     * TODO 2.5: Display exploration path
+     * - Print "Entering Chamber X (depth Y)" when entering
+     * - Print "Ascending from Chamber X" when returning
+     * - Use indentation based on depth for visualization
+     *
+     * VISUALIZATION:
+     * Entering Chamber Alpha (depth 0)
+     *   Descending to Chamber Beta (depth 1)
+     *     Descending to Chamber Gamma (depth 2)
+     *       BASE CASE: Dead-end reached
+     *     Ascending from Chamber Gamma
+     *     Descending to Chamber Delta (depth 2)
+     *       BASE CASE: Dead-end reached
+     *     Ascending from Chamber Delta
+     *   Ascending from Chamber Beta
+     *
+     * @param chamber Current chamber being explored
+     * @param depth Current depth in cave network (starts at 0)
+     * @param visited List of chamber names visited (accumulates during traversal)
+     */
+    public void exploreCave(CaveNode chamber, int depth, List<String> visited) {
+        // TODO 2.5: Display entry to chamber
+        // HINT: Use displayCaveExploration(chamber.getName(), depth, "ENTERING")
+        // YOUR CODE HERE
+
+        // TODO 2.3: Track visited chambers
+        // HINT: visited.add(chamber.getName());
+        // YOUR CODE HERE
+
+        // Update maximum depth tracker
+        if (depth > maxDepthReached) {
+            maxDepthReached = depth;
+        }
+
+        // TODO 2.1: Implement base case (dead-end chamber)
+        // HINT: if (chamber.isDeadEnd()) {
+        //           displayCaveExploration(chamber.getName(), depth, "BASE_CASE");
+        //           displayCaveExploration(chamber.getName(), depth, "ASCENDING");
+        //           return;
+        //       }
+        // YOUR CODE HERE
+
+        // TODO 2.2: Implement recursive case (explore each branch)
+        // HINT: for (CaveNode branch : chamber.getBranches()) {
+        //           exploreCave(branch, depth + 1, visited);
+        //       }
+        // YOUR CODE HERE
+
+        // TODO 2.5: Display ascent from chamber
+        // HINT: displayCaveExploration(chamber.getName(), depth, "ASCENDING");
+        // YOUR CODE HERE
+    }
+
+    /**
+     * TODO 2.6: Implement "trace your descent" visualization
+     *
+     * This method demonstrates call-stack behavior by showing what information
+     * exists at each level of recursion.
+     *
+     * STACK FRAME VISUALIZATION:
+     * Each recursive call creates a new "stack frame" with:
+     * - Parameter values (chamber, depth, visited)
+     * - Local variables
+     * - Return address (where to go back when done)
+     *
+     * This method helps visualize these stack frames.
+     *
+     * @param chamber Current chamber
+     * @param level Recursion depth
+     */
+    public void traceRecursiveDescent(CaveNode chamber, int level) {
+        // Display stack frame information
+        String indent = getIndentation(level);
+        System.out.println(indent + "STACK FRAME " + level + ":");
+        System.out.println(indent + "  Chamber: " + chamber.getName());
+        System.out.println(indent + "  Depth: " + level);
+        System.out.println(indent + "  Branches: " + chamber.getBranches().size());
+
+        // TODO 2.6: Implement visualization of stack unwinding
+        // HINT: Check if dead-end, if not, recurse on branches
+        // HINT: Show "Unwinding stack frame X" when returning
+        // YOUR CODE HERE
+
+        if (chamber.isDeadEnd()) {
+            System.out.println(indent + "  BASE CASE: No branches");
+            System.out.println(indent + "Unwinding stack frame " + level);
+            return;
+        }
+
+        for (CaveNode branch : chamber.getBranches()) {
+            traceRecursiveDescent(branch, level + 1);
+        }
+
+        System.out.println(indent + "Unwinding stack frame " + level);
+    }
+
+    // ======================================================================
+    // PITFALLS DEMONSTRATION SECTION
+    // ======================================================================
+
+    /**
+     * Demonstrates all 7 common recursion pitfalls with buggy examples and fixes.
+     */
+    public void demonstratePitfalls() {
+        System.out.println("\nPitfall 1: Missing Base Case");
+        System.out.println("------------------------------------------------");
+        demonstratePitfall1();
+
+        System.out.println("\n\nPitfall 2: No State Change Between Calls");
+        System.out.println("------------------------------------------------");
+        demonstratePitfall2();
+
+        System.out.println("\n\nPitfall 3: Stack Overflow from Unbounded Recursion");
+        System.out.println("------------------------------------------------");
+        demonstratePitfall3();
+
+        System.out.println("\n\nPitfall 4: Misunderstanding Call-Stack Order");
+        System.out.println("------------------------------------------------");
+        demonstratePitfall4();
+
+        System.out.println("\n\nPitfall 5: Variables Re-initialized in Each Call");
+        System.out.println("------------------------------------------------");
+        demonstratePitfall5();
+
+        System.out.println("\n\nPitfall 6: Forgetting to Return Results");
+        System.out.println("------------------------------------------------");
+        demonstratePitfall6();
+
+        System.out.println("\n\nPitfall 7: Confusing Tail vs Non-Tail Recursion");
+        System.out.println("------------------------------------------------");
+        demonstratePitfall7();
+    }
+
+    /**
+     * Pitfall 1: Missing Base Case
+     * Without a base case, recursion never stops!
+     */
+    private void demonstratePitfall1() {
+        System.out.println("BUGGY EXAMPLE:");
+        System.out.println("public int countDown(int n) {");
+        System.out.println("    System.out.println(n);");
+        System.out.println("    return countDown(n - 1);  // MISSING BASE CASE!");
+        System.out.println("}");
+        System.out.println("\nPROBLEM: This will recurse forever (or until stack overflow)");
+        System.out.println("The rover keeps descending with no way to turn back!\n");
+
+        System.out.println("CORRECT VERSION:");
+        System.out.println("public int countDown(int n) {");
+        System.out.println("    if (n <= 0) {  // BASE CASE!");
+        System.out.println("        return 0;");
+        System.out.println("    }");
+        System.out.println("    System.out.println(n);");
+        System.out.println("    return countDown(n - 1);");
+        System.out.println("}");
+        System.out.println("\nFIX: Always ensure at least one base case that returns without recursing");
+    }
+
+    /**
+     * Pitfall 2: No State Change Between Calls
+     * If parameters don't change, we're stuck in same situation!
+     */
+    private void demonstratePitfall2() {
+        System.out.println("BUGGY EXAMPLE:");
+        System.out.println("public void exploreForever(int depth) {");
+        System.out.println("    if (depth > 10) return;  // Base case exists");
+        System.out.println("    System.out.println(\"Depth: \" + depth);");
+        System.out.println("    exploreForever(depth);  // WRONG! Depth never changes!");
+        System.out.println("}");
+        System.out.println("\nPROBLEM: depth stays the same, so base case never reached");
+        System.out.println("The rover explores the same chamber forever!\n");
+
+        System.out.println("CORRECT VERSION:");
+        System.out.println("public void exploreCorrectly(int depth) {");
+        System.out.println("    if (depth > 10) return;");
+        System.out.println("    System.out.println(\"Depth: \" + depth);");
+        System.out.println("    exploreCorrectly(depth + 1);  // CORRECT! Depth increases");
+        System.out.println("}");
+        System.out.println("\nFIX: Each recursive call must move toward base case");
+    }
+
+    /**
+     * Pitfall 3: Stack Overflow from Unbounded Recursion
+     * Even with base case, too many calls can overflow the stack!
+     */
+    private void demonstratePitfall3() {
+        System.out.println("RISKY EXAMPLE:");
+        System.out.println("public int factorial(int n) {");
+        System.out.println("    if (n <= 1) return 1;");
+        System.out.println("    return n * factorial(n - 1);");
+        System.out.println("}");
+        System.out.println("// Calling: factorial(100000)");
+        System.out.println("\nPROBLEM: 100,000 recursive calls exceed stack depth limit");
+        System.out.println("The rover's cable runs out before reaching bottom!\n");
+
+        System.out.println("SOLUTION OPTIONS:");
+        System.out.println("1. Use iterative solution for deep recursion");
+        System.out.println("2. Limit recursion depth explicitly:");
+        System.out.println("   if (n <= 1 || n > 1000) return 1;  // Safety limit");
+        System.out.println("3. Use tail recursion (if supported by language)");
+        System.out.println("\nFIX: Be aware of recursion limits (~1000-10000 calls in Java)");
+    }
+
+    /**
+     * Pitfall 4: Misunderstanding Call-Stack Order
+     * Operations on descent vs ascent produce different results!
+     */
+    private void demonstratePitfall4() {
+        System.out.println("EXAMPLE: Printing on descent vs ascent");
+        System.out.println("\nPrint BEFORE recursive call (descent):");
+        System.out.println("public void printDescending(int n) {");
+        System.out.println("    if (n <= 0) return;");
+        System.out.println("    System.out.println(n);  // Print on way DOWN");
+        System.out.println("    printDescending(n - 1);");
+        System.out.println("}");
+        System.out.println("Output: 3, 2, 1 (descending order)");
+
+        System.out.println("\nPrint AFTER recursive call (ascent):");
+        System.out.println("public void printAscending(int n) {");
+        System.out.println("    if (n <= 0) return;");
+        System.out.println("    printAscending(n - 1);");
+        System.out.println("    System.out.println(n);  // Print on way UP");
+        System.out.println("}");
+        System.out.println("Output: 1, 2, 3 (ascending order)");
+        System.out.println("\nKEY INSIGHT: Operations before recursive call happen on descent");
+        System.out.println("             Operations after recursive call happen on ascent");
+    }
+
+    /**
+     * Pitfall 5: Variables Re-initialized in Each Call
+     * Each recursive call has its own stack frame with separate variables!
+     */
+    private void demonstratePitfall5() {
+        System.out.println("COMMON MISTAKE:");
+        System.out.println("public int sumToN(int n) {");
+        System.out.println("    int sum = 0;  // Re-initialized every call!");
+        System.out.println("    if (n <= 0) return sum;");
+        System.out.println("    sum = n;");
+        System.out.println("    return sum + sumToN(n - 1);");
+        System.out.println("}");
+        System.out.println("\nNOT A BUG: This actually works! Each call has its own 'sum'");
+        System.out.println("The values combine when calls return and add results.\n");
+
+        System.out.println("UNDERSTANDING:");
+        System.out.println("sumToN(3) calls:");
+        System.out.println("  Frame 1: sum=3, calls sumToN(2)");
+        System.out.println("    Frame 2: sum=2, calls sumToN(1)");
+        System.out.println("      Frame 3: sum=1, calls sumToN(0)");
+        System.out.println("        Frame 4: sum=0, returns 0");
+        System.out.println("      Returns: 1 + 0 = 1");
+        System.out.println("    Returns: 2 + 1 = 3");
+        System.out.println("  Returns: 3 + 3 = 6");
+        System.out.println("\nKEY INSIGHT: Each recursive call has its own local variables");
+    }
+
+    /**
+     * Pitfall 6: Forgetting to Return Results
+     * Must return the result of recursive calls!
+     */
+    private void demonstratePitfall6() {
+        System.out.println("BUGGY EXAMPLE:");
+        System.out.println("public int factorial(int n) {");
+        System.out.println("    if (n <= 1) return 1;");
+        System.out.println("    factorial(n - 1);  // WRONG! Forgot 'return'");
+        System.out.println("}");
+        System.out.println("\nPROBLEM: Recursive call made but result lost");
+        System.out.println("Method returns 'undefined' (compilation error in Java)\n");
+
+        System.out.println("CORRECT VERSION:");
+        System.out.println("public int factorial(int n) {");
+        System.out.println("    if (n <= 1) return 1;");
+        System.out.println("    return n * factorial(n - 1);  // MUST return result!");
+        System.out.println("}");
+        System.out.println("\nFIX: Always return the result of recursive calls");
+    }
+
+    /**
+     * Pitfall 7: Confusing Tail vs Non-Tail Recursion
+     * Understanding the difference helps with optimization.
+     */
+    private void demonstratePitfall7() {
+        System.out.println("NON-TAIL RECURSION:");
+        System.out.println("public int factorial(int n) {");
+        System.out.println("    if (n <= 1) return 1;");
+        System.out.println("    return n * factorial(n - 1);  // More work AFTER recursive call");
+        System.out.println("}");
+        System.out.println("Stack must save 'n' for multiplication after call returns\n");
+
+        System.out.println("TAIL RECURSION:");
+        System.out.println("public int factorialTail(int n, int accumulator) {");
+        System.out.println("    if (n <= 1) return accumulator;");
+        System.out.println("    return factorialTail(n - 1, n * accumulator);  // No work after call");
+        System.out.println("}");
+        System.out.println("Some languages can optimize this to not use extra stack space\n");
+
+        System.out.println("NOTE: Java doesn't optimize tail recursion automatically");
+        System.out.println("But understanding the concept helps in other languages and");
+        System.out.println("shows how to convert recursion to iteration when needed.");
+    }
+
+    // ======================================================================
+    // UTILITY METHODS (provided)
+    // ======================================================================
+
+    /**
+     * Helper method to display cave exploration progress.
+     *
+     * @param chamberName Name of chamber
+     * @param depth Current depth
+     * @param phase ENTERING, BASE_CASE, or ASCENDING
+     */
+    private void displayCaveExploration(String chamberName, int depth, String phase) {
+        String indent = getIndentation(depth);
+
+        if (phase.equals("ENTERING")) {
+            System.out.println(indent + "Entering Chamber " + chamberName + " (depth " + depth + ")");
+        } else if (phase.equals("BASE_CASE")) {
+            System.out.println(indent + "  BASE CASE: Dead-end reached");
+        } else if (phase.equals("ASCENDING")) {
+            System.out.println(indent + "Ascending from Chamber " + chamberName);
+        }
+    }
+
+    /**
+     * Helper method to create indentation based on depth.
+     *
+     * @param depth Current depth level
+     * @return String of spaces for indentation
+     */
+    private String getIndentation(int depth) {
+        String indent = "";
+        for (int i = 0; i < depth; i++) {
+            indent += "  ";
+        }
+        return indent;
+    }
+
+    /**
+     * Build a sample cave network for testing.
+     *
+     * Network structure:
+     * Alpha (root)
+     *   ├── Beta
+     *   │   ├── Gamma (dead-end)
+     *   │   └── Delta (dead-end)
+     *   └── Epsilon (dead-end)
+     *
+     * @return Root chamber (Alpha)
+     */
+    private CaveNode buildSampleCaveNetwork() {
+        CaveNode alpha = new CaveNode("Alpha");
+        CaveNode beta = new CaveNode("Beta");
+        CaveNode gamma = new CaveNode("Gamma");
+        CaveNode delta = new CaveNode("Delta");
+        CaveNode epsilon = new CaveNode("Epsilon");
+
+        // Build network structure
+        alpha.addBranch(beta);
+        alpha.addBranch(epsilon);
+        beta.addBranch(gamma);
+        beta.addBranch(delta);
+
+        return alpha;
+    }
+
+    // ======================================================================
+    // TEST METHODS (for verification)
+    // ======================================================================
+
+    /**
+     * Test 1: Linear cave (no branches)
+     */
+    public void testLinearCave() {
+        System.out.println("\n=== TEST 1: Linear Cave (No Branches) ===");
+
+        CaveNode chamber1 = new CaveNode("Chamber1");
+        CaveNode chamber2 = new CaveNode("Chamber2");
+        CaveNode chamber3 = new CaveNode("Chamber3");
+
+        chamber1.addBranch(chamber2);
+        chamber2.addBranch(chamber3);
+
+        List<String> visited = new ArrayList<>();
+        maxDepthReached = 0;
+        exploreCave(chamber1, 0, visited);
+
+        System.out.println("Visited: " + visited);
+        System.out.println("Max depth: " + maxDepthReached);
+        boolean pass = visited.size() == 3 && maxDepthReached == 2;
+        System.out.println("Status: " + (pass ? "PASS" : "FAIL - Expected 3 chambers, depth 2"));
+    }
+
+    /**
+     * Test 2: Branching cave (2-3 branches per chamber)
+     */
+    public void testBranchingCave() {
+        System.out.println("\n=== TEST 2: Branching Cave ===");
+
+        CaveNode root = buildSampleCaveNetwork();
+
+        List<String> visited = new ArrayList<>();
+        maxDepthReached = 0;
+        exploreCave(root, 0, visited);
+
+        System.out.println("Visited: " + visited);
+        System.out.println("Max depth: " + maxDepthReached);
+        boolean pass = visited.size() == 5 && maxDepthReached == 2;
+        System.out.println("Status: " + (pass ? "PASS" : "FAIL - Expected 5 chambers, depth 2"));
+    }
+
+    /**
+     * Test 3: Deep cave (5+ levels)
+     */
+    public void testDeepCave() {
+        System.out.println("\n=== TEST 3: Deep Cave (5+ Levels) ===");
+
+        CaveNode level1 = new CaveNode("Level1");
+        CaveNode level2 = new CaveNode("Level2");
+        CaveNode level3 = new CaveNode("Level3");
+        CaveNode level4 = new CaveNode("Level4");
+        CaveNode level5 = new CaveNode("Level5");
+        CaveNode level6 = new CaveNode("Level6");
+
+        level1.addBranch(level2);
+        level2.addBranch(level3);
+        level3.addBranch(level4);
+        level4.addBranch(level5);
+        level5.addBranch(level6);
+
+        List<String> visited = new ArrayList<>();
+        maxDepthReached = 0;
+        exploreCave(level1, 0, visited);
+
+        System.out.println("Visited: " + visited);
+        System.out.println("Max depth: " + maxDepthReached);
+        boolean pass = visited.size() == 6 && maxDepthReached == 5;
+        System.out.println("Status: " + (pass ? "PASS" : "FAIL - Expected 6 chambers, depth 5"));
+    }
+
+    /**
+     * Test 4: Empty cave (immediate dead-end)
+     */
+    public void testEmptyCave() {
+        System.out.println("\n=== TEST 4: Empty Cave (Immediate Dead-end) ===");
+
+        CaveNode singleChamber = new CaveNode("Lonely");
+
+        List<String> visited = new ArrayList<>();
+        maxDepthReached = 0;
+        exploreCave(singleChamber, 0, visited);
+
+        System.out.println("Visited: " + visited);
+        System.out.println("Max depth: " + maxDepthReached);
+        boolean pass = visited.size() == 1 && maxDepthReached == 0;
+        System.out.println("Status: " + (pass ? "PASS" : "FAIL - Expected 1 chamber, depth 0"));
+    }
+
+    /**
+     * Test 5: Trace visualization test
+     */
+    public void testTraceVisualization() {
+        System.out.println("\n=== TEST 5: Trace Visualization ===");
+
+        CaveNode root = buildSampleCaveNetwork();
+
+        System.out.println("Stack frame visualization:");
+        traceRecursiveDescent(root, 0);
+
+        System.out.println("Status: PASS - Visualization complete (manual verification)");
+    }
+
+    /**
+     * Runs all Exercise 2 tests
+     */
+    public void runAllTests() {
+        System.out.println("=== RUNNING EXERCISE 2 TESTS ===\n");
+
+        testLinearCave();
+        testBranchingCave();
+        testDeepCave();
+        testEmptyCave();
+        testTraceVisualization();
+
+        System.out.println("\n=== ALL TESTS COMPLETE ===");
+    }
+
+    // ======================================================================
+    // EXPECTED OUTPUT
+    // ======================================================================
+    //
+    // [SOL 328] CAVE NETWORK EXPLORATION - Recursive Traversal
+    // ================================================
+    // Starting from Entry Chamber Alpha...
+    //
+    // [SOL 330] Exploring branch network:
+    // Entering Chamber Alpha (depth 0)
+    //   Entering Chamber Beta (depth 1)
+    //     Entering Chamber Gamma (depth 2)
+    //       BASE CASE: Dead-end reached
+    //     Ascending from Chamber Gamma
+    //     Entering Chamber Delta (depth 2)
+    //       BASE CASE: Dead-end reached
+    //     Ascending from Chamber Delta
+    //   Ascending from Chamber Beta
+    //   Entering Chamber Epsilon (depth 1)
+    //     BASE CASE: Dead-end reached
+    //   Ascending from Chamber Epsilon
+    // Ascending from Chamber Alpha
+    //
+    // Chambers visited: [Alpha, Beta, Gamma, Delta, Epsilon]
+    // Maximum depth reached: 2 chambers
+    //
+    // [SOL 335] COMMON PITFALLS SECTION:
+    // ================================================
+    //
+    // [Pitfall demonstrations with buggy examples and fixes...]
+    //
+    // ================================================
+    // [SOL 341] MISSION STATUS: Cave traversal complete, pitfalls understood
+    // ================================================
+    //
+    // === Exercise 2 Complete ===
+    //
+    // ======================================================================
+
+    // ======================================================================
+    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // ======================================================================
+    //
+    // 1. Why is depth-first exploration well-suited for recursion?
+    //    Think about: How does the call stack naturally handle "going deep"?
+    //
+    // 2. What would happen if you didn't track visited chambers in a circular network?
+    //    Think about: Infinite recursion possibility
+    //
+    // 3. How does the 'visited' list accumulate data across recursive calls?
+    //    Think about: Passing same List reference through all calls
+    //
+    // 4. What's the difference between printing on descent vs ascent?
+    //    Think about: When does each operation happen in the call stack?
+    //
+    // 5. Which of the 7 pitfalls do you think is most dangerous? Why?
+    //    Think about: Which causes silent bugs vs immediate crashes?
+    //
+    // 6. How could you convert depth-first exploration to use a loop instead?
+    //    Think about: Need explicit stack data structure
+    //
+    // 7. What is the maximum depth your call stack can handle?
+    //    Think about: Try with very deep linear cave (1000+ levels)
+    //
+    // ======================================================================
+}

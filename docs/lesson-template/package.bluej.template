@@ -1,0 +1,167 @@
+#BlueJ package file
+editor.fx.0.height=1149
+editor.fx.0.width=948
+editor.fx.0.x=964
+editor.fx.0.y=43
+objectbench.height=321
+objectbench.width=1880
+package.divider.horizontal=0.6
+package.divider.vertical=0.6873212583412774
+package.editor.height=714
+package.editor.width=1776
+package.editor.x=8
+package.editor.y=43
+package.frame.height=1149
+package.frame.width=1904
+package.numDependencies=0
+package.numTargets=7
+package.showExtends=true
+package.showUses=true
+project.charset=UTF-8
+readme.height=60
+readme.name=@README
+readme.width=49
+readme.x=10
+readme.y=90
+
+# ===================================================================
+# EXERCISE FILES - Positioned in 2x2 grid at top-left
+# ===================================================================
+# Students should see these prominently when opening the project
+# Position: Top-left starting at (50, 50)
+
+target1.height=70
+target1.name=Exercise01
+target1.showInterface=false
+target1.type=ClassTarget
+target1.width=120
+target1.x=50
+target1.y=50
+
+target2.height=70
+target2.name=Exercise02
+target2.showInterface=false
+target2.type=ClassTarget
+target2.width=120
+target2.x=230
+target2.y=50
+
+target3.height=70
+target3.name=Exercise03
+target3.showInterface=false
+target3.type=ClassTarget
+target3.width=120
+target3.x=50
+target3.y=150
+
+target4.height=70
+target4.name=Exercise04_Extension
+target4.showInterface=false
+target4.type=ClassTarget
+target4.width=180
+target4.x=230
+target4.y=150
+
+# ===================================================================
+# REFERENCE IMPLEMENTATION - Positioned separately on the right
+# ===================================================================
+# Clearly separated from exercise files to indicate different purpose
+# Position: Right side at (450, 50)
+
+target5.height=70
+target5.name=ReferenceName_REFERENCE_ONLY
+target5.showInterface=false
+target5.type=ClassTarget
+target5.width=240
+target5.x=450
+target5.y=50
+
+# ===================================================================
+# DOCUMENTATION FILES - Positioned at bottom
+# ===================================================================
+# Accessible but not obtrusive
+# Position: Bottom area starting at (10, 90)
+
+target6.height=70
+target6.name=README.md
+target6.type=TextTarget
+target6.width=120
+target6.x=10
+target6.y=90
+
+target7.height=70
+target7.name=lessonNN.md
+target7.type=TextTarget
+target7.width=120
+target7.x=140
+target7.y=90
+
+# ===================================================================
+# TEMPLATE USAGE NOTES
+# ===================================================================
+# When adapting this template for a new lesson:
+#
+# 1. UPDATE package.numTargets
+#    - Count total files: exercises + reference + docs
+#    - Standard: 4 exercises + 1 reference + 2 docs = 7
+#    - Adjust if you have more/fewer files
+#
+# 2. UPDATE target names (WITHOUT .java or .md extension)
+#    - target1.name=Exercise01 (correct)
+#    - target1.name=Exercise01.java (WRONG - don't include extension)
+#    - target5.name=YourClassName_REFERENCE_ONLY (replace ReferenceName)
+#    - target7.name=lesson02.md (use actual lesson number)
+#
+# 3. ADJUST widths if needed
+#    - Standard exercise width: 120
+#    - Long names like "Exercise04_Extension": 180
+#    - Reference with long name: 240
+#    - Adjust target4.width and target5.width as needed
+#
+# 4. MAINTAIN grid layout
+#    - Keep exercises in 2x2 grid: (50,50), (230,50), (50,150), (230,150)
+#    - This creates clear visual organization
+#    - 180px spacing between columns (50→230, 230→410)
+#    - 100px spacing between rows (50→150, 150→250)
+#
+# 5. KEEP reference separated
+#    - Position at x=450 to visually separate from exercises
+#    - This makes it obvious it's different from student work
+#
+# 6. POSITION documentation
+#    - Bottom area keeps it accessible but not primary focus
+#    - y=90 positions below the exercise/reference area
+#
+# 7. VERIFY target numbers
+#    - target1, target2, target3... must be sequential
+#    - No gaps in numbering (don't skip target3)
+#    - Each target must have all required properties
+#
+# 8. TEST in BlueJ
+#    - Open project in BlueJ to verify layout
+#    - Check all files appear in correct positions
+#    - Verify no BlueJ errors
+#    - Test on BlueJ 5.x for compatibility
+#
+# 9. DELETE these template notes in final version
+#
+# ===================================================================
+# COORDINATE REFERENCE
+# ===================================================================
+# BlueJ uses absolute pixel coordinates, origin at top-left (0,0)
+#
+# Exercise grid layout:
+#   (50,50)    (230,50)
+#   Exercise01  Exercise02
+#
+#   (50,150)   (230,150)
+#   Exercise03  Exercise04
+#
+# Reference: (450,50)
+# Documentation: (10,90) and (140,90)
+#
+# Spacing:
+# - Horizontal between exercises: 180px
+# - Vertical between rows: 100px
+# - Gap from exercises to reference: 220px
+# ===================================================================
