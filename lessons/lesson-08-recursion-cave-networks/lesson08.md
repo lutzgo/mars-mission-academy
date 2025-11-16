@@ -1,388 +1,389 @@
 ================================================================================
-     MARS MISSION PROGRAMMING ACADEMY - LESSON 08: RECURSION
+     MARS-MISSION-PROGRAMMIERAKADEMIE - LEKTION 08: REKURSION
 ================================================================================
         [o==o]              SOL 306-358 (53 SOLS)
 ================================================================================
 
-# Lesson 8: Recursion (Cave Networks) - Comprehensive Tutorial
+# Lektion 8: Rekursion (Höhlennetzwerke) - Umfassendes Lernprogramm
 
-## Mission Brief: Navigating the Martian Subsurface
+## Missionsauftrag: Navigation des Marsuntergrunds
 
-**Mission Context:**
+**Missionskontext:**
 
-Welcome to Sol 306 of your Mars Mission Programming journey. You've conquered variables, conditionals, loops, arrays, methods, searching algorithms, and sorting algorithms. Now you face your most intellectually challenging mission yet: **exploring the unknown depths of recursion**.
+Willkommen zu Sol 306 deiner Mars-Mission-Programmierakademie-Reise. Du hast Variablen, Conditionals, Schleifen, Arrays, Methoden, Suchalgorithmen und Sortieralgorithmen gemeistert. Nun stellst du dich deiner intellektuell anspruchsvollsten Mission: **Erforschung der unbekannten Tiefen der Rekursion**.
 
-Your Mars habitat's geological survey has detected a vast network of underground cave systems beneath the Martian surface. These caves could provide:
-- Protected habitats shielded from radiation
-- Access to subsurface water ice deposits
-- Geological evidence of Mars' ancient past
-- Safe storage for critical equipment and supplies
+Die geologische Vermessung deines Mars-Habitats hat ein großes Höhlennetzwerk unter der Marsoberfläche entdeckt. Diese Höhlen könnten bieten:
+- Geschützte Lebensräume, abgeschirmt von Strahlung
+- Zugang zu unterirdischen Wassereis-Vorkommen
+- Geologische Hinweise auf Mars' Vergangenheit
+- Sichere Lagerstätten für kritische Ausrüstung und Vorräte
 
-**The Challenge:**
+**Die Herausforderung:**
 
-Cave networks branch unpredictably. Each chamber may lead to zero, one, or multiple deeper chambers. Traditional iterative approaches (loops) struggle with branching structures - you'd need nested loops within nested loops within nested loops... endlessly.
+Höhlennetzwerke verzweigen sich unvorhersehbar. Jede Kammer kann zu null, einer oder mehreren tieferen Kammern führen. Traditionelle iterative Ansätze (Schleifen) kämpfen mit verzweigten Strukturen - du würdest verschachtelte Schleifen in verschachtelten Schleifen in verschachtelten Schleifen benötigen... endlos.
 
-**Your Mission:**
+**Deine Mission:**
 
-Learn **recursion** - the art of solving problems by having methods call themselves. Just as a cave explorer might mark their position and venture deeper (trusting they'll remember the way back), recursive methods trust that calling themselves with simpler inputs will eventually solve the problem.
+Lerne **Rekursion** - die Kunst, Probleme zu lösen, indem sich Methoden selbst aufrufen. Genauso wie ein Höhlenforscher seine Position markieren und tiefer vordringen könnte (vertrauend, dass er sich an den Rückweg erinnert), vertrauen rekursive Methoden darauf, dass sie sich selbst mit einfacheren Eingaben aufrufen, um das Problem schließlich zu lösen.
 
-By Sol 358, you'll master:
-1. **Basic Recursion**: Understanding base cases, recursive cases, and call-stack mechanics
-2. **Recursive Traversal**: Depth-first exploration of branching cave networks
-3. **Merge Sort**: Divide-and-conquer recursive sorting for efficient organization
-4. **Quick Sort**: In-place pivot-based recursive sorting for memory efficiency
+Bis Sol 358 wirst du folgende Themen beherrschen:
+1. **Grundlegende Rekursion**: Verständnis von Basisfall, rekursivem Fall und Aufrufstapel-Mechanik
+2. **Rekursives Durchlaufen**: Tiefensuche-Erforschung von verzweigten Höhlennetzwerken
+3. **Merge Sort**: Teile-und-herrsche-Rekursion für effiziente Sortierung
+4. **Quick Sort**: In-place Pivot-basierte rekursive Sortierung für Speichereffizienz
 
 ---
 
-## Table of Contents
+## Inhaltsverzeichnis
 
-1. [Introduction to Recursion](#introduction-to-recursion)
-2. [Cave Exploration Metaphor](#cave-exploration-metaphor)
-3. [Core Recursion Concepts](#core-recursion-concepts)
-4. [Basic Recursion Examples](#basic-recursion-examples)
-5. [Call-Stack Mechanics](#call-stack-mechanics)
-6. [Recursive Traversal](#recursive-traversal)
-7. [Common Recursion Pitfalls](#common-recursion-pitfalls)
-8. [Divide-and-Conquer: Merge Sort](#divide-and-conquer-merge-sort)
-9. [Pivot-Based Partitioning: Quick Sort](#pivot-based-partitioning-quick-sort)
-10. [Algorithm Comparison](#algorithm-comparison)
-11. [Integration with Searching](#integration-with-searching)
-12. [When to Use Recursion vs Iteration](#when-to-use-recursion-vs-iteration)
-13. [Advanced Topics (Brief Overview)](#advanced-topics-brief-overview)
-14. [Testing Recursive Code](#testing-recursive-code)
-15. [Glossary](#glossary)
-16. [External Resources](#external-resources)
-17. [Integration with Previous Lessons](#integration-with-previous-lessons)
-18. [Summary](#summary)
+1. [Einführung in Rekursion](#einführung-in-rekursion)
+2. [Metapher der Höhlenforschung](#metapher-der-höhlenforschung)
+3. [Kernkonzepte der Rekursion](#kernkonzepte-der-rekursion)
+4. [Grundlegende Rekursionsbeispiele](#grundlegende-rekursionsbeispiele)
+5. [Aufrufstapel-Mechanik](#aufrufstapel-mechanik)
+6. [Rekursives Durchlaufen](#rekursives-durchlaufen)
+7. [Häufige Rekursionsfehler](#häufige-rekursionsfehler)
+8. [Teile-und-Herrsche: Merge Sort](#teile-und-herrsche-merge-sort)
+9. [Pivot-basierte Partitionierung: Quick Sort](#pivot-basierte-partitionierung-quick-sort)
+10. [Algorithmusvergleich](#algorithmusvergleich)
+11. [Integration mit Suche](#integration-mit-suche)
+12. [Wann Rekursion vs. Iteration verwenden](#wann-rekursion-vs-iteration-verwenden)
+13. [Fortgeschrittene Themen (Kurzer Überblick)](#fortgeschrittene-themen-kurzer-überblick)
+14. [Rekursiven Code testen](#rekursiven-code-testen)
+15. [Glossar](#glossar)
+16. [Externe Ressourcen](#externe-ressourcen)
+17. [Integration mit vorherigen Lektionen](#integration-mit-vorherigen-lektionen)
+18. [Zusammenfassung](#zusammenfassung)
 
 ---
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Introduction to Recursion
+## Einführung in Rekursion
 
-### What is Recursion?
+### Was ist Rekursion?
 
 **Definition:**
 
-Recursion is a programming technique where a method calls itself to solve a problem by breaking it into smaller, simpler versions of the same problem.
+Rekursion ist eine Programmiertechnik, bei der eine Methode sich selbst aufruft, um ein Problem zu lösen, indem sie es in kleinere, einfachere Versionen desselben Problems aufteilt.
 
-**Core Idea:**
+**Kernidee:**
 
-Instead of using loops to repeat operations, recursion solves a problem by:
-1. Identifying the **base case** - the simplest version of the problem that can be solved directly
-2. Breaking the problem into a **smaller instance** of the same problem
-3. Trusting that solving the smaller problem will help solve the original problem
-4. Combining the results
+Statt Schleifen zu verwenden, um Operationen zu wiederholen, löst Rekursion ein Problem durch:
+1. Identifikation des **Basisfalls** - der einfachsten Version des Problems, die direkt gelöst werden kann
+2. Aufteilen des Problems in eine **kleinere Instanz** desselben Problems
+3. Vertrauen darauf, dass die Lösung des kleineren Problems die Lösung des ursprünglichen Problems hilft
+4. Kombinieren der Ergebnisse
 
-**Simple Analogy:**
+**Einfache Analogie:**
 
-Imagine you're tasked with counting the number of people in a long line. You could:
-- **Iterative approach**: Walk down the line counting each person (loop)
-- **Recursive approach**: Ask the person in front of you: "How many people are ahead of you?" Add 1 for yourself, return that number
+Stell dir vor, du sollst die Anzahl der Personen in einer langen Schlange zählen. Du könntest:
+- **Iterativer Ansatz**: Die Schlange ablaufen und jede Person zählen (Schleife)
+- **Rekursiver Ansatz**: Die Person vor dir fragen: "Wie viele Personen sind vor dir?" Addiere 1 für dich selbst, gib diese Zahl zurück
 
-The recursive approach works because each person asks the same question to the person ahead, until someone reaches the front (base case) and says "I'm first, zero ahead of me." Then each person adds 1 and returns the count backward.
+Der rekursive Ansatz funktioniert, weil jede Person dieselbe Frage der Person vor ihr stellt, bis jemand die Front erreicht (Basisfall) und sagt "Ich bin die erste, null vor mir." Dann addiert jede Person 1 und gibt die Zählung rückwärts zurück.
 
-### Why Learn Recursion?
+### Warum Rekursion lernen?
 
-**Practical Reasons:**
+**Praktische Gründe:**
 
-1. **Natural for branching structures**: Trees, graphs, cave networks, file systems
-2. **Elegant solutions**: Some problems are clearer with recursion than iteration
-3. **Divide-and-conquer algorithms**: Merge Sort, Quick Sort, binary search
-4. **Foundation for advanced topics**: Dynamic programming, backtracking, graph algorithms
+1. **Natürlich für verzweigte Strukturen**: Bäume, Graphen, Höhlennetzwerke, Dateisysteme
+2. **Elegante Lösungen**: Manche Probleme sind mit Rekursion klarer als mit Iteration
+3. **Teile-und-Herrsche-Algorithmen**: Merge Sort, Quick Sort, Binärsuche
+4. **Grundlage für fortgeschrittene Themen**: Dynamische Programmierung, Backtracking, Graphalgorithmen
 
-**Mars Mission Context:**
+**Mars-Missions-Kontext:**
 
-- Cave exploration with multiple branching paths
-- Organizing data efficiently with recursive sorting
-- Searching hierarchical structures (coming in Lesson 10)
-- Understanding how complex systems decompose into simpler parts
+- Höhlenforschung mit mehreren Verzweigungspfaden
+- Effiziente Datenorganisation mit rekursiver Sortierung
+- Suche in hierarchischen Strukturen (kommt in Lektion 10)
+- Verstehen, wie sich komplexe Systeme in einfachere Teile zerlegen
 
 ---
 
-## Cave Exploration Metaphor
+## Metapher der Höhlenforschung
 
-Throughout this lesson, we'll use **cave exploration** as our mental model for recursion.
+Während dieser Lektion verwenden wir **Höhlenforschung** als unser Mentalmodell für Rekursion.
 
-### The Metaphor
+### Die Metapher
 
-**Descending into a Cave Chamber:**
+**Hinabsteigen in eine Höhlenkammer:**
 
-When you call a recursive method, imagine the rover descending into a deeper cave chamber:
-- **Entering chamber**: Method is called with parameters
-- **Deeper descent**: Recursive call to explore further
-- **Base case reached**: Dead-end chamber with no exits (turn around)
-- **Returning/ascending**: Method returns value back to caller
-- **Stack unwinding**: Rover ascends back through chambers to surface
+Wenn du eine rekursive Methode aufrufst, stell dir vor, dass der Rover in eine tiefere Höhlenkammer hinabsteigt:
+- **Kammer betreten**: Methode wird mit Parametern aufgerufen
+- **Tieferer Abstieg**: Rekursiver Aufruf zur weiteren Erforschung
+- **Basisfall erreicht**: Sackgasse-Kammer ohne Ausgänge (kehre um)
+- **Zurückkehr/Aufstieg**: Methode gibt Wert an Aufrufer zurück
+- **Stapel-Entspannung**: Rover steigt durch Kammern zur Oberfläche zurück
 
-**Visual Representation:**
+**Visuelle Darstellung:**
 
 ```
-Surface (main method)
+Oberfläche (main-Methode)
    |
    v
-Chamber Alpha (depth 1)
-   |--- Recursive call
+Kammer Alpha (Tiefe 1)
+   |--- Rekursiver Aufruf
    v
-Chamber Beta (depth 2)
-   |--- Recursive call
+Kammer Beta (Tiefe 2)
+   |--- Rekursiver Aufruf
    v
-Chamber Gamma (depth 3) - BASE CASE: dead-end
+Kammer Gamma (Tiefe 3) - BASISFALL: Sackgasse
    |
-   ^--- Return to Beta
+   ^--- Zurück zu Beta
    |
-   ^--- Return to Alpha
+   ^--- Zurück zu Alpha
    |
-   ^--- Return to Surface
+   ^--- Zurück zur Oberfläche
 ```
 
-### Why This Metaphor Works
+### Warum diese Metapher funktioniert
 
-**Call Stack as Depth:**
-- Each recursive call goes "deeper" into the call stack
-- Like descending further underground
-- Base case is the deepest point (dead-end)
-- Returns happen in reverse order (ascending back)
+**Aufrufstapel als Tiefe:**
+- Jeder rekursive Aufruf geht "tiefer" in den Aufrufstapel
+- Wie weiteres Hinabsteigen unter die Erde
+- Basisfall ist der tiefste Punkt (Sackgasse)
+- Rückgaben erfolgen in umgekehrter Reihenfolge (Aufstieg)
 
-**Multiple Branches:**
-- Some chambers have multiple passages (multiple recursive calls)
-- Explore each branch systematically (depth-first)
-- Mark visited chambers to avoid infinite loops (state management)
+**Mehrere Verzweigungen:**
+- Manche Kammern haben mehrere Durchgänge (mehrere rekursive Aufrufe)
+- Erkunde jeden Zweig systematisch (Tiefensuche)
+- Markiere besuchte Kammern, um unendliche Schleifen zu vermeiden (Zustandsverwaltung)
 
-**Trust the Process:**
-- Explorer trusts they'll remember the path back
-- Recursive method trusts that calling itself will solve subproblem
-- No need to track every detail manually - the call stack handles it
+**Vertraue dem Prozess:**
+- Forscher vertraut darauf, den Weg zurück zu erinnern
+- Rekursive Methode vertraut darauf, dass sich selbst aufzurufen das Teilproblem löst
+- Keine Notwendigkeit, jede Detail manuell nachzuverfolgen - der Aufrufstapel handhabt es
 
 ---
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Core Recursion Concepts
+## Kernkonzepte der Rekursion
 
-### Two Essential Components
+### Zwei essentielle Komponenten
 
-Every recursive method must have:
+Jede rekursive Methode muss haben:
 
-#### 1. Base Case(s)
+#### 1. Basisfall(e)
 
-**Definition:** The condition(s) that stop recursion by solving the simplest version directly.
+**Definition:** Die Bedingung(en), die Rekursion stoppen, indem sie die einfachste Version direkt lösen.
 
-**Purpose:**
-- Prevents infinite recursion
-- Provides the "stopping point"
-- Solves trivially simple inputs
+**Zweck:**
+- Verhindert unendliche Rekursion
+- Bietet den "Stoppunkt"
+- Löst trivial einfache Eingaben
 
-**Cave Metaphor:** Dead-end chamber - nowhere deeper to explore, turn around and return.
+**Höhlenforschungs-Metapher:** Sackgasse-Kammer - nichts tiefer zu erforschen, kehre um und kehre zurück.
 
-**Example:**
+**Beispiel:**
 ```java
 if (depth == 0) {
-    return 1;  // BASE CASE: simplest problem solved directly
+    return 1;  // BASISFALL: einfachstes Problem wird direkt gelöst
 }
 ```
 
-**Common Base Cases:**
-- Empty array: `if (array.length == 0)`
-- Zero/one element: `if (n <= 1)`
-- Null value: `if (node == null)`
-- Boundary reached: `if (left >= right)`
+**Häufige Basisfälle:**
+- Leeres Array: `if (array.length == 0)`
+- Null/ein Element: `if (n <= 1)`
+- Null-Wert: `if (node == null)`
+- Grenze erreicht: `if (left >= right)`
 
-#### 2. Recursive Case(s)
+#### 2. Rekursiver Fall(e)
 
-**Definition:** The condition(s) that call the method recursively with a simpler version of the problem.
+**Definition:** Die Bedingung(en), die die Methode rekursiv mit einer einfacheren Version des Problems aufrufen.
 
-**Purpose:**
-- Breaks problem into smaller subproblems
-- Progresses toward base case
-- Combines subproblem results into solution
+**Zweck:**
+- Teilt Problem in kleinere Teilprobleme auf
+- Schreitet zum Basisfall fort
+- Kombiniert Ergebnisse von Teilproblemen in Lösung
 
-**Cave Metaphor:** Passage leading deeper - explore it recursively, trust you'll get results back.
+**Höhlenforschungs-Metapher:** Durchgang, der tiefer führt - erkunde ihn rekursiv, vertraue darauf, dass du Ergebnisse zurückbekommst.
 
-**Example:**
+**Beispiel:**
 ```java
-return depth * factorial(depth - 1);  // RECURSIVE CASE: solve smaller problem
+return depth * factorial(depth - 1);  // REKURSIVER FALL: löse kleineres Problem
 ```
 
-**Key Requirements:**
-- **Must progress toward base case** - parameters must change
-- **Must combine results** - use return values from recursive calls
-- **Must trust the recursion** - assume smaller problem gets solved correctly
+**Schlüsselanforderungen:**
+- **Muss zum Basisfall fortschreiten** - Parameter müssen sich ändern
+- **Muss Ergebnisse kombinieren** - verwende Rückgabewerte von rekursiven Aufrufen
+- **Muss der Rekursion vertrauen** - nimm an, dass kleineres Problem korrekt gelöst wird
 
-### The Recursive Pattern
+### Das Rekursive Muster
 
-**General Structure:**
+**Allgemeine Struktur:**
 
 ```java
 public ReturnType recursiveMethod(Parameters params) {
-    // BASE CASE: Simplest version of problem
+    // BASISFALL: Einfachste Version des Problems
     if (baseCondition) {
-        return baseValue;  // Solve directly, no recursion
+        return baseValue;  // Löse direkt, keine Rekursion
     }
 
-    // RECURSIVE CASE: Break into smaller problem
-    // Trust that recursiveMethod(smallerParams) works
+    // REKURSIVER FALL: Teile in kleineres Problem auf
+    // Vertraue darauf, dass recursiveMethod(smallerParams) funktioniert
     ReturnType resultFromSmallerProblem = recursiveMethod(smallerParams);
 
-    // Combine results
+    // Kombiniere Ergebnisse
     return combineResults(currentValue, resultFromSmallerProblem);
 }
 ```
 
-**Example (Factorial):**
+**Beispiel (Fakultät):**
 
 ```java
 public int factorial(int n) {
-    // BASE CASE: factorial(0) = 1
+    // BASISFALL: factorial(0) = 1
     if (n <= 0) {
         return 1;
     }
 
-    // RECURSIVE CASE: factorial(n) = n * factorial(n-1)
+    // REKURSIVER FALL: factorial(n) = n * factorial(n-1)
     return n * factorial(n - 1);
 }
 ```
 
-**Execution Flow:**
-1. Check base case first
-2. If base case: return immediately (no recursion)
-3. If not base case: make recursive call with simpler input
-4. Combine result and return
+**Ausführungsfluss:**
+1. Überprüfe zuerst Basisfall
+2. Wenn Basisfall: gib sofort zurück (keine Rekursion)
+3. Wenn nicht Basisfall: mache rekursiven Aufruf mit einfacherer Eingabe
+4. Kombiniere Ergebnis und gib zurück
 
 
-[ASCII Diagram Description: Flowchart showing decision point between base case (terminate) and recursive case (make recursive call), illustrating the two essential paths in any recursive method.]
+[ASCII-Diagramm-Beschreibung: Flussdiagramm, das Entscheidungspunkt zwischen Basisfall (beenden) und rekursivem Fall (rekursiven Aufruf machen) zeigt, was die zwei essentiellen Pfade in jeder rekursiven Methode illustriert.]
 
-BASE CASE vs RECURSIVE CASE - Decision Flow:
-============================================
+BASISFALL vs. REKURSIVER FALL - Entscheidungsfluss:
+=================================================
 
                     +------------------------+
-                    | Method Called          |
-                    | (with parameters)      |
+                    | Methode aufgerufen     |
+                    | (mit Parametern)       |
                     +------------------------+
                                |
                                v
                     +------------------------+
-                    | Check Base Condition   |
-                    | Is problem simple      |
-                    | enough to solve?       |
+                    | Überprüfe Bedingung    |
+                    | Ist Problem einfach    |
+                    | genug zu lösen?        |
                     +------------------------+
                                |
                      +---------+---------+
                      |                   |
-                   YES                  NO
+                    JA                  NEIN
                      |                   |
          +-----------v-----------+       v
-         | BASE CASE             |   +----------------------------+
-         |                       |   | RECURSIVE CASE             |
-         | - Solve directly      |   |                            |
-         | - Return result       |   | - Break into smaller       |
-         | - NO recursive call   |   |   subproblem               |
-         | - TERMINATES          |   | - Call self with simpler   |
-         |   recursion           |   |   parameters               |
-         +-----------+-----------+   | - Wait for result          |
-                     |               | - Combine results          |
+         | BASISFALL             |   +----------------------------+
+         |                       |   | REKURSIVER FALL            |
+         | - Löse direkt         |   |                            |
+         | - Gib Ergebnis zurück |   | - Teile in kleineres       |
+         | - KEIN rekursiver     |   |   Teilproblem              |
+         |   Aufruf              |   | - Rufe selbst mit          |
+         | - BEENDET Rekursion   |   |   einfacheren Parametern   |
+         |                       |   |   auf                      |
+         +-----------+-----------+   | - Warte auf Ergebnis       |
+                     |               | - Kombiniere Ergebnisse    |
                      |               +-------------+--------------+
                      |                             |
                      |         +-------------------+
-                     |         | (Recursive call descends deeper,
-                     |         |  eventually hits base case)
+                     |         | (Rekursiver Aufruf steigt tiefer ab,
+                     |         |  trifft schließlich Basisfall)
                      |         v
                      |   +---------------------------+
-                     |   | Recursive call returns    |
-                     |   | with result               |
+                     |   | Rekursiver Aufruf gibt    |
+                     |   | mit Ergebnis zurück       |
                      |   +-------------+-------------+
                      |                 |
                      +-----------------+
                                        |
                                        v
                             +---------------------+
-                            | Return final result |
-                            | to caller           |
+                            | Gib Endergebnis     |
+                            | an Aufrufer zurück  |
                             +---------------------+
 
-Cave Metaphor:
-- Base case = Dead-end chamber (turn around)
-- Recursive case = Deeper passage (keep exploring)
+Höhlenforschungs-Metapher:
+- Basisfall = Sackgasse-Kammer (kehre um)
+- Rekursiver Fall = Tieferer Durchgang (weiter erkunden)
 
-**Caption:** Every recursive method must choose between base case (solve directly and return) or recursive case (break into smaller problem and recurse). Base case prevents infinite recursion.
+**Beschriftung:** Jede rekursive Methode muss sich zwischen Basisfall (direkt lösen und zurückgeben) oder rekursivem Fall (in kleineres Problem aufteilen und rekursieren) entscheiden. Basisfall verhindert unendliche Rekursion.
 
 
 ---
 
-## Basic Recursion Examples
+## Grundlegende Rekursionsbeispiele
 
-### Example 1: Factorial (Counting Rock Layers)
+### Beispiel 1: Fakultät (Zählen von Gesteinsschichten)
 
-**Mission Context:**
+**Missionskontext:**
 
-Geologists measure cave depth by counting sedimentary rock layers. Each layer represents thousands of years of Martian geological history. The total "depth factor" is calculated by multiplying layer numbers: layer 5 contributes 5 times the weight of layer 4, which contributes 4 times the weight of layer 3, etc.
+Geologen messen die Höhlentiefe durch Zählen von Schichten sedimentären Gesteins. Jede Schicht repräsentiert Tausende von Jahren der geologischen Geschichte des Mars. Der gesamt "Tieffaktor" wird berechnet, indem die Schichtzahlen multipliziert werden: Schicht 5 trägt 5-mal das Gewicht von Schicht 4 bei, das 4-mal das Gewicht von Schicht 3 beiträgt, usw.
 
-**Mathematical Definition:**
+**Mathematische Definition:**
 
-- factorial(0) = 1 (by definition)
+- factorial(0) = 1 (per Definition)
 - factorial(n) = n × factorial(n - 1)
 
-**Recursive Implementation:**
+**Rekursive Implementierung:**
 
 ```java
 /**
- * Calculate factorial recursively - represents counting rock layers
+ * Berechne Fakultät rekursiv - repräsentiert das Zählen von Gesteinsschichten
  *
- * Base case: depth 0 or 1 returns 1 (single layer)
- * Recursive case: depth * factorial(depth - 1)
+ * Basisfall: Tiefe 0 oder 1 gibt 1 zurück (einzelne Schicht)
+ * Rekursiver Fall: Tiefe * factorial(Tiefe - 1)
  *
- * @param depth The layer depth (must be >= 0)
- * @return The factorial result
+ * @param depth Die Schichttiefe (muss >= 0 sein)
+ * @return Das Fakultät-Ergebnis
  */
 public int factorial(int depth) {
-    // BASE CASE: Simplest layer (depth 0 or 1)
+    // BASISFALL: Einfachste Schicht (Tiefe 0 oder 1)
     if (depth <= 1) {
-        return 1;  // Single layer contributes factor of 1
+        return 1;  // Einzelne Schicht trägt Faktor von 1 bei
     }
 
-    // RECURSIVE CASE: Current layer * all deeper layers
-    // Trust that factorial(depth - 1) correctly calculates deeper layers
+    // REKURSIVER FALL: Aktuelle Schicht * alle tieferen Schichten
+    // Vertraue darauf, dass factorial(depth - 1) tiefere Schichten korrekt berechnet
     return depth * factorial(depth - 1);
 }
 ```
 
-**Step-by-Step Trace: factorial(5)**
+**Schritt-für-Schritt Trace: factorial(5)**
 
 ```
-Call 1: factorial(5)
-  - Not base case (5 > 1)
-  - Return 5 * factorial(4)
-  - Waits for factorial(4) to return...
+Aufruf 1: factorial(5)
+  - Nicht Basisfall (5 > 1)
+  - Gib 5 * factorial(4) zurück
+  - Wartet darauf, dass factorial(4) zurückgegeben wird...
 
-Call 2: factorial(4)
-  - Not base case (4 > 1)
-  - Return 4 * factorial(3)
-  - Waits for factorial(3) to return...
+Aufruf 2: factorial(4)
+  - Nicht Basisfall (4 > 1)
+  - Gib 4 * factorial(3) zurück
+  - Wartet darauf, dass factorial(3) zurückgegeben wird...
 
-Call 3: factorial(3)
-  - Not base case (3 > 1)
-  - Return 3 * factorial(2)
-  - Waits for factorial(2) to return...
+Aufruf 3: factorial(3)
+  - Nicht Basisfall (3 > 1)
+  - Gib 3 * factorial(2) zurück
+  - Wartet darauf, dass factorial(2) zurückgegeben wird...
 
-Call 4: factorial(2)
-  - Not base case (2 > 1)
-  - Return 2 * factorial(1)
-  - Waits for factorial(1) to return...
+Aufruf 4: factorial(2)
+  - Nicht Basisfall (2 > 1)
+  - Gib 2 * factorial(1) zurück
+  - Wartet darauf, dass factorial(1) zurückgegeben wird...
 
-Call 5: factorial(1)
-  - BASE CASE! (1 <= 1)
-  - Return 1 immediately
+Aufruf 5: factorial(1)
+  - BASISFALL! (1 <= 1)
+  - Gib sofort 1 zurück
 
---- STACK UNWINDING BEGINS ---
+--- STAPEL-ENTSPANNUNG BEGINNT ---
 
-Call 5 returns: 1
-Call 4 completes: 2 * 1 = 2
-Call 3 completes: 3 * 2 = 6
-Call 2 completes: 4 * 6 = 24
-Call 1 completes: 5 * 24 = 120
+Aufruf 5 gibt zurück: 1
+Aufruf 4 abgeschlossen: 2 * 1 = 2
+Aufruf 3 abgeschlossen: 3 * 2 = 6
+Aufruf 2 abgeschlossen: 4 * 6 = 24
+Aufruf 1 abgeschlossen: 5 * 24 = 120
 
-Final result: 120
+Endergebnis: 120
 ```
 
 **Visual Call Stack:**
@@ -524,43 +525,43 @@ FINAL RESULT: 24
 **Caption:** Call stack builds up as recursive calls descend (like entering deeper cave chambers), reaches base case, then unwinds as returns propagate back up with computed values.
 
 
-### Example 2: Fibonacci (Energy Level Patterns)
+### Beispiel 2: Fibonacci (Energielevel-Muster)
 
-**Mission Context:**
+**Missionskontext:**
 
-Mars habitat energy systems exhibit Fibonacci growth patterns. Solar panel arrays expand in a sequence where each generation's output equals the sum of the two previous generations. Understanding this pattern helps predict future energy availability.
+Mars-Habitat-Energiesysteme zeigen Fibonacci-Wachstumsmuster. Solarmodularrays expandieren in einer Sequenz, bei der jede Generation der Ausgabe der Summe der zwei vorherigen Generationen entspricht. Das Verständnis dieses Musters hilft vorherzusagen, wie viel Energie in der Zukunft verfügbar sein wird.
 
-**Mathematical Definition:**
+**Mathematische Definition:**
 
 - fibonacci(0) = 0
 - fibonacci(1) = 1
 - fibonacci(n) = fibonacci(n-1) + fibonacci(n-2)
 
-**Recursive Implementation:**
+**Rekursive Implementierung:**
 
 ```java
 /**
- * Calculate Fibonacci number recursively - represents energy level patterns
+ * Berechne Fibonacci-Zahl rekursiv - repräsentiert Energielevel-Muster
  *
- * Base cases: position 0 returns 0, position 1 returns 1
- * Recursive case: fibonacci(n-1) + fibonacci(n-2)
+ * Basisfälle: Position 0 gibt 0 zurück, Position 1 gibt 1 zurück
+ * Rekursiver Fall: fibonacci(n-1) + fibonacci(n-2)
  *
- * @param position The position in sequence (must be >= 0)
- * @return The Fibonacci number at that position
+ * @param position Die Position in der Sequenz (muss >= 0 sein)
+ * @return Die Fibonacci-Zahl an dieser Position
  */
 public int fibonacci(int position) {
-    // BASE CASE 1: Position 0
+    // BASISFALL 1: Position 0
     if (position == 0) {
-        return 0;  // No energy at position 0
+        return 0;  // Keine Energie bei Position 0
     }
 
-    // BASE CASE 2: Position 1
+    // BASISFALL 2: Position 1
     if (position == 1) {
-        return 1;  // Initial energy unit
+        return 1;  // Anfängliche Energieeinheit
     }
 
-    // RECURSIVE CASE: Sum of two previous positions
-    // Notice: TWO recursive calls (branching recursion)
+    // REKURSIVER FALL: Summe der zwei vorherigen Positionen
+    // Beachte: ZWEI rekursive Aufrufe (verzweigte Rekursion)
     return fibonacci(position - 1) + fibonacci(position - 2);
 }
 ```
@@ -676,70 +677,70 @@ KEY OBSERVATIONS:
 **Caption:** Fibonacci creates a branching tree where each call spawns two child calls. Notice the overlapping subproblems - same calculations repeated multiple times, demonstrating why naive recursion is inefficient for Fibonacci.
 
 
-### Comparing Factorial and Fibonacci
+### Vergleich von Fakultät und Fibonacci
 
-| Aspect | Factorial | Fibonacci |
+| Aspekt | Fakultät | Fibonacci |
 |--------|-----------|-----------|
-| **Recursive Calls** | One per call | Two per call |
-| **Call Structure** | Linear chain | Branching tree |
-| **Base Cases** | One (n <= 1) | Two (n == 0, n == 1) |
-| **Complexity** | Linear growth | Exponential growth |
-| **Cave Metaphor** | Single passage downward | Branching passages |
+| **Rekursive Aufrufe** | Ein pro Aufruf | Zwei pro Aufruf |
+| **Aufrufstruktur** | Lineare Kette | Verzweigungsbaum |
+| **Basisfälle** | Ein (n <= 1) | Zwei (n == 0, n == 1) |
+| **Komplexität** | Lineares Wachstum | Exponentielles Wachstum |
+| **Höhlenforschungs-Metapher** | Einzelner Durchgang abwärts | Verzweigte Durchgänge |
 
 ---
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Call-Stack Mechanics
+## Aufrufstapel-Mechanik
 
-Understanding how the call stack works is crucial for mastering recursion.
+Das Verständnis, wie der Aufrufstapel funktioniert, ist für die Beherrschung der Rekursion entscheidend.
 
-### What is the Call Stack?
+### Was ist der Aufrufstapel?
 
 **Definition:**
 
-The **call stack** is a data structure that keeps track of active method calls. Each time a method is called, a new **stack frame** is pushed onto the stack. When a method returns, its frame is popped off.
+Der **Aufrufstapel** ist eine Datenstruktur, die Spur über aktive Methodenaufrufe hält. Jedes Mal, wenn eine Methode aufgerufen wird, wird ein neuer **Stapelrahmen** auf dem Stapel gepusht. Wenn eine Methode zurückgegeben wird, wird ihr Rahmen abgepoppt.
 
-**Stack Frame Contains:**
-- Method parameters
-- Local variables
-- Return address (where to continue after method returns)
-- Return value (once computed)
+**Stapelrahmen enthält:**
+- Methodenparameter
+- Lokale Variablen
+- Rückgabeadresse (wo nach der Methodenrückgabe fortgesetzt werden soll)
+- Rückgabewert (einmal berechnet)
 
 ### LIFO: Last In, First Out
 
-The call stack follows **LIFO** ordering:
-- **Last In**: Most recent method call is on top
-- **First Out**: Most recent call returns first
+Der Aufrufstapel folgt **LIFO**-Ordnung:
+- **Last In**: Der neueste Methodenaufruf liegt oben
+- **First Out**: Der neueste Aufruf wird zuerst zurückgegeben
 
-**Analogy:**
+**Analogie:**
 
-Like a stack of plates:
-- Add new plate on top (push)
-- Remove top plate first (pop)
-- Can't access middle plates without removing top plates
+Wie ein Stapel Teller:
+- Neuen Teller oben hinzufügen (push)
+- Oberen Teller zuerst entfernen (pop)
+- Kann mittlere Teller nicht zugreifen, ohne obere Teller zu entfernen
 
-### Stack Operations During Recursion
+### Stapeloperationen während Rekursion
 
-**Push (Method Call):**
+**Push (Methodenaufruf):**
 
-When a recursive call is made:
-1. Current method's state is saved in a stack frame
-2. New stack frame created for recursive call
-3. New frame pushed onto top of stack
-4. Execution continues in new frame
+Wenn ein rekursiver Aufruf gemacht wird:
+1. Der Zustand der aktuellen Methode wird in einem Stapelrahmen gespeichert
+2. Neuer Stapelrahmen wird für rekursiven Aufruf erstellt
+3. Neuer Rahmen wird auf die Oberseite des Stapels gepusht
+4. Ausführung wird im neuen Rahmen fortgesetzt
 
-**Pop (Method Return):**
+**Pop (Methodenrückgabe):**
 
-When a method returns:
-1. Top stack frame is popped off
-2. Return value passed to previous frame
-3. Execution resumes in previous frame
-4. Previous frame uses returned value
+Wenn eine Methode zurückgegeben wird:
+1. Oberer Stapelrahmen wird abgepoppt
+2. Rückgabewert wird an vorherigen Rahmen übergeben
+3. Ausführung wird im vorherigen Rahmen fortgesetzt
+4. Vorheriger Rahmen verwendet den zurückgegebenen Wert
 
-### Visualizing Call Stack: factorial(5)
+### Visualisierung des Aufrufstapels: factorial(5)
 
-**Stack Growth (Descent):**
+**Stapelwachstum (Abstieg):**
 
 ```
 Step 1: main() calls factorial(5)
@@ -860,39 +861,39 @@ If recursion goes too deep, the call stack runs out of memory, causing a `StackO
 
 ---
 
-## Recursive Traversal
+## Rekursives Durchlaufen
 
-Recursion's true power emerges when exploring **branching structures** - scenarios where iteration becomes cumbersome or impossible.
+Die wahre Kraft der Rekursion zeigt sich beim Erforschen von **verzweigten Strukturen** - Szenarien, bei denen Iteration mühsam oder unmöglich wird.
 
-### Depth-First Exploration
+### Tiefensuche-Erforschung
 
-**Concept:**
+**Konzept:**
 
-Depth-first traversal explores as deep as possible along each branch before backtracking to explore other branches.
+Tiefensuche-Durchlauf erkundet so tief wie möglich entlang jedes Zweigs, bevor er zu anderen Zweigen zurückweicht.
 
-**Algorithm:**
-1. Visit current node
-2. For each child/branch:
-   - Recursively explore that branch completely
-   - Backtrack when branch is exhausted
-3. Return when all branches explored
+**Algorithmus:**
+1. Besuche aktuellen Knoten
+2. Für jeden Kindknoten/Zweig:
+   - Erkunde diesen Zweig rekursiv vollständig
+   - Weiche zurück, wenn Zweig ausgeschöpft ist
+3. Kehre zurück, wenn alle Zweige erkundet sind
 
-**Cave Metaphor:**
+**Höhlenforschungs-Metapher:**
 
-When you enter a chamber with multiple passages:
-1. Mark current chamber as visited
-2. Choose a passage and explore it fully (recursively)
-3. When that passage is exhausted, return and try next passage
-4. When all passages explored, return to previous chamber
+Wenn du eine Kammer mit mehreren Durchgängen betrittst:
+1. Markiere aktuelle Kammer als besucht
+2. Wähle einen Durchgang und erkunde ihn vollständig (rekursiv)
+3. Wenn dieser Durchgang ausgeschöpft ist, kehre zurück und versuche nächsten Durchgang
+4. Wenn alle Durchgänge erkundet sind, kehre zur vorherigen Kammer zurück
 
-### Cave Network Data Structure
+### Höhlennetzwerk-Datenstruktur
 
-**Simple Node Representation:**
+**Einfache Knotenrepräsentation:**
 
 ```java
 public class CaveNode {
     private String chamberName;
-    private List<CaveNode> branches;  // Connecting passages
+    private List<CaveNode> branches;  // Verbindende Durchgänge
 
     public CaveNode(String name) {
         this.chamberName = name;
@@ -913,34 +914,34 @@ public class CaveNode {
 }
 ```
 
-### Recursive Traversal Implementation
+### Rekursive Durchlauf-Implementierung
 
-**Basic Exploration:**
+**Grundlegende Erforschung:**
 
 ```java
 /**
- * Recursively explore cave network depth-first
+ * Erkunde Höhlennetzwerk rekursiv tiefengerichtet
  *
- * @param chamber Current chamber being explored
- * @param depth Current depth in cave system
+ * @param chamber Aktuelle erforschte Kammer
+ * @param depth Aktuelle Tiefe im Höhlensystem
  */
 public void exploreCave(CaveNode chamber, int depth) {
-    // BASE CASE: Dead-end chamber (no branches)
+    // BASISFALL: Sackgasse-Kammer (keine Zweige)
     if (chamber == null || chamber.getBranches().isEmpty()) {
-        System.out.println("  ".repeat(depth) + "BASE CASE: Dead-end reached");
+        System.out.println("  ".repeat(depth) + "BASISFALL: Sackgasse erreicht");
         return;
     }
 
-    // Visit current chamber
-    System.out.println("  ".repeat(depth) + "Entering " + chamber.getName() + " (depth " + depth + ")");
+    // Besuche aktuelle Kammer
+    System.out.println("  ".repeat(depth) + "Betreten " + chamber.getName() + " (Tiefe " + depth + ")");
 
-    // RECURSIVE CASE: Explore each branch
+    // REKURSIVER FALL: Erkunde jeden Zweig
     for (CaveNode branch : chamber.getBranches()) {
-        exploreCave(branch, depth + 1);  // Descend into branch
+        exploreCave(branch, depth + 1);  // Steige in Zweig hinab
     }
 
-    // After all branches explored
-    System.out.println("  ".repeat(depth) + "Ascending from " + chamber.getName());
+    // Nach allen Zweigen erkundet
+    System.out.println("  ".repeat(depth) + "Aufstieg von " + chamber.getName());
 }
 ```
 
@@ -1105,58 +1106,58 @@ Final result: ["Alpha", "Beta", "Gamma", "Delta", "Epsilon"]
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Common Recursion Pitfalls
+## Häufige Rekursionsfehler
 
-Understanding what can go wrong helps you write correct recursive code. Here are the seven most common pitfalls, each with buggy examples and fixes.
+Das Verständnis, was schiefgehen kann, hilft dir, korrekten rekursiven Code zu schreiben. Hier sind die sieben häufigsten Fehler, jeder mit fehlerhaften Beispielen und Lösungen.
 
-### Pitfall 1: Missing or Incorrect Base Case → Infinite Recursion
+### Fehler 1: Fehlender oder falscher Basisfall → Unendliche Rekursion
 
-**Problem:** Without a proper base case, recursion never stops, leading to `StackOverflowError`.
+**Problem:** Ohne einen korrekten Basisfall stoppt Rekursion niemals, was zu `StackOverflowError` führt.
 
-**Example (WRONG):**
+**Beispiel (FALSCH):**
 
 ```java
 public int countDown(int n) {
     System.out.println(n);
-    return countDown(n - 1);  // MISSING BASE CASE!
-    // This will call countDown(9), countDown(8), ... countDown(-∞)
+    return countDown(n - 1);  // BASISFALL FEHLT!
+    // Dies wird countDown(9), countDown(8), ... countDown(-∞) aufrufen
 }
 ```
 
-**Why This Fails:**
+**Warum dies fehlschlägt:**
 
-The method keeps calling itself forever because there's no condition to stop. Eventually, the call stack overflows (thousands of pending calls).
+Die Methode ruft sich selbst für immer auf, weil es keine Bedingung zum Stoppen gibt. Schließlich überläuft der Aufrufstapel (tausend ausstehende Aufrufe).
 
-**Error Message:**
+**Fehlermeldung:**
 
 ```
 Exception in thread "main" java.lang.StackOverflowError
 ```
 
-**Solution:**
+**Lösung:**
 
 ```java
 public int countDown(int n) {
-    // BASE CASE: Stop when reaching zero
+    // BASISFALL: Stoppe beim Erreichen von Null
     if (n <= 0) {
-        System.out.println("Liftoff!");
+        System.out.println("Abheben!");
         return 0;
     }
 
     System.out.println(n);
-    return countDown(n - 1);  // Now safe - progresses toward base case
+    return countDown(n - 1);  // Jetzt sicher - schreitet zum Basisfall fort
 }
 ```
 
-**Cave Metaphor:**
+**Höhlenforschungs-Metapher:**
 
-"A cave explorer without a map or stopping condition will descend forever into darkness. The base case is your map saying 'turn back here.'"
+"Ein Höhlenforscher ohne Karte oder Stoppbedingung wird für immer in die Dunkelheit hinabsteigen. Der Basisfall ist deine Karte, die sagt 'kehr hier um.'"
 
-**Prevention Strategies:**
-- Always ask: "What's the simplest version of this problem?"
-- That simplest version is usually your base case
-- Common base cases: `n == 0`, `n == 1`, `array.length == 0`, `node == null`
-- Test with small inputs to verify base case is reached
+**Präventionsstrategien:**
+- Frage dich immer: "Was ist die einfachste Version dieses Problems?"
+- Diese einfachste Version ist normalerweise dein Basisfall
+- Häufige Basisfälle: `n == 0`, `n == 1`, `array.length == 0`, `node == null`
+- Teste mit kleinen Eingaben, um zu überprüfen, dass der Basisfall erreicht wird
 
 **Visual:**
 
@@ -1834,40 +1835,40 @@ This exercise builds intuition for how recursion actually executes.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Divide-and-Conquer: Merge Sort
+## Teile-und-Herrsche: Merge Sort
 
-Now we apply recursion to sorting - one of its most powerful applications.
+Jetzt wenden wir Rekursion auf Sortierung an - eine ihrer mächtigsten Anwendungen.
 
-### What is Divide-and-Conquer?
+### Was ist Teile-und-Herrsche?
 
-**Strategy:**
+**Strategie:**
 
-Divide-and-conquer solves problems by:
-1. **Divide**: Break problem into smaller subproblems
-2. **Conquer**: Solve subproblems recursively
-3. **Combine**: Merge subproblem solutions into overall solution
+Teile-und-Herrsche löst Probleme durch:
+1. **Teile**: Teile Problem in kleinere Teilprobleme auf
+2. **Herrsche**: Löse Teilprobleme rekursiv
+3. **Kombiniere**: Verschmelze Lösungen von Teilproblemen in Gesamtlösung
 
-**Why Powerful:**
+**Warum Mächtig:**
 
-Dividing the problem in half repeatedly reduces work dramatically. Instead of n² comparisons (like Bubble Sort), divide-and-conquer achieves roughly n log n.
+Das Problem wiederholt zu halbieren reduziert Arbeit dramatisch. Statt n² Vergleichen (wie Bubble Sort) erreicht Teile-und-Herrsche ungefähr n log n.
 
-**Intuitive Explanation:**
+**Intuitive Erklärung:**
 
-Sorting 1000 elements with Bubble Sort: ~1,000,000 comparisons
-Sorting 1000 elements with Merge Sort: ~10,000 comparisons (~100× faster!)
+Sortierung von 1000 Elementen mit Bubble Sort: ~1.000.000 Vergleiche
+Sortierung von 1000 Elementen mit Merge Sort: ~10.000 Vergleiche (~100× schneller!)
 
-### Merge Sort Algorithm
+### Merge-Sort-Algorithmus
 
-**Core Idea:**
+**Kernidee:**
 
-1. **Base case**: Array of 0 or 1 element is already sorted
-2. **Divide**: Split array into two halves
-3. **Conquer**: Recursively sort each half
-4. **Combine**: Merge the two sorted halves into one sorted array
+1. **Basisfall**: Array mit 0 oder 1 Element ist bereits sortiert
+2. **Teile**: Teile Array in zwei Hälften
+3. **Herrsche**: Sortiere rekursiv jede Hälfte
+4. **Kombiniere**: Verschmelze die zwei sortierten Hälften in ein sortiertes Array
 
-**Why It Works:**
+**Warum es funktioniert:**
 
-Merging two already-sorted arrays is easy and efficient. By recursively sorting smaller and smaller halves, we eventually reach trivially small arrays (1 element), then merge our way back up.
+Das Verschmelzen von zwei bereits sortierten Arrays ist einfach und effizient. Indem wir rekursiv kleinere und kleinere Hälften sortieren, erreichen wir schließlich trivial kleine Arrays (1 Element), dann verschmelzen wir uns auf dem Weg zurück nach oben.
 
 ### Step-by-Step Breakdown
 
@@ -2198,48 +2199,48 @@ Final: [3, 9, 10, 27, 38, 43, 82] ✓
 
 ---
 
-## Pivot-Based Partitioning: Quick Sort
+## Pivot-basierte Partitionierung: Quick Sort
 
-Quick Sort uses a different recursive strategy: **pivot-based partitioning**.
+Quick Sort verwendet eine andere rekursive Strategie: **Pivot-basierte Partitionierung**.
 
-### What is Quick Sort?
+### Was ist Quick Sort?
 
-**Core Idea:**
+**Kernidee:**
 
-1. **Choose a pivot** element from array
-2. **Partition** array: elements ≤ pivot on left, elements > pivot on right
-3. **Recursively sort** left and right partitions
-4. Pivot is now in final sorted position
+1. **Wähle ein Pivot**-Element aus Array
+2. **Partitioniere** Array: Elemente ≤ Pivot auf Links, Elemente > Pivot auf Rechts
+3. **Sortiere rekursiv** linke und rechte Partitionen
+4. Pivot ist jetzt in finaler Sortierposition
 
-**Why It Works:**
+**Warum es funktioniert:**
 
-After partitioning, the pivot is in its final sorted position. Everything to its left is smaller, everything to its right is larger. Recursively sorting left and right partitions completes the sort.
+Nach der Partitionierung ist das Pivot in seiner finalen Sortierposition. Alles zu seiner Linken ist kleiner, alles zu seiner Rechten ist größer. Das rekursive Sortieren von linker und rechter Partition vervollständigt die Sortierung.
 
-### Pivot Selection Strategies
+### Pivot-Auswahlstrategien
 
-**1. First Element:**
-- Simple to implement
-- Worst-case O(n²) on already-sorted data
+**1. Erstes Element:**
+- Einfach zu implementieren
+- Schlimmster Fall O(n²) auf bereits sortierten Daten
 
-**2. Last Element:**
-- Simple to implement
-- Worst-case O(n²) on already-sorted data
+**2. Letztes Element:**
+- Einfach zu implementieren
+- Schlimmster Fall O(n²) auf bereits sortierten Daten
 
-**3. Middle Element:**
-- Better for partially-sorted data
-- Reduces worst-case scenarios
+**3. Mittleres Element:**
+- Besser für teilweise sortierte Daten
+- Reduziert Worst-Case-Szenarien
 
-**4. Random Element:**
-- Best average-case performance
-- Avoids worst-case on any specific pattern
-- Recommended for general use
+**4. Zufälliges Element:**
+- Beste durchschnittliche Leistung
+- Vermeidet Worst-Case bei jedem spezifischen Muster
+- Empfohlen für allgemeine Verwendung
 
-**5. Median-of-Three (Advanced):**
-- Choose median of first, middle, and last
-- Excellent practical performance
-- More complex to implement
+**5. Median-of-Three (Fortgeschritten):**
+- Wähle Median von Erstem, Mittlerem und Letztem
+- Ausgezeichnete praktische Leistung
+- Komplexer zu implementieren
 
-Exercise 4 lets you experiment with these strategies!
+Übung 4 lässt dich mit diesen Strategien experimentieren!
 
 ### Step-by-Step Example
 
@@ -2577,62 +2578,62 @@ With random pivots or median-of-three:
 
 ---
 
-## Algorithm Comparison
+## Algorithmusvergleich
 
-### Iterative vs Recursive Sorts
+### Iterative vs. Rekursive Sortierungen
 
-**Iterative Sorts (Lesson 7):**
+**Iterative Sortierungen (Lektion 7):**
 
-| Algorithm | Mechanism | Complexity | Best For |
+| Algorithmus | Mechanismus | Komplexität | Beste Verwendung |
 |-----------|-----------|------------|----------|
-| **Bubble Sort** | Pairwise swapping | ~n² | Teaching, very small data |
-| **Selection Sort** | Find minimum | ~n² | Minimize swaps |
-| **Insertion Sort** | Incremental insertion | ~n² (best: n) | Nearly-sorted data |
+| **Bubble Sort** | Paarweise Vertauschung | ~n² | Unterricht, sehr kleine Daten |
+| **Selection Sort** | Finde Minimum | ~n² | Vertauschungen minimieren |
+| **Insertion Sort** | Schrittweise Einfügung | ~n² (beste: n) | Fast sortierte Daten |
 
-**Recursive Sorts (Lesson 8):**
+**Rekursive Sortierungen (Lektion 8):**
 
-| Algorithm | Mechanism | Complexity | Best For |
+| Algorithmus | Mechanismus | Komplexität | Beste Verwendung |
 |-----------|-----------|------------|----------|
-| **Merge Sort** | Divide-and-conquer | ~n log n | Guaranteed performance, stability |
-| **Quick Sort** | Pivot partitioning | ~n log n (worst: n²) | In-place, average-case speed |
+| **Merge Sort** | Teile-und-Herrsche | ~n log n | Garantierte Leistung, Stabilität |
+| **Quick Sort** | Pivot-Partitionierung | ~n log n (worst: n²) | In-Place, Durchschnitt-Fall-Geschwindigkeit |
 
-### Side-by-Side Comparison
+### Seite-an-Seite Vergleich
 
-**Merge Sort vs Quick Sort:**
+**Merge Sort vs. Quick Sort:**
 
-| Aspect | Merge Sort | Quick Sort |
+| Aspekt | Merge Sort | Quick Sort |
 |--------|------------|------------|
-| **Worst-case** | O(n log n) guaranteed | O(n²) possible |
-| **Average-case** | O(n log n) | O(n log n) |
-| **Memory** | O(n) - requires temp arrays | O(log n) - in-place |
-| **Stability** | Stable (preserves order) | Unstable (may reorder equals) |
-| **Best Use** | Linked lists, guaranteed performance | Arrays, memory-constrained |
-| **Pivot Strategy** | N/A | Critical for performance |
-| **Implementation** | Easier to understand | Partition logic trickier |
+| **Schlimmster Fall** | O(n log n) garantiert | O(n²) möglich |
+| **Durchschnittsfall** | O(n log n) | O(n log n) |
+| **Speicher** | O(n) - benötigt Temp-Arrays | O(log n) - In-Place |
+| **Stabilität** | Stabil (behält Ordnung) | Instabil (kann gleiche Elemente neu ordnen) |
+| **Beste Verwendung** | Verkettete Listen, garantierte Leistung | Arrays, speicherbegrenzt |
+| **Pivot-Strategie** | N/A | Kritisch für Leistung |
+| **Implementierung** | Leichter zu verstehen | Partitionierungslogik kniffliger |
 
-**When to Use Which:**
+**Wann welche zu verwenden:**
 
-**Choose Merge Sort when:**
-- Guaranteed O(n log n) required
-- Data is linked list (efficient for lists)
-- Stability needed (preserve order of equal elements)
-- Extra memory available
+**Wähle Merge Sort wenn:**
+- Garantiertes O(n log n) erforderlich
+- Daten sind verkettet Liste (effizient für Listen)
+- Stabilität nötig (Reihenfolge gleicher Elemente bewahren)
+- Zusätzlicher Speicher verfügbar
 
-**Choose Quick Sort when:**
-- Memory is limited (in-place sorting)
-- Data is array (efficient indexing)
-- Average-case speed prioritized
-- Can use random pivot or median-of-three
+**Wähle Quick Sort wenn:**
+- Speicher begrenzt (In-Place-Sortierung)
+- Daten sind Array (effiziente Indexierung)
+- Durchschnitts-Fall-Geschwindigkeit bevorzugt
+- Kann zufälliges Pivot oder Median-of-Three verwenden
 
-**Choose Insertion Sort (iterative) when:**
-- Data is nearly sorted
-- Array is very small (< 50 elements)
-- Online sorting (elements arrive one at a time)
+**Wähle Insertion Sort (iterativ) wenn:**
+- Daten fast sortiert
+- Array sehr klein (< 50 Elemente)
+- Online-Sortierung (Elemente treffen einzeln ein)
 
-**Choose Built-in Sort when:**
-- Production code (use `Arrays.sort()`)
-- Don't need to understand algorithm internals
-- Want optimized, tested implementation
+**Wähle Built-in Sort wenn:**
+- Produktionscode (verwende `Arrays.sort()`)
+- Brauchst Algorithmus-Internals nicht verstehen
+- Möchtest optimierte, getestete Implementierung
 
 ### Efficiency Visualization
 
@@ -2660,21 +2661,21 @@ Quick:     ~1,700,000 operations (takes seconds)
 Speedup:   ~6,000×
 ```
 
-**Conclusion:** For large data, recursive sorts are VASTLY superior.
+**Fazit:** Bei großen Daten sind rekursive Sortierungen VASTLY überlegene.
 
 ---
 
-## Integration with Searching
+## Integration mit Suche
 
 ### Sort-Then-Search Workflow
 
 **Problem:**
 
-Binary search (Lesson 6) is fast but requires sorted data. How do we prepare data for binary search?
+Binärsuche (Lektion 6) ist schnell, erfordert aber sortierte Daten. Wie bereiten wir Daten für Binärsuche vor?
 
-**Solution:**
+**Lösung:**
 
-Sort first with Merge Sort or Quick Sort, then search with binary search. The sorting cost is a one-time investment that enables many fast searches.
+Sortiere zuerst mit Merge Sort oder Quick Sort, dann suche mit Binärsuche. Die Sortierkosten sind eine einmalige Investition, die viele schnelle Suchen ermöglicht.
 
 ### Code Example
 
@@ -2776,46 +2777,46 @@ WHY sorting matters:
 
 ---
 
-## When to Use Recursion vs Iteration
+## Wann Rekursion vs. Iteration verwenden
 
-Understanding when recursion is appropriate is crucial.
+Das Verständnis, wann Rekursion angemessen ist, ist entscheidend.
 
-### Use Recursion When:
+### Verwende Rekursion wenn:
 
-**1. Problem Naturally Divides into Subproblems**
+**1. Problem teilt sich natürlich in Teilprobleme auf**
 
-Examples:
-- Divide-and-conquer algorithms (Merge Sort, Quick Sort)
-- Tree/graph traversal (coming in Lesson 10)
-- Factorial, Fibonacci (educational examples)
+Beispiele:
+- Teile-und-Herrsche-Algorithmen (Merge Sort, Quick Sort)
+- Baum/Graphdurchlauf (kommt in Lektion 10)
+- Fakultät, Fibonacci (Lehrbeispiele)
 
-**Why:** Recursive formulation matches problem structure naturally.
+**Warum:** Rekursive Formulierung passt natürlich zur Problemstruktur.
 
-**2. Branching Structures**
+**2. Verzweigte Strukturen**
 
-Examples:
-- Cave networks with multiple passages
-- File systems with nested directories
-- HTML/XML parsing with nested tags
-- Expression evaluation with nested parentheses
+Beispiele:
+- Höhlennetzwerke mit mehreren Durchgängen
+- Dateisysteme mit verschachtelten Verzeichnissen
+- HTML/XML-Parsing mit verschachtelten Tags
+- Ausdrucksauswertung mit verschachtelten Klammern
 
-**Why:** Iteration requires complex state management; recursion handles it automatically via call stack.
+**Warum:** Iteration erfordert komplexe Zustandsverwaltung; Rekursion handhabt sie automatisch via Aufrufstapel.
 
-**3. Backtracking Problems**
+**3. Backtracking-Probleme**
 
-Examples:
-- Maze solving (try path, backtrack if dead-end)
-- Sudoku solving (try value, backtrack if conflict)
-- Permutation/combination generation
+Beispiele:
+- Labyrinth-Lösung (versuche Pfad, weiche zurück wenn Sackgasse)
+- Sudoku-Lösung (versuche Wert, weiche zurück wenn Konflikt)
+- Permutations-/Kombinationserzeugung
 
-**Why:** Recursion naturally models "try something, undo if it fails, try next option."
+**Warum:** Rekursion modelliert natürlich "versuche etwas, mache rückgängig wenn es fehlschlägt, versuche nächste Option."
 
-**4. Code Clarity**
+**4. Code-Klarheit**
 
-Sometimes recursive solution is dramatically clearer:
+Manchmal ist rekursive Lösung dramatisch klarer:
 
 ```java
-// Iterative tree traversal (complex)
+// Iterativer Baumdurchlauf (komplex)
 Stack<Node> stack = new Stack<>();
 stack.push(root);
 while (!stack.isEmpty()) {
@@ -2826,7 +2827,7 @@ while (!stack.isEmpty()) {
     }
 }
 
-// Recursive tree traversal (clear)
+// Rekursiver Baumdurchlauf (klar)
 void traverse(Node node) {
     if (node == null) return;
     process(node);
@@ -2836,23 +2837,23 @@ void traverse(Node node) {
 }
 ```
 
-### Use Iteration When:
+### Verwende Iteration wenn:
 
-**1. Simple Sequential Processing**
+**1. Einfache sequenzielle Verarbeitung**
 
-Examples:
-- Summing array elements
-- Finding maximum value
-- Reversing array
+Beispiele:
+- Array-Elemente summieren
+- Maximum-Wert finden
+- Array umkehren
 
-**Why:** Recursion overhead not justified for simple loops.
+**Warum:** Rekursions-Overhead nicht gerechtfertigt für einfache Schleifen.
 
-**2. Very Deep Recursion (Stack Overflow Risk)**
+**2. Sehr tiefe Rekursion (Stack-Überlauffrisiko)**
 
-Examples:
-- Processing millions of elements
-- Iterating through large datasets
-- Operations with unbounded depth
+Beispiele:
+- Verarbeite Millionen von Elementen
+- Durchlaufe große Datensätze
+- Operationen mit unbegrenzter Tiefe
 
 **Why:** Call stack has limits (~1,000-10,000 calls); iteration has no such limit.
 
@@ -3050,76 +3051,76 @@ GUIDELINE: Start with clarity, optimize if needed
 
 ---
 
-## Advanced Topics (Brief Overview)
+## Fortgeschrittene Themen (Kurzer Überblick)
 
-These topics are beyond this lesson but good to know about.
+Diese Themen sind jenseits dieser Lektion, aber gut zu wissen.
 
-### Recursion Depth Limits
+### Rekursion-Tiefenlimits
 
-**Java Stack Size:**
+**Java-Stapelgröße:**
 
-Default stack size varies by JVM:
-- Typical: 1,000 to 10,000 calls
-- Can be increased: `-Xss` JVM flag (e.g., `-Xss2m` for 2MB stack)
+Standard-Stapelgröße variiert nach JVM:
+- Typisch: 1.000 bis 10.000 Aufrufe
+- Kann erhöht werden: `-Xss` JVM-Flag (z.B. `-Xss2m` für 2MB Stapel)
 
-**Practical Implications:**
+**Praktische Implikationen:**
 
-- Merge Sort on 1,000,000 elements: ~20 levels (fine)
-- Factorial(1,000,000): 1,000,000 levels (stack overflow)
-- Fibonacci(50): Millions of calls in exponential tree (stack overflow)
+- Merge Sort auf 1.000.000 Elementen: ~20 Ebenen (okay)
+- Factorial(1.000.000): 1.000.000 Ebenen (Stapelüberlasung)
+- Fibonacci(50): Millionen von Aufrufen im exponentiellen Baum (Stapelüberlasung)
 
-**Cave Metaphor:**
+**Höhlenforschungs-Metapher:**
 
-"Even the rover can only descend so far before running out of cable. Understand your depth limits and plan accordingly."
+"Selbst der Rover kann nur so weit hinabsteigen, bevor ihm das Kabel ausgeht. Verstehe deine Tiefenlimits und plane entsprechend."
 
-### Tail Recursion Concept
+### Konzept der Tail-Rekursion
 
-**Non-Tail Recursion:**
+**Nicht-Tail-Rekursion:**
 
-Work happens AFTER recursive call returns.
+Arbeit geschieht NACH dem rekursiven Aufrufreturn.
 
 ```java
 int factorial(int n) {
     if (n <= 1) return 1;
-    return n * factorial(n - 1);  // Multiplication AFTER call
+    return n * factorial(n - 1);  // Multiplikation NACH Aufruf
 }
 ```
 
-**Tail Recursion:**
+**Tail-Rekursion:**
 
-Recursive call is the LAST operation (nothing after it).
+Rekursiver Aufruf ist die LETZTE Operation (nichts danach).
 
 ```java
 int factorialTail(int n, int acc) {
     if (n <= 1) return acc;
-    return factorialTail(n - 1, n * acc);  // Call is last operation
+    return factorialTail(n - 1, n * acc);  // Aufruf ist letzte Operation
 }
 ```
 
-**Optimization:**
+**Optimierung:**
 
-Some languages (Scheme, Scala, Haskell) optimize tail recursion to reuse stack frames, preventing stack overflow. Java does NOT do this automatically.
+Einige Sprachen (Scheme, Scala, Haskell) optimieren Tail-Rekursion, um Stapelrahmen wiederzuverwenden und Stapelüberlasung zu vermeiden. Java tut dies NICHT automatisch.
 
-**Practical Impact:**
+**Praktischer Einfluss:**
 
-In Java, tail vs non-tail doesn't matter for performance. Understand the concept for general computer science knowledge and for other languages.
+In Java spielen Tail vs. Nicht-Tail keine Rolle für die Leistung. Verstehe das Konzept für allgemeines Informatik-Wissen und für andere Sprachen.
 
-### Memoization Teaser
+### Memoization-Ausblick
 
 **Problem:**
 
-Fibonacci with naive recursion recalculates same values many times:
+Fibonacci mit naiver Rekursion berechnet gleiche Werte viele Male neu:
 
 ```
-fibonacci(5) calls:
+fibonacci(5) ruft auf:
   fibonacci(4) + fibonacci(3)
     fibonacci(3) + fibonacci(2) + fibonacci(2) + fibonacci(1)
-      ... fibonacci(2) calculated 3 times!
+      ... fibonacci(2) wird 3 Mal berechnet!
 ```
 
-**Solution (Future Lessons):**
+**Lösung (Zukünftige Lektionen):**
 
-**Memoization** = caching recursive results to avoid redundant calculations.
+**Memoization** = Zwischenspeicherung rekursiver Ergebnisse, um redundante Berechnungen zu vermeiden.
 
 ```java
 Map<Integer, Integer> memo = new HashMap<>();
@@ -3128,7 +3129,7 @@ int fibonacciMemo(int n) {
     if (n <= 1) return n;
 
     if (memo.containsKey(n)) {
-        return memo.get(n);  // Return cached result
+        return memo.get(n);  // Zwischengespeichertes Ergebnis zurückgeben
     }
 
     int result = fibonacciMemo(n - 1) + fibonacciMemo(n - 2);
@@ -3175,16 +3176,16 @@ Next: Organizing code into objects (professional software design).
 
 ---
 
-## Testing Recursive Code
+## Rekursiven Code testen
 
-### Test Case Categories
+### Test-Fall-Kategorien
 
-**1. Base Cases:**
+**1. Basisfälle:**
 
-Test trivially small inputs that hit base case immediately.
+Teste trivial kleine Eingaben, die sofort den Basisfall treffen.
 
 ```java
-// Factorial
+// Fakultät
 factorial(0) → 1
 factorial(1) → 1
 
@@ -3192,19 +3193,19 @@ factorial(1) → 1
 mergeSort([]) → []
 mergeSort([42]) → [42]
 
-// Cave exploration
-exploreCave(null) → immediate return
-exploreCave(deadEndChamber) → no recursion
+// Höhlenforschung
+exploreCave(null) → sofortiges Rückgabe
+exploreCave(deadEndChamber) → keine Rekursion
 ```
 
-**Why:** Verify base cases work correctly (prevent infinite recursion).
+**Warum:** Überprüfe, dass Basisfälle korrekt funktionieren (verhindere unendliche Rekursion).
 
-**2. Small Recursive Cases:**
+**2. Kleine rekursive Fälle:**
 
-Test inputs requiring 1-3 recursive calls.
+Teste Eingaben, die 1-3 rekursive Aufrufe erfordern.
 
 ```java
-// Factorial
+// Fakultät
 factorial(3) → 6
 factorial(5) → 120
 
@@ -3217,38 +3218,38 @@ fibonacci(4) → 3
 fibonacci(7) → 13
 ```
 
-**Why:** Verify recursive logic works, results propagate correctly.
+**Warum:** Überprüfe, dass rekursive Logik funktioniert, Ergebnisse sich korrekt fortpflanzen.
 
-**3. Larger Inputs:**
+**3. Größere Eingaben:**
 
-Test realistic problem sizes.
+Teste realistische Problemgrößen.
 
 ```java
 // Merge Sort
-mergeSort(1000 random elements) → correctly sorted
-mergeSort(reverse sorted array) → correctly sorted
+mergeSort(1000 zufällige Elemente) → korrekt sortiert
+mergeSort(umgekehrt sortiertes Array) → korrekt sortiert
 
 // Quick Sort
-quickSort(1000 elements, random pivot) → correctly sorted
+quickSort(1000 Elemente, zufälliges Pivot) → korrekt sortiert
 ```
 
-**Why:** Verify performance and correctness on realistic data.
+**Warum:** Überprüfe Leistung und Korrektheit bei realistischen Daten.
 
-**4. Edge Cases:**
+**4. Grenzfälle:**
 
-Test boundary conditions and special scenarios.
+Teste Grenzbedingungen und spezielle Szenarien.
 
 ```java
 // Arrays
-mergeSort([all duplicates]) → correct
-quickSort([already sorted]) → correct (watch for O(n²))
+mergeSort([alle Duplikate]) → korrekt
+quickSort([bereits sortiert]) → korrekt (achte auf O(n²))
 
-// Cave exploration
-exploreCave(circular network) → handles cycles
-exploreCave(very deep linear cave) → doesn't overflow
+// Höhlenforschung
+exploreCave(zirkuläres Netzwerk) → handhabt Zyklen
+exploreCave(sehr tiefe lineare Höhle) → überlädt nicht
 ```
 
-**Why:** Catch subtle bugs, verify robustness.
+**Warum:** Fange subtile Fehler, überprüfe Robustheit.
 
 ### Manual Tracing
 
@@ -3350,105 +3351,105 @@ Seeing the call stack visually makes recursion "click" for many students.
 
 ---
 
-## Glossary
+## Glossar
 
-### Recursion Fundamentals
+### Rekursion-Grundlagen
 
-**Recursion:**
-A programming technique where a method calls itself to solve a problem by breaking it into smaller instances of the same problem.
+**Rekursion:**
+Eine Programmiertechnik, bei der eine Methode sich selbst aufruft, um ein Problem zu lösen, indem sie es in kleinere Instanzen desselben Problems aufteilt.
 
-**Base Case:**
-The condition(s) that stop recursion by solving the simplest version of the problem directly without further recursive calls.
+**Basisfall:**
+Die Bedingung(en), die Rekursion stoppen, indem sie die einfachste Version des Problems direkt lösen, ohne weitere rekursive Aufrufe.
 
-**Recursive Case:**
-The condition(s) that call the method recursively with simpler parameters, progressing toward the base case.
+**Rekursiver Fall:**
+Die Bedingung(en), die die Methode rekursiv mit einfacheren Parametern aufrufen, zum Basisfall fortschreitend.
 
-**Call Stack:**
-A data structure that keeps track of active method calls, with each call represented by a stack frame containing parameters, local variables, and return address.
+**Aufrufstapel:**
+Eine Datenstruktur, die aktive Methodenaufrufe verfolgt, mit jedem Aufruf dargestellt durch einen Stapelrahmen, der Parameter, lokale Variablen und Rückgabeadresse enthält.
 
-**Stack Frame:**
-A single entry on the call stack representing one method call, containing that method's parameters, local variables, and execution state.
+**Stapelrahmen:**
+Ein einzelner Eintrag auf dem Aufrufstapel, der einen Methodenaufruf darstellt, mit den Parametern dieser Methode, lokalen Variablen und Ausführungszustand.
 
-**Stack Overflow:**
-An error that occurs when the call stack exceeds its memory limit due to too many recursive calls (typically from infinite recursion or very deep recursion).
+**Stapelüberlasung:**
+Ein Fehler, der auftritt, wenn der Aufrufstapel sein Speicherlimit aufgrund zu vieler rekursiver Aufrufe überschreitet (normalerweise aus unendlicher Rekursion oder sehr tiefer Rekursion).
 
 **LIFO (Last In, First Out):**
-The ordering principle of the call stack where the most recent method call returns first.
+Das Ordnungsprinzip des Aufrufstapels, bei dem der neueste Methodenaufruf zuerst zurückgegeben wird.
 
-**Stack Unwinding:**
-The process of returning from recursive calls in reverse order, propagating results back up the call stack.
+**Stapel-Entspannung:**
+Der Prozess der Rückgabe aus rekursiven Aufrufen in umgekehrter Reihenfolge, wobei Ergebnisse zurück durch den Aufrufstapel fortgepflanzt werden.
 
-### Traversal Terms
+### Durchlauf-Begriffe
 
-**Depth-First Traversal:**
-A recursive traversal strategy that explores as deep as possible along each branch before backtracking.
+**Tiefensuche-Durchlauf:**
+Eine rekursive Durchlauf-Strategie, die so tief wie möglich entlang jedes Zweigs erkundet, bevor sie zurückweicht.
 
-**Branching Structure:**
-A data structure where each node can have multiple children or connections (like cave chambers with multiple passages).
+**Verzweigte Struktur:**
+Eine Datenstruktur, bei der jeder Knoten mehrere Kinder oder Verbindungen haben kann (wie Höhlenkammern mit mehreren Durchgängen).
 
-**Visited Tracking:**
-Maintaining a record of which nodes have been explored to avoid infinite loops in cyclic structures.
+**Besuchte Nachverfolgung:**
+Führe einen Datensatz, welche Knoten erkundet wurden, um unendliche Schleifen in zyklischen Strukturen zu vermeiden.
 
-**State Management:**
-Tracking information (like visited nodes, current path, collected results) across recursive calls.
+**Zustandsverwaltung:**
+Verfolge Informationen (wie besuchte Knoten, aktueller Pfad, gesammelte Ergebnisse) über rekursive Aufrufe hinweg.
 
-### Divide-and-Conquer
+### Teile-und-Herrsche
 
-**Divide-and-Conquer:**
-An algorithmic strategy that solves problems by dividing them into smaller subproblems, solving each recursively, and combining results.
+**Teile-und-Herrsche:**
+Eine algorithmische Strategie, die Probleme löst, indem sie sie in kleinere Teilprobleme teilt, jedes rekursiv löst und Ergebnisse kombiniert.
 
-**Recursion Tree:**
-A visual representation of recursive calls showing how a problem divides into subproblems, useful for analyzing recursive algorithms.
+**Rekursions-Baum:**
+Eine visuelle Darstellung rekursiver Aufrufe, die zeigt, wie sich ein Problem in Teilprobleme teilt, nützlich zum Analysieren rekursiver Algorithmen.
 
 **n log n:**
-Casual terminology (not formal Big O) describing algorithms that divide the problem in half repeatedly, achieving efficiency proportional to n times log₂(n).
+Kasuelle Terminologie (nicht formales Big O), die Algorithmen beschreibt, die das Problem wiederholt halbieren, Effizienz proportional zu n mal log₂(n) erreichend.
 
 ### Merge Sort
 
 **Merge Sort:**
-A divide-and-conquer recursive sorting algorithm that splits arrays in half, recursively sorts each half, then merges sorted halves.
+Ein Teile-und-Herrsche-Rekursions-Sortieralgorithmus, der Arrays in zwei Hälften teilt, jede Hälfte rekursiv sortiert, dann sortierte Hälften verschmilzt.
 
-**Split Phase:**
-The divide portion of Merge Sort where the array is recursively divided into halves until reaching base case (single elements).
+**Split-Phase:**
+Der Teile-Anteil von Merge Sort, wo das Array rekursiv in Hälften geteilt wird, bis der Basisfall (einzelne Elemente) erreicht wird.
 
-**Merge Phase:**
-The conquer portion of Merge Sort where sorted subarrays are combined into larger sorted arrays.
+**Merge-Phase:**
+Der Herrsche-Anteil von Merge Sort, wo sortierte Sub-Arrays in größere sortierte Arrays kombiniert werden.
 
-**Merge Operation:**
-The process of combining two sorted arrays into one sorted array using two-pointer technique.
+**Verschmelzungs-Operation:**
+Der Prozess des Kombinierens zweier sortierter Arrays in ein sortiertes Array mit Zwei-Zeiger-Technik.
 
-**Stable Sort:**
-A sort that preserves the relative order of elements with equal values (Merge Sort is stable).
+**Stabile Sortierung:**
+Eine Sortierung, die die relative Reihenfolge von Elementen mit gleichen Werten bewahrt (Merge Sort ist stabil).
 
 ### Quick Sort
 
 **Quick Sort:**
-A divide-and-conquer recursive sorting algorithm that partitions arrays around a pivot element and recursively sorts each partition.
+Ein Teile-und-Herrsche-Rekursions-Sortieralgorithmus, der Arrays um ein Pivot-Element partitioniert und jede Partition rekursiv sortiert.
 
 **Pivot:**
-The element chosen as the reference point for partitioning in Quick Sort (elements ≤ pivot go left, elements > pivot go right).
+Das Element, das als Referenzpunkt für die Partitionierung in Quick Sort gewählt wird (Elemente ≤ Pivot gehen links, Elemente > Pivot gehen rechts).
 
-**Partition:**
-The process of rearranging an array so elements ≤ pivot are on the left and elements > pivot are on the right, with pivot in its final sorted position.
+**Partitionierung:**
+Der Prozess der Neuanordnung eines Arrays, so dass Elemente ≤ Pivot auf der linken Seite und Elemente > Pivot auf der rechten Seite sind, mit Pivot in seiner finalen Sortierposition.
 
-**In-Place Sorting:**
-Sorting that modifies the original array without creating additional arrays (Quick Sort is in-place, Merge Sort is not).
+**In-Place-Sortierung:**
+Sortierung, die das ursprüngliche Array ändert, ohne zusätzliche Arrays zu erstellen (Quick Sort ist In-Place, Merge Sort ist nicht).
 
-**Pivot Strategy:**
-The method for choosing which element to use as the pivot (first, last, middle, random, median-of-three, etc.).
+**Pivot-Strategie:**
+Die Methode zur Auswahl, welches Element als Pivot verwendet wird (erstes, letztes, mittleres, zufälliges, Median-of-Three, etc.).
 
-### Advanced Concepts
+### Fortgeschrittene Konzepte
 
-**Tail Recursion:**
-Recursion where the recursive call is the last operation in the method (nothing happens after it returns). Some languages optimize this, Java does not.
+**Tail-Rekursion:**
+Rekursion, bei der der rekursive Aufruf die letzte Operation in der Methode ist (nichts passiert nach der Rückgabe). Einige Sprachen optimieren dies, Java nicht.
 
-**Non-Tail Recursion:**
-Recursion where work happens after the recursive call returns (like `n * factorial(n-1)` where multiplication occurs after the call).
+**Nicht-Tail-Rekursion:**
+Rekursion, bei der Arbeit nach dem Return des rekursiven Aufrufs stattfindet (wie `n * factorial(n-1)`, wo Multiplikation nach dem Aufruf stattfindet).
 
 **Memoization:**
-An optimization technique where results of recursive calls are cached to avoid redundant calculations (preview of future lessons).
+Eine Optimierungstechnik, bei der Ergebnisse rekursiver Aufrufe zwischengespeichert werden, um redundante Berechnungen zu vermeiden (Vorschau auf zukünftige Lektionen).
 
-**Exponential Growth:**
+**Exponentielles Wachstum:**
 When the number of operations grows exponentially with input size (like naive Fibonacci recursion creating a branching tree of calls).
 
 ---
@@ -3691,123 +3692,123 @@ Both lessons sort arrays, but recursive algorithms use fundamentally different a
 
 ---
 
-## Summary
+## Zusammenfassung
 
-Congratulations! You've completed the comprehensive tutorial for Lesson 8: Recursion (Cave Networks).
+Glückwunsch! Du hast das umfassende Lernprogramm für Lektion 8: Rekursion (Höhlennetzwerke) abgeschlossen.
 
-### Key Concepts Mastered
+### Beherrschte Schlüsselkonzepte
 
-**1. Recursion Fundamentals:**
-- Base cases stop recursion (prevent infinite loops)
-- Recursive cases call method with simpler parameters
-- Call stack manages method calls (LIFO order)
-- Stack frames contain independent local variables
-- Stack unwinding propagates results back up
+**1. Rekursion-Grundlagen:**
+- Basisfälle stoppen Rekursion (verhindern unendliche Schleifen)
+- Rekursive Fälle rufen Methode mit einfacheren Parametern auf
+- Aufrufstapel verwaltet Methodenaufrufe (LIFO-Ordnung)
+- Stapelrahmen enthalten unabhängige lokale Variablen
+- Stapel-Entspannung propagiert Ergebnisse zurück
 
-**2. Cave Exploration Metaphor:**
-- Descending = recursive call deeper
-- Base case = dead-end chamber (turn around)
-- Ascending = method returns (stack pops)
-- Multiple passages = branching recursion
+**2. Höhlenforschungs-Metapher:**
+- Abstieg = Rekursiver Aufruf tiefer
+- Basisfall = Sackgasse-Kammer (kehre um)
+- Aufstieg = Methode gibt zurück (Stapel poppt)
+- Mehrere Durchgänge = Verzweigte Rekursion
 
-**3. Basic Recursion Examples:**
-- Factorial: linear chain of recursive calls
-- Fibonacci: branching recursion creating tree structure
-- Both require careful base case design
+**3. Grundlegende Rekursionsbeispiele:**
+- Fakultät: lineare Kette rekursiver Aufrufe
+- Fibonacci: Verzweigte Rekursion, die Baumstruktur erstellt
+- Beide erfordern sorgfältige Basisfall-Gestaltung
 
-**4. Recursive Traversal:**
-- Depth-first exploration of branching structures
-- Visited tracking prevents infinite loops
-- Collecting results during traversal
+**4. Rekursives Durchlaufen:**
+- Tiefensuche-Erforschung von verzweigten Strukturen
+- Besuchte Nachverfolgung verhindert unendliche Schleifen
+- Sammlung von Ergebnissen während Durchlauf
 
-**5. Seven Common Pitfalls:**
-1. Missing base case → infinite recursion
-2. No state change → stuck in loop
-3. Stack overflow from unbounded recursion
-4. Misunderstanding descent vs ascent operations
-5. Variables re-initialized in each call
-6. Forgetting to return recursive results
-7. Confusing tail vs non-tail recursion
+**5. Sieben häufige Fehler:**
+1. Fehlender Basisfall → unendliche Rekursion
+2. Keine Zustandsänderung → in Schleife festgesteckt
+3. Stapelüberlasung aus unbegrenzter Rekursion
+4. Missverständnis von Abstieg vs. Aufstieg-Operationen
+5. Variablen, die in jedem Aufruf neu initialisiert werden
+6. Vergessenes Zurückgeben von rekursiven Ergebnissen
+7. Verwechslung von Tail vs. Nicht-Tail-Rekursion
 
-**6. Merge Sort (Divide-and-Conquer):**
-- Split array in half recursively (divide)
-- Sort each half (conquer)
-- Merge sorted halves (combine)
-- ~n log n efficiency (far better than n² for large data)
+**6. Merge Sort (Teile-und-Herrsche):**
+- Teile Array rekursiv in zwei Hälften (teile)
+- Sortiere jede Hälfte (herrsche)
+- Verschmelze sortierte Hälften (kombiniere)
+- ~n log n Effizienz (viel besser als n² für große Daten)
 
-**7. Quick Sort (Pivot-Based Partitioning):**
-- Choose pivot element
-- Partition: ≤ pivot left, > pivot right
-- Recursively sort each partition
-- In-place (memory efficient)
-- Average ~n log n, worst-case ~n²
+**7. Quick Sort (Pivot-basierte Partitionierung):**
+- Wähle Pivot-Element
+- Partitioniere: ≤ Pivot links, > Pivot rechts
+- Sortiere rekursiv jede Partition
+- In-Place (speichereffizient)
+- Durchschnitt ~n log n, schlimmster Fall ~n²
 
-**8. Algorithm Comparison:**
-- Merge Sort: guaranteed performance, requires extra memory, stable
-- Quick Sort: in-place, fast average case, unstable
-- Both vastly superior to iterative sorts for large data
+**8. Algorithmusvergleich:**
+- Merge Sort: garantierte Leistung, benötigt zusätzlichen Speicher, stabil
+- Quick Sort: In-Place, schneller Durchschnittsfall, instabil
+- Beide sind iterativen Sortierungen für große Daten weit überlegen
 
-**9. Sort-Then-Search Integration:**
-- Sort once with Merge/Quick Sort
-- Search many times with binary search
-- Amortized efficiency over multiple searches
+**9. Sort-Then-Search-Integration:**
+- Sortiere einmal mit Merge/Quick Sort
+- Suche viele Male mit Binärsuche
+- Amortisierte Effizienz über mehrere Suchen
 
-**10. Recursion vs Iteration:**
-- Use recursion for: divide-and-conquer, branching structures, backtracking
-- Use iteration for: simple sequential processing, very deep recursion
-- Choose based on problem structure and clarity
+**10. Rekursion vs. Iteration:**
+- Verwende Rekursion für: Teile-und-Herrsche, Verzweigte Strukturen, Backtracking
+- Verwende Iteration für: Einfache sequenzielle Verarbeitung, sehr tiefe Rekursion
+- Wähle basierend auf Problemstruktur und Klarheit
 
-### Progression Summary
+### Fortschritts-Zusammenfassung
 
-**Lesson 1-3:** Basic programming (variables, conditionals, loops)
-**Lesson 4-5:** Structured programming (arrays, methods)
-**Lesson 6-7:** Classic algorithms (searching, iterative sorting)
-**Lesson 8:** Advanced algorithms (recursion, divide-and-conquer)
-**Lesson 9 (Next):** Object-oriented programming (classes, objects, encapsulation)
+**Lektion 1-3:** Grundlegendes Programmieren (Variablen, Conditionals, Schleifen)
+**Lektion 4-5:** Strukturiertes Programmieren (Arrays, Methoden)
+**Lektion 6-7:** Klassische Algorithmen (Suche, iteratives Sortieren)
+**Lektion 8:** Fortgeschrittene Algorithmen (Rekursion, Teile-und-Herrsche)
+**Lektion 9 (Nächstes):** Objektorientiertes Programmieren (Klassen, Objekte, Kapselung)
 
-### What You Can Do Now
+### Was du jetzt tun kannst
 
-1. ✅ Implement factorial and Fibonacci recursively
-2. ✅ Trace recursive execution showing call stack growth/unwinding
-3. ✅ Explore branching structures with depth-first traversal
-4. ✅ Identify and fix all seven common recursion pitfalls
-5. ✅ Implement Merge Sort from scratch
-6. ✅ Implement Quick Sort from scratch
-7. ✅ Explain conceptually why divide-and-conquer achieves "n log n"
-8. ✅ Visualize recursion trees and call stacks
-9. ✅ Decide when recursion is better than iteration
-10. ✅ Integrate recursive sorting with binary searching
-11. ✅ Compare Merge Sort vs Quick Sort and choose appropriately
-12. ✅ Understand recursion depth limits and stack overflow risks
-13. ✅ Debug recursive code using call-stack traces and BlueJ debugger
+1. ✅ Implementiere Fakultät und Fibonacci rekursiv
+2. ✅ Verfolge rekursive Ausführung, die Aufrufstapel-Wachstum/Entspannung zeigt
+3. ✅ Erkunde verzweigte Strukturen mit Tiefensuche-Durchlauf
+4. ✅ Identifiziere und behebe alle sieben häufigen Rekursionsfehler
+5. ✅ Implementiere Merge Sort von Grund auf
+6. ✅ Implementiere Quick Sort von Grund auf
+7. ✅ Erkläre konzeptionell, warum Teile-und-Herrsche "n log n" erreicht
+8. ✅ Visualisiere Rekursionsbäume und Aufrufstapel
+9. ✅ Entscheide, wann Rekursion besser als Iteration ist
+10. ✅ Integriere rekursives Sortieren mit Binärsuche
+11. ✅ Vergleiche Merge Sort vs. Quick Sort und wähle angemessen
+12. ✅ Verstehe Rekursion-Tiefenlimits und Stapelüberlasfrisiken
+13. ✅ Debugge rekursiven Code mit Aufrufstapel-Traces und BlueJ-Debugger
 
-### Next Steps
+### Nächste Schritte
 
-**Complete the Exercises:**
+**Absolviere die Übungen:**
 
-1. **Exercise 1 (Sol 306-327):** Basic recursion fundamentals with factorial and Fibonacci
-2. **Exercise 2 (Sol 328-341):** Recursive traversal with seven pitfalls explained
-3. **Exercise 3 (Sol 342-351):** Merge Sort implementation with binary search integration
-4. **Exercise 4 (Sol 352-358):** Quick Sort challenge with pivot strategy experimentation
+1. **Übung 1 (Sol 306-327):** Grundlegende Rekursion mit Fakultät und Fibonacci
+2. **Übung 2 (Sol 328-341):** Rekursives Durchlaufen mit sieben Fehlern erklärt
+3. **Übung 3 (Sol 342-351):** Merge-Sort-Implementierung mit Binärsuche-Integration
+4. **Übung 4 (Sol 352-358):** Quick-Sort-Herausforderung mit Pivot-Strategie-Experimentieren
 
-**Use External Visualizers:**
+**Verwende externe Visualisierer:**
 
-- See recursion in action at https://recursion.vercel.app/
-- Explore divide-and-conquer at https://visualgo.net/en/recursion
-- Watch sorting animations at https://algorithm-visualizer.org/
+- Sehe Rekursion in Aktion auf https://recursion.vercel.app/
+- Erkunde Teile-und-Herrsche auf https://visualgo.net/en/recursion
+- Schaue Sortier-Animationen auf https://algorithm-visualizer.org/
 
-**Prepare for Lesson 9:**
+**Bereite dich auf Lektion 9 vor:**
 
-"Next, we'll rise back to the surface and design intelligent modules — learning how objects remember their own state."
-
----
-
-**[SOL 306] MISSION BRIEF COMPLETE - Descend into the caves and master recursion!**
+"Als nächstes steigen wir wieder zur Oberfläche auf und gestalten intelligente Module - wir lernen, wie Objekte ihren eigenen Zustand behalten."
 
 ---
 
-**Mars Mission Programming Academy**
-*Lesson 8: Recursion (Cave Networks) - Comprehensive Tutorial*
-*Sol 306-358 - Navigating the Martian Subsurface*
+**[SOL 306] MISSIONSAUFTRAG ABGESCHLOSSEN - Steige in die Höhlen hinab und meistere Rekursion!**
+
+---
+
+**Mars-Mission-Programmierakademie**
+*Lektion 8: Rekursion (Höhlennetzwerke) - Umfassendes Lernprogramm*
+*Sol 306-358 - Navigation des Marsuntergrunds*
 
 ---
