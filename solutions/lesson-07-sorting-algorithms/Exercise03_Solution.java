@@ -1,11 +1,11 @@
 /**
- * Exercise 3 Solution: Insertion Sort and Integration with Searching
+ * Übung 3 Lösung: Insertion Sort and Integration with Searching
  * Sol 294-301 (8 Sols)
  *
- * SOLUTION FILE: Complete working implementation
+ * SOLUTION FILE: Complete working Implementierung
  *
- * This solution demonstrates:
- * - Proper Insertion Sort implementation with shifting
+ * Diese Lösung demonstriert:
+ * - Proper Insertion Sort Implementierung with shifting
  * - Binary search integration for sort-then-search workflow
  * - Performance observations on different data types
  * - Conceptual algorithm comparison
@@ -17,27 +17,27 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise03_Solution {
+public class Exercise03_Lösung {
 
     public static void main(String[] args) {
         System.out.println("=== SENSOR DATA SORTING - INSERTION SORT ===\n");
 
-        Exercise03_Solution mission = new Exercise03_Solution();
+        Exercise03_Lösung mission = new Exercise03_Lösung();
 
         double[] sensorReadings = {42.5, 38.1, 45.2, 39.8, 43.6, 40.2};
 
         System.out.println("[SOL 294] SENSOR DATA SORTING - Insertion Sort");
         System.out.println("================================================");
-        System.out.println("Prepare sensor readings for binary search lookup");
-        System.out.println("Temperature readings in Celsius\n");
-        System.out.println("Original sensor readings:");
+        System.out.println("Prepare Sensorwerte for binary search lookup");
+        System.out.println("Temperature Messwerte in Celsius\n");
+        System.out.println("Original Sensorwerte:");
         mission.displayArray(sensorReadings);
         System.out.println("================================================\n");
 
         System.out.println("[SOL 295] INSERTION SORT IN PROGRESS...");
         mission.insertionSort(sensorReadings);
 
-        System.out.println("\nSorted sensor readings:");
+        System.out.println("\nSorted Sensorwerte:");
         mission.displayArray(sensorReadings);
         System.out.println();
 
@@ -46,14 +46,14 @@ public class Exercise03_Solution {
         mission.demonstrateSortThenSearch();
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 301] MISSION STATUS: Sensor data organized and searchable");
+        System.out.println("[SOL 301] MISSIONSSTATUS: Sensor data organized and searchable");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 3 Complete ===");
+        System.out.println("\n=== Übung 3 Complete ===");
     }
 
     /**
-     * SOLUTION TODO 3.1: Insertion Sort implementation
+     * SOLUTION TODO 3.1: Insertion Sort Implementierung
      *
      * WHY Insertion Sort works:
      * - Builds sorted portion incrementally from left to right
@@ -62,7 +62,7 @@ public class Exercise03_Solution {
      * - Like sorting playing cards: pick up card, insert into hand
      *
      * WHY start at i=1:
-     * - First element (index 0) is already "sorted" by itself
+     * - Erstes Element (index 0) is already "sorted" by itself
      * - Start inserting from second element into the sorted portion
      *
      * WHY shifting instead of swapping:
@@ -85,7 +85,7 @@ public class Exercise03_Solution {
      */
     public void insertionSort(double[] array) {
         // Outer loop: Start at index 1 (second element)
-        // WHY i=1: First element already "sorted" by itself
+        // WHY i=1: Erstes Element already "sorted" by itself
         for (int i = 1; i < array.length; i++) {
             // Save current element to insert
             double currentValue = array[i];
@@ -95,7 +95,7 @@ public class Exercise03_Solution {
 
             // Shift elements right while they're greater than currentValue
             // WHY j >= 0: Don't go past start of array
-            // WHY array[j] > currentValue: Find insertion point
+            // WHY array[j] > currentValue: Finde insertion point
             while (j >= 0 && array[j] > currentValue) {
                 // Shift element one position to the right
                 array[j + 1] = array[j];
@@ -106,7 +106,7 @@ public class Exercise03_Solution {
             // WHY j+1: j is now one position BEFORE insertion point
             array[j + 1] = currentValue;
 
-            // Display progress (trace)
+            // Zeige an progress (trace)
             System.out.print("Inserting " + currentValue + ": ");
             displayArray(array);
         }
@@ -147,7 +147,7 @@ public class Exercise03_Solution {
         System.out.print("After: ");
         displayArray(test3);
         System.out.println("Observation: FEWER shifts (Insertion Sort is efficient here!)");
-        System.out.println("WHY: Many elements already close to correct position");
+        System.out.println("WARUM: Many elements already close to correct position");
         System.out.println("================================================");
     }
 
@@ -160,13 +160,13 @@ public class Exercise03_Solution {
      * - Trade-off: Sort cost vs repeated search speed
      *
      * ALGORITHM:
-     * - Initialize low=0, high=length-1
+     * - Initialisiere low=0, high=length-1
      * - While search space non-empty (low <= high):
-     *   - Calculate midpoint
+     *   - Berechne midpoint
      *   - If match, return index
      *   - If mid < target, search upper half
      *   - If mid > target, search lower half
-     * - Return -1 if not found
+     * - Gib zurück -1 if not found
      *
      * @param sortedArray Sorted array to search (MUST BE SORTED!)
      * @param target Value to find
@@ -177,7 +177,7 @@ public class Exercise03_Solution {
         int high = sortedArray.length - 1;
 
         while (low <= high) {
-            // Calculate midpoint
+            // Berechne midpoint
             int mid = (low + high) / 2;
 
             // Check if we found the target
@@ -204,7 +204,7 @@ public class Exercise03_Solution {
      * WHY this demonstration matters:
      * - Shows connection between Lesson 6 (Searching) and Lesson 7 (Sorting)
      * - Illustrates real-world workflow: sort once, search many times
-     * - Demonstrates value of preprocessing data
+     * - Demonstriert value of preverarbeite data
      *
      * KEY LESSON:
      * - Unsorted data: Must use linear search (slow, checks every element)
@@ -212,7 +212,7 @@ public class Exercise03_Solution {
      * - For 1000 items: linear=1000 checks, binary=~10 checks (100x faster!)
      */
     public void demonstrateSortThenSearch() {
-        System.out.println("Searching for reading 43.6...\n");
+        System.out.println("Suche for Messwert 43.6...\n");
 
         // Create unsorted array
         double[] unsortedData = {42.5, 38.1, 45.2, 39.8, 43.6, 40.2};
@@ -224,15 +224,15 @@ public class Exercise03_Solution {
         System.out.println("Must use linear search (check each element)...");
 
         // Linear search simulation
-        int linearResult = -1;
+        int linearErgebnis = -1;
         for (int i = 0; i < unsortedData.length; i++) {
             if (unsortedData[i] == target) {
-                linearResult = i;
+                linearErgebnis = i;
                 break;
             }
         }
-        System.out.println("Linear search result: Found at index " + linearResult);
-        System.out.println("Comparisons needed: " + (linearResult + 1) + "\n");
+        System.out.println("Linear search Ergebnis: Found at index " + linearErgebnis);
+        System.out.println("Comparisons needed: " + (linearErgebnis + 1) + "\n");
 
         // Sort the data
         System.out.println("SORTING data using Insertion Sort...");
@@ -243,9 +243,9 @@ public class Exercise03_Solution {
 
         // Binary search on sorted data
         System.out.println("Now we can use BINARY SEARCH:");
-        int binaryResult = binarySearch(unsortedData, target);
-        System.out.println("Binary search result: Found at index " + binaryResult);
-        System.out.println("Value: " + unsortedData[binaryResult]);
+        int binaryErgebnis = binarySearch(unsortedData, target);
+        System.out.println("Binary search Ergebnis: Found at index " + binaryErgebnis);
+        System.out.println("Value: " + unsortedData[binaryErgebnis]);
 
         System.out.println("\nWHY sorting matters:");
         System.out.println("- Unsorted data: Must use linear search (slow)");
@@ -291,13 +291,13 @@ public class Exercise03_Solution {
         System.out.println("╔════════════════════╦═══════════════╦═══════════════╦═══════════════╗");
         System.out.println("║ Characteristic     ║ Bubble Sort   ║ Selection Sort║ Insertion Sort║");
         System.out.println("╠════════════════════╬═══════════════╬═══════════════╬═══════════════╣");
-        System.out.println("║ Main Operation     ║ Swap adjacent ║ Find minimum  ║ Shift & insert║");
+        System.out.println("║ Main Operation     ║ Swap adjacent ║ Finde minimum  ║ Shift & insert║");
         System.out.println("║                    ║ pairs         ║ and swap      ║ elements      ║");
         System.out.println("╠════════════════════╬═══════════════╬═══════════════╬═══════════════╣");
         System.out.println("║ Swaps per pass     ║ Many (0 to n) ║ One           ║ Zero (shifts) ║");
         System.out.println("╠════════════════════╬═══════════════╬═══════════════╬═══════════════╣");
-        System.out.println("║ Sorted portion     ║ Grows from    ║ Grows from    ║ Grows from    ║");
-        System.out.println("║ grows...           ║ RIGHT to left ║ LEFT to right ║ LEFT to right ║");
+        System.out.println("║ Sorted portion     ║ GZeiles from    ║ GZeiles from    ║ GZeiles from    ║");
+        System.out.println("║ gZeiles...           ║ RIGHT to left ║ LEFT to right ║ LEFT to right ║");
         System.out.println("╠════════════════════╬═══════════════╬═══════════════╬═══════════════╣");
         System.out.println("║ Efficiency on      ║ Same (not     ║ Same (not     ║ BETTER        ║");
         System.out.println("║ partial sort       ║ adaptive)     ║ adaptive)     ║ (adaptive)    ║");
@@ -309,7 +309,7 @@ public class Exercise03_Solution {
         System.out.println("║                    ║ (educational) ║ min swaps     ║ sorted arrays ║");
         System.out.println("╚════════════════════╩═══════════════╩═══════════════╩═══════════════╝");
 
-        System.out.println("\nAll three are quadratic algorithms:");
+        System.out.println("\nAlle drei are quadratic algorithms:");
         System.out.println("- Nested loops lead to roughly n² operations");
         System.out.println("- Double the array size → ~4x more work");
         System.out.println("- Fine for small data, slow for large data");
@@ -344,15 +344,15 @@ public class Exercise03_Solution {
         System.out.print("Sorted: ");
         displayArray(testArray);
 
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS" : "FAIL"));
     }
 
     public void testPartiallySorted() {
@@ -367,15 +367,15 @@ public class Exercise03_Solution {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS" : "FAIL"));
     }
 
     public void testBinarySearchIntegration() {
@@ -390,11 +390,11 @@ public class Exercise03_Solution {
         displayArray(testArray);
 
         double target = 43.6;
-        int result = binarySearch(testArray, target);
+        int Ergebnis = binarySearch(testArray, target);
 
-        System.out.println("Searching for: " + target);
-        System.out.println("Result: " + (result != -1 ? "Found at index " + result : "Not found"));
-        System.out.println("Test: " + (result == 4 ? "PASS" : "FAIL"));
+        System.out.println("Suche for: " + target);
+        System.out.println("Ergebnis: " + (Ergebnis != -1 ? "Found at index " + Ergebnis : "Not found"));
+        System.out.println("Test: " + (Ergebnis == 4 ? "PASS" : "FAIL"));
     }
 
     public void testReverseSorted() {
@@ -409,15 +409,15 @@ public class Exercise03_Solution {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS" : "FAIL"));
     }
 
     public void runAllTests() {

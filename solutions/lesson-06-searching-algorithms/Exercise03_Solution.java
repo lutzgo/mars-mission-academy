@@ -1,9 +1,9 @@
 /**
- * Exercise 3 SOLUTION: Algorithm Selection and Integration
+ * Ãœbung 3 SOLUTION: Algorithm Selection and Integration
  * Sol 234-248 (15 Sols)
  *
  * This is a COMPLETE SOLUTION with WHY-focused comments.
- * Compare your implementation with this to understand design decisions.
+ * Compare your Implementierung with this to understand design decisions.
  *
  * Mars Mission Programming Academy
  * Lesson 6: Searching Algorithms
@@ -11,12 +11,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise03_Solution {
+public class Exercise03_LÃ¶sung {
 
     public static void main(String[] args) {
         System.out.println("=== EQUIPMENT TRACKING SYSTEM ===\n");
 
-        Exercise03_Solution mission = new Exercise03_Solution();
+        Exercise03_LÃ¶sung mission = new Exercise03_LÃ¶sung();
 
         // Equipment database with mixed data characteristics
         // IDs: SORTED (assigned sequentially)
@@ -36,39 +36,39 @@ public class Exercise03_Solution {
         // Test TODO 3.1: Search sorted IDs using binary search
         System.out.println("[SOL 237] Test 1: Search by Equipment ID (sorted data)");
         int targetID = 1067;
-        int result1 = mission.searchByEquipmentID(sortedEquipmentIDs, targetID);
+        int Ergebnis1 = mission.searchByEquipmentID(sortedEquipmentIDs, targetID);
         System.out.println("  Searching for ID: " + targetID);
-        if (result1 != -1) {
-            System.out.println("  Result: Found at index " + result1);
-            System.out.println("  Equipment ID: " + sortedEquipmentIDs[result1]);
+        if (Ergebnis1 != -1) {
+            System.out.println("  Ergebnis: Found at index " + Ergebnis1);
+            System.out.println("  Equipment ID: " + sortedEquipmentIDs[Ergebnis1]);
         } else {
-            System.out.println("  Result: Not found");
+            System.out.println("  Ergebnis: Not found");
         }
         System.out.println();
 
         // Test TODO 3.2: Search unsorted codes using linear search
         System.out.println("[SOL 240] Test 2: Search by Equipment Code (unsorted data)");
         int targetCode = 6789;
-        int result2 = mission.searchByEquipmentCode(unsortedEquipmentCodes, targetCode);
+        int Ergebnis2 = mission.searchByEquipmentCode(unsortedEquipmentCodes, targetCode);
         System.out.println("  Searching for Code: " + targetCode);
-        if (result2 != -1) {
-            System.out.println("  Result: Found at index " + result2);
-            System.out.println("  Equipment Code: " + unsortedEquipmentCodes[result2]);
+        if (Ergebnis2 != -1) {
+            System.out.println("  Ergebnis: Found at index " + Ergebnis2);
+            System.out.println("  Equipment Code: " + unsortedEquipmentCodes[Ergebnis2]);
         } else {
-            System.out.println("  Result: Not found");
+            System.out.println("  Ergebnis: Not found");
         }
         System.out.println();
 
         // Test TODO 3.3: Smart search with conditional logic
         System.out.println("[SOL 243] Test 3: Smart Search (automatic algorithm selection)");
         System.out.println("  Test 3a: Search sorted IDs");
-        int result3a = mission.smartSearch(sortedEquipmentIDs, 1156, true);
-        System.out.println("  Result: " + (result3a != -1 ? "Found at index " + result3a : "Not found"));
+        int Ergebnis3a = mission.smartSearch(sortedEquipmentIDs, 1156, wahr);
+        System.out.println("  Ergebnis: " + (Ergebnis3a != -1 ? "Found at index " + Ergebnis3a : "Not found"));
         System.out.println();
 
         System.out.println("  Test 3b: Search unsorted codes");
-        int result3b = mission.smartSearch(unsortedEquipmentCodes, 3421, false);
-        System.out.println("  Result: " + (result3b != -1 ? "Found at index " + result3b : "Not found"));
+        int Ergebnis3b = mission.smartSearch(unsortedEquipmentCodes, 3421, falsch);
+        System.out.println("  Ergebnis: " + (Ergebnis3b != -1 ? "Found at index " + Ergebnis3b : "Not found"));
         System.out.println();
 
         // TODO 3.4: Demonstrate index return flexibility
@@ -79,7 +79,7 @@ public class Exercise03_Solution {
         System.out.println("[SOL 248] EQUIPMENT TRACKING COMPLETE");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 3 Complete ===");
+        System.out.println("\n=== Ãœbung 3 Complete ===");
     }
 
     /**
@@ -96,11 +96,11 @@ public class Exercise03_Solution {
      * - Standard practice for sorted data
      *
      * Design decision:
-     * - Reuse binary search algorithm from Exercise 2
-     * - Same implementation, different context
+     * - Reuse binary search algorithm from Ãœbung 2
+     * - Same Implementierung, different context
      * - Shows algorithm reusability
      *
-     * @param sortedIDs Array of equipment IDs (SORTED)
+     * @param sortedIDs Array von equipment IDs (SORTED)
      * @param targetID ID to find
      * @return Index where ID is found, or -1 if not found
      */
@@ -141,12 +141,12 @@ public class Exercise03_Solution {
      * - No natural ordering maintained
      * - Would need sorting first (Lesson 7) to use binary search
      *
-     * Trade-off analysis:
+     * Trade-off Analyse:
      * - Linear search is O(n) - slower than binary
      * - But it's the only algorithm that works on unsorted data
      * - For small datasets, performance difference is negligible
      *
-     * @param unsortedCodes Array of equipment codes (UNSORTED)
+     * @param unsortedCodes Array von equipment codes (UNSORTED)
      * @param targetCode Code to find
      * @return Index where code is found, or -1 if not found
      */
@@ -154,7 +154,7 @@ public class Exercise03_Solution {
         System.out.println("  Algorithm: LINEAR SEARCH (data is unsorted)");
 
         // WHY linear search: Data is unsorted, must check each element
-        // WHY for loop: Sequential traversal from start to end
+        // WHY For-Schleife: Sequential traversal from start to end
         for (int i = 0; i < unsortedCodes.length; i++) {
             if (unsortedCodes[i] == targetCode) {
                 // WHY return i: Found at this index, exit immediately
@@ -180,9 +180,9 @@ public class Exercise03_Solution {
      *
      * Integration with previous lessons:
      * - Uses conditionals from Lesson 2 (if-else)
-     * - Uses methods from Lesson 5 (encapsulation)
+     * - Uses Methoden from Lesson 5 (encapsulation)
      * - Uses algorithms from Lesson 6 (search)
-     * - Demonstrates real-world decision-making
+     * - Demonstriert real-world decision-making
      *
      * WHY boolean parameter:
      * - Caller knows data characteristics
@@ -255,10 +255,10 @@ public class Exercise03_Solution {
      * - Index: Enables all of the above - maximum flexibility
      *
      * Real-world use cases for index:
-     * - Update element in-place: array[index] = newValue
-     * - Display context: show previous/next elements
-     * - Position-based logic: if first/last element, handle specially
-     * - Sequential processing: process elements starting from found index
+     * - Aktualisiere element in-place: array[index] = newValue
+     * - Zeige an context: show previous/next elements
+     * - Position-based logic: if first/letztes Element, handle specially
+     * - Sequential verarbeite: process elements starting from found index
      *
      * @param sortedIDs Array to search and demonstrate with
      */
@@ -286,22 +286,22 @@ public class Exercise03_Solution {
 
             // 2. Access the value
             System.out.println("  2. Access the VALUE: sortedIDs[" + index + "] = " + sortedIDs[index]);
-            System.out.println("     ’ Useful for: verification, display, processing");
+            System.out.println("     ’ Useful for: verification, display, verarbeite");
 
             // 3. Check existence
-            System.out.println("  3. Check EXISTENCE: index != -1 evaluates to true");
+            System.out.println("  3. Check EXISTENCE: index != -1 evaluates to wahr");
             System.out.println("     ’ Useful for: validation, conditional logic");
 
             // 4. Access previous element (if not at start)
             if (index > 0) {
                 System.out.println("  4. Access PREVIOUS: sortedIDs[" + (index-1) + "] = " + sortedIDs[index-1]);
-                System.out.println("     ’ Useful for: context, comparisons, sequential processing");
+                System.out.println("     ’ Useful for: context, comparisons, sequential verarbeite");
             }
 
             // 5. Access next element (if not at end)
             if (index < sortedIDs.length - 1) {
                 System.out.println("  5. Access NEXT: sortedIDs[" + (index+1) + "] = " + sortedIDs[index+1]);
-                System.out.println("     ’ Useful for: context, comparisons, sequential processing");
+                System.out.println("     ’ Useful for: context, comparisons, sequential verarbeite");
             }
 
             System.out.println();
@@ -325,7 +325,7 @@ public class Exercise03_Solution {
             System.out.println("    ’ Can derive existence (index != -1)");
             System.out.println("    ’ Can access value (array[index])");
             System.out.println("    ’ Can navigate to neighbors");
-            System.out.println("    ’ Industry standard for search methods");
+            System.out.println("    ’ Industry standard for search Methoden");
 
         } else {
             // Not found case

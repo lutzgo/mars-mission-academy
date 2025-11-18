@@ -1,17 +1,17 @@
 /**
- * Exercise 4 Solution: Extension Challenge - Mission Timeline Optimization
+ * Übung 4 Lösung: Extension Challenge - Mission Timeline Optimization
  * Sol 302-305 (4 Sols)
  *
  * SOLUTION FILE: One possible approach
  *
- * This solution demonstrates:
+ * Diese Lösung demonstriert:
  * - Insertion Sort chosen for partially-ordered timeline data
  * - Multi-field sorting (Sol number + Time of day)
  * - Parallel array approach (simple, uses existing knowledge)
  * - Chronological ordering with clear comparison logic
  * - WHY-focused comments explaining design decisions
  *
- * NOTE: This is ONE possible solution. Students may choose different
+ * HINWEIS: This is ONE possible Lösung. Students may choose different
  * algorithms or approaches - all valid if well-justified!
  *
  * Mars Mission Programming Academy
@@ -20,12 +20,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise04_Extension_Solution {
+public class Exercise04_Extension_Lösung {
 
     public static void main(String[] args) {
         System.out.println("=== MISSION TIMELINE OPTIMIZATION ===\n");
 
-        Exercise04_Extension_Solution mission = new Exercise04_Extension_Solution();
+        Exercise04_Extension_Lösung mission = new Exercise04_Extension_Lösung();
 
         System.out.println("[SOL 302] MISSION TIMELINE OPTIMIZATION");
         System.out.println("================================================");
@@ -36,14 +36,14 @@ public class Exercise04_Extension_Solution {
         mission.sortTimeline();
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 305] MISSION STATUS: Timeline optimized and ready");
+        System.out.println("[SOL 305] MISSIONSSTATUS: Timeline optimized and ready");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 4 Complete ===");
+        System.out.println("\n=== Übung 4 Complete ===");
     }
 
     // ======================================================================
-    // DATA STRUCTURE: Parallel arrays
+    // DATA STRUCTURE: Parallele Arrays
     // ======================================================================
 
     private int[] eventSols;
@@ -51,7 +51,7 @@ public class Exercise04_Extension_Solution {
     private String[] eventDescriptions;
 
     /**
-     * Initialize mission timeline data (unsorted chronologically)
+     * Initialisiere mission timeline data (unsorted chronologically)
      */
     public void initializeTimeline() {
         eventSols = new int[]{256, 254, 256, 255, 254};
@@ -76,12 +76,12 @@ public class Exercise04_Extension_Solution {
      * - Insertion Sort is ADAPTIVE: efficient on partially-ordered data
      * - Insertion Sort is STABLE: preserves order of equal-time events
      * - Small dataset (5 events) - all quadratic sorts are acceptable
-     * - Clear implementation for multi-field comparison
+     * - Clear Implementierung for multi-field comparison
      *
      * APPROACH: Modified Insertion Sort with custom comparison
      * - Compare Sol numbers first (primary sort key)
      * - If Sols equal, compare times (secondary sort key)
-     * - Swap all three parallel arrays together (maintain correspondence)
+     * - Swap all three parallele Arrays together (maintain correspondence)
      *
      * WHY Insertion Sort over others:
      * - Bubble Sort: Not adaptive, many unnecessary swaps
@@ -114,7 +114,7 @@ public class Exercise04_Extension_Solution {
             // Shift events right while they're chronologically after current
             // WHY compareEvents: Custom comparison for Sol + Time
             while (j >= 0 && compareEventsByIndex(j, currentSol, currentTime) > 0) {
-                // Shift all three parallel arrays
+                // Shift all three parallele Arrays
                 eventSols[j + 1] = eventSols[j];
                 eventTimes[j + 1] = eventTimes[j];
                 eventDescriptions[j + 1] = eventDescriptions[j];
@@ -147,7 +147,7 @@ public class Exercise04_Extension_Solution {
      * @param j Index of event to compare
      * @param currentSol Sol number to compare against
      * @param currentTime Time to compare against
-     * @return Comparison result
+     * @return Comparison Ergebnis
      */
     private int compareEventsByIndex(int j, int currentSol, String currentTime) {
         // Compare Sol numbers first
@@ -171,7 +171,7 @@ public class Exercise04_Extension_Solution {
     }
 
     /**
-     * SOLUTION TODO 4.4: Display sorted timeline
+     * SOLUTION TODO 4.4: Zeige an sorted timeline
      */
     public void displaySortedTimeline() {
         System.out.println("Sorted mission timeline:");
@@ -181,7 +181,7 @@ public class Exercise04_Extension_Solution {
     }
 
     /**
-     * Display unsorted timeline (provided)
+     * Zeige an unsorted timeline (provided)
      */
     public void displayUnsortedTimeline() {
         initializeTimeline();
@@ -193,7 +193,7 @@ public class Exercise04_Extension_Solution {
     }
 
     /**
-     * Helper: Swap events in parallel arrays
+     * Helper: Swap events in parallele Arrays
      */
     public void swapEvents(int i, int j) {
         // Swap Sol numbers
@@ -286,10 +286,10 @@ public class Exercise04_Extension_Solution {
         System.out.println("Challenge 3: Multi-Criteria Sorting");
         System.out.println("Current: Sort by Sol (primary), Time (secondary)");
         System.out.println("Could add: Description (tertiary) for alphabetical sub-sorting");
-        System.out.println("Implementation: Add third comparison in compareEvents()\n");
+        System.out.println("Implementierung: Add third comparison in compareEvents()\n");
 
         System.out.println("Challenge 4: Object-Oriented Approach");
-        System.out.println("Instead of parallel arrays, create MissionEvent class:");
+        System.out.println("Instead of parallele Arrays, create MissionEvent class:");
         System.out.println("  class MissionEvent {");
         System.out.println("    int sol;");
         System.out.println("    String time;");
@@ -311,17 +311,17 @@ public class Exercise04_Extension_Solution {
         System.out.println("- Timeline data likely partially ordered (logged chronologically)");
         System.out.println("- Insertion Sort is adaptive - efficient on partial order");
         System.out.println("- Stable sort preserves order of simultaneous events");
-        System.out.println("- Clear implementation for multi-field comparison");
+        System.out.println("- Clear Implementierung for multi-field comparison");
         System.out.println();
         System.out.println("Potential improvements:");
         System.out.println("- For larger datasets (1000+ events), consider Merge Sort (Lesson 8)");
-        System.out.println("- Could use Event class instead of parallel arrays (cleaner)");
-        System.out.println("- Could optimize comparison by caching timeToMinutes results");
+        System.out.println("- Could use Event class instead of parallele Arrays (cleaner)");
+        System.out.println("- Could optimize comparison by caching timeToMinutes Ergebniss");
         System.out.println();
         System.out.println("What I learned:");
         System.out.println("- Algorithm choice depends on data characteristics");
         System.out.println("- Multi-field sorting requires careful comparison logic");
-        System.out.println("- Parallel arrays work but OOP approach would be cleaner");
+        System.out.println("- Parallele Arrays work but OOP approach would be cleaner");
         System.out.println("- Insertion Sort's adaptability is valuable for real-world data");
     }
 
@@ -335,15 +335,15 @@ public class Exercise04_Extension_Solution {
         initializeTimeline();
         sortTimeline();
 
-        boolean solsCorrect = true;
+        boolean solsCorrect = wahr;
         for (int i = 0; i < eventSols.length - 1; i++) {
             if (eventSols[i] > eventSols[i + 1]) {
-                solsCorrect = false;
+                solsCorrect = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (solsCorrect ? "PASS" : "FAIL"));
+        System.out.println("Ergebnis: " + (solsCorrect ? "PASS" : "FAIL"));
     }
 
     public void testSameSolOrdering() {
@@ -375,17 +375,17 @@ public class Exercise04_Extension_Solution {
 
         displaySortedTimeline();
 
-        boolean timesCorrect = true;
+        boolean timesCorrect = wahr;
         for (int i = 0; i < eventTimes.length - 1; i++) {
             int time1 = timeToMinutes(eventTimes[i]);
             int time2 = timeToMinutes(eventTimes[i + 1]);
             if (time1 > time2) {
-                timesCorrect = false;
+                timesCorrect = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (timesCorrect ? "PASS" : "FAIL"));
+        System.out.println("Ergebnis: " + (timesCorrect ? "PASS" : "FAIL"));
     }
 
     public void testIdenticalTimestamps() {
@@ -426,7 +426,7 @@ public class Exercise04_Extension_Solution {
         }
 
         System.out.println("\nStability: Insertion Sort is stable - order preserved!");
-        System.out.println("Result: PASS");
+        System.out.println("Ergebnis: PASS");
     }
 
     public void testLargeTimeline() {
@@ -462,7 +462,7 @@ public class Exercise04_Extension_Solution {
         displaySortedTimeline();
 
         System.out.println("\nLarger timeline sorted successfully");
-        System.out.println("Result: PASS");
+        System.out.println("Ergebnis: PASS");
     }
 
     public void runAllTests() {

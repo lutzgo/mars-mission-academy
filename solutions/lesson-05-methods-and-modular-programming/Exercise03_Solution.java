@@ -1,17 +1,17 @@
 /**
- * Exercise 3 SOLUTION: Life Support System Manager
+ * Übung 3 SOLUTION: Life Support System Manager
  * Sol 189-203 (15 Sols)
  *
- * This solution demonstrates method composition, boolean return values,
+ * Diese Lösung demonstriert method composition, boolean return values,
  * and breaking complex systems into modular components.
  *
  * Mars Mission Programming Academy
- * Lesson 5: Methods and Modular Programming - SOLUTION
+ * Lesson 5: Methods and Modular Programming - LÖSUNG
  *
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise03_Solution {
+public class Exercise03_Lösung {
 
     // System safety thresholds
     public static final double MIN_OXYGEN_PERCENT = 19.5;
@@ -27,7 +27,7 @@ public class Exercise03_Solution {
         System.out.println("[SOL 189] LIFE SUPPORT SYSTEM CHECK - INITIATED");
         System.out.println("================================================\n");
 
-        Exercise03_Solution lifeSupport = new Exercise03_Solution();
+        Exercise03_Lösung lifeSupport = new Exercise03_Lösung();
         lifeSupport.generateLifeSupportReport();
 
         System.out.println("\n================================================");
@@ -74,9 +74,9 @@ public class Exercise03_Solution {
      * SOLUTION 3.3: Check if pressure is safe
      *
      * WHY consistent patterns matter:
-     * - All check methods follow same structure
+     * - All check Methoden follow same structure
      * - Easy to understand and predict behavior
-     * - Reduces cognitive load when reading code
+     * - Reduces cognitive load when Messwert code
      */
     public boolean checkPressure(double pressureKPa) {
         return pressureKPa >= MIN_PRESSURE_KPA &&
@@ -96,19 +96,19 @@ public class Exercise03_Solution {
     }
 
     /**
-     * SOLUTION 3.5: Calculate overall system health score
+     * SOLUTION 3.5: Berechne overall system health score
      *
      * WHY aggregate individual checks:
      * - Provides single metric for overall status
      * - Each safe system contributes 25 points
      * - Easy to determine emergency status from score
      *
-     * DESIGN NOTE:
-     * Uses arithmetic approach: treating true as 1, false as 0
-     * This works because in many contexts, boolean true = 1, false = 0
+     * DESIGN HINWEIS:
+     * Uses arithmetic approach: treating wahr as 1, falsch as 0
+     * This works because in many contexts, boolean wahr = 1, falsch = 0
      *
      * ALTERNATIVE APPROACH:
-     * Could use if statements to count safe systems:
+     * Could use If-Anweisungs to count safe systems:
      * int score = 0;
      * if (oxygenSafe) score += 25;
      * if (tempSafe) score += 25;
@@ -116,13 +116,13 @@ public class Exercise03_Solution {
      */
     public int calculateSystemHealth(boolean oxygenSafe, boolean tempSafe,
                                      boolean pressureSafe, boolean co2Safe) {
-        int safeCount = 0;
+        int safeZähle = 0;
         if (oxygenSafe) safeCount++;
         if (tempSafe) safeCount++;
         if (pressureSafe) safeCount++;
         if (co2Safe) safeCount++;
 
-        return safeCount * 25;  // Each safe system = 25 points
+        return safeZähle * 25;  // Each safe system = 25 points
     }
 
     /**
@@ -143,11 +143,11 @@ public class Exercise03_Solution {
     }
 
     /**
-     * SOLUTION 3.7: Display status for one system
+     * SOLUTION 3.7: Zeige an status for one system
      *
      * WHY void method:
      * - Purpose is to DISPLAY, not calculate
-     * - Follows "Display = print" principle
+     * - Follows "Zeige an = print" principle
      * - No value needs to be returned
      *
      * WHY parameters:
@@ -163,13 +163,13 @@ public class Exercise03_Solution {
     }
 
     /**
-     * SOLUTION 3.8: Generate complete life support report
+     * SOLUTION 3.8: Generate vollständig life support report
      *
-     * WHY this demonstrates excellent method composition:
-     * - Main coordinator delegates to helper methods
+     * WHY this demonstriert exZelleent method composition:
+     * - Main coordinator delegates to helper Methoden
      * - Each helper has one clear responsibility
      * - Easy to test individual components
-     * - Demonstrates "one method, one job" principle
+     * - Demonstriert "one method, one job" principle
      *
      * WHY this design is maintainable:
      * - To add a new system (e.g., humidity), add one check method
@@ -177,30 +177,30 @@ public class Exercise03_Solution {
      * - Each subsystem is independent
      * - Clear workflow from top to bottom
      *
-     * DESIGN PATTERN:
-     * This is the COORDINATOR pattern - orchestrates helper methods
+     * DESIGN MUSTER:
+     * This is the COORDINATOR pattern - orchestrates helper Methoden
      */
     public void generateLifeSupportReport() {
         System.out.println("Life Support Systems Analysis:");
         System.out.println("--------------------------------");
 
-        // Step 1: Define current sensor readings
+        // Step 1: Define current Sensorwerte
         double currentOxygen = 21.2;      // Safe
         double currentTemp = 22.5;        // Safe
         double currentPressure = 98.7;    // Safe
         double currentCO2 = 4200.0;       // Safe
 
-        // Step 2: Check each system using helper methods
+        // Step 2: Check each system using helper Methoden
         boolean oxygenSafe = checkOxygenLevel(currentOxygen);
         boolean tempSafe = checkTemperature(currentTemp);
         boolean pressureSafe = checkPressure(currentPressure);
         boolean co2Safe = checkCO2Level(currentCO2);
 
-        // Step 3: Calculate overall health using helper method
+        // Step 3: Berechne overall health using helper method
         int systemHealth = calculateSystemHealth(oxygenSafe, tempSafe,
                                                  pressureSafe, co2Safe);
 
-        // Step 4: Display each system status using helper method
+        // Step 4: Zeige an each system status using helper method
         displaySystemStatus("OXYGEN", oxygenSafe);
         displaySystemStatus("TEMPERATURE", tempSafe);
         displaySystemStatus("PRESSURE", pressureSafe);
@@ -211,7 +211,7 @@ public class Exercise03_Solution {
         // Step 5: Check for emergency using helper method
         boolean emergency = isEmergencyStatus(systemHealth);
 
-        // Step 6: Display overall status
+        // Step 6: Zeige an overall status
         System.out.println("Overall System Health: " + systemHealth + "/100");
 
         if (emergency) {
@@ -226,7 +226,7 @@ public class Exercise03_Solution {
     // ======================================================================
     //
     // 1. MISTAKE: One giant method with all logic combined
-    //    SOLUTION: Broke into 8 focused methods, each with one job
+    //    SOLUTION: Broke into 8 focused Methoden, each with one job
     //
     // 2. MISTAKE: Hard-coding safety thresholds in multiple places
     //    SOLUTION: Used constants defined once at class level
@@ -235,9 +235,9 @@ public class Exercise03_Solution {
     //    SOLUTION: Boolean returns make code more readable (true/false vs 0/1)
     //
     // 4. MISTAKE: Mixing calculation and display logic
-    //    SOLUTION: Separate methods for checking vs. displaying
+    //    SOLUTION: Separate Methoden for checking vs. displaying
     //
-    // 5. MISTAKE: Not reusing check methods in health calculation
+    // 5. MISTAKE: Not reusing check Methoden in health calculation
     //    SOLUTION: Coordinator calls helpers, demonstrating composition
     //
     // ======================================================================
@@ -247,7 +247,7 @@ public class Exercise03_Solution {
     // ======================================================================
     //
     // Lesson 1 (Variables):
-    // - Variables store sensor readings and check results
+    // - Variables store Sensorwerte and check Ergebniss
     // - Constants for safety thresholds
     //
     // Lesson 2 (Conditionals):
@@ -265,7 +265,7 @@ public class Exercise03_Solution {
     // REFLECTION ANSWERS
     // ======================================================================
     //
-    // Q1: Why create separate check methods instead of one big method?
+    // Q1: Why create separate check Methoden instead of one big method?
     // A: Modular design has many benefits:
     //    - Each system can be tested independently
     //    - Clear, focused responsibility for each method
@@ -282,7 +282,7 @@ public class Exercise03_Solution {
     // A: Very few changes needed thanks to modular design:
     //    1. Add humidity constants (MIN/MAX)
     //    2. Add checkHumidityLevel() method (follows existing pattern)
-    //    3. Update calculateSystemHealth() to include humidity
+    //    3. Aktualisiere calculateSystemHealth() to include humidity
     //    4. Add displaySystemStatus("HUMIDITY", humiditySafe) call
     //    Most existing code remains unchanged!
     //
@@ -292,15 +292,15 @@ public class Exercise03_Solution {
     // DESIGN THINKING NOTES
     // ======================================================================
     //
-    // This solution demonstrates MODULAR DESIGN at its best:
+    // Diese Lösung demonstriert MODULAR DESIGN at its best:
     // - Each method has ONE clear job
     // - Methods are REUSABLE (displaySystemStatus works for all systems)
     // - Methods are TESTABLE (can verify each check independently)
     // - Methods are MAINTAINABLE (easy to modify without breaking others)
     //
-    // The COORDINATOR PATTERN:
-    // generateLifeSupportReport() orchestrates all helper methods,
-    // demonstrating how methods can call other methods to accomplish
+    // The COORDINATOR MUSTER:
+    // generateLifeSupportReport() orchestrates all helper Methoden,
+    // demonstrating how Methoden can call other Methoden to accomplish
     // complex tasks through composition.
     //
     // ======================================================================

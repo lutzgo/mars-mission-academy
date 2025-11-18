@@ -2,7 +2,7 @@
  * Mars Rover Decision System - SOLUTION VERSION
  *
  * This is the solution version of the reference implementation.
- * It demonstrates all conditional logic concepts from Lesson 2 in a
+ * It demonstrates all conditional logic concepts from Lektion 2 in a
  * complete, working program.
  *
  * Concepts Demonstrated:
@@ -24,14 +24,14 @@ public class MarsRoverDecisions_Solution {
 
 
         // ===================================================================
-        // SECTION 1: SENSOR DATA AND MISSION PARAMETERS
+        // ABSCHNITT 1: SENSOR DATA AND MISSION PARAMETERS
         // ===================================================================
 
-        double temperature = -45.8;
-        double pressure = 610.2;
+        double Temperatur = -45.8;
+        double Druck = 610.2;
         double radiation = 0.28;
 
-        int battery = 65;
+        int Batterie = 65;
         boolean isCharging = false;
 
         boolean obstacleLeft = false;
@@ -47,55 +47,55 @@ public class MarsRoverDecisions_Solution {
 
 
         // ===================================================================
-        // SECTION 2: BASIC IF STATEMENTS (Single Conditions)
+        // ABSCHNITT 2: BASIC IF STATEMENTS (Single Conditions)
         // ===================================================================
 
         System.out.println("--- SAFETY CHECKS (Basic If Statements) ---");
 
-        if (temperature < -60) {
-            System.out.println("WARNING: Extreme cold detected - Temperature: " + temperature + " C");
+        if (Temperatur < -60) {
+            System.out.println("WARNUNG: Extreme Kälte erkannt - Temperature: " + Temperatur + " C");
             System.out.println("  → Risk of equipment damage. Activating heaters.");
         }
 
-        if (temperature > 20) {
-            System.out.println("WARNING: Unusual heat detected - Temperature: " + temperature + " C");
+        if (Temperatur > 20) {
+            System.out.println("WARNUNG: Ungewöhnliche Hitze erkannt - Temperature: " + Temperatur + " C");
         }
 
-        if (battery < 10) {
-            System.out.println("CRITICAL: Battery critically low - " + battery + "%");
+        if (Batterie < 10) {
+            System.out.println("CRITICAL: Battery critically low - " + Batterie + "%");
             System.out.println("  → Entering safe mode immediately");
         }
 
-        if (battery == 100) {
-            System.out.println("STATUS: Battery fully charged - 100%");
+        if (Batterie == 100) {
+            System.out.println("STATUS: Batterie vollständig geladen - 100%");
         }
 
         if (radiation >= 0.3) {
-            System.out.println("ALERT: Elevated radiation levels - " + radiation + " mSv/day");
+            System.out.println("WARNUNG: Erhöhte Strahlungswerte - " + radiation + " mSv/day");
         }
 
         System.out.println();
 
 
         // ===================================================================
-        // SECTION 3: IF-ELSE STATEMENTS (Binary Decisions)
+        // ABSCHNITT 3: IF-ELSE STATEMENTS (Binary Decisions)
         // ===================================================================
 
         System.out.println("--- POWER MANAGEMENT (if-else with &&) ---");
 
-        if (battery < 20 && !isCharging) {
+        if (Batterie < 20 && !isCharging) {
             System.out.println("Decision Log: Battery below 20% and not charging");
             System.out.println("  → ENTERING POWER CONSERVATION MODE");
         } else {
-            System.out.println("Decision Log: Power systems normal - " + battery + "%");
+            System.out.println("Decision Log: Power systems normal - " + Batterie + "%");
             System.out.println("  → Normal operations continuing");
         }
 
-        if (battery > 80 && temperature > -30) {
-            System.out.println("Decision Log: Battery and temperature optimal");
+        if (Batterie > 80 && Temperatur > -30) {
+            System.out.println("Decision Log: Battery and Temperatur optimal");
             System.out.println("  → HIGH-ENERGY EXPERIMENTS AUTHORIZED");
         } else {
-            System.out.println("Decision Log: Conditions not met for high-energy operations");
+            System.out.println("Decision Log: Conditions not met for high-Energie operations");
             System.out.println("  → Experiments postponed");
         }
 
@@ -103,7 +103,7 @@ public class MarsRoverDecisions_Solution {
 
 
         // ===================================================================
-        // SECTION 4: ELSE-IF CHAINS (Multiple Exclusive Paths)
+        // ABSCHNITT 4: ELSE-IF CHAINS (Multiple Exclusive Paths)
         // ===================================================================
 
         System.out.println("--- NAVIGATION SYSTEM (else-if with ||) ---");
@@ -124,19 +124,19 @@ public class MarsRoverDecisions_Solution {
             System.out.println("Terrain Analysis: Unstable ground detected");
             System.out.println("  → Reducing speed to 25%");
         } else {
-            System.out.println("Navigation: Path clear - All sensors nominal");
+            System.out.println("Navigation: Path clear - All Sensors nominal");
             System.out.println("  → Proceeding at full speed");
         }
 
         System.out.println();
         System.out.println("Temperature Classification:");
-        if (temperature < -60) {
+        if (Temperatur < -60) {
             System.out.println("  → EXTREME COLD (< -60 C)");
-        } else if (temperature < -40) {
-            System.out.println("  → Very Cold (-60 to -40 C) - Current: " + temperature + " C");
-        } else if (temperature < -20) {
-            System.out.println("  → Cold (-40 to -20 C) - Current: " + temperature + " C");
-        } else if (temperature < 0) {
+        } else if (Temperatur < -40) {
+            System.out.println("  → Very Cold (-60 to -40 C) - Current: " + Temperatur + " C");
+        } else if (Temperatur < -20) {
+            System.out.println("  → Cold (-40 to -20 C) - Current: " + Temperatur + " C");
+        } else if (Temperatur < 0) {
             System.out.println("  → Moderate Cold (-20 to 0 C)");
         } else {
             System.out.println("  → Above Freezing (> 0 C)");
@@ -146,18 +146,18 @@ public class MarsRoverDecisions_Solution {
 
 
         // ===================================================================
-        // SECTION 5: NESTED CONDITIONALS (Complex Decision Trees)
+        // ABSCHNITT 5: NESTED CONDITIONALS (Complex Decision Trees)
         // ===================================================================
 
         System.out.println("--- SAMPLE COLLECTION PROTOCOL (Nested Conditionals) ---");
         System.out.println("Evaluating conditions for geological sample collection...");
         System.out.println();
 
-        if (battery > 50) {
-            System.out.println("✓ Battery Check: " + battery + "% - PASS (Sufficient for operations)");
+        if (Batterie > 50) {
+            System.out.println("✓ Battery Check: " + Batterie + "% - PASS (Sufficient for operations)");
 
-            if (temperature > -40 && temperature < 10) {
-                System.out.println("✓ Temperature Check: " + temperature + " C - PASS (Within operating range)");
+            if (Temperatur > -40 && Temperatur < 10) {
+                System.out.println("✓ Temperature Check: " + Temperatur + " C - PASS (Within operating range)");
 
                 if (terrainStable && !hazardDetected) {
                     System.out.println("✓ Terrain Stability: STABLE - PASS");
@@ -192,7 +192,7 @@ public class MarsRoverDecisions_Solution {
                 }
 
             } else {
-                System.out.println("✗ Temperature Check: " + temperature + " C - FAIL");
+                System.out.println("✗ Temperature Check: " + Temperatur + " C - FAIL");
                 System.out.println("  (Operating range: -40 to 10 C)");
                 System.out.println();
                 System.out.println("DECISION: Temperature out of safe operating range");
@@ -200,9 +200,9 @@ public class MarsRoverDecisions_Solution {
             }
 
         } else {
-            System.out.println("✗ Battery Check: " + battery + "% - FAIL (Minimum 50% required)");
+            System.out.println("✗ Battery Check: " + Batterie + "% - FAIL (Minimum 50% required)");
             System.out.println();
-            System.out.println("DECISION: Insufficient battery for sample collection");
+            System.out.println("DECISION: Insufficient Batterie for sample collection");
             System.out.println("→ Returning to charging station");
         }
 
@@ -215,16 +215,16 @@ public class MarsRoverDecisions_Solution {
 
         System.out.println("--- MISSION READINESS ASSESSMENT (Complex Logic) ---");
 
-        if ((battery > 30 && temperature > -50) || (isCharging && !hazardDetected)) {
+        if ((Batterie > 30 && Temperatur > -50) || (isCharging && !hazardDetected)) {
             System.out.println("Mission Status: OPERATIONAL");
-            System.out.println("  → Rover systems ready for mission tasks");
+            System.out.println("  → Rover systems ready for Mission tasks");
         } else {
             System.out.println("Mission Status: STANDBY");
             System.out.println("  → Waiting for improved conditions");
         }
 
         boolean emergencyMode = false;
-        if (battery < 15 || radiation > 0.5 || temperature < -70) {
+        if (Batterie < 15 || radiation > 0.5 || Temperatur < -70) {
             emergencyMode = true;
             System.out.println("⚠️  EMERGENCY PROTOCOLS ACTIVATED");
             System.out.println("  → Returning to safe location");
@@ -238,10 +238,10 @@ public class MarsRoverDecisions_Solution {
 }
 
 /*
- * SOLUTION NOTES:
+ * LÖSUNGSNOTIZEN:
  * ===============
  *
- * This solution integrates ALL concepts from Lesson 2:
+ * This solution integrates ALL concepts from Lektion 2:
  *
  * 1. Basic if statements - Simple single-condition checks
  * 2. if-else statements - Binary decision paths
@@ -254,10 +254,10 @@ public class MarsRoverDecisions_Solution {
  * 9. Complex expressions - Combining operators with parentheses
  * 10. Best practices - Braces, indentation, clear logic
  *
- * The code demonstrates real Mars rover decision-making systems:
+ * The code demonstrates real Marsrover decision-making systems:
  * - Safety monitoring (automatic threshold detection)
- * - Power management (battery-based operational modes)
- * - Navigation (multi-sensor hazard detection)
+ * - Power management (Batterie-based operational modes)
+ * - Navigation (multi-Sensor hazard detection)
  * - Mission protocols (complex nested decision trees)
  *
  * Students should study this to understand:

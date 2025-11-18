@@ -2,26 +2,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Exercise 2: Recursive Traversal and Cave Exploration - SOLUTION
+ * Übung 2: Recursive Traversal and Cave Exploration - LÖSUNG
  * Sol 328-341 (14 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Depth-first exploration of branching structures
  * - Understanding recursive traversal patterns
  * - Managing state during recursive calls
  * - Recognizing when recursion terminates
- * - Seven common pitfalls with examples and fixes
+ * - Seven common pitfalls with Beispiels and fixes
  *
- * Time Estimate: 60-75 minutes
+ * Time Estimate: 60-75 Minuten
  * Scaffolding Level: Moderate (40% provided)
  *
  * Mars Mission Programming Academy
  * Lesson 8: Recursion (Cave Networks)
  *
  * @author Mars Mission Programming Academy
- * @version 1.0 - SOLUTION
+ * @version 1.0 - LÖSUNG
  */
-public class Exercise02_Solution {
+public class Exercise02_Lösung {
 
     // Track maximum depth reached during exploration
     private int maxDepthReached = 0;
@@ -31,7 +31,7 @@ public class Exercise02_Solution {
         System.out.println("================================================");
         System.out.println("Starting from Entry Chamber Alpha...\n");
 
-        Exercise02_Solution mission = new Exercise02_Solution();
+        Exercise02_Lösung mission = new Exercise02_Lösung();
 
         // Build a sample cave network
         CaveNode alpha = mission.buildSampleCaveNetwork();
@@ -48,10 +48,10 @@ public class Exercise02_Solution {
         mission.demonstratePitfalls();
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 341] MISSION STATUS: Cave traversal complete, pitfalls understood");
+        System.out.println("[SOL 341] MISSIONSSTATUS: Cave traversal vollständig, pitfalls understood");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 2 Complete ===");
+        System.out.println("\n=== Übung 2 Complete ===");
     }
 
     // ======================================================================
@@ -106,7 +106,7 @@ public class Exercise02_Solution {
         /**
          * Check if this is a dead-end chamber (no branches).
          *
-         * @return true if no branches exist
+         * @return wahr if no branches exist
          */
         public boolean isDeadEnd() {
             return branches.isEmpty();
@@ -120,10 +120,10 @@ public class Exercise02_Solution {
     /**
      * SOLUTION TODO 2.1-2.5: Depth-first cave exploration
      *
-     * This demonstrates the depth-first traversal pattern:
+     * Dies demonstriert the depth-first traversal pattern:
      * - Visit current node
      * - Recursively visit all children
-     * - Return after exploring all branches
+     * - Gib zurück after exploring all branches
      *
      * DEPTH-FIRST VISUALIZATION:
      * The algorithm goes as DEEP as possible before backtracking.
@@ -161,20 +161,20 @@ public class Exercise02_Solution {
      * @param visited List of chamber names visited (accumulates during traversal)
      */
     public void exploreCave(CaveNode chamber, int depth, List<String> visited) {
-        // SOLUTION TODO 2.5: Display entry to chamber
+        // SOLUTION TODO 2.5: Zeige an entry to chamber
         displayCaveExploration(chamber.getName(), depth, "ENTERING");
 
         // SOLUTION TODO 2.3: Track visited chambers
         // This builds a record of our exploration path
         visited.add(chamber.getName());
 
-        // Update maximum depth tracker
+        // Aktualisiere maximum depth tracker
         if (depth > maxDepthReached) {
             maxDepthReached = depth;
         }
 
-        // SOLUTION TODO 2.1: Implement base case (dead-end chamber)
-        // WHY: Without base case, we'd try to explore non-existent branches
+        // SOLUTION TODO 2.1: Implementiere base case (dead-end chamber)
+        // WARUM: Without base case, we'd try to explore non-existent branches
         // This prevents infinite recursion and defines when to return
         if (chamber.isDeadEnd()) {
             displayCaveExploration(chamber.getName(), depth, "BASE_CASE");
@@ -182,14 +182,14 @@ public class Exercise02_Solution {
             return;
         }
 
-        // SOLUTION TODO 2.2: Implement recursive case (explore each branch)
-        // WHY: Depth-first means explore each branch completely before next
+        // SOLUTION TODO 2.2: Implementiere recursive case (explore each branch)
+        // WARUM: Depth-first means explore each branch completely before next
         // Each recursive call goes one level deeper (depth + 1)
         for (CaveNode branch : chamber.getBranches()) {
             exploreCave(branch, depth + 1, visited);
         }
 
-        // SOLUTION TODO 2.5: Display ascent from chamber
+        // SOLUTION TODO 2.5: Zeige an ascent from chamber
         // This happens AFTER all branches explored (on stack unwind)
         displayCaveExploration(chamber.getName(), depth, "ASCENDING");
     }
@@ -204,7 +204,7 @@ public class Exercise02_Solution {
      * Each recursive call creates a new stack frame containing:
      * - Method parameters (chamber, level, visited)
      * - Local variables
-     * - Return address (where to continue after this call completes)
+     * - Gib zurück address (where to continue after this call completes)
      *
      * STACK GROWTH AND SHRINKAGE:
      * - PUSH: Create new frame when method called
@@ -215,7 +215,7 @@ public class Exercise02_Solution {
      * @param level Recursion depth
      */
     public void traceRecursiveDescent(CaveNode chamber, int level) {
-        // Display stack frame information
+        // Zeige an stack frame information
         String indent = getIndentation(level);
         System.out.println(indent + "STACK FRAME " + level + ":");
         System.out.println(indent + "  Chamber: " + chamber.getName());
@@ -244,7 +244,7 @@ public class Exercise02_Solution {
     // ======================================================================
 
     /**
-     * Demonstrates all 7 common recursion pitfalls with buggy examples and fixes.
+     * Demonstriert all 7 common recursion pitfalls with buggy Beispiels and fixes.
      */
     public void demonstratePitfalls() {
         System.out.println("\nPitfall 1: Missing Base Case");
@@ -267,7 +267,7 @@ public class Exercise02_Solution {
         System.out.println("------------------------------------------------");
         demonstratePitfall5();
 
-        System.out.println("\n\nPitfall 6: Forgetting to Return Results");
+        System.out.println("\n\nPitfall 6: Forgetting to Gib zurück Ergebniss");
         System.out.println("------------------------------------------------");
         demonstratePitfall6();
 
@@ -288,7 +288,7 @@ public class Exercise02_Solution {
         System.out.println("}");
         System.out.println("\nPROBLEM: This will recurse forever (or until stack overflow)");
         System.out.println("The rover keeps descending with no way to turn back!");
-        System.out.println("Result: StackOverflowError after ~1000-10000 calls\n");
+        System.out.println("Ergebnis: StackOverflowError after ~1000-10000 calls\n");
 
         System.out.println("CORRECT VERSION:");
         System.out.println("public int countDown(int n) {");
@@ -315,7 +315,7 @@ public class Exercise02_Solution {
         System.out.println("}");
         System.out.println("\nPROBLEM: depth stays the same, so base case never reached");
         System.out.println("The rover explores the same chamber forever!");
-        System.out.println("Result: Infinite recursion → StackOverflowError\n");
+        System.out.println("Ergebnis: Infinite recursion → StackOverflowError\n");
 
         System.out.println("CORRECT VERSION:");
         System.out.println("public void exploreCorrectly(int depth) {");
@@ -340,14 +340,14 @@ public class Exercise02_Solution {
         System.out.println("// Calling: factorial(100000)");
         System.out.println("\nPROBLEM: 100,000 recursive calls exceed stack depth limit");
         System.out.println("The rover's cable runs out before reaching bottom!");
-        System.out.println("Result: StackOverflowError - Java's typical limit is ~1000-10000 calls\n");
+        System.out.println("Ergebnis: StackOverflowError - Java's typical limit is ~1000-10000 calls\n");
 
         System.out.println("SOLUTION OPTIONS:");
-        System.out.println("1. Use iterative solution for deep recursion:");
+        System.out.println("1. Use iterative Lösung for deep recursion:");
         System.out.println("   public int factorialIterative(int n) {");
-        System.out.println("       int result = 1;");
-        System.out.println("       for (int i = 2; i <= n; i++) result *= i;");
-        System.out.println("       return result;");
+        System.out.println("       int Ergebnis = 1;");
+        System.out.println("       for (int i = 2; i <= n; i++) Ergebnis *= i;");
+        System.out.println("       return Ergebnis;");
         System.out.println("   }");
         System.out.println();
         System.out.println("2. Limit recursion depth explicitly:");
@@ -360,23 +360,23 @@ public class Exercise02_Solution {
 
     /**
      * Pitfall 4: Misunderstanding Call-Stack Order
-     * Operations on descent vs ascent produce different results!
+     * Operations on descent vs ascent produce different Ergebniss!
      */
     private void demonstratePitfall4() {
         System.out.println("EXAMPLE: Printing on descent vs ascent");
-        System.out.println("\nPrint BEFORE recursive call (descent):");
+        System.out.println("\nDrucke BEFORE recursive call (descent):");
         System.out.println("public void printDescending(int n) {");
         System.out.println("    if (n <= 0) return;");
-        System.out.println("    System.out.println(n);  // Print on way DOWN");
+        System.out.println("    System.out.println(n);  // Drucke on way DOWN");
         System.out.println("    printDescending(n - 1);");
         System.out.println("}");
         System.out.println("Calling printDescending(3) outputs: 3, 2, 1 (descending order)");
 
-        System.out.println("\nPrint AFTER recursive call (ascent):");
+        System.out.println("\nDrucke AFTER recursive call (ascent):");
         System.out.println("public void printAscending(int n) {");
         System.out.println("    if (n <= 0) return;");
         System.out.println("    printAscending(n - 1);");
-        System.out.println("    System.out.println(n);  // Print on way UP");
+        System.out.println("    System.out.println(n);  // Drucke on way UP");
         System.out.println("}");
         System.out.println("Calling printAscending(3) outputs: 1, 2, 3 (ascending order)");
 
@@ -398,7 +398,7 @@ public class Exercise02_Solution {
         System.out.println("    return sum + sumToN(n - 1);");
         System.out.println("}");
         System.out.println("\nNOT A BUG: This actually works! Each call has its own 'sum'");
-        System.out.println("The values combine when calls return and add results.");
+        System.out.println("The values combine when calls return and add Ergebniss.");
         System.out.println("However, it may look confusing to beginners.\n");
 
         System.out.println("UNDERSTANDING THE EXECUTION:");
@@ -416,8 +416,8 @@ public class Exercise02_Solution {
     }
 
     /**
-     * Pitfall 6: Forgetting to Return Results
-     * Must return the result of recursive calls!
+     * Pitfall 6: Forgetting to Gib zurück Ergebniss
+     * Must return the Ergebnis of recursive calls!
      */
     private void demonstratePitfall6() {
         System.out.println("BUGGY EXAMPLE:");
@@ -426,16 +426,16 @@ public class Exercise02_Solution {
         System.out.println("    factorial(n - 1);  // WRONG! Forgot 'return'");
         System.out.println("    // Compiler error: missing return statement");
         System.out.println("}");
-        System.out.println("\nPROBLEM: Recursive call made but result lost");
+        System.out.println("\nPROBLEM: Recursive call made but Ergebnis lost");
         System.out.println("Method doesn't return anything from recursive case");
-        System.out.println("Result: Compilation error in Java (missing return statement)\n");
+        System.out.println("Ergebnis: Compilation error in Java (missing return statement)\n");
 
         System.out.println("CORRECT VERSION:");
         System.out.println("public int factorial(int n) {");
         System.out.println("    if (n <= 1) return 1;");
-        System.out.println("    return n * factorial(n - 1);  // MUST return result!");
+        System.out.println("    return n * factorial(n - 1);  // MUST return Ergebnis!");
         System.out.println("}");
-        System.out.println("\nFIX: Always return the result of recursive calls");
+        System.out.println("\nFIX: Always return the Ergebnis of recursive calls");
         System.out.println("RULE: If your method returns a value, ALL paths must return!");
     }
 
@@ -460,7 +460,7 @@ public class Exercise02_Solution {
         System.out.println("Some languages can optimize this to reuse stack frame");
         System.out.println("Could run in O(1) stack space with tail call optimization\n");
 
-        System.out.println("IMPORTANT NOTE: Java doesn't optimize tail recursion automatically");
+        System.out.println("IMPORTANT HINWEIS: Java doesn't optimize tail recursion automatically");
         System.out.println("But understanding the concept helps in:");
         System.out.println("  - Other languages (Scheme, Scala, etc.)");
         System.out.println("  - Converting recursion to iteration");
@@ -636,11 +636,11 @@ public class Exercise02_Solution {
         System.out.println("Stack frame visualization:");
         traceRecursiveDescent(root, 0);
 
-        System.out.println("Status: PASS - Visualization complete (manual verification)");
+        System.out.println("Status: PASS - Visualization vollständig (manual verification)");
     }
 
     /**
-     * Runs all Exercise 2 tests
+     * Runs all Übung 2 tests
      */
     public void runAllTests() {
         System.out.println("=== RUNNING EXERCISE 2 TESTS ===\n");
@@ -699,12 +699,12 @@ public class Exercise02_Solution {
     //     }
     // }
     //
-    // Accumulating Results Pattern:
-    // public void collect(Node node, List<Data> results) {
+    // Accumulating Ergebniss Pattern:
+    // public void collect(Node node, List<Data> Ergebniss) {
     //     if (node == null) return;
-    //     results.add(node.getData());  // Accumulate
+    //     Ergebniss.add(node.getData());  // Accumulate
     //     for (Node child : node.getChildren()) {
-    //         collect(child, results);  // Pass same list
+    //         collect(child, Ergebniss);  // Pass same list
     //     }
     // }
     //
@@ -716,7 +716,7 @@ public class Exercise02_Solution {
     // ✓ Be aware of recursion depth limits
     // ✓ Understand operation timing (descent vs ascent)
     // ✓ Remember each call has own variables
-    // ✓ Return results properly
+    // ✓ Gib zurück Ergebniss properly
     // ✓ Know difference between tail and non-tail recursion
     //
     // WHEN TO USE RECURSION FOR TRAVERSAL:
@@ -732,7 +732,7 @@ public class Exercise02_Solution {
     // - Very deep structures (risk stack overflow)
     // - Breadth-first traversal (use queue)
     // - Performance-critical code
-    // - Simple linear processing
+    // - Simple linear verarbeite
     //
     // ======================================================================
 }

@@ -1,8 +1,8 @@
 /**
- * Exercise 3: Merge Sort - Divide and Conquer - SOLUTION
+ * Übung 3: Merge Sort - Divide and Conquer - LÖSUNG
  * Sol 342-351 (10 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Divide-and-conquer strategy with recursion
  * - Understanding split phase vs merge phase
  * - Recursive sorting on subarrays
@@ -10,16 +10,16 @@
  * - Conceptual "n log n" efficiency
  * - Integration: sort with Merge Sort, search with binary search
  *
- * Time Estimate: 70-90 minutes
+ * Time Estimate: 70-90 Minuten
  * Scaffolding Level: Light (20% provided)
  *
  * Mars Mission Programming Academy
  * Lesson 8: Recursion (Cave Networks)
  *
  * @author Mars Mission Programming Academy
- * @version 1.0 - SOLUTION
+ * @version 1.0 - LÖSUNG
  */
-public class Exercise03_Solution {
+public class Exercise03_Lösung {
 
     // Track recursion depth for visualization
     private int visualizationDepth = 0;
@@ -28,7 +28,7 @@ public class Exercise03_Solution {
         System.out.println("[SOL 342] CAVERN ARCHIVES - Merge Sort");
         System.out.println("================================================");
 
-        Exercise03_Solution mission = new Exercise03_Solution();
+        Exercise03_Lösung mission = new Exercise03_Lösung();
 
         // Original mineral sample IDs (unsorted)
         int[] mineralSamples = {305, 102, 458, 201, 389, 156, 273, 412};
@@ -49,9 +49,9 @@ public class Exercise03_Solution {
         System.out.println("\n[SOL 347] INTEGRATION: SORT + SEARCH");
         System.out.println("================================================");
         System.out.println("Using binary search to locate sample 273...");
-        int searchResult = mission.binarySearch(mineralSamples, 273);
-        if (searchResult != -1) {
-            System.out.println("Found at index " + searchResult + ": " + mineralSamples[searchResult]);
+        int searchErgebnis = mission.binarySearch(mineralSamples, 273);
+        if (searchErgebnis != -1) {
+            System.out.println("Found at index " + searchErgebnis + ": " + mineralSamples[searchErgebnis]);
         } else {
             System.out.println("Not found");
         }
@@ -61,10 +61,10 @@ public class Exercise03_Solution {
         mission.explainEfficiency();
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 351] MISSION STATUS: Archives sorted efficiently");
+        System.out.println("[SOL 351] MISSIONSSTATUS: Archives sorted efficiently");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 3 Complete ===");
+        System.out.println("\n=== Übung 3 Complete ===");
     }
 
     // ======================================================================
@@ -74,10 +74,10 @@ public class Exercise03_Solution {
     /**
      * SOLUTION TODO 3.1-3.3: Merge Sort (recursive)
      *
-     * This demonstrates the divide-and-conquer paradigm:
+     * Dies demonstriert the divide-and-conquer paradigm:
      * 1. DIVIDE: Split problem into smaller subproblems
      * 2. CONQUER: Solve subproblems recursively
-     * 3. COMBINE: Merge solutions to get final result
+     * 3. COMBINE: Merge Lösungs to get final Ergebnis
      *
      * MERGE SORT RECURSION TREE (for 8 elements):
      *
@@ -96,11 +96,11 @@ public class Exercise03_Solution {
      *             └────┬──────┘              └────┬──────┘
      *           [102,201,305,458]          [156,273,389,412]
      *                     └──────────┬────────────┘
-     *               [102,156,201,273,305,389,412,458]  ← Final result
+     *               [102,156,201,273,305,389,412,458]  ← Final Ergebnis
      *
      * WHY THIS IS EFFICIENT:
      * - Tree height = log₂(n) levels (halving each time)
-     * - Each level processes n elements total
+     * - Each level processes n Elemente insgesamt
      * - Total work = n × log₂(n) operations
      * - Compare to n² for bubble/selection/insertion
      *
@@ -115,29 +115,29 @@ public class Exercise03_Solution {
      */
     public void mergeSort(int[] array, int left, int right) {
         // SOLUTION TODO 3.1: Base case
-        // WHY: Array of 0 or 1 element is already sorted
+        // WARUM: Array von 0 or 1 element is already sorted
         // This prevents infinite recursion by defining smallest subproblem
         if (left >= right) {
             return;
         }
 
-        // Display split visualization
+        // Zeige an split visualization
         displayMergeSortTree(array, left, right, visualizationDepth, "SPLITTING");
         visualizationDepth++;
 
-        // SOLUTION TODO 3.2: Calculate midpoint (split phase)
-        // WHY: Divide array into two roughly equal halves
+        // SOLUTION TODO 3.2: Berechne midpoint (split phase)
+        // WARUM: Divide array into two roughly equal halves
         // This ensures balanced recursion tree (log n depth)
         int mid = (left + right) / 2;
 
         // SOLUTION TODO 3.3: Recursive calls on each half
-        // WHY: Sort each half independently before merging
+        // WARUM: Sort each half independently before merging
         // Left half gets sorted completely before right half starts
         mergeSort(array, left, mid);        // Sort left half
         mergeSort(array, mid + 1, right);   // Sort right half
 
         // SOLUTION TODO 3.4: Merge the sorted halves
-        // WHY: Combine two sorted arrays into one sorted array
+        // WARUM: Combine two sorted arrays into one sorted array
         // This is the "conquer" step after "divide"
         merge(array, left, mid, right);
 
@@ -156,26 +156,26 @@ public class Exercise03_Solution {
      * │ Left array:  [102, 305]    Right array: [201, 458] │
      * │              ↑i                         ↑j          │
      * │                                                     │
-     * │ Compare: 102 < 201, so copy 102 to result          │
-     * │ Result: [102, _, _, _]                              │
+     * │ Compare: 102 < 201, so copy 102 to Ergebnis          │
+     * │ Ergebnis: [102, _, _, _]                              │
      * │         ↑k                                          │
      * │                                                     │
      * │ Left array:  [102, 305]    Right array: [201, 458] │
      * │                    ↑i                   ↑j          │
      * │                                                     │
-     * │ Compare: 305 > 201, so copy 201 to result          │
-     * │ Result: [102, 201, _, _]                            │
+     * │ Compare: 305 > 201, so copy 201 to Ergebnis          │
+     * │ Ergebnis: [102, 201, _, _]                            │
      * │              ↑k                                     │
      * │                                                     │
      * │ Left array:  [102, 305]    Right array: [201, 458] │
      * │                    ↑i                         ↑j    │
      * │                                                     │
-     * │ Compare: 305 < 458, so copy 305 to result          │
-     * │ Result: [102, 201, 305, _]                          │
+     * │ Compare: 305 < 458, so copy 305 to Ergebnis          │
+     * │ Ergebnis: [102, 201, 305, _]                          │
      * │                   ↑k                                │
      * │                                                     │
      * │ Left exhausted, copy remaining: 458                 │
-     * │ Result: [102, 201, 305, 458]  ← Sorted!            │
+     * │ Ergebnis: [102, 201, 305, 458]  ← Sorted!            │
      * └──────────────────────────────────────────────┘
      *
      * TIME COMPLEXITY: O(n) where n = right - left + 1
@@ -187,18 +187,18 @@ public class Exercise03_Solution {
      * @param right End of right subarray
      */
     private void merge(int[] array, int left, int mid, int right) {
-        // Calculate sizes of temporary arrays
+        // Berechne sizes of temporary arrays
         int leftSize = mid - left + 1;
         int rightSize = right - mid;
 
         // SOLUTION TODO 3.4: Create temporary arrays
-        // WHY: Need to store sorted halves while merging
+        // WARUM: Need to store sorted halves while merging
         // Can't merge in-place without overwriting unprocessed elements
         int[] leftArray = new int[leftSize];
         int[] rightArray = new int[rightSize];
 
         // SOLUTION TODO 3.4: Copy data to temporary arrays
-        // WHY: Preserve original data during merge process
+        // WARUM: Preserve original data during merge process
         for (int i = 0; i < leftSize; i++) {
             leftArray[i] = array[left + i];
         }
@@ -207,7 +207,7 @@ public class Exercise03_Solution {
         }
 
         // SOLUTION TODO 3.4: Merge temporary arrays back into original
-        // WHY: Combine two sorted arrays into one sorted array
+        // WARUM: Combine two sorted arrays into one sorted array
         // Use two-pointer technique for efficient O(n) merge
         int i = 0;  // Index for leftArray
         int j = 0;  // Index for rightArray
@@ -226,7 +226,7 @@ public class Exercise03_Solution {
         }
 
         // SOLUTION TODO 3.4: Copy remaining elements (if any)
-        // WHY: One array may finish before the other
+        // WARUM: One array may finish before the other
         // Remaining elements are already sorted, just copy them
 
         // Copy remaining elements from leftArray (if any)
@@ -247,7 +247,7 @@ public class Exercise03_Solution {
     /**
      * SOLUTION TODO 3.7: Binary search integration
      *
-     * Demonstrates why sorting is important: enables fast searching!
+     * Demonstriert why sorting is important: enables fast searching!
      * - Unsorted array: Linear search O(n)
      * - Sorted array: Binary search O(log n)
      *
@@ -293,7 +293,7 @@ public class Exercise03_Solution {
             return -1;
         }
 
-        // Calculate midpoint
+        // Berechne midpoint
         int mid = (left + right) / 2;
 
         // Check if target found
@@ -316,7 +316,7 @@ public class Exercise03_Solution {
     // ======================================================================
 
     /**
-     * Display recursion tree for Merge Sort.
+     * Zeige an recursion tree for Merge Sort.
      * Shows split and merge phases visually.
      *
      * @param array Array being sorted
@@ -341,7 +341,7 @@ public class Exercise03_Solution {
     }
 
     /**
-     * Display a subarray (portion of array).
+     * Zeige an a subarray (portion of array).
      *
      * @param array Full array
      * @param left Start index
@@ -402,7 +402,7 @@ public class Exercise03_Solution {
     // ======================================================================
 
     /**
-     * Display array contents.
+     * Zeige an array contents.
      *
      * @param array Array to display
      */
@@ -554,7 +554,7 @@ public class Exercise03_Solution {
         int target = 273;
         int index = binarySearch(testArray, target);
 
-        System.out.println("Searching for " + target + ": Found at index " + index);
+        System.out.println("Suche for " + target + ": Found at index " + index);
         boolean pass = (index != -1 && testArray[index] == target);
         System.out.println("Status: " + (pass ? "PASS - Search found correct element" : "FAIL"));
     }
@@ -582,19 +582,19 @@ public class Exercise03_Solution {
      * Helper to check if array is sorted.
      *
      * @param array Array to check
-     * @return true if sorted in ascending order
+     * @return wahr if sorted in ascending order
      */
     private boolean checkSorted(int[] array) {
         for (int i = 0; i < array.length - 1; i++) {
             if (array[i] > array[i + 1]) {
-                return false;
+                return falsch;
             }
         }
-        return true;
+        return wahr;
     }
 
     /**
-     * Runs all Exercise 3 tests
+     * Runs all Übung 3 tests
      */
     public void runAllTests() {
         System.out.println("=== RUNNING EXERCISE 3 TESTS ===\n");
@@ -621,7 +621,7 @@ public class Exercise03_Solution {
     // 1. DIVIDE-AND-CONQUER PARADIGM:
     //    - Divide: Split problem into smaller subproblems
     //    - Conquer: Solve subproblems recursively
-    //    - Combine: Merge solutions to get final result
+    //    - Combine: Merge Lösungs to get final Ergebnis
     //    - Fundamental algorithmic technique
     //
     // 2. RECURSION TREE STRUCTURE:
@@ -639,7 +639,7 @@ public class Exercise03_Solution {
     // 4. STABILITY:
     //    - Merge Sort is STABLE (preserves relative order of equal elements)
     //    - Important for sorting objects with multiple fields
-    //    - Example: Sort by name, then by date - names stay ordered
+    //    - Beispiel: Sort by name, then by date - names stay ordered
     //
     // 5. SPACE vs TIME TRADEOFF:
     //    - Merge Sort: Fast (n log n) but needs extra memory (O(n))

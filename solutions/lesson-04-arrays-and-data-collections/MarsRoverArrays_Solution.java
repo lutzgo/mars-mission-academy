@@ -1,42 +1,42 @@
 /**
  * Mars Rover Arrays - COMPLETE SOLUTION
  *
- * This is the complete solution version of the reference implementation with
+ * This is the vollständig Lösung version of the reference Implementierung with
  * even more detailed WHY-focused comments and explanatory notes.
  *
  * All sections are fully implemented with best practices demonstrated.
  *
- * @author Mars Mission Programming Academy - Solution
+ * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
-public class MarsRoverArrays_Solution {
+public class MarsRoverArrays_Lösung {
 
-    // NOTE: This is identical to MarsRoverArrays_REFERENCE_ONLY.java
-    // WHY? The reference file already contains complete, working implementations.
-    // This solution file exists for completeness and curriculum consistency.
+    // HINWEIS: This is identical to MarsRoverArrays_REFERENCE_ONLY.java
+    // WHY? The reference file already contains vollständig, working Implementierungs.
+    // This Lösung file exists for completeness and curriculum consistency.
     //
     // In a real classroom setting, you might:
-    // - Add additional alternative implementations
-    // - Include edge case handling examples
+    // - Add additional alternative Implementierungs
+    // - Include edge case handling Beispiels
     // - Show performance optimizations
     // - Demonstrate advanced patterns
     //
     // For this curriculum, the REFERENCE_ONLY file serves as both
-    // teaching reference and complete solution.
+    // teaching reference and vollständig Lösung.
 
     public void demonstrateArrayInitialization() {
         System.out.println("[REFERENCE SOLUTION] ARRAY INITIALIZATION PATTERNS");
         System.out.println("================================================");
 
-        // Pattern 1: Literal Initializer
+        // Pattern 1: Literal Initialisierer
         double[] temperaturesLiteral = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
-        System.out.println("Pattern 1 - Literal Initializer:");
-        System.out.println("  Array length: " + temperaturesLiteral.length);
-        System.out.println("  First element: " + temperaturesLiteral[0]);
+        System.out.println("Pattern 1 - Literal Initialisierer:");
+        System.out.println("  Array-Länge: " + temperaturesLiteral.length);
+        System.out.println("  Erstes Element: " + temperaturesLiteral[0]);
         System.out.println();
 
-        // Pattern 2: Declare then Populate in Loop (PRIMARY)
-        System.out.println("Pattern 2 - Declare then Populate in Loop (PRIMARY):");
+        // Pattern 2: Deklariere then Populate in Loop (PRIMARY)
+        System.out.println("Pattern 2 - Deklariere then Populate in Loop (PRIMARY):");
         double[] temperaturesLoop = new double[7];
         for (int i = 0; i < temperaturesLoop.length; i++) {
             temperaturesLoop[i] = -45.0 + (i * 1.5);
@@ -53,7 +53,7 @@ public class MarsRoverArrays_Solution {
         temperaturesExplicit[3] = -40.1;
         temperaturesExplicit[4] = -43.8;
         System.out.println("  temperaturesExplicit[0] = " + temperaturesExplicit[0]);
-        System.out.println("  ... (5 elements total)");
+        System.out.println("  ... (5 Elemente insgesamt)");
         System.out.println();
 
         System.out.println("================================================");
@@ -61,17 +61,17 @@ public class MarsRoverArrays_Solution {
     }
 
     public void demonstrateBasicOperations() {
-        System.out.println("[REFERENCE SOLUTION] BASIC ARRAY OPERATIONS");
+        System.out.println("[REFERENCE SOLUTION] GRUNDLEGENDE ARRAY-OPERATIONEN");
         System.out.println("================================================");
 
         double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
 
-        System.out.println("Array length: " + temperatures.length);
+        System.out.println("Array-Länge: " + temperatures.length);
         System.out.println("  Remember: array.length (no parentheses)");
         System.out.println();
 
-        System.out.println("Zero-based indexing:");
-        System.out.println("  First element (index 0): " + temperatures[0]);
+        System.out.println("Null-basierte Indizierung:");
+        System.out.println("  Erstes Element (index 0): " + temperatures[0]);
         System.out.println("  Last element (index " + (temperatures.length - 1) + "): " +
                            temperatures[temperatures.length - 1]);
         System.out.println();
@@ -81,20 +81,20 @@ public class MarsRoverArrays_Solution {
     }
 
     public void demonstrateTraversalMethods() {
-        System.out.println("[REFERENCE SOLUTION] ARRAY TRAVERSAL METHODS");
+        System.out.println("[REFERENCE SOLUTION] ARRAY-DURCHLAUFMETHODEN");
         System.out.println("================================================");
 
         double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
 
         System.out.println("Standard For Loop:");
         for (int i = 0; i < temperatures.length; i++) {
-            System.out.println("  [SOL " + (131 + i) + "] Temperature: " + temperatures[i] + " °C");
+            System.out.println("  [SOL " + (131 + i) + "] Temperatur: " + temperatures[i] + " °C");
         }
         System.out.println();
 
         System.out.println("Enhanced For-Each Loop:");
         for (double temp : temperatures) {
-            System.out.println("  Temperature: " + temp + " °C");
+            System.out.println("  Temperatur: " + temp + " °C");
         }
         System.out.println();
 
@@ -103,12 +103,12 @@ public class MarsRoverArrays_Solution {
     }
 
     public void demonstrateCommonOperations() {
-        System.out.println("[REFERENCE SOLUTION] COMMON ARRAY OPERATIONS");
+        System.out.println("[REFERENCE SOLUTION] HÄUFIGE ARRAY-OPERATIONEN");
         System.out.println("================================================");
 
         double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
 
-        // Find minimum
+        // Finde minimum
         double minTemp = temperatures[0];
         int minIndex = 0;
         for (int i = 1; i < temperatures.length; i++) {
@@ -119,7 +119,7 @@ public class MarsRoverArrays_Solution {
         }
         System.out.println("Minimum: " + minTemp + " at index " + minIndex);
 
-        // Find maximum
+        // Finde maximum
         double maxTemp = temperatures[0];
         int maxIndex = 0;
         for (int i = 1; i < temperatures.length; i++) {
@@ -130,7 +130,7 @@ public class MarsRoverArrays_Solution {
         }
         System.out.println("Maximum: " + maxTemp + " at index " + maxIndex);
 
-        // Calculate average
+        // Berechne average
         double total = 0.0;
         for (int i = 0; i < temperatures.length; i++) {
             total += temperatures[i];
@@ -140,11 +140,11 @@ public class MarsRoverArrays_Solution {
 
         // Linear search
         double searchValue = -40.1;
-        boolean found = false;
+        boolean found = falsch;
         int foundIndex = -1;
         for (int i = 0; i < temperatures.length; i++) {
             if (temperatures[i] == searchValue) {
-                found = true;
+                found = wahr;
                 foundIndex = i;
                 break;
             }
@@ -153,21 +153,21 @@ public class MarsRoverArrays_Solution {
             System.out.println("Found " + searchValue + " at index " + foundIndex);
         }
 
-        // Count with criteria
+        // Zähle with criteria
         int count = 0;
         for (int i = 0; i < temperatures.length; i++) {
             if (temperatures[i] < -42.0) {
                 count++;
             }
         }
-        System.out.println("Count below -42.0: " + count);
+        System.out.println("Zähle below -42.0: " + count);
 
         System.out.println("================================================");
         System.out.println();
     }
 
     public void demonstrateParallelArrays() {
-        System.out.println("[REFERENCE SOLUTION] PARALLEL ARRAYS");
+        System.out.println("[REFERENCE SOLUTION] PARALLELE ARRAYS");
         System.out.println("================================================");
 
         double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8};
@@ -179,7 +179,7 @@ public class MarsRoverArrays_Solution {
                                " °C, Radiation: " + radiationLevels[i]);
         }
 
-        // Find Sol with highest combined value
+        // Finde Sol with highest combined value
         double maxCombined = temperatures[0] + radiationLevels[0];
         int maxIndex = 0;
         for (int i = 1; i < temperatures.length; i++) {
@@ -222,54 +222,54 @@ public class MarsRoverArrays_Solution {
     }
 
     public void demonstrate2DArrays() {
-        System.out.println("[REFERENCE SOLUTION] 2D ARRAYS");
+        System.out.println("[REFERENCE SOLUTION] 2D-ARRAYS");
         System.out.println("================================================");
 
-        int[][] terrainGrid = {
+        int[][] terrainRaster = {
             {120, 115, 110, 105, 102},
             {125, 130, 120, 115, 110},
             {135, 140, 145, 140, 135},
             {130, 125, 120, 118, 115}
         };
 
-        System.out.println("Grid: " + terrainGrid.length + " rows × " +
-                           terrainGrid[0].length + " columns");
+        System.out.println("Raster: " + terrainRaster.length + " Zeiles × " +
+                           terrainRaster[0].length + " Spaltes");
 
-        // Display grid
-        for (int row = 0; row < terrainGrid.length; row++) {
-            System.out.print("  Row " + row + ": ");
-            for (int col = 0; col < terrainGrid[row].length; col++) {
-                System.out.printf("%5d ", terrainGrid[row][col]);
+        // Zeige an Raster
+        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
+            System.out.print("  Zeile " + Zeile + ": ");
+            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
+                System.out.printf("%5d ", terrainRaster[Zeile][col]);
             }
             System.out.println();
         }
 
-        // Find maximum
-        int max = terrainGrid[0][0];
-        int maxRow = 0, maxCol = 0;
-        for (int row = 0; row < terrainGrid.length; row++) {
-            for (int col = 0; col < terrainGrid[row].length; col++) {
-                if (terrainGrid[row][col] > max) {
-                    max = terrainGrid[row][col];
-                    maxRow = row;
+        // Finde maximum
+        int max = terrainRaster[0][0];
+        int maxZeile = 0, maxCol = 0;
+        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
+            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
+                if (terrainRaster[Zeile][col] > max) {
+                    max = terrainRaster[Zeile][col];
+                    maxZeile = Zeile;
                     maxCol = col;
                 }
             }
         }
-        System.out.println("Max: " + max + " at [" + maxRow + "," + maxCol + "]");
+        System.out.println("Max: " + max + " at [" + maxZeile + "," + maxCol + "]");
 
         System.out.println("================================================");
         System.out.println();
     }
 
     public void completeMissionScenario() {
-        System.out.println("[SOL 131] COMPLETE MISSION ANALYSIS - SOLUTION");
+        System.out.println("[SOL 131] COMPLETE MISSION ANALYSIS - LÖSUNG");
         System.out.println("================================================");
 
         double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
 
-        // All operations in one complete scenario
-        System.out.println("Week of temperature data: " + temperatures.length + " Sols");
+        // All operations in one vollständig scenario
+        System.out.println("Week of Temperaturdaten: " + temperatures.length + " Sols");
 
         double min = temperatures[0], max = temperatures[0], sum = 0.0;
         int minDay = 0, maxDay = 0, critical = 0;
@@ -284,7 +284,7 @@ public class MarsRoverArrays_Solution {
         System.out.println("Coldest: " + min + " °C on Sol " + (131 + minDay));
         System.out.println("Warmest: " + max + " °C on Sol " + (131 + maxDay));
         System.out.println("Average: " + (sum / temperatures.length) + " °C");
-        System.out.println("Critical days: " + critical);
+        System.out.println("Critical Tage: " + critical);
 
         System.out.println("================================================");
         System.out.println("[SOL 137] MISSION COMPLETE");
@@ -296,8 +296,8 @@ public class MarsRoverArrays_Solution {
  * COMPLETE SOLUTION NOTES:
  * =========================
  *
- * This solution file demonstrates all array concepts with complete
- * implementations. Each method is self-contained and can be invoked
+ * This Lösung file demonstriert all array concepts with vollständig
+ * Implementierungs. Each method is self-contained and can be invoked
  * independently in BlueJ for demonstration purposes.
  *
  * All patterns shown follow best practices:
@@ -307,12 +307,12 @@ public class MarsRoverArrays_Solution {
  * - Edge case consideration
  * - Professional output formatting
  *
- * Students should compare their exercise solutions with these reference
- * implementations to understand alternative approaches and best practices.
+ * Students should compare their exercise Lösungs with these reference
+ * Implementierungs to understand alternative approaches and best practices.
  *
  * Connection to exercises:
- * - Exercise 1: demonstrateCommonOperations()
- * - Exercise 2: demonstrateParallelArrays()
- * - Exercise 3: demonstrateConditionalIntegration()
- * - Exercise 4: demonstrate2DArrays()
+ * - Übung 1: demonstrateCommonOperations()
+ * - Übung 2: demonstrateParallelArrays()
+ * - Übung 3: demonstrateConditionalIntegration()
+ * - Übung 4: demonstrate2DArrays()
  */

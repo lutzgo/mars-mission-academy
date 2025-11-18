@@ -5,7 +5,7 @@
  * This is a COMPLETE SOLUTION with comprehensive WHY-focused comments.
  * Study this file to understand all searching concepts and best practices.
  *
- * Key Concepts Demonstrated:
+ * Schlüsselkonzepte Demonstrated:
  * - Linear search (unsorted data)
  * - Binary search (sorted data)
  * - Three return patterns (index, boolean, value)
@@ -21,25 +21,25 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class MarsRoverSearching_Solution {
+public class MarsRoverSearching_Lösung {
 
     public static void main(String[] args) {
         System.out.println("=== MARS ROVER SEARCHING - COMPLETE SOLUTION ===\n");
 
-        MarsRoverSearching_Solution mission = new MarsRoverSearching_Solution();
+        MarsRoverSearching_Lösung mission = new MarsRoverSearching_Lösung();
         mission.demonstrateAllSearchConcepts();
 
-        System.out.println("\n=== Complete Solution Implementation Finished ===");
+        System.out.println("\n=== Complete Lösung Implementierung Finished ===");
     }
 
     /**
      * Comprehensive demonstration of all searching concepts.
      *
      * WHY this method exists:
-     * - Educational demonstration of complete functionality
+     * - Educational demonstration of vollständig functionality
      * - Shows all search algorithms in action
      * - Provides real-world Mars mission context
-     * - Demonstrates integration of all concepts
+     * - Demonstriert integration of all concepts
      *
      * Structure:
      * 1. Linear search demonstrations
@@ -77,7 +77,7 @@ public class MarsRoverSearching_Solution {
     // ======================================================================
 
     /**
-     * Demonstrates linear search on unsorted data.
+     * Demonstriert linear search on unsorted data.
      *
      * WHY linear search:
      * - Works on ANY data (sorted or unsorted)
@@ -109,14 +109,14 @@ public class MarsRoverSearching_Solution {
 
         // Demonstrate index-based return (primary pattern)
         int target1 = 142;
-        System.out.println("Search Test 1: Find activity code " + target1 + " (index-based)");
+        System.out.println("Search Test 1: Finde activity code " + target1 + " (index-based)");
         int index1 = linearSearchIndex(activityCodes, target1);
         if (index1 != -1) {
-            System.out.println("  Result: Found at index " + index1);
+            System.out.println("  Ergebnis: Found at index " + index1);
             System.out.println("  Activity code: " + activityCodes[index1]);
             System.out.println("  Note: Returns FIRST occurrence (multiple exist at 2, 4, 7)");
         } else {
-            System.out.println("  Result: Not found");
+            System.out.println("  Ergebnis: Not found");
         }
         System.out.println();
 
@@ -124,16 +124,16 @@ public class MarsRoverSearching_Solution {
         int target2 = 789;
         System.out.println("Search Test 2: Check if activity code " + target2 + " exists (boolean)");
         boolean exists = linearSearchBoolean(activityCodes, target2);
-        System.out.println("  Result: " + (exists ? "EXISTS" : "DOES NOT EXIST"));
+        System.out.println("  Ergebnis: " + (exists ? "EXISTS" : "DOES NOT EXIST"));
         System.out.println("  Use case: Simple existence checks, validation");
         System.out.println();
 
         // Demonstrate not found case
         int target3 = 999;
-        System.out.println("Search Test 3: Find activity code " + target3 + " (not in array)");
+        System.out.println("Search Test 3: Finde activity code " + target3 + " (not in array)");
         int index3 = linearSearchIndex(activityCodes, target3);
-        System.out.println("  Result: " + (index3 == -1 ? "NOT FOUND (returned -1)" : "Found at " + index3));
-        System.out.println("  Edge case: Demonstrates proper 'not found' handling");
+        System.out.println("  Ergebnis: " + (index3 == -1 ? "NOT FOUND (returned -1)" : "Found at " + index3));
+        System.out.println("  Edge case: Demonstriert proper 'not found' handling");
     }
 
     /**
@@ -165,7 +165,7 @@ public class MarsRoverSearching_Solution {
      * @return Index of first occurrence, or -1 if not found
      */
     public int linearSearchIndex(int[] array, int target) {
-        // WHY for loop: Need to check each element from start to end
+        // WHY For-Schleife: Need to check each element from start to end
         // i represents current position in sequential traversal
         for (int i = 0; i < array.length; i++) {
             // WHY ==: Compare current element with target
@@ -187,7 +187,7 @@ public class MarsRoverSearching_Solution {
      *
      * WHY boolean return:
      * - Simpler conceptually: "does it exist?"
-     * - Clearer intent in if statements: if (exists(array, target))
+     * - Clearer intent in If-Anweisungs: if (exists(array, target))
      * - Less information than index (doesn't tell WHERE)
      * - Appropriate when you only need existence, not location
      *
@@ -197,19 +197,19 @@ public class MarsRoverSearching_Solution {
      *
      * @param array Array to search
      * @param target Value to find
-     * @return true if found, false if not found
+     * @return wahr if found, falsch if not found
      */
     public boolean linearSearchBoolean(int[] array, int target) {
         // WHY same algorithm: Just different return type
         for (int i = 0; i < array.length; i++) {
             if (array[i] == target) {
-                // WHY return true: Found it, existence confirmed
-                return true;
+                // WHY return wahr: Found it, existence confirmed
+                return wahr;
             }
         }
 
-        // WHY return false: Not found after checking all elements
-        return false;
+        // WHY return falsch: Not found after checking all elements
+        return falsch;
     }
 
     /**
@@ -238,7 +238,7 @@ public class MarsRoverSearching_Solution {
     public int linearSearchValue(int[] array, int target) {
         for (int i = 0; i < array.length; i++) {
             if (array[i] == target) {
-                // WHY return array[i]: Return the value itself
+                // WHY return array[i]: Gib zurück the value itself
                 // For primitives, this is redundant (we already knew target!)
                 // More useful for object arrays
                 return array[i];
@@ -256,17 +256,17 @@ public class MarsRoverSearching_Solution {
     // ======================================================================
 
     /**
-     * Demonstrates binary search on sorted data.
+     * Demonstriert binary search on sorted data.
      *
      * WHY binary search:
      * - Much faster for large sorted datasets
      * - O(log n) vs O(n) for linear search
-     * - Example: 1000 items - linear: up to 1000 checks, binary: ~10 checks
+     * - Beispiel: 1000 items - linear: up to 1000 checks, binary: ~10 checks
      *
      * CRITICAL REQUIREMENT:
      * - Array MUST be sorted in ascending order
      * - Binary search assumes order for comparison logic
-     * - On unsorted data: produces wrong results (silent failure!)
+     * - On unsorted data: produces wrong Ergebniss (silent failure!)
      *
      * How it works:
      * - Divide and conquer approach
@@ -288,29 +288,29 @@ public class MarsRoverSearching_Solution {
 
         // Demonstrate successful search with tracing
         int target1 = 1507;
-        System.out.println("Search Test 1: Find Resource ID " + target1 + " (with trace)");
+        System.out.println("Search Test 1: Finde Resource ID " + target1 + " (with trace)");
         int index1 = binarySearchWithTrace(sortedResourceIDs, target1);
-        System.out.println("  Final Result: " + (index1 != -1 ? "Found at index " + index1 : "Not found"));
+        System.out.println("  Final Ergebnis: " + (index1 != -1 ? "Found at index " + index1 : "Not found"));
         System.out.println("  Note: Only needed a few iterations for 10 elements");
         System.out.println();
 
         // Demonstrate not found case
         int target2 = 1999;
-        System.out.println("Search Test 2: Find Resource ID " + target2 + " (not in array)");
+        System.out.println("Search Test 2: Finde Resource ID " + target2 + " (not in array)");
         int index2 = binarySearchWithTrace(sortedResourceIDs, target2);
-        System.out.println("  Final Result: " + (index2 != -1 ? "Found at index " + index2 : "Not found"));
-        System.out.println("  Note: Search space narrowed to empty, confirmed not found");
+        System.out.println("  Final Ergebnis: " + (index2 != -1 ? "Found at index " + index2 : "Not found"));
+        System.out.println("  Note: Search space narZeileed to empty, confirmed not found");
         System.out.println();
 
         // Demonstrate edge cases
-        System.out.println("Search Test 3: Edge case - First element");
+        System.out.println("Search Test 3: Edge case - Erstes Element");
         int index3 = binarySearch(sortedResourceIDs, 1012);
-        System.out.println("  Result: " + (index3 != -1 ? "Found at index " + index3 : "Not found"));
+        System.out.println("  Ergebnis: " + (index3 != -1 ? "Found at index " + index3 : "Not found"));
         System.out.println();
 
         System.out.println("Search Test 4: Edge case - Last element");
         int index4 = binarySearch(sortedResourceIDs, 3001);
-        System.out.println("  Result: " + (index4 != -1 ? "Found at index " + index4 : "Not found"));
+        System.out.println("  Ergebnis: " + (index4 != -1 ? "Found at index " + index4 : "Not found"));
         System.out.println();
 
         // Demonstrate failure on unsorted data
@@ -318,7 +318,7 @@ public class MarsRoverSearching_Solution {
     }
 
     /**
-     * Binary search returning index (standard implementation).
+     * Binary search returning index (standard Implementierung).
      *
      * REQUIRES: array must be sorted in ascending order
      *
@@ -331,7 +331,7 @@ public class MarsRoverSearching_Solution {
      * Algorithm steps:
      * 1. Set low = 0, high = length - 1 (search entire array)
      * 2. While search space non-empty (low <= high):
-     *    a. Calculate mid = (low + high) / 2
+     *    a. Berechne mid = (low + high) / 2
      *    b. If array[mid] == target: return mid (found!)
      *    c. If array[mid] < target: search upper half (low = mid + 1)
      *    d. If array[mid] > target: search lower half (high = mid - 1)
@@ -354,7 +354,7 @@ public class MarsRoverSearching_Solution {
         // WHY low <= high: Continue while search space is non-empty
         // When low > high, we've exhausted all possibilities
         while (low <= high) {
-            // WHY (low + high) / 2: Find middle element of current search space
+            // WHY (low + high) / 2: Finde middle element of current search space
             // Java integer division automatically truncates (floor)
             int mid = (low + high) / 2;
 
@@ -393,7 +393,7 @@ public class MarsRoverSearching_Solution {
      * WHY trace:
      * - Shows algorithm working step-by-step for learning
      * - Visualizes how search space shrinks
-     * - Demonstrates efficiency (few iterations needed)
+     * - Demonstriert efficiency (few iterations needed)
      * - Helps debug logic errors
      *
      * Same algorithm as binarySearch(), with added print statements
@@ -439,11 +439,11 @@ public class MarsRoverSearching_Solution {
     }
 
     /**
-     * Demonstrates why binary search fails on unsorted data.
+     * Demonstriert why binary search fails on unsorted data.
      *
      * WHY this demonstration is critical:
      * - Pitfall #1: Using binary search on unsorted data
-     * - Binary search can FAIL SILENTLY (no error, wrong result)
+     * - Binary search can FAIL SILENTLY (no error, wrong Ergebnis)
      * - Shows that assumptions about data are critical
      * - Reinforces SORTED DATA requirement
      *
@@ -451,7 +451,7 @@ public class MarsRoverSearching_Solution {
      * - Binary search assumes: if mid < target, target must be in upper half
      * - On unsorted data: this assumption is FALSE
      * - Binary search eliminates sections that might contain target
-     * - Result: false negatives (says "not found" when item exists)
+     * - Ergebnis: falsch negatives (says "not found" when item exists)
      *
      * Teaching moment:
      * - Algorithm correctness depends on preconditions
@@ -460,7 +460,7 @@ public class MarsRoverSearching_Solution {
      */
     public void demonstrateBinarySearchFailure() {
         System.out.println("CRITICAL DEMONSTRATION: Binary search on UNSORTED data");
-        System.out.println("WARNING: This shows why binary search REQUIRES sorted data!\n");
+        System.out.println("WARNUNG: This zeigt why binary search REQUIRES sorted data!\n");
 
         // WHY unsorted: Deliberately shuffle order to show failure
         int[] unsortedData = {1507, 1012, 2403, 1045, 3001, 1203, 2145};
@@ -470,11 +470,11 @@ public class MarsRoverSearching_Solution {
         System.out.println();
 
         int target = 1045;
-        System.out.println("Searching for " + target + " (which IS in the array at index 3)");
-        int result = binarySearch(unsortedData, target);
+        System.out.println("Suche for " + target + " (which IS in the array at index 3)");
+        int Ergebnis = binarySearch(unsortedData, target);
 
-        if (result == -1) {
-            System.out.println("  Result: NOT FOUND (returned -1)");
+        if (Ergebnis == -1) {
+            System.out.println("  Ergebnis: NOT FOUND (returned -1)");
             System.out.println();
             System.out.println("WHY IT FAILED:");
             System.out.println("  - Binary search ASSUMES sorted order for comparison logic");
@@ -488,9 +488,9 @@ public class MarsRoverSearching_Solution {
             System.out.println("  If unsorted, use linear search instead");
             System.out.println("  Or sort the data first (Lesson 7)");
         } else {
-            System.out.println("  Result: Found at index " + result + " (got lucky this time!)");
-            System.out.println("  WARNING: Result is unreliable on unsorted data");
-            System.out.println("  Different targets may produce different (wrong) results");
+            System.out.println("  Ergebnis: Found at index " + Ergebnis + " (got lucky this time!)");
+            System.out.println("  WARNUNG: Ergebnis is unreliable on unsorted data");
+            System.out.println("  Different targets may produce different (wrong) Ergebniss");
         }
     }
 
@@ -499,7 +499,7 @@ public class MarsRoverSearching_Solution {
     // ======================================================================
 
     /**
-     * Demonstrates choosing between algorithms based on data characteristics.
+     * Demonstriert choosing between algorithms based on data characteristics.
      *
      * WHY conditional selection:
      * - Different algorithms for different situations
@@ -532,14 +532,14 @@ public class MarsRoverSearching_Solution {
 
         // Demonstrate smart search with sorted data
         System.out.println("Test 1: Search sorted IDs for 1067");
-        int result1 = smartSearch(sortedEquipmentIDs, 1067, true);
-        System.out.println("  Result: " + (result1 != -1 ? "Found at index " + result1 : "Not found"));
+        int Ergebnis1 = smartSearch(sortedEquipmentIDs, 1067, wahr);
+        System.out.println("  Ergebnis: " + (Ergebnis1 != -1 ? "Found at index " + Ergebnis1 : "Not found"));
         System.out.println();
 
         // Demonstrate smart search with unsorted data
         System.out.println("Test 2: Search unsorted codes for 6789");
-        int result2 = smartSearch(unsortedEquipmentCodes, 6789, false);
-        System.out.println("  Result: " + (result2 != -1 ? "Found at index " + result2 : "Not found"));
+        int Ergebnis2 = smartSearch(unsortedEquipmentCodes, 6789, falsch);
+        System.out.println("  Ergebnis: " + (Ergebnis2 != -1 ? "Found at index " + Ergebnis2 : "Not found"));
         System.out.println();
 
         // Demonstrate why index-based returns are most flexible
@@ -563,7 +563,7 @@ public class MarsRoverSearching_Solution {
      *
      * Integration:
      * - Uses conditionals from Lesson 2
-     * - Uses methods from Lesson 5
+     * - Uses Methoden from Lesson 5
      * - Uses algorithms from Lesson 6
      * - Shows real-world decision-making
      *
@@ -584,7 +584,7 @@ public class MarsRoverSearching_Solution {
     }
 
     /**
-     * Demonstrates why index-based returns are most flexible.
+     * Demonstriert why index-based returns are most flexible.
      *
      * WHY index is best return pattern:
      * - Provides POSITION (the index value itself)
@@ -609,7 +609,7 @@ public class MarsRoverSearching_Solution {
             System.out.println("\nWhat we can do with the INDEX:");
             System.out.println("  1. Know the POSITION: index " + index);
             System.out.println("  2. Access the VALUE: equipmentIDs[" + index + "] = " + equipmentIDs[index]);
-            System.out.println("  3. Check if FOUND: index != -1 evaluates to true");
+            System.out.println("  3. Check if FOUND: index != -1 evaluates to wahr");
 
             if (index > 0) {
                 System.out.println("  4. Access PREVIOUS item: equipmentIDs[" + (index-1) + "] = " + equipmentIDs[index-1]);
@@ -634,7 +634,7 @@ public class MarsRoverSearching_Solution {
     // ======================================================================
 
     /**
-     * Demonstrates coordinated search across multiple arrays.
+     * Demonstriert coordinated search across multiple arrays.
      *
      * WHY multi-array search:
      * - Real-world data often split across related arrays
@@ -651,12 +651,12 @@ public class MarsRoverSearching_Solution {
         double[] radiation = {0.23, 0.25, 0.31, 0.52, 0.48, 0.45, 0.28, 0.25, 0.29, 0.41};
         double[] power = {725, 682, 748, 625, 598, 690, 710, 520, 580, 650};
 
-        System.out.println("Finding Sols meeting multiple criteria:");
+        System.out.println("Finde Sols meeting multiple criteria:");
         System.out.println("  - Temperature above -25 C");
         System.out.println("  - Radiation below 0.4 mSv/h");
         System.out.println("  - Power above 600 kWh\n");
 
-        int safeSolCount = 0;
+        int safeSolZähle = 0;
 
         // WHY single loop: Efficient - check all arrays in one pass
         for (int sol = 0; sol < temperatures.length; sol++) {
@@ -665,7 +665,7 @@ public class MarsRoverSearching_Solution {
             boolean radOK = radiation[sol] < 0.4;
             boolean powerOK = power[sol] > 600.0;
 
-            // WHY AND logic: ALL conditions must be true
+            // WHY AND logic: ALL conditions must be wahr
             if (tempOK && radOK && powerOK) {
                 System.out.println("  Sol " + sol + ": SAFE for outdoor activities");
                 System.out.println("    Temp=" + temperatures[sol] + " C, " +
@@ -676,8 +676,8 @@ public class MarsRoverSearching_Solution {
         }
 
         System.out.println("\nTotal safe Sols identified: " + safeSolCount);
-        System.out.println("\nThis demonstrates:");
-        System.out.println("  - Parallel array traversal");
+        System.out.println("\nDies demonstriert:");
+        System.out.println("  - Parallel Array-Durchlauf");
         System.out.println("  - Multi-criteria filtering");
         System.out.println("  - Combining search with conditional logic");
         System.out.println("  - Real-world application synthesis");

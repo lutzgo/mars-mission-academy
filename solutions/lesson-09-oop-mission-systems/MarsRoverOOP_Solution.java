@@ -1,6 +1,6 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 9: Object-Oriented Programming (Building Mission Systems)
+ * Lektion 9: Objektorientierte Programmierung (Aufbau von Missionsystemen)
  * COMPREHENSIVE REFERENCE IMPLEMENTATION
  *
  * PURPOSE: Demonstrate all OOP concepts in one cohesive file
@@ -41,7 +41,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
         // Protected fields - accessible by subclasses
         protected String equipmentID;
         protected int energyLevel;          // 0-100%
-        protected String operationalStatus;  // ACTIVE, STANDBY, MAINTENANCE
+        protected String operationalStatus;  // AKTIV, STANDBY, MAINTENANCE
 
         /**
          * Constructor - Initialize common fields
@@ -225,7 +225,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
             System.out.println("  Generating " + energyGenerated + "% energy...");
             energyLevel += energyGenerated;
             if (energyLevel > 100) { energyLevel = 100; }
-            System.out.println("  New energy level: " + energyLevel + "%");
+            System.out.println("  Neuer Energielevel: " + energyLevel + "%");
             return energyGenerated;
         }
 
@@ -558,7 +558,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
 
 
     // ============================================================================
-    // PART 3: TESTING AND DEMONSTRATIONS
+    // PART 3: TESTS UND DEMONSTRATIONEN
     // ============================================================================
 
     public static void demonstrateMissionEquipment() {
@@ -569,9 +569,9 @@ public class MarsRoverOOP_REFERENCE_ONLY {
         MissionControl missionControl = new MissionControl(6);
 
         System.out.println("Building fleet:");
-        missionControl.addEquipment(new Rover("ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS+IMU"));
-        missionControl.addEquipment(new Drill("DRL-001", 80, "ACTIVE", 50, 7, 10));
-        missionControl.addEquipment(new SolarPanel("SOL-001", 100, "ACTIVE", 25.0, 92.0, "South"));
+        missionControl.addEquipment(new Rover("ROV-001", 100, "AKTIV", "Rocky", 15, "GPS+IMU"));
+        missionControl.addEquipment(new Drill("DRL-001", 80, "AKTIV", 50, 7, 10));
+        missionControl.addEquipment(new SolarPanel("SOL-001", 100, "AKTIV", 25.0, 92.0, "South"));
 
         missionControl.displayFleetSummary();
         missionControl.statusReportAll();
@@ -586,9 +586,9 @@ public class MarsRoverOOP_REFERENCE_ONLY {
         LifeSupportControl lifeSupportControl = new LifeSupportControl(5);
 
         System.out.println("Building life support system:");
-        lifeSupportControl.addUnit(new OxygenGenerator("LSU-O2-001", 95, "ACTIVE", 25.0, 99.8, 1000));
-        lifeSupportControl.addUnit(new WaterRecycler("LSU-H2O-001", 90, "ACTIVE", 93.0, "GOOD", 98));
-        lifeSupportControl.addUnit(new TemperatureRegulator("LSU-TEMP-001", 85, "ACTIVE", 21.0, 22.0, "AUTO"));
+        lifeSupportControl.addUnit(new OxygenGenerator("LSU-O2-001", 95, "AKTIV", 25.0, 99.8, 1000));
+        lifeSupportControl.addUnit(new WaterRecycler("LSU-H2O-001", 90, "AKTIV", 93.0, "GOOD", 98));
+        lifeSupportControl.addUnit(new TemperatureRegulator("LSU-TEMP-001", 85, "AKTIV", 21.0, 22.0, "AUTO"));
 
         lifeSupportControl.statusCheckAll();
 

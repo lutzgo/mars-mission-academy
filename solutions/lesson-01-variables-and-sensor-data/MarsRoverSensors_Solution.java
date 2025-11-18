@@ -1,13 +1,13 @@
 /**
- * Mars Rover Sensors - Lesson 1: Variables and Sensor Data
+ * Mars Rover Sensors - Lektion 1: Variables and Sensor Data
  *
- * This program demonstrates how to declare and use variables to store
- * sensor readings from a Mars rover. As a mission engineer, you'll learn
- * to track temperature, pressure, and atmospheric composition data that
- * keeps the crew safe on the Red Planet.
+ * This program demonstrates how to declare and use Variables to store
+ * Sensor readings from a Marsrover. As a Mission engineer, you'll learn
+ * to track Temperatur, Druck, and atmospheric composition data that
+ * die Besatzung auf dem Roten Planeten sicher halten.
  *
  * Learning Objectives:
- * - Declare and initialize variables
+ * - Declare and initialize Variables
  * - Use different data types appropriately
  * - Perform basic arithmetic operations
  * - Format output for readability
@@ -15,92 +15,92 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class MarsRoverSensors_Solution {
+public Klasse MarsRoverSensors_Solution {
 
     /**
-     * Main method - Entry point for the Mars sensor monitoring program.
-     * Demonstrates variable declaration, initialization, and formatted output.
+     * Main-Methode - Einstiegspunkt for the Mars Sensor monitoring program.
+     * Demonstriert Variable Deklaration, Initialisierung, and formatted output.
      *
-     * @param args Command line arguments (not used)
+     * @param args Befehlszeilenargumente (nicht verwendet)
      */
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION METADATA
+        // ABSCHNITT 1: MISSIONSMETADATEN
         // ===================================================================
-        // The mission day (Sol) tells us which day of the mission we're on.
-        // Mars days are called "Sols" and are slightly longer than Earth days.
-        // We use 'int' because mission days are whole numbers (no decimals).
-        int missionDay = 42;
+        // The Mission day (Sol) tells us which day of the Mission we're on.
+        // Marstage werden "Sols" genannt und sind etwas länger als Erdentage.
+        // We use 'int' because Mission days are whole numbers (no decimals).
+        int MissionDay = 42;
 
-        // Each sensor on the rover has a unique identifier (ID) for tracking.
-        // We use 'String' to store text data like names and labels.
-        String sensorId = "ROVER-TEMP-01";
+        // Each Sensor on the rover has a unique identifier (ID) for tracking.
+        // Wir verwenden 'String', um Textdaten wie Namen und Bezeichnungen zu speichern.
+        String SensorId = "ROVER-TEMP-01";
 
 
         // ===================================================================
-        // SECTION 2: ENVIRONMENTAL SENSOR READINGS
+        // ABSCHNITT 2: UMWELTSENSORMESSUNGEN
         // ===================================================================
-        // Mars surface temperature varies dramatically between day and night.
-        // Temperature can range from -60°C to 20°C depending on location and time.
-        // We use 'double' for precise decimal measurements.
-        double temperatureCelsius = -45.3;
+        // Mars surface Temperatur varies dramatically zwischen Tag und Nacht.
+        // Die Temperatur kann zwischen -60°C to 20°C je nach Ort und Zeit liegen.
+        // Wir verwenden 'double' für präzise Dezimalmessungen.
+        double TemperaturCelsius = -45.3;
 
-        // Mars atmosphere is very thin - about 0.6% of Earth's pressure.
-        // Atmospheric pressure on Mars ranges from 600 to 700 Pascals (Pa).
-        // Compare this to Earth's ~101,000 Pa at sea level!
-        double pressurePascals = 650.0;
+        // Die Marsatmosphäre ist sehr dünn - about 0.6% of Earth's Druck.
+        // Atmospheric Druck on Mars ranges from 600 to 700 Pascals (Pa).
+        // Vergleich: Erde ~101.000 Pa auf Meereshöhe!
+        double DruckPascals = 650.0;
 
-        // Mars atmosphere is mostly carbon dioxide (CO₂).
-        // CO₂ makes up about 95-96% of the Martian atmosphere.
-        // We use 'double' for percentage values that need decimal precision.
+        // Die Marsatmosphäre besteht hauptsächlich aus Kohlendioxid (CO₂).
+        // CO₂ macht etwa 95-96% der Marsatmosphäre aus.
+        // Wir verwenden 'double' für Prozentwerte, die Dezimalgenauigkeit benötigen.
         double co2LevelPercent = 95.2;
 
 
         // ===================================================================
-        // SECTION 3: SENSOR OPERATIONAL STATUS
+        // ABSCHNITT 3: SENSOR-BETRIEBSSTATUS
         // ===================================================================
-        // We track whether each sensor is working correctly.
-        // A 'boolean' can only be true or false - perfect for yes/no status.
-        // true = sensor is operational, false = sensor is offline
-        boolean sensorOperational = true;
+        // We track whether each Sensor is working correctly.
+        // Ein 'boolean' kann nur true oder false sein - perfect for yes/no Status.
+        // true = Sensor is operational, false = Sensor is offline
+        boolean SensorOperational = true;
 
 
         // ===================================================================
-        // SECTION 4: TEMPERATURE CALCULATIONS
+        // ABSCHNITT 4: TEMPERATURBERECHNUNGEN
         // ===================================================================
-        // Mars temperature changes throughout the day.
-        // Let's calculate the average temperature from morning and afternoon readings.
+        // Mars Temperatur changes throughout the day.
+        // Let's calculate the average Temperatur from morning and afternoon readings.
 
-        // Morning temperature reading (just after sunrise)
+        // Morning Temperatur reading (kurz nach Sonnenaufgang)
         double morningTemp = -48.5;
 
-        // Afternoon temperature reading (warmest part of the day)
+        // Afternoon Temperatur reading (wärmster Teil des Tages)
         double afternoonTemp = -42.1;
 
-        // Calculate the average (mean) temperature for the day
-        // IMPORTANT: We divide by 2.0 (not 2) to keep decimal precision!
-        // Using 2.0 ensures the result is a double, not an integer.
+        // Berechne den Durchschnitt Temperatur for the day
+        // WICHTIG: Wir dividieren durch 2.0 (nicht 2), um Dezimalgenauigkeit zu bewahren!
+        // Mit 2.0 wird das Ergebnis ein double, nicht ein Integer.
         double avgTemperature = (morningTemp + afternoonTemp) / 2.0;
 
 
         // ===================================================================
-        // SECTION 5: MISSION STATUS REPORT OUTPUT
+        // ABSCHNITT 5: MISSIONSSTATUSBERICHT AUSGABE
         // ===================================================================
-        // Display a comprehensive sensor report in mission control format.
-        // This combines all our variables into one readable status line.
+        // Display a comprehensive Sensor report in Mission control format.
+        // This combines all our Variables into one readable Status line.
 
-        System.out.println("[SOL " + missionDay + "] SENSOR REPORT: " +
-                           "Temperature " + temperatureCelsius + " C | " +
-                           "Pressure " + pressurePascals + " Pa | " +
+        System.out.println("[SOL " + MissionDay + "] SENSOR REPORT: " +
+                           "Temperature " + TemperaturCelsius + " C | " +
+                           "Pressure " + DruckPascals + " Pa | " +
                            "CO₂ " + co2LevelPercent + "% | " +
-                           "Status: " + (sensorOperational ? "OPERATIONAL" : "OFFLINE"));
+                           "Status: " + (SensorOperational ? "FUNKTIONSFÄHIG" : "OFFLINE"));
 
-        // The ternary operator (? :) above works like this:
-        // If sensorOperational is true, print "OPERATIONAL"
-        // If sensorOperational is false, print "OFFLINE"
+        // Der Ternär-Operator (? :) above funktioniert so:
+        // If SensorOperational is true, print "FUNKTIONSFÄHIG"
+        // If SensorOperational is false, print "OFFLINE"
 
-        // Display the calculated daily average temperature
-        System.out.println("Daily Average Temperature: " + avgTemperature + " C");
+        // Display the calculated daily average Temperatur
+        System.out.println("Tägliche Durchschnittstemperatur: " + avgTemperature + " C");
     }
 }

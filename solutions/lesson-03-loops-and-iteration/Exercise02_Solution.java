@@ -1,18 +1,18 @@
 /**
- * Exercise 2: Multi-Sol Sensor Data Processing - SOLUTION
+ * Übung 2: Multi-Sol-Sensordatenverarbeitung - LÖSUNG
  *
- * This solution demonstrates the accumulator pattern for processing multiple
- * data points and calculating statistics. This is a fundamental pattern used
- * throughout data processing and scientific computing.
+ * This solution demonstrates the Akkumulator-Muster zum Verarbeiten mehrerer
+ * Datenpunkte und Statistikberechnung. This is a grundlegendes Muster verwendet
+ * durchgehend Datenverarbeitung und wissenschaftliche Informatik.
  *
  * Key Concepts Demonstrated:
- * - for loop syntax with three parts (initialization; condition; increment)
- * - Accumulator pattern: initialize before, update inside, use after
- * - Calculating running totals and averages
- * - Off-by-one awareness (sol <= 101 includes Sol 101)
- * - Double division for accurate averages
+ * - for-Schleife mit drei Teilen (Initialisierung; Bedingung; Erhöhung)
+ * - Akkumulator-Muster: vorher initialisieren, innen aktualisieren, nachher verwenden
+ * - Berechnung von Laufsummen und Durchschnittswerten
+ * - Off-by-One-Bewusstsein (sol <= 101 schließt Sol 101 ein)
+ * - Doppelteilung für genaue Durchschnittswerte
  *
- * @author Mars Mission Programming Academy - Solution
+ * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
 public class Exercise02_Solution {
@@ -20,136 +20,136 @@ public class Exercise02_Solution {
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION HEADER
+        // ABSCHNITT 1: MISSION HEADER
         // ===================================================================
 
-        System.out.println("[SOL 92] MULTI-SOL TEMPERATURE ANALYSIS INITIATED");
+        System.out.println("[SOL 92] MULTI-SOL-TEMPERATURANALYSE EINGELEITET");
         System.out.println("================================================");
-        System.out.println("Processing temperature data from Sol 92 to Sol 101...");
+        System.out.println("Verarbeite Temperaturdaten von Sol 92 to Sol 101...");
         System.out.println();
 
         // ===================================================================
-        // SECTION 2: INITIALIZE ACCUMULATORS
+        // ABSCHNITT 2: INITIALIZE ACCUMULATORS
         // ===================================================================
 
-        // [Exercise 2.1] Initialize temperature total accumulator
-        // WHY: Start at 0.0 because we haven't accumulated any temperatures yet
-        // Using double for decimal precision in temperature values
+        // [Übung 2.1] Initialize temperature total accumulator
+        // WARUM: Start bei 0,0, weil wir noch keine Temperaturen akkumuliert haben
+        // Verwendung von double für Dezimalgenauigkeit bei Temperaturwerten
         double temperatureTotal = 0.0;
 
-        // [Exercise 2.2] Initialize readings counter
-        // WHY: Start at 0 because we haven't processed any readings yet
-        // This tracks how many readings we process
+        // [Übung 2.2] Initialisiere Lesezähler
+        // WARUM: Start bei 0, weil wir noch keine Lesevorgänge verarbeitet haben
+        // Dies verfolgt, wie viele Lesevorgänge wir verarbeiten
         int readingsCount = 0;
 
         // ===================================================================
-        // SECTION 3: PROCESS MULTI-SOL TEMPERATURE DATA
+        // ABSCHNITT 3: PROCESS MULTI-SOL TEMPERATURE DATA
         // ===================================================================
 
-        // [Exercise 2.3] for loop with three parts
-        // Part 1 (initialization): int sol = 92 → Start at Sol 92
-        // Part 2 (condition): sol <= 101 → Continue through Sol 101 (inclusive!)
-        // Part 3 (increment): sol++ → Increment Sol by 1 each iteration
+        // [Übung 2.3] for-Schleife mit drei Teilen
+        // Teil 1 (Initialisierung): int sol = 92 → Starten Sie bei Sol 92
+        // Teil 2 (Bedingung): sol <= 101 → Weiterführung bis Sol 101 (inklusive!)
+        // Teil 3 (Erhöhung): sol++ → Erhöhe Sol um 1 bei jeder Iteration
         //
-        // WHY <= instead of <:
-        // - sol <= 101 processes Sol 92, 93, 94, 95, 96, 97, 98, 99, 100, 101 (10 Sols)
-        // - sol < 101 would stop at Sol 100 (only 9 Sols) - off-by-one error!
+        // WARUM <= instead of <:
+        // - sol <= 101 verarbeitet Sol 92, 93, 94, 95, 96, 97, 98, 99, 100, 101 (10 Sols)
+        // - sol < 101 würde bei Sol 100 stoppen (nur 9 Sols) - Off-by-One-Fehler!
         for (int sol = 92; sol <= 101; sol++) {
 
-            // [Exercise 2.4] Simulate temperature reading
-            // Formula creates varied but realistic Mars temperatures
-            // Result ranges from -45.0 to -41.0 °C
+            // [Übung 2.4] Simuliere Temperaturlesung
+            // Formula erstellt abwechslungsreiche, aber realistische Marstemperaturen
+            // Ergebnis liegt zwischen -45,0 und -41,0 °C
             double temperature = -45.0 + (sol % 5);
 
-            // [Exercise 2.5] Display per-Sol processing message
-            // Shows real-time progress as each Sol is processed
-            // readingsCount + 1 shows "reading 1" (not "reading 0")
+            // [Übung 2.5] Zeige Pro-Sol-Verarbeitungsnachricht
+            // Zeigt Echtzeit-Fortschritt während jede Sol verarbeitet wird
+            // readingsCount + 1 zeigt "reading 1" (nicht "reading 0")
             System.out.println("[SOL " + sol + "] Processing reading " +
                              (readingsCount + 1) + ": " + temperature + " °C");
 
-            // [Exercise 2.6] Add temperature to accumulator
-            // WHY: Accumulate sum of all temperatures to calculate average later
-            // += means: temperatureTotal = temperatureTotal + temperature
+            // [Übung 2.6] Addiere Temperatur zum Akkumulator
+            // WARUM: Akkumuliere Summe aller Temperaturen um später Durchschnitt zu berechnen
+            // += bedeutet: temperatureTotal = temperatureTotal + temperature
             temperatureTotal += temperature;
 
-            // [Exercise 2.7] Increment readings counter
-            // WHY: Track how many readings we've processed for average calculation
+            // [Übung 2.7] Erhöhe Lesezähler
+            // WARUM: Verfolge, wie viele Lesevorgänge wir für Durchschnittsberechnung verarbeitet haben
             readingsCount++;
         }
 
-        // End of for loop - we've processed all 10 Sols
+        // Ende der for-Schleife - wir haben alle verarbeitet 10 Sols
 
         // ===================================================================
-        // SECTION 4: CALCULATE AND DISPLAY STATISTICS
+        // ABSCHNITT 4: STATISTIKEN BERECHNEN UND ANZEIGEN
         // ===================================================================
 
         System.out.println();
         System.out.println("================================================");
-        System.out.println("[SOL 101] STATUS: Data processing complete");
+        System.out.println("[SOL 101] STATUS: Datenverarbeitung abgeschlossen");
 
-        // [Exercise 2.8] Calculate average temperature
-        // WHY AFTER loop: Need all temperatures accumulated first
-        // Formula: average = total sum / count of items
-        // temperatureTotal is double, readingsCount is int
-        // Division automatically uses double division (no cast needed)
+        // [Übung 2.8] Calculate average temperature
+        // WARUM NACH Schleife: Benötigt zunächst alle angesammelten Temperaturen
+        // Formel: Durchschnitt = Gesamtsumme / Anzahl Elemente
+        // temperatureTotal ist double, readingsCount ist int
+        // Division verwendet automatisch Doppelteilung (kein Cast erforderlich)
         double averageTemperature = temperatureTotal / readingsCount;
 
-        // [Exercise 2.9] Display comprehensive summary report
-        // Shows accumulated statistics from all processed Sols
-        System.out.println("Total readings processed: " + readingsCount);
-        System.out.println("Total accumulated temperature: " + temperatureTotal + " °C");
-        System.out.println("Average temperature: " + averageTemperature + " °C");
+        // [Übung 2.9] Zeige umfassenden Zusammenfassungsbericht
+        // Zeigt akkumulierte Statistiken aus allen verarbeiteten Sols
+        System.out.println("Gesamtlesevorgänge verarbeitet: " + readingsCount);
+        System.out.println("Gesamtakkumulierte Temperatur: " + temperatureTotal + " °C");
+        System.out.println("Durchschnittstemperatur: " + averageTemperature + " °C");
 
         // ===================================================================
-        // SECTION 5: MISSION STATUS
+        // ABSCHNITT 5: MISSION STATUS
         // ===================================================================
 
         System.out.println("================================================");
-        System.out.println("[SOL 101] MISSION STATUS: ANALYSIS COMPLETE");
+        System.out.println("[SOL 101] MISSIONSSTATUS: ANALYSE ABGESCHLOSSEN");
     }
 }
 
 /*
- * SOLUTION NOTES:
+ * LÖSUNG NOTES:
  * ===============
  *
- * For Loop Execution Trace:
- * 1. Initialize: sol = 92
- * 2. Check: 92 <= 101 → TRUE, execute body (temp = -43.0, total = -43.0, count = 1)
- * 3. Increment: sol++ → sol = 93
- * 4. Check: 93 <= 101 → TRUE, execute body (temp = -42.0, total = -85.0, count = 2)
- * 5. Increment: sol++ → sol = 94
- * 6. Check: 94 <= 101 → TRUE, execute body (temp = -41.0, total = -126.0, count = 3)
- * 7. Increment: sol++ → sol = 95
- * 8. Check: 95 <= 101 → TRUE, execute body (temp = -45.0, total = -171.0, count = 4)
- * 9. Increment: sol++ → sol = 96
- * 10. Check: 96 <= 101 → TRUE, execute body (temp = -44.0, total = -215.0, count = 5)
- * 11. Increment: sol++ → sol = 97
- * 12. Check: 97 <= 101 → TRUE, execute body (temp = -43.0, total = -258.0, count = 6)
- * 13. Increment: sol++ → sol = 98
- * 14. Check: 98 <= 101 → TRUE, execute body (temp = -42.0, total = -300.0, count = 7)
- * 15. Increment: sol++ → sol = 99
- * 16. Check: 99 <= 101 → TRUE, execute body (temp = -41.0, total = -341.0, count = 8)
- * 17. Increment: sol++ → sol = 100
- * 18. Check: 100 <= 101 → TRUE, execute body (temp = -45.0, total = -386.0, count = 9)
- * 19. Increment: sol++ → sol = 101
- * 20. Check: 101 <= 101 → TRUE, execute body (temp = -44.0, total = -430.0, count = 10)
- * 21. Increment: sol++ → sol = 102
- * 22. Check: 102 <= 101 → FALSE, exit loop
+ * For Schleifenausführungs-Rückverfolgung:
+ * 1. Initialisiere: sol = 92
+ * 2. Prüfe: 92 <= 101 → WAHR, führe Text aus (temp = -43.0, total = -43.0, count = 1)
+ * 3. Erhöhe: sol++ → sol = 93
+ * 4. Prüfe: 93 <= 101 → WAHR, führe Text aus (temp = -42.0, total = -85.0, count = 2)
+ * 5. Erhöhe: sol++ → sol = 94
+ * 6. Prüfe: 94 <= 101 → WAHR, führe Text aus (temp = -41.0, total = -126.0, count = 3)
+ * 7. Erhöhe: sol++ → sol = 95
+ * 8. Prüfe: 95 <= 101 → WAHR, führe Text aus (temp = -45.0, total = -171.0, count = 4)
+ * 9. Erhöhe: sol++ → sol = 96
+ * 10. Prüfe: 96 <= 101 → WAHR, führe Text aus (temp = -44.0, total = -215.0, count = 5)
+ * 11. Erhöhe: sol++ → sol = 97
+ * 12. Prüfe: 97 <= 101 → WAHR, führe Text aus (temp = -43.0, total = -258.0, count = 6)
+ * 13. Erhöhe: sol++ → sol = 98
+ * 14. Prüfe: 98 <= 101 → WAHR, führe Text aus (temp = -42.0, total = -300.0, count = 7)
+ * 15. Erhöhe: sol++ → sol = 99
+ * 16. Prüfe: 99 <= 101 → WAHR, führe Text aus (temp = -41.0, total = -341.0, count = 8)
+ * 17. Erhöhe: sol++ → sol = 100
+ * 18. Prüfe: 100 <= 101 → WAHR, führe Text aus (temp = -45.0, total = -386.0, count = 9)
+ * 19. Erhöhe: sol++ → sol = 101
+ * 20. Prüfe: 101 <= 101 → WAHR, führe Text aus (temp = -44.0, total = -430.0, count = 10)
+ * 21. Erhöhe: sol++ → sol = 102
+ * 22. Prüfe: 102 <= 101 → FALSCH, Schleife beenden
  *
- * Final values:
+ * Endgültige Werte:
  * - temperatureTotal = -430.0
  * - readingsCount = 10
  * - averageTemperature = -430.0 / 10 = -43.0 °C
  *
- * Total iterations: 10 (Sol 92 through 101 inclusive)
+ * Gesamtiterationen: 10 (Sol 92 through 101 inclusive)
  *
- * Accumulator Pattern Three Steps:
- * 1. INITIALIZE before loop: temperatureTotal = 0.0, readingsCount = 0
- * 2. UPDATE inside loop: temperatureTotal += temperature, readingsCount++
- * 3. USE after loop: averageTemperature = temperatureTotal / readingsCount
+ * Akkumulator-Muster Drei Schritte:
+ * 1. INITIALISIERE vor Schleife: temperatureTotal = 0.0, readingsCount = 0
+ * 2. AKTUALISIERE innere Schleife: temperatureTotal += temperature, readingsCount++
+ * 3. VERWENDE nach Schleife: averageTemperature = temperatureTotal / readingsCount
  *
- * Common Mistakes Avoided:
+ * Häufige Fehler vermieden:
  * 1. ✅ Used sol <= 101 (not sol < 101) to include Sol 101 (10 Sols total)
  * 2. ✅ Initialized accumulators to 0 BEFORE loop (not inside loop)
  * 3. ✅ Updated accumulators INSIDE loop body
@@ -170,7 +170,7 @@ public class Exercise02_Solution {
  * - Therefore: Use <= (sol <= 101), not < (sol < 101)
  * - Test: Count on fingers: 92,93,94,95,96,97,98,99,100,101 = 10 Sols ✓
  *
- * Alternative Approaches:
+ * Alternative Ansätze:
  * - Could use while loop, but for loop is clearer for known range
  * - Could calculate average inside loop, but wasteful (recalculates every iteration)
  * - Could use separate variable for each Sol's temperature, but accumulator pattern is standard

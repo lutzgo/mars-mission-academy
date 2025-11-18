@@ -1,8 +1,8 @@
 /**
- * Exercise 4: Quick Sort Challenge - SOLUTION
+ * Übung 4: Quick Sort Challenge - LÖSUNG
  * Sol 352-358 (6 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Pivot-based partitioning strategy
  * - In-place recursive sorting
  * - Algorithmic design decisions (pivot selection)
@@ -10,16 +10,16 @@
  * - Open-ended problem solving
  * - Creative application of recursion
  *
- * Time Estimate: 80-100 minutes
+ * Time Estimate: 80-100 Minuten
  * Scaffolding Level: Minimal (10% provided)
  *
  * Mars Mission Programming Academy
  * Lesson 8: Recursion (Cave Networks)
  *
  * @author Mars Mission Programming Academy
- * @version 1.0 - SOLUTION
+ * @version 1.0 - LÖSUNG
  */
-public class Exercise04_Extension_Solution {
+public class Exercise04_Extension_Lösung {
 
     // Pivot strategy selection
     private String pivotStrategy = "MIDDLE";  // Options: FIRST, LAST, MIDDLE, RANDOM
@@ -28,7 +28,7 @@ public class Exercise04_Extension_Solution {
         System.out.println("[SOL 352] RESOURCE PRIORITIZATION - Quick Sort");
         System.out.println("================================================");
 
-        Exercise04_Extension_Solution mission = new Exercise04_Extension_Solution();
+        Exercise04_Extension_Lösung mission = new Exercise04_Extension_Lösung();
 
         // Resource priorities (unsorted)
         int[] resourcePriorities = {42, 89, 15, 73, 28, 91, 55, 34, 67};
@@ -52,10 +52,10 @@ public class Exercise04_Extension_Solution {
         mission.compareAlgorithms();
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 358] MISSION STATUS: All recursive algorithms mastered");
+        System.out.println("[SOL 358] MISSIONSSTATUS: All recursive algorithms mastered");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 4 Complete ===");
+        System.out.println("\n=== Übung 4 Complete ===");
     }
 
     // ======================================================================
@@ -97,7 +97,7 @@ public class Exercise04_Extension_Solution {
      * - If pivot always smallest or largest element
      * - One partition has n-1 elements, other has 0
      * - Creates unbalanced recursion tree (height n instead of log n)
-     * - Solution: Good pivot selection strategy
+     * - Lösung: Good pivot selection strategy
      *
      * @param array Array to sort
      * @param low Starting index
@@ -105,24 +105,24 @@ public class Exercise04_Extension_Solution {
      */
     public void quickSort(int[] array, int low, int high) {
         // SOLUTION TODO 4.3: Base case
-        // WHY: Array of 0 or 1 element is already sorted
+        // WARUM: Array von 0 or 1 element is already sorted
         // This prevents infinite recursion
         if (low >= high) {
             return;
         }
 
         // SOLUTION TODO 4.3: Call partition to get pivot index
-        // WHY: Partition rearranges elements and returns pivot's final position
+        // WARUM: Partition rearranges elements and returns pivot's final position
         // After partition, pivot is in correct sorted position
         int pivotIndex = partition(array, low, high);
 
         // SOLUTION TODO 4.3: Recursively sort left partition
-        // WHY: Elements before pivot need sorting (all ≤ pivot)
+        // WARUM: Elements before pivot need sorting (all ≤ pivot)
         // Exclude pivot itself (it's already in correct position)
         quickSort(array, low, pivotIndex - 1);
 
         // SOLUTION TODO 4.3: Recursively sort right partition
-        // WHY: Elements after pivot need sorting (all > pivot)
+        // WARUM: Elements after pivot need sorting (all > pivot)
         // Exclude pivot itself
         quickSort(array, pivotIndex + 1, high);
     }
@@ -137,7 +137,7 @@ public class Exercise04_Extension_Solution {
      *
      * LOMUTO PARTITION ALGORITHM:
      * ┌───────────────────────────────────────────────────────┐
-     * │ Initialize: i = low - 1 (partition boundary)          │
+     * │ Initialisiere: i = low - 1 (partition boundary)          │
      * │                                                        │
      * │ For each element j from low to high-1:                │
      * │   If array[j] ≤ pivot:                                │
@@ -176,13 +176,13 @@ public class Exercise04_Extension_Solution {
         // SOLUTION TODO 4.4: Choose pivot based on strategy
         int pivotIndex = choosePivotIndex(low, high);
 
-        // Move pivot to end for easier processing
+        // Move pivot to end for easier verarbeite
         // (Lomuto scheme assumes pivot at end)
         swap(array, pivotIndex, high);
         int pivot = array[high];
 
-        // SOLUTION TODO 4.5: Implement partition logic
-        // WHY: Rearrange elements so ≤ pivot on left, > pivot on right
+        // SOLUTION TODO 4.5: Implementiere partition logic
+        // WARUM: Rearrange elements so ≤ pivot on left, > pivot on right
         // i tracks the boundary between left and right partitions
         int i = low - 1;  // Partition boundary (starts before array)
 
@@ -201,7 +201,7 @@ public class Exercise04_Extension_Solution {
         i++;
         swap(array, i, high);
 
-        return i;  // Return pivot's final index
+        return i;  // Gib zurück pivot's final index
     }
 
     /**
@@ -213,25 +213,25 @@ public class Exercise04_Extension_Solution {
      *   - Simple to implement
      *   - Worst case: O(n²) on sorted/reverse-sorted data
      *   - Why: Always chooses smallest/largest element
-     *   - Use when: Data is random, simplicity preferred
+     *   - Verwenden, wenn: Data is random, simplicity preferred
      *
      * LAST:
      *   - Simple to implement (traditional choice)
      *   - Worst case: O(n²) on sorted data
      *   - Why: Always chooses largest element in sorted array
-     *   - Use when: Data is random
+     *   - Verwenden, wenn: Data is random
      *
      * MIDDLE:
      *   - Better for partially-sorted data
      *   - Worst case: O(n²) but less likely
      *   - Why: More likely to choose median-ish value
-     *   - Use when: Good balance of simplicity and performance
+     *   - Verwenden, wenn: Good balance of simplicity and performance
      *
      * RANDOM:
      *   - Best average-case performance
      *   - Worst case: O(n²) but extremely unlikely
      *   - Why: No specific input pattern causes worst case
-     *   - Use when: Guaranteed average-case performance needed
+     *   - Verwenden, wenn: Guaranteed average-case performance needed
      *
      * MEDIAN-OF-THREE (advanced, not implemented here):
      *   - Choose median of first, middle, last
@@ -243,7 +243,7 @@ public class Exercise04_Extension_Solution {
      * @return Index of chosen pivot
      */
     private int choosePivotIndex(int low, int high) {
-        // SOLUTION TODO 4.6: Implement pivot selection
+        // SOLUTION TODO 4.6: Implementiere pivot selection
         switch (pivotStrategy) {
             case "FIRST":
                 return low;
@@ -288,11 +288,11 @@ public class Exercise04_Extension_Solution {
         System.out.println("Reason: ");
         switch (pivotStrategy) {
             case "FIRST":
-                System.out.println("  Simple implementation, good for random data");
+                System.out.println("  Simple Implementierung, good for random data");
                 System.out.println("  Warning: Worst-case O(n²) on already-sorted data");
                 break;
             case "LAST":
-                System.out.println("  Simple implementation, traditional approach");
+                System.out.println("  Simple Implementierung, traditional approach");
                 System.out.println("  Warning: Worst-case O(n²) on reverse-sorted data");
                 break;
             case "MIDDLE":
@@ -353,7 +353,7 @@ public class Exercise04_Extension_Solution {
 
         System.out.println("WHEN TO USE EACH:");
         System.out.println("  Use Merge Sort when:");
-        System.out.println("    - You need guaranteed O(n log n) performance");
+        System.out.println("    - Du brauchst guaranteed O(n log n) performance");
         System.out.println("    - Stability is important (e.g., sorting database records)");
         System.out.println("    - Sorting linked lists or external data");
         System.out.println("    - Memory usage is not a concern");
@@ -391,7 +391,7 @@ public class Exercise04_Extension_Solution {
     }
 
     /**
-     * Display array contents.
+     * Zeige an array contents.
      *
      * @param array Array to display
      */
@@ -413,7 +413,7 @@ public class Exercise04_Extension_Solution {
     /**
      * SOLUTION TODO 4.8 (EXTENSION): Compare different pivot strategies
      *
-     * This extension demonstrates how pivot choice affects performance
+     * This extension demonstriert how pivot choice affects performance
      * on different types of input data.
      */
     public void extensionChallenge() {
@@ -630,19 +630,19 @@ public class Exercise04_Extension_Solution {
      * Helper to check if array is sorted.
      *
      * @param array Array to check
-     * @return true if sorted in ascending order
+     * @return wahr if sorted in ascending order
      */
     private boolean checkSorted(int[] array) {
         for (int i = 0; i < array.length - 1; i++) {
             if (array[i] > array[i + 1]) {
-                return false;
+                return falsch;
             }
         }
-        return true;
+        return wahr;
     }
 
     /**
-     * Runs all Exercise 4 tests
+     * Runs all Übung 4 tests
      */
     public void runAllTests() {
         System.out.println("=== RUNNING EXERCISE 4 TESTS ===\n");
@@ -687,12 +687,12 @@ public class Exercise04_Extension_Solution {
     // 4. RECURSION TREE:
     //    - Balanced tree (good pivot): Height log n, O(n log n)
     //    - Unbalanced tree (bad pivot): Height n, O(n²)
-    //    - Example worst case: Sorted array with first element pivot
+    //    - Beispiel worst case: Sorted array with erstes Element pivot
     //
     // 5. PRACTICAL CONSIDERATIONS:
     //    - Often faster than Merge Sort in practice
     //    - Good cache locality (works on nearby elements)
-    //    - Used in many standard library implementations
+    //    - Used in many standard library Implementierungs
     //    - Often combined with Insertion Sort for small subarrays
     //
     // PARTITION ALGORITHM DETAILS:
@@ -722,7 +722,7 @@ public class Exercise04_Extension_Solution {
     // WHEN QUICK SORT SHINES:
     // =======================
     //
-    // Best scenarios:
+    // Best Szenarien:
     // - Large arrays in RAM
     // - Memory constraints (in-place)
     // - Average-case performance acceptable

@@ -1,10 +1,10 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 9: Object-Oriented Programming (Building Mission Systems)
+ * Lektion 9: Objektorientierte Programmierung (Aufbau von Missionsystemen)
  * Exercise 4 SOLUTION: Integration Challenge - Life Support System
  *
  * Mission Brief: Complete OOP System Design
- * Sol Range: 405-410
+ * Sol-Bereich: 405-410
  *
  * SOLUTION CHOICE: Life Support System
  * ====================================
@@ -33,7 +33,7 @@ public class Exercise04_Extension_Solution {
      * COMMON FIELDS (all components need):
      * - unitID: Unique identifier
      * - powerLevel: Current power (0-100%)
-     * - operationalStatus: ACTIVE, STANDBY, MAINTENANCE, EMERGENCY
+     * - operationalStatus: AKTIV, STANDBY, MAINTENANCE, EMERGENCY
      * - alertLevel: 0=normal, 1=caution, 2=critical
      *
      * WHY ABSTRACT?
@@ -385,7 +385,7 @@ public class Exercise04_Extension_Solution {
 
 
     // ============================================================================
-    // TESTING AND DEMONSTRATIONS
+    // TESTS UND DEMONSTRATIONEN
     // ============================================================================
 
     public static void main(String[] args) {
@@ -400,9 +400,9 @@ public class Exercise04_Extension_Solution {
 
         // Create components
         System.out.println("Creating life support components:");
-        OxygenGenerator primaryO2 = new OxygenGenerator("LSU-O2-001", 95, "ACTIVE", 25.0, 99.8, 1000);
-        WaterRecycler aquaRestore = new WaterRecycler("LSU-H2O-001", 90, "ACTIVE", 93.0, "GOOD", 98);
-        TemperatureRegulator climateControl = new TemperatureRegulator("LSU-TEMP-001", 85, "ACTIVE", 21.0, 22.0, "AUTO");
+        OxygenGenerator primaryO2 = new OxygenGenerator("LSU-O2-001", 95, "AKTIV", 25.0, 99.8, 1000);
+        WaterRecycler aquaRestore = new WaterRecycler("LSU-H2O-001", 90, "AKTIV", 93.0, "GOOD", 98);
+        TemperatureRegulator climateControl = new TemperatureRegulator("LSU-TEMP-001", 85, "AKTIV", 21.0, 22.0, "AUTO");
 
         // Add to controller - POLYMORPHIC CALLS!
         controller.addUnit(primaryO2);
@@ -433,7 +433,7 @@ public class Exercise04_Extension_Solution {
         System.out.println("  - Polymorphism allows SystemController to manage diverse components uniformly");
         System.out.println("  - Each subclass implements performEmergencyProtocol() differently");
         System.out.println("  - Easy to extend: future components (CO2Scrubber) fit seamlessly into hierarchy");
-        System.out.println("\nKEY LEARNINGS:");
+        System.out.println("\nWICHTIGE ERKENNTNISSE:");
         System.out.println("  1. Abstract base classes force subclass implementation of critical methods");
         System.out.println("  2. Polymorphic arrays enable uniform management of diverse types");
         System.out.println("  3. Encapsulation protects system integrity with validation");

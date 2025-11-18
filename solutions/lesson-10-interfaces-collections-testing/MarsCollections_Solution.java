@@ -1,725 +1,725 @@
 /**
- * Mars Mission Programming Academy
- * Lesson 10: Interfaces, Collections, Testing & Intro Design Patterns
- * COMPLETE REFERENCE IMPLEMENTATION
- *
- * Mission Brief: Comprehensive Reference Demonstrating All Concepts
- * Sol Range: 411-461 (51 Sols total)
- *
- * PURPOSE:
- * This file serves as a COMPLETE REFERENCE showing all four pillars:
- * 1. Interfaces & Protocols (IMissionUnit, NavigationStrategy)
- * 2. Collections (ArrayList, HashMap)
- * 3. JUnit Testing (automated test methods)
- * 4. Strategy Pattern (pluggable navigation algorithms)
- *
- * USAGE:
- * - Study this file AFTER completing Exercises 1-4
- * - Use as reference for understanding complete integration
- * - Compare your solutions to this professional implementation
- * - Observe best practices and design patterns
- *
- * NOTE: This is a REFERENCE ONLY file. Students should complete exercises
- * independently before studying this comprehensive solution.
- *
- * TABLE OF CONTENTS:
- * 1. Interface Definitions (IMissionUnit, PowerConsumer, NavigationStrategy)
- * 2. Implementing Classes (Rover, Orbiter, BaseStation)
- * 3. Collection Management (FleetManager, SensorRegistry)
- * 4. Testing Infrastructure (MissionSystemTest)
- * 5. Strategy Pattern (AStarStrategy, GreedyStrategy)
- * 6. Integration & Demonstration
- */
-
-import java.util.*;
-
-public class MarsCollections_REFERENCE_ONLY {
-
-    // ==================== SECTION 1: INTERFACE DEFINITIONS ====================
-
-    /**
-     * IMissionUnit - Primary interface defining mission unit contract
-     *
-     * DESIGN RATIONALE:
-     * - Interface provides unified protocol for diverse unit types
-     * - Enables polymorphic collections (List<IMissionUnit>)
-     * - Mission Control doesn't need to know specific types
-     * - Easy to add new unit types by implementing interface
-     */
-    public interface IMissionUnit {
-        void executeMission();
-        String sendReport();
-        int getPriority();
-        String getUnitType(); // For identification
-    }
-
-    /**
-     * PowerConsumer - Interface for units requiring power management
-     *
-     * DESIGN RATIONALE:
-     * - Separate interface for power-related concerns
-     * - Rover implements both IMissionUnit AND PowerConsumer
-     * - Demonstrates multiple interface implementation
-     */
-    public interface PowerConsumer {
-        int getEnergyLevel();
-        void consumeEnergy(int amount);
-        void recharge(int amount);
-        boolean hasEnoughEnergy(int required);
-    }
-
-    /**
-     * NavigationStrategy - Strategy pattern interface
-     *
-     * DESIGN RATIONALE:
-     * - Defines algorithm contract for navigation
-     * - Enables runtime strategy swapping
-     * - Isolates algorithm from client code (Rover)
-     */
-    public interface NavigationStrategy {
-        Path navigate(Point start, Point end);
-        String getStrategyName();
-        int getComplexity(); // Algorithm complexity indicator
-    }
-
-
-    // ==================== SECTION 2: HELPER CLASSES ====================
-
-    /**
-     * Point - Represents 2D coordinates
-     */
-    public static class Point {
-        private double x, y;
-
-        public Point(double x, double y) {
-            this.x = x;
-            this.y = y;
-        }
-
-        public double getX() { return x; }
-        public double getY() { return y; }
-
-        public double distanceTo(Point other) {
-            double dx = other.x - this.x;
-            double dy = other.y - this.y;
-            return Math.sqrt(dx * dx + dy * dy);
-        }
-
-        @Override
-        public String toString() {
-            return "(" + x + ", " + y + ")";
-        }
-    }
-
-    /**
-     * Path - Navigation path with waypoints
-     */
-    public static class Path {
-        private List<Point> waypoints;
-        private double totalDistance;
-        private int estimatedTime;
-
-        public Path() {
-            this.waypoints = new ArrayList<>();
-        }
-
-        public void addWaypoint(Point p) { waypoints.add(p); }
-        public void setTotalDistance(double d) { totalDistance = d; }
-        public void setEstimatedTime(int t) { estimatedTime = t; }
-
-        public List<Point> getWaypoints() { return waypoints; }
-        public double getTotalDistance() { return totalDistance; }
-        public int getEstimatedTime() { return estimatedTime; }
-        public int getWaypointCount() { return waypoints.size(); }
-    }
-
-    /**
-     * SensorReading - Encapsulates sensor data
-     */
-    public static class SensorReading {
-        private String sensorId;
-        private double value;
-        private String unit;
-        private long timestamp;
-
-        public SensorReading(String id, double value, String unit) {
-            this.sensorId = id;
-            this.value = value;
-            this.unit = unit;
-            this.timestamp = System.currentTimeMillis();
-        }
-
-        public String getSensorId() { return sensorId; }
-        public double getValue() { return value; }
-        public String getUnit() { return unit; }
-        public long getTimestamp() { return timestamp; }
-
-        @Override
-        public String toString() {
-            return sensorId + ": " + value + " " + unit;
-        }
-    }
-
-
-    // ==================== SECTION 3: IMPLEMENTING CLASSES ====================
-
-    /**
-     * Rover - Implements IMissionUnit AND PowerConsumer
-     *
-     * DESIGN HIGHLIGHTS:
-     * - Multiple interface implementation
-     * - Holds NavigationStrategy (Strategy pattern)
-     * - Integrates with collections (stored in ArrayList)
-     * - Fully testable with JUnit
-     */
-    public static class Rover implements IMissionUnit, PowerConsumer {
-        private String roverId;
-        private Point position;
-        private int energyLevel;
-        private String status;
-        private NavigationStrategy navigationStrategy;
-
-        public Rover(String id, Point position, int energy, String status, NavigationStrategy strategy) {
-            this.roverId = id;
-            this.position = position;
-            this.energyLevel = energy;
-            this.status = status;
-            this.navigationStrategy = strategy;
-        }
-
-        // IMissionUnit implementation
-        @Override
-        public void executeMission() {
-            System.out.println("[ROVER " + roverId + "] Executing mission...");
-            System.out.println("  → Scanning terrain");
-            consumeEnergy(15);
-            System.out.println("  → Energy consumed: 15%");
-        }
-
-        @Override
-        public String sendReport() {
-            return roverId + ": [Type: Rover | Pos: " + position + " | Energy: " + energyLevel + "% | Status: " + status + "]";
-        }
-
-        @Override
-        public int getPriority() {
-            return 5; // Medium priority
-        }
-
-        @Override
-        public String getUnitType() {
-            return "ROVER";
-        }
-
-        // PowerConsumer implementation
-        @Override
-        public int getEnergyLevel() {
-            return energyLevel;
-        }
-
-        @Override
-        public void consumeEnergy(int amount) {
-            energyLevel = Math.max(0, energyLevel - amount);
-        }
-
-        @Override
-        public void recharge(int amount) {
-            energyLevel = Math.min(100, energyLevel + amount);
-        }
-
-        @Override
-        public boolean hasEnoughEnergy(int required) {
-            return energyLevel >= required;
-        }
-
-        // Navigation with Strategy pattern
-        public Path navigate(Point destination) {
-            if (!hasEnoughEnergy(20)) {
-                System.out.println("  ⚠ Insufficient energy for navigation");
-                return null;
-            }
-
-            System.out.println("[ROVER " + roverId + "] Navigating to " + destination);
-            Path path = navigationStrategy.navigate(position, destination);
-            consumeEnergy(20);
-            position = destination; // Update position after navigation
-            return path;
-        }
-
-        public void setNavigationStrategy(NavigationStrategy strategy) {
-            this.navigationStrategy = strategy;
-        }
-
-        public NavigationStrategy getNavigationStrategy() {
-            return navigationStrategy;
-        }
-
-        // Getters
-        public String getRoverId() { return roverId; }
-        public Point getPosition() { return position; }
-        public String getStatus() { return status; }
-    }
-
-    /**
-     * Orbiter - Satellite implementing IMissionUnit
-     */
-    public static class Orbiter implements IMissionUnit {
-        private String orbiterId;
-        private int altitude;
-        private String imagingStatus;
-
-        public Orbiter(String id, int altitude) {
-            this.orbiterId = id;
-            this.altitude = altitude;
-            this.imagingStatus = "Online";
-        }
-
-        @Override
-        public void executeMission() {
-            System.out.println("[ORBITER " + orbiterId + "] Executing orbital mission...");
-            altitude += 2;
-            System.out.println("  → Orbit adjusted: " + altitude + "km");
-            System.out.println("  → High-res imagery captured");
-        }
-
-        @Override
-        public String sendReport() {
-            return orbiterId + ": [Type: Orbiter | Altitude: " + altitude + "km | Imaging: " + imagingStatus + "]";
-        }
-
-        @Override
-        public int getPriority() {
-            return 7; // High priority
-        }
-
-        @Override
-        public String getUnitType() {
-            return "ORBITER";
-        }
-
-        public String getOrbiterId() { return orbiterId; }
-        public int getAltitude() { return altitude; }
-    }
-
-    /**
-     * BaseStation - Ground station implementing IMissionUnit
-     */
-    public static class BaseStation implements IMissionUnit {
-        private String stationId;
-        private String relayStatus;
-        private int temperature;
-
-        public BaseStation(String id) {
-            this.stationId = id;
-            this.relayStatus = "Online";
-            this.temperature = -63;
-        }
-
-        @Override
-        public void executeMission() {
-            System.out.println("[BASESTATION " + stationId + "] Executing station operations...");
-            System.out.println("  → Communications relay active");
-            System.out.println("  → Weather monitoring: " + temperature + "°C");
-        }
-
-        @Override
-        public String sendReport() {
-            return stationId + ": [Type: BaseStation | Relay: " + relayStatus + " | Temp: " + temperature + "°C]";
-        }
-
-        @Override
-        public int getPriority() {
-            return 8; // Critical infrastructure
-        }
-
-        @Override
-        public String getUnitType() {
-            return "BASESTATION";
-        }
-
-        public String getStationId() { return stationId; }
-    }
-
-
-    // ==================== SECTION 4: STRATEGY IMPLEMENTATIONS ====================
-
-    /**
-     * AStarStrategy - Optimal pathfinding algorithm
-     */
-    public static class AStarStrategy implements NavigationStrategy {
-        @Override
-        public Path navigate(Point start, Point end) {
-            Path path = new Path();
-            double distance = start.distanceTo(end);
-
-            // Generate waypoints (simulating A* pathfinding)
-            int waypointCount = (int) (distance / 5) + 2;
-            path.addWaypoint(start);
-
-            for (int i = 1; i < waypointCount - 1; i++) {
-                double ratio = (double) i / (waypointCount - 1);
-                double x = start.getX() + (end.getX() - start.getX()) * ratio;
-                double y = start.getY() + (end.getY() - start.getY()) * ratio;
-                path.addWaypoint(new Point(x, y));
-            }
-
-            path.addWaypoint(end);
-            path.setTotalDistance(distance * 1.3); // Longer due to obstacles
-            path.setEstimatedTime((int) (distance * 3));
-
-            return path;
-        }
-
-        @Override
-        public String getStrategyName() {
-            return "A* Pathfinding";
-        }
-
-        @Override
-        public int getComplexity() {
-            return 8; // High complexity
-        }
-    }
-
-    /**
-     * GreedyStrategy - Fast direct navigation
-     */
-    public static class GreedyStrategy implements NavigationStrategy {
-        @Override
-        public Path navigate(Point start, Point end) {
-            Path path = new Path();
-            path.addWaypoint(start);
-            path.addWaypoint(end);
-
-            double distance = start.distanceTo(end);
-            path.setTotalDistance(distance);
-            path.setEstimatedTime((int) (distance * 2));
-
-            return path;
-        }
-
-        @Override
-        public String getStrategyName() {
-            return "Greedy (Direct)";
-        }
-
-        @Override
-        public int getComplexity() {
-            return 2; // Low complexity
-        }
-    }
-
-
-    // ==================== SECTION 5: COLLECTION MANAGERS ====================
-
-    /**
-     * FleetManager - Manages rover collection with ArrayList
-     */
-    public static class FleetManager {
-        private ArrayList<Rover> fleet;
-
-        public FleetManager() {
-            this.fleet = new ArrayList<>();
-        }
-
-        public void addRover(Rover rover) {
-            fleet.add(rover);
-        }
-
-        public boolean removeRover(String id) {
-            return fleet.removeIf(r -> r.getRoverId().equals(id));
-        }
-
-        public Rover getRoverById(String id) {
-            for (Rover rover : fleet) {
-                if (rover.getRoverId().equals(id)) {
-                    return rover;
-                }
-            }
-            return null;
-        }
-
-        public List<Rover> findRoversByStatus(String status) {
-            List<Rover> matches = new ArrayList<>();
-            for (Rover rover : fleet) {
-                if (rover.getStatus().equals(status)) {
-                    matches.add(rover);
-                }
-            }
-            return matches;
-        }
-
-        public int getTotalEnergy() {
-            int total = 0;
-            for (Rover rover : fleet) {
-                total += rover.getEnergyLevel();
-            }
-            return total;
-        }
-
-        public Rover findNearestRover(Point target) {
-            if (fleet.isEmpty()) return null;
-
-            Rover nearest = fleet.get(0);
-            double minDist = nearest.getPosition().distanceTo(target);
-
-            for (Rover rover : fleet) {
-                double dist = rover.getPosition().distanceTo(target);
-                if (dist < minDist) {
-                    minDist = dist;
-                    nearest = rover;
-                }
-            }
-            return nearest;
-        }
-
-        public int getFleetSize() {
-            return fleet.size();
-        }
-
-        public List<Rover> getFleet() {
-            return new ArrayList<>(fleet); // Return copy for safety
-        }
-    }
-
-    /**
-     * SensorRegistry - Manages sensor data with HashMap
-     */
-    public static class SensorRegistry {
-        private HashMap<String, SensorReading> registry;
-
-        public SensorRegistry() {
-            this.registry = new HashMap<>();
-        }
-
-        public void registerSensor(String id, SensorReading reading) {
-            registry.put(id, reading);
-        }
-
-        public SensorReading getSensorReading(String id) {
-            return registry.get(id); // Returns null if not found
-        }
-
-        public boolean hasSensor(String id) {
-            return registry.containsKey(id);
-        }
-
-        public void removeSensor(String id) {
-            registry.remove(id);
-        }
-
-        public double getAverageValue() {
-            if (registry.isEmpty()) return 0.0;
-
-            double sum = 0.0;
-            for (SensorReading reading : registry.values()) {
-                sum += reading.getValue();
-            }
-            return sum / registry.size();
-        }
-
-        public int getRegistrySize() {
-            return registry.size();
-        }
-
-        public Collection<SensorReading> getAllReadings() {
-            return registry.values();
-        }
-    }
-
-
-    // ==================== SECTION 6: MISSION CONTROL INTEGRATION ====================
-
-    /**
-     * MissionControl - Integrates all concepts
-     */
-    public static class MissionControl {
-        private List<IMissionUnit> allUnits; // Polymorphic collection
-        private FleetManager fleetManager;
-        private SensorRegistry sensorRegistry;
-
-        public MissionControl() {
-            this.allUnits = new ArrayList<>();
-            this.fleetManager = new FleetManager();
-            this.sensorRegistry = new SensorRegistry();
-        }
-
-        public void registerUnit(IMissionUnit unit) {
-            allUnits.add(unit);
-            if (unit instanceof Rover) {
-                fleetManager.addRover((Rover) unit);
-            }
-        }
-
-        public void executeAllMissions() {
-            System.out.println("\n[MISSION CONTROL] Executing all missions...\n");
-            for (IMissionUnit unit : allUnits) {
-                unit.executeMission();
-                System.out.println();
-            }
-        }
-
-        public void generateStatusReport() {
-            System.out.println("\n[MISSION CONTROL] Status Report:");
-            System.out.println("================================================");
-            for (IMissionUnit unit : allUnits) {
-                System.out.println(unit.sendReport());
-            }
-        }
-
-        public NavigationStrategy selectStrategyByTerrain(String terrain) {
-            return terrain.equalsIgnoreCase("ROCKY") ? new AStarStrategy() : new GreedyStrategy();
-        }
-
-        public FleetManager getFleetManager() { return fleetManager; }
-        public SensorRegistry getSensorRegistry() { return sensorRegistry; }
-        public List<IMissionUnit> getAllUnits() { return allUnits; }
-    }
-
-
-    // ==================== SECTION 7: TESTING INFRASTRUCTURE ====================
-
-    /**
-     * Comprehensive test suite demonstrating all testing concepts
-     */
-    public static class ComprehensiveTests {
-
-        public static void testInterfacePolymorphism() {
-            System.out.println("\n[TEST] Interface Polymorphism:");
-
-            List<IMissionUnit> units = new ArrayList<>();
-            units.add(new Rover("R1", new Point(0, 0), 100, "ACTIVE", new GreedyStrategy()));
-            units.add(new Orbiter("O1", 400));
-            units.add(new BaseStation("B1"));
-
-            assert units.size() == 3 : "Should have 3 units";
-
-            for (IMissionUnit unit : units) {
-                assert unit != null : "Unit should not be null";
-                assert unit.sendReport() != null : "Report should not be null";
-            }
-
-            System.out.println("  ✓ Polymorphic collection works");
-            System.out.println("  ✓ Interface methods invocable");
-        }
-
-        public static void testCollectionOperations() {
-            System.out.println("\n[TEST] Collection Operations:");
-
-            FleetManager mgr = new FleetManager();
-            Rover r1 = new Rover("R1", new Point(0, 0), 100, "ACTIVE", new GreedyStrategy());
-            Rover r2 = new Rover("R2", new Point(5, 5), 80, "CHARGING", new GreedyStrategy());
-
-            mgr.addRover(r1);
-            mgr.addRover(r2);
-            assert mgr.getFleetSize() == 2 : "Fleet should have 2 rovers";
-
-            mgr.removeRover("R1");
-            assert mgr.getFleetSize() == 1 : "Fleet should have 1 rover after removal";
-
-            System.out.println("  ✓ ArrayList add/remove works");
-            System.out.println("  ✓ Size tracking correct");
-        }
-
-        public static void testHashMapLookup() {
-            System.out.println("\n[TEST] HashMap Lookup:");
-
-            SensorRegistry registry = new SensorRegistry();
-            SensorReading temp = new SensorReading("TEMP-001", -63.0, "°C");
-
-            registry.registerSensor("TEMP-001", temp);
-            assert registry.hasSensor("TEMP-001") : "Should find registered sensor";
-
-            SensorReading retrieved = registry.getSensorReading("TEMP-001");
-            assert retrieved != null : "Should retrieve sensor";
-            assert retrieved == temp : "Should retrieve same object";
-
-            assert registry.getSensorReading("MISSING") == null : "Missing key should return null";
-
-            System.out.println("  ✓ HashMap put/get works");
-            System.out.println("  ✓ Null-check for missing keys");
-        }
-
-        public static void testStrategyPattern() {
-            System.out.println("\n[TEST] Strategy Pattern:");
-
-            Rover rover = new Rover("TEST", new Point(0, 0), 100, "ACTIVE", new AStarStrategy());
-
-            assert rover.getNavigationStrategy() instanceof AStarStrategy : "Initial strategy should be A*";
-
-            rover.setNavigationStrategy(new GreedyStrategy());
-            assert rover.getNavigationStrategy() instanceof GreedyStrategy : "Should swap to Greedy";
-
-            System.out.println("  ✓ Strategy swapping works");
-            System.out.println("  ✓ Delegation pattern functional");
-        }
-
-        public static void runAllTests() {
-            System.out.println("\n[SOL 459] RUNNING COMPREHENSIVE TEST SUITE:");
-            System.out.println("================================================");
-
-            try {
-                testInterfacePolymorphism();
-                testCollectionOperations();
-                testHashMapLookup();
-                testStrategyPattern();
-
-                System.out.println("\n✓ ALL TESTS PASSED");
-            } catch (AssertionError e) {
-                System.out.println("\n✗ TEST FAILED: " + e.getMessage());
-            }
-        }
-    }
-
-
-    // ==================== MAIN DEMONSTRATION ====================
-
-    public static void main(String[] args) {
-        System.out.println("================================================");
-        System.out.println("MARS MISSION PROGRAMMING ACADEMY");
-        System.out.println("Lesson 10: Complete Reference Implementation");
-        System.out.println("Sol Range: 411-461 (51 Sols)");
-        System.out.println("================================================\n");
-
-        // Create mission control
-        MissionControl control = new MissionControl();
-
-        // Register diverse mission units (demonstrates interfaces)
-        System.out.println("[SOL 415] Registering mission units...");
-        control.registerUnit(new Rover("Spirit", new Point(0, 0), 100, "ACTIVE", new AStarStrategy()));
-        control.registerUnit(new Rover("Opportunity", new Point(10, 10), 90, "ACTIVE", new GreedyStrategy()));
-        control.registerUnit(new Orbiter("MarsRecon", 400));
-        control.registerUnit(new BaseStation("AlphaBase"));
-
-        // Execute missions (demonstrates polymorphism)
-        control.executeAllMissions();
-
-        // Status report (demonstrates interface methods)
-        control.generateStatusReport();
-
-        // Demonstrate collections
-        System.out.println("\n[SOL 445] Fleet Management (Collections):");
-        System.out.println("  Fleet size: " + control.getFleetManager().getFleetSize());
-        System.out.println("  Total energy: " + control.getFleetManager().getTotalEnergy() + "%");
-
-        // Demonstrate HashMap
-        System.out.println("\n[SOL 450] Sensor Registry (HashMap):");
-        control.getSensorRegistry().registerSensor("TEMP-001", new SensorReading("TEMP-001", -63.0, "°C"));
-        System.out.println("  Registry size: " + control.getSensorRegistry().getRegistrySize());
-
-        // Run comprehensive tests
-        ComprehensiveTests.runAllTests();
-
-        // Final summary
-        System.out.println("\n\n================================================");
-        System.out.println("[SOL 461] MISSION STATUS: Complete System Operational");
-        System.out.println("================================================");
-        System.out.println("\nREFERENCE IMPLEMENTATION DEMONSTRATES:");
-        System.out.println("  ✓ Interfaces: IMissionUnit, PowerConsumer, NavigationStrategy");
-        System.out.println("  ✓ Collections: ArrayList<Rover>, HashMap<String, SensorReading>");
-        System.out.println("  ✓ Testing: Automated test methods with assertions");
-        System.out.println("  ✓ Strategy Pattern: Pluggable navigation algorithms");
-        System.out.println("  ✓ Integration: All concepts working together seamlessly");
-        System.out.println("\nSTUDY THIS REFERENCE AFTER COMPLETING EXERCISES 1-4");
-    }
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:Mars| Status:|| Status:Energie:| Status:Mission| Status:|| Status:Energie:| Status:Programming| Status:|| Status:Energie:| Status:Academy
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:Lektion| Status:|| Status:Energie:| Status:10:| Status:|| Status:Energie:| Status:Schnittstellen,| Status:|| Status:Energie:| Status:Sammlungen,| Status:|| Status:Energie:| Status:Tests| Status:|| Status:Energie:| Status:Lesson| Status:|| Status:Energie:| Status:10:| Status:|| Status:Energie:| Status:Interfaces,| Status:|| Status:Energie:| Status:Collections,| Status:|| Status:Energie:| Status:Testing| Status:|| Status:Energie:| Status:&| Status:|| Status:Energie:| Status:Intro| Status:|| Status:Energie:| Status:Design| Status:|| Status:Energie:| Status:Patterns| Status:|| Status:Energie:| Status:Einführung| Status:|| Status:Energie:| Status:in| Status:|| Status:Energie:| Status:Design-Muster
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:COMPLETE| Status:|| Status:Energie:| Status:REFERENCE| Status:|| Status:Energie:| Status:IMPLEMENTATION
+| Status:|| Status:Energie:| Status:*
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:Mission| Status:|| Status:Energie:| Status:Brief:| Status:|| Status:Energie:| Status:Comprehensive| Status:|| Status:Energie:| Status:Reference| Status:|| Status:Energie:| Status:Demonstrating| Status:|| Status:Energie:| Status:All| Status:|| Status:Energie:| Status:Concepts
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:Sol| Status:|| Status:Energie:| Status:Range:| Status:|| Status:Energie:| Status:411-461| Status:|| Status:Energie:| Status:(51| Status:|| Status:Energie:| Status:Sols| Status:|| Status:Energie:| Status:total)
+| Status:|| Status:Energie:| Status:*
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:PURPOSE:
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:This| Status:|| Status:Energie:| Status:file| Status:|| Status:Energie:| Status:serves| Status:|| Status:Energie:| Status:as| Status:|| Status:Energie:| Status:a| Status:|| Status:Energie:| Status:COMPLETE| Status:|| Status:Energie:| Status:REFERENCE| Status:|| Status:Energie:| Status:showing| Status:|| Status:Energie:| Status:all| Status:|| Status:Energie:| Status:four| Status:|| Status:Energie:| Status:pillars:
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:1.| Status:|| Status:Energie:| Status:Interfaces| Status:|| Status:Energie:| Status:&| Status:|| Status:Energie:| Status:Protocols| Status:|| Status:Energie:| Status:(IMissionUnit,| Status:|| Status:Energie:| Status:NavigationStrategy)
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:2.| Status:|| Status:Energie:| Status:Collections| Status:|| Status:Energie:| Status:(ArrayList,| Status:|| Status:Energie:| Status:HashMap)
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:3.| Status:|| Status:Energie:| Status:JUnit| Status:|| Status:Energie:| Status:Testing| Status:|| Status:Energie:| Status:(automated| Status:|| Status:Energie:| Status:test| Status:|| Status:Energie:| Status:methods)
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:4.| Status:|| Status:Energie:| Status:Strategy| Status:|| Status:Energie:| Status:Pattern| Status:|| Status:Energie:| Status:(pluggable| Status:|| Status:Energie:| Status:navigation| Status:|| Status:Energie:| Status:algorithms)
+| Status:|| Status:Energie:| Status:*
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:USAGE:
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Study| Status:|| Status:Energie:| Status:this| Status:|| Status:Energie:| Status:file| Status:|| Status:Energie:| Status:AFTER| Status:|| Status:Energie:| Status:completing| Status:|| Status:Energie:| Status:Exercises| Status:|| Status:Energie:| Status:1-4
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Use| Status:|| Status:Energie:| Status:as| Status:|| Status:Energie:| Status:reference| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:understanding| Status:|| Status:Energie:| Status:complete| Status:|| Status:Energie:| Status:integration
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Compare| Status:|| Status:Energie:| Status:your| Status:|| Status:Energie:| Status:solutions| Status:|| Status:Energie:| Status:to| Status:|| Status:Energie:| Status:this| Status:|| Status:Energie:| Status:professional| Status:|| Status:Energie:| Status:implementation
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Observe| Status:|| Status:Energie:| Status:best| Status:|| Status:Energie:| Status:practices| Status:|| Status:Energie:| Status:and| Status:|| Status:Energie:| Status:design| Status:|| Status:Energie:| Status:patterns
+| Status:|| Status:Energie:| Status:*
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:NOTE:| Status:|| Status:Energie:| Status:This| Status:|| Status:Energie:| Status:is| Status:|| Status:Energie:| Status:a| Status:|| Status:Energie:| Status:REFERENCE| Status:|| Status:Energie:| Status:ONLY| Status:|| Status:Energie:| Status:file.| Status:|| Status:Energie:| Status:Students| Status:|| Status:Energie:| Status:should| Status:|| Status:Energie:| Status:complete| Status:|| Status:Energie:| Status:exercises
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:independently| Status:|| Status:Energie:| Status:before| Status:|| Status:Energie:| Status:studying| Status:|| Status:Energie:| Status:this| Status:|| Status:Energie:| Status:comprehensive| Status:|| Status:Energie:| Status:solution.
+| Status:|| Status:Energie:| Status:*
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:TABLE| Status:|| Status:Energie:| Status:OF| Status:|| Status:Energie:| Status:CONTENTS:
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:1.| Status:|| Status:Energie:| Status:Interface| Status:|| Status:Energie:| Status:Definitions| Status:|| Status:Energie:| Status:(IMissionUnit,| Status:|| Status:Energie:| Status:PowerConsumer,| Status:|| Status:Energie:| Status:NavigationStrategy)
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:2.| Status:|| Status:Energie:| Status:Implementing| Status:|| Status:Energie:| Status:Classes| Status:|| Status:Energie:| Status:(Rover,| Status:|| Status:Energie:| Status:Orbiter,| Status:|| Status:Energie:| Status:BaseStation)
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:3.| Status:|| Status:Energie:| Status:Collection| Status:|| Status:Energie:| Status:Management| Status:|| Status:Energie:| Status:(FleetManager,| Status:|| Status:Energie:| Status:SensorRegistry)
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:4.| Status:|| Status:Energie:| Status:Testing| Status:|| Status:Energie:| Status:Infrastructure| Status:|| Status:Energie:| Status:(MissionSystemTest)
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:5.| Status:|| Status:Energie:| Status:Strategy| Status:|| Status:Energie:| Status:Pattern| Status:|| Status:Energie:| Status:(AStarStrategy,| Status:|| Status:Energie:| Status:GreedyStrategy)
+| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:6.| Status:|| Status:Energie:| Status:Integration| Status:|| Status:Energie:| Status:&| Status:|| Status:Energie:| Status:Demonstration
+| Status:|| Status:Energie:| Status:*/
+
+import| Status:|| Status:Energie:| Status:java.util.*;
+
+public| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:MarsCollections_REFERENCE_ONLY| Status:|| Status:Energie:| Status:{
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:====================| Status:|| Status:Energie:| Status:SECTION| Status:|| Status:Energie:| Status:1:| Status:|| Status:Energie:| Status:INTERFACE| Status:|| Status:Energie:| Status:DEFINITIONS| Status:|| Status:Energie:| Status:====================
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:IMissionUnit| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Primary| Status:|| Status:Energie:| Status:interface| Status:|| Status:Energie:| Status:defining| Status:|| Status:Energie:| Status:mission| Status:|| Status:Energie:| Status:unit| Status:|| Status:Energie:| Status:contract
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:DESIGN| Status:|| Status:Energie:| Status:RATIONALE:
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Interface| Status:|| Status:Energie:| Status:provides| Status:|| Status:Energie:| Status:unified| Status:|| Status:Energie:| Status:protocol| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:diverse| Status:|| Status:Energie:| Status:unit| Status:|| Status:Energie:| Status:types
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Enables| Status:|| Status:Energie:| Status:polymorphic| Status:|| Status:Energie:| Status:collections| Status:|| Status:Energie:| Status:(List<IMissionUnit>)
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Mission| Status:|| Status:Energie:| Status:Control| Status:|| Status:Energie:| Status:doesn't| Status:|| Status:Energie:| Status:need| Status:|| Status:Energie:| Status:to| Status:|| Status:Energie:| Status:know| Status:|| Status:Energie:| Status:specific| Status:|| Status:Energie:| Status:types
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Easy| Status:|| Status:Energie:| Status:to| Status:|| Status:Energie:| Status:add| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:unit| Status:|| Status:Energie:| Status:types| Status:|| Status:Energie:| Status:by| Status:|| Status:Energie:| Status:implementing| Status:|| Status:Energie:| Status:interface
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:interface| Status:|| Status:Energie:| Status:IMissionUnit| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:executeMission();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:sendReport();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getPriority();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getUnitType();| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:For| Status:|| Status:Energie:| Status:identification
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:PowerConsumer| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Interface| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:units| Status:|| Status:Energie:| Status:requiring| Status:|| Status:Energie:| Status:power| Status:|| Status:Energie:| Status:management
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:DESIGN| Status:|| Status:Energie:| Status:RATIONALE:
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Separate| Status:|| Status:Energie:| Status:interface| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:power-related| Status:|| Status:Energie:| Status:concerns
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Rover| Status:|| Status:Energie:| Status:implements| Status:|| Status:Energie:| Status:both| Status:|| Status:Energie:| Status:IMissionUnit| Status:|| Status:Energie:| Status:AND| Status:|| Status:Energie:| Status:PowerConsumer
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Demonstrates| Status:|| Status:Energie:| Status:multiple| Status:|| Status:Energie:| Status:interface| Status:|| Status:Energie:| Status:implementation
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:interface| Status:|| Status:Energie:| Status:PowerConsumer| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getEnergyLevel();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:consumeEnergy(int| Status:|| Status:Energie:| Status:amount);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:recharge(int| Status:|| Status:Energie:| Status:amount);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:boolean| Status:|| Status:Energie:| Status:hasEnoughEnergy(int| Status:|| Status:Energie:| Status:required);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:NavigationStrategy| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Strategy| Status:|| Status:Energie:| Status:pattern| Status:|| Status:Energie:| Status:interface
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:DESIGN| Status:|| Status:Energie:| Status:RATIONALE:
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Defines| Status:|| Status:Energie:| Status:algorithm| Status:|| Status:Energie:| Status:contract| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:navigation
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Enables| Status:|| Status:Energie:| Status:runtime| Status:|| Status:Energie:| Status:strategy| Status:|| Status:Energie:| Status:swapping
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Isolates| Status:|| Status:Energie:| Status:algorithm| Status:|| Status:Energie:| Status:from| Status:|| Status:Energie:| Status:client| Status:|| Status:Energie:| Status:code| Status:|| Status:Energie:| Status:(Rover)
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:interface| Status:|| Status:Energie:| Status:NavigationStrategy| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Path| Status:|| Status:Energie:| Status:navigate(Point| Status:|| Status:Energie:| Status:start,| Status:|| Status:Energie:| Status:Point| Status:|| Status:Energie:| Status:end);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getStrategyName();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getComplexity();| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Algorithm| Status:|| Status:Energie:| Status:complexity| Status:|| Status:Energie:| Status:indicator
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:====================| Status:|| Status:Energie:| Status:SECTION| Status:|| Status:Energie:| Status:2:| Status:|| Status:Energie:| Status:HELPER| Status:|| Status:Energie:| Status:CLASSES| Status:|| Status:Energie:| Status:====================
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:Point| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Represents| Status:|| Status:Energie:| Status:2D| Status:|| Status:Energie:| Status:coordinates
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:Point| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:x,| Status:|| Status:Energie:| Status:y;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Point(double| Status:|| Status:Energie:| Status:x,| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:y)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.x| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:x;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.y| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:y;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:getX()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:x;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:getY()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:y;| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:distanceTo(Point| Status:|| Status:Energie:| Status:other)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:dx| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:other.x| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:this.x;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:dy| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:other.y| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:this.y;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:Math.sqrt(dx| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:dx| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:dy| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:dy);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:toString()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:"("| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:x| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:",| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:y| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:")";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:Path| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Navigation| Status:|| Status:Energie:| Status:path| Status:|| Status:Energie:| Status:with| Status:|| Status:Energie:| Status:waypoints
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:Path| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:List<Point>| Status:|| Status:Energie:| Status:waypoints;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:totalDistance;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:estimatedTime;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Path()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.waypoints| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:ArrayList<>();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:addWaypoint(Point| Status:|| Status:Energie:| Status:p)| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:waypoints.add(p);| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:setTotalDistance(double| Status:|| Status:Energie:| Status:d)| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:totalDistance| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:d;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:setEstimatedTime(int| Status:|| Status:Energie:| Status:t)| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:estimatedTime| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:t;| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:List<Point>| Status:|| Status:Energie:| Status:getWaypoints()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:waypoints;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:getTotalDistance()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:totalDistance;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getEstimatedTime()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:estimatedTime;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getWaypointCount()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:waypoints.size();| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:SensorReading| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Encapsulates| Status:|| Status:Energie:| Status:sensor| Status:|| Status:Energie:| Status:data
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:SensorReading| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:sensorId;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:value;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:unit;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:long| Status:|| Status:Energie:| Status:timestamp;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:SensorReading(String| Status:|| Status:Energie:| Status:id,| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:value,| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:unit)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.sensorId| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:id;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.value| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:value;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.unit| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:unit;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.timestamp| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:System.currentTimeMillis();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getSensorId()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:sensorId;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:getValue()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:value;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getUnit()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:unit;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:long| Status:|| Status:Energie:| Status:getTimestamp()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:timestamp;| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:toString()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:sensorId| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:":| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:value| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:unit;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:====================| Status:|| Status:Energie:| Status:SECTION| Status:|| Status:Energie:| Status:3:| Status:|| Status:Energie:| Status:IMPLEMENTING| Status:|| Status:Energie:| Status:CLASSES| Status:|| Status:Energie:| Status:====================
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:Rover| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Implements| Status:|| Status:Energie:| Status:IMissionUnit| Status:|| Status:Energie:| Status:AND| Status:|| Status:Energie:| Status:PowerConsumer
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:DESIGN| Status:|| Status:Energie:| Status:HIGHLIGHTS:
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Multiple| Status:|| Status:Energie:| Status:interface| Status:|| Status:Energie:| Status:implementation
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Holds| Status:|| Status:Energie:| Status:NavigationStrategy| Status:|| Status:Energie:| Status:(Strategy| Status:|| Status:Energie:| Status:pattern)
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Integrates| Status:|| Status:Energie:| Status:with| Status:|| Status:Energie:| Status:collections| Status:|| Status:Energie:| Status:(stored| Status:|| Status:Energie:| Status:in| Status:|| Status:Energie:| Status:ArrayList)
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Fully| Status:|| Status:Energie:| Status:testable| Status:|| Status:Energie:| Status:with| Status:|| Status:Energie:| Status:JUnit
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:Rover| Status:|| Status:Energie:| Status:implements| Status:|| Status:Energie:| Status:IMissionUnit,| Status:|| Status:Energie:| Status:PowerConsumer| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:roverId;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:Point| Status:|| Status:Energie:| Status:position;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:energyLevel;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:status;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:NavigationStrategy| Status:|| Status:Energie:| Status:navigationStrategy;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Rover(String| Status:|| Status:Energie:| Status:id,| Status:|| Status:Energie:| Status:Point| Status:|| Status:Energie:| Status:position,| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:energy,| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:status,| Status:|| Status:Energie:| Status:NavigationStrategy| Status:|| Status:Energie:| Status:strategy)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.roverId| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:id;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.position| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:position;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.energyLevel| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:energy;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.status| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:status;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.navigationStrategy| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:strategy;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:IMissionUnit| Status:|| Status:Energie:| Status:implementation
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:executeMission()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("[ROVER| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:roverId| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"]| Status:|| Status:Energie:| Status:Executing| Status:|| Status:Energie:| Status:mission...");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:→| Status:|| Status:Energie:| Status:Scanning| Status:|| Status:Energie:| Status:terrain");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:consumeEnergy(15);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:→| Status:|| Status:Energie:| Status:Verbrauchte| Status:|| Status:Energie:| Status:Energie:| Status:|| Status:Energie:| Status:15%");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:sendReport()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:roverId| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:":| Status:|| Status:Energie:| Status:[Type:| Status:|| Status:Energie:| Status:Rover| Status:|| Status:Energie:| Status:|| Status:|| Status:Energie:| Status:Pos:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:position| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:|| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:energyLevel| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"%| Status:|| Status:Energie:| Status:|| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:status| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"]";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getPriority()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:5;| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Medium| Status:|| Status:Energie:| Status:priority
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getUnitType()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:"ROVER";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:PowerConsumer| Status:|| Status:Energie:| Status:implementation
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getEnergyLevel()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:energyLevel;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:consumeEnergy(int| Status:|| Status:Energie:| Status:amount)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:energyLevel| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:Math.max(0,| Status:|| Status:Energie:| Status:energyLevel| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:amount);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:recharge(int| Status:|| Status:Energie:| Status:amount)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:energyLevel| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:Math.min(100,| Status:|| Status:Energie:| Status:energyLevel| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:amount);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:boolean| Status:|| Status:Energie:| Status:hasEnoughEnergy(int| Status:|| Status:Energie:| Status:required)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:energyLevel| Status:|| Status:Energie:| Status:>=| Status:|| Status:Energie:| Status:required;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Navigation| Status:|| Status:Energie:| Status:with| Status:|| Status:Energie:| Status:Strategy| Status:|| Status:Energie:| Status:pattern
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Path| Status:|| Status:Energie:| Status:navigate(Point| Status:|| Status:Energie:| Status:destination)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:if| Status:|| Status:Energie:| Status:(!hasEnoughEnergy(20))| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:⚠| Status:|| Status:Energie:| Status:Insufficient| Status:|| Status:Energie:| Status:energy| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:navigation");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:null;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("[ROVER| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:roverId| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"]| Status:|| Status:Energie:| Status:Navigating| Status:|| Status:Energie:| Status:to| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:destination);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Path| Status:|| Status:Energie:| Status:path| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:navigationStrategy.navigate(position,| Status:|| Status:Energie:| Status:destination);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:consumeEnergy(20);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:position| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:destination;| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Update| Status:|| Status:Energie:| Status:position| Status:|| Status:Energie:| Status:after| Status:|| Status:Energie:| Status:navigation
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:path;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:setNavigationStrategy(NavigationStrategy| Status:|| Status:Energie:| Status:strategy)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.navigationStrategy| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:strategy;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:NavigationStrategy| Status:|| Status:Energie:| Status:getNavigationStrategy()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:navigationStrategy;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Getters
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getRoverId()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:roverId;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Point| Status:|| Status:Energie:| Status:getPosition()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:position;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getStatus()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:status;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:Orbiter| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Satellite| Status:|| Status:Energie:| Status:implementing| Status:|| Status:Energie:| Status:IMissionUnit
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:Orbiter| Status:|| Status:Energie:| Status:implements| Status:|| Status:Energie:| Status:IMissionUnit| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:orbiterId;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:altitude;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:imagingStatus;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Orbiter(String| Status:|| Status:Energie:| Status:id,| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:altitude)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.orbiterId| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:id;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.altitude| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:altitude;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.imagingStatus| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:"Online";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:executeMission()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("[ORBITER| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:orbiterId| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"]| Status:|| Status:Energie:| Status:Executing| Status:|| Status:Energie:| Status:orbital| Status:|| Status:Energie:| Status:mission...");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:altitude| Status:|| Status:Energie:| Status:+=| Status:|| Status:Energie:| Status:2;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:→| Status:|| Status:Energie:| Status:Orbit| Status:|| Status:Energie:| Status:adjusted:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:altitude| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"km");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:→| Status:|| Status:Energie:| Status:High-res| Status:|| Status:Energie:| Status:imagery| Status:|| Status:Energie:| Status:captured");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:sendReport()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:orbiterId| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:":| Status:|| Status:Energie:| Status:[Type:| Status:|| Status:Energie:| Status:Orbiter| Status:|| Status:Energie:| Status:|| Status:|| Status:Energie:| Status:Altitude:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:altitude| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"km| Status:|| Status:Energie:| Status:|| Status:|| Status:Energie:| Status:Imaging:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:imagingStatus| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"]";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getPriority()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:7;| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:High| Status:|| Status:Energie:| Status:priority
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getUnitType()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:"ORBITER";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getOrbiterId()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:orbiterId;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getAltitude()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:altitude;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:BaseStation| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Ground| Status:|| Status:Energie:| Status:station| Status:|| Status:Energie:| Status:implementing| Status:|| Status:Energie:| Status:IMissionUnit
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:BaseStation| Status:|| Status:Energie:| Status:implements| Status:|| Status:Energie:| Status:IMissionUnit| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:stationId;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:relayStatus;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:temperature;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:BaseStation(String| Status:|| Status:Energie:| Status:id)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.stationId| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:id;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.relayStatus| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:"Online";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.temperature| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:-63;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:executeMission()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("[BASESTATION| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:stationId| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"]| Status:|| Status:Energie:| Status:Executing| Status:|| Status:Energie:| Status:station| Status:|| Status:Energie:| Status:operations...");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:→| Status:|| Status:Energie:| Status:Communications| Status:|| Status:Energie:| Status:relay| Status:|| Status:Energie:| Status:active");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:→| Status:|| Status:Energie:| Status:Weather| Status:|| Status:Energie:| Status:monitoring:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:temperature| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"°C");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:sendReport()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:stationId| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:":| Status:|| Status:Energie:| Status:[Type:| Status:|| Status:Energie:| Status:BaseStation| Status:|| Status:Energie:| Status:|| Status:|| Status:Energie:| Status:Relay:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:relayStatus| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:|| Status:|| Status:Energie:| Status:Temp:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:temperature| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"°C]";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getPriority()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:8;| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Critical| Status:|| Status:Energie:| Status:infrastructure
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getUnitType()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:"BASESTATION";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getStationId()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:stationId;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:====================| Status:|| Status:Energie:| Status:SECTION| Status:|| Status:Energie:| Status:4:| Status:|| Status:Energie:| Status:STRATEGY| Status:|| Status:Energie:| Status:IMPLEMENTATIONS| Status:|| Status:Energie:| Status:====================
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:AStarStrategy| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Optimal| Status:|| Status:Energie:| Status:pathfinding| Status:|| Status:Energie:| Status:algorithm
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:AStarStrategy| Status:|| Status:Energie:| Status:implements| Status:|| Status:Energie:| Status:NavigationStrategy| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Path| Status:|| Status:Energie:| Status:navigate(Point| Status:|| Status:Energie:| Status:start,| Status:|| Status:Energie:| Status:Point| Status:|| Status:Energie:| Status:end)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Path| Status:|| Status:Energie:| Status:path| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Path();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:distance| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:start.distanceTo(end);
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Generate| Status:|| Status:Energie:| Status:waypoints| Status:|| Status:Energie:| Status:(simulating| Status:|| Status:Energie:| Status:A*| Status:|| Status:Energie:| Status:pathfinding)
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:waypointCount| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:(int)| Status:|| Status:Energie:| Status:(distance| Status:|| Status:Energie:| Status:/| Status:|| Status:Energie:| Status:5)| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:2;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:path.addWaypoint(start);
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:(int| Status:|| Status:Energie:| Status:i| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:1;| Status:|| Status:Energie:| Status:i| Status:|| Status:Energie:| Status:<| Status:|| Status:Energie:| Status:waypointCount| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:1;| Status:|| Status:Energie:| Status:i++)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:ratio| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:(double)| Status:|| Status:Energie:| Status:i| Status:|| Status:Energie:| Status:/| Status:|| Status:Energie:| Status:(waypointCount| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:1);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:x| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:start.getX()| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:(end.getX()| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:start.getX())| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:ratio;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:y| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:start.getY()| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:(end.getY()| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:start.getY())| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:ratio;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:path.addWaypoint(new| Status:|| Status:Energie:| Status:Point(x,| Status:|| Status:Energie:| Status:y));
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:path.addWaypoint(end);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:path.setTotalDistance(distance| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:1.3);| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Longer| Status:|| Status:Energie:| Status:due| Status:|| Status:Energie:| Status:to| Status:|| Status:Energie:| Status:obstacles
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:path.setEstimatedTime((int)| Status:|| Status:Energie:| Status:(distance| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:3));
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:path;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getStrategyName()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:"A*| Status:|| Status:Energie:| Status:Pathfinding";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getComplexity()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:8;| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:High| Status:|| Status:Energie:| Status:complexity
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:GreedyStrategy| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Fast| Status:|| Status:Energie:| Status:direct| Status:|| Status:Energie:| Status:navigation
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:GreedyStrategy| Status:|| Status:Energie:| Status:implements| Status:|| Status:Energie:| Status:NavigationStrategy| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Path| Status:|| Status:Energie:| Status:navigate(Point| Status:|| Status:Energie:| Status:start,| Status:|| Status:Energie:| Status:Point| Status:|| Status:Energie:| Status:end)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Path| Status:|| Status:Energie:| Status:path| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Path();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:path.addWaypoint(start);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:path.addWaypoint(end);
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:distance| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:start.distanceTo(end);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:path.setTotalDistance(distance);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:path.setEstimatedTime((int)| Status:|| Status:Energie:| Status:(distance| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:2));
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:path;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:String| Status:|| Status:Energie:| Status:getStrategyName()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:"Greedy| Status:|| Status:Energie:| Status:(Direct)";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:@Override
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getComplexity()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:2;| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Low| Status:|| Status:Energie:| Status:complexity
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:====================| Status:|| Status:Energie:| Status:SECTION| Status:|| Status:Energie:| Status:5:| Status:|| Status:Energie:| Status:COLLECTION| Status:|| Status:Energie:| Status:MANAGERS| Status:|| Status:Energie:| Status:====================
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:FleetManager| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Manages| Status:|| Status:Energie:| Status:rover| Status:|| Status:Energie:| Status:collection| Status:|| Status:Energie:| Status:with| Status:|| Status:Energie:| Status:ArrayList
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:FleetManager| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:ArrayList<Rover>| Status:|| Status:Energie:| Status:fleet;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:FleetManager()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.fleet| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:ArrayList<>();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:addRover(Rover| Status:|| Status:Energie:| Status:rover)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:fleet.add(rover);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:boolean| Status:|| Status:Energie:| Status:removeRover(String| Status:|| Status:Energie:| Status:id)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:fleet.removeIf(r| Status:|| Status:Energie:| Status:->| Status:|| Status:Energie:| Status:r.getRoverId().equals(id));
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Rover| Status:|| Status:Energie:| Status:getRoverById(String| Status:|| Status:Energie:| Status:id)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:(Rover| Status:|| Status:Energie:| Status:rover| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:fleet)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:if| Status:|| Status:Energie:| Status:(rover.getRoverId().equals(id))| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:rover;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:null;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:List<Rover>| Status:|| Status:Energie:| Status:findRoversByStatus(String| Status:|| Status:Energie:| Status:status)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:List<Rover>| Status:|| Status:Energie:| Status:matches| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:ArrayList<>();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:(Rover| Status:|| Status:Energie:| Status:rover| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:fleet)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:if| Status:|| Status:Energie:| Status:(rover.getStatus().equals(status))| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:matches.add(rover);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:matches;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getTotalEnergy()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:total| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:0;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:(Rover| Status:|| Status:Energie:| Status:rover| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:fleet)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:total| Status:|| Status:Energie:| Status:+=| Status:|| Status:Energie:| Status:rover.getEnergyLevel();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:total;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Rover| Status:|| Status:Energie:| Status:findNearestRover(Point| Status:|| Status:Energie:| Status:target)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:if| Status:|| Status:Energie:| Status:(fleet.isEmpty())| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:null;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Rover| Status:|| Status:Energie:| Status:nearest| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:fleet.get(0);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:minDist| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:nearest.getPosition().distanceTo(target);
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:(Rover| Status:|| Status:Energie:| Status:rover| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:fleet)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:dist| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:rover.getPosition().distanceTo(target);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:if| Status:|| Status:Energie:| Status:(dist| Status:|| Status:Energie:| Status:<| Status:|| Status:Energie:| Status:minDist)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:minDist| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:dist;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:nearest| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:rover;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:nearest;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getFleetSize()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:fleet.size();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:List<Rover>| Status:|| Status:Energie:| Status:getFleet()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:ArrayList<>(fleet);| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Return| Status:|| Status:Energie:| Status:copy| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:safety
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:SensorRegistry| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Manages| Status:|| Status:Energie:| Status:sensor| Status:|| Status:Energie:| Status:data| Status:|| Status:Energie:| Status:with| Status:|| Status:Energie:| Status:HashMap
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:SensorRegistry| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:HashMap<String,| Status:|| Status:Energie:| Status:SensorReading>| Status:|| Status:Energie:| Status:registry;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:SensorRegistry()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.registry| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:HashMap<>();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:registerSensor(String| Status:|| Status:Energie:| Status:id,| Status:|| Status:Energie:| Status:SensorReading| Status:|| Status:Energie:| Status:reading)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:registry.put(id,| Status:|| Status:Energie:| Status:reading);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:SensorReading| Status:|| Status:Energie:| Status:getSensorReading(String| Status:|| Status:Energie:| Status:id)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:registry.get(id);| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Returns| Status:|| Status:Energie:| Status:null| Status:|| Status:Energie:| Status:if| Status:|| Status:Energie:| Status:not| Status:|| Status:Energie:| Status:found
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:boolean| Status:|| Status:Energie:| Status:hasSensor(String| Status:|| Status:Energie:| Status:id)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:registry.containsKey(id);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:removeSensor(String| Status:|| Status:Energie:| Status:id)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:registry.remove(id);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:getAverageValue()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:if| Status:|| Status:Energie:| Status:(registry.isEmpty())| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:0.0;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:double| Status:|| Status:Energie:| Status:sum| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:0.0;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:(SensorReading| Status:|| Status:Energie:| Status:reading| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:registry.values())| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:sum| Status:|| Status:Energie:| Status:+=| Status:|| Status:Energie:| Status:reading.getValue();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:sum| Status:|| Status:Energie:| Status:/| Status:|| Status:Energie:| Status:registry.size();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:int| Status:|| Status:Energie:| Status:getRegistrySize()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:registry.size();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:Collection<SensorReading>| Status:|| Status:Energie:| Status:getAllReadings()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:registry.values();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:====================| Status:|| Status:Energie:| Status:SECTION| Status:|| Status:Energie:| Status:6:| Status:|| Status:Energie:| Status:MISSION| Status:|| Status:Energie:| Status:CONTROL| Status:|| Status:Energie:| Status:INTEGRATION| Status:|| Status:Energie:| Status:====================
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:MissionControl| Status:|| Status:Energie:| Status:-| Status:|| Status:Energie:| Status:Integrates| Status:|| Status:Energie:| Status:all| Status:|| Status:Energie:| Status:concepts
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:MissionControl| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:List<IMissionUnit>| Status:|| Status:Energie:| Status:allUnits;| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Polymorphic| Status:|| Status:Energie:| Status:collection
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:FleetManager| Status:|| Status:Energie:| Status:fleetManager;
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:private| Status:|| Status:Energie:| Status:SensorRegistry| Status:|| Status:Energie:| Status:sensorRegistry;
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:MissionControl()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.allUnits| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:ArrayList<>();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.fleetManager| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:FleetManager();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:this.sensorRegistry| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:SensorRegistry();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:registerUnit(IMissionUnit| Status:|| Status:Energie:| Status:unit)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:allUnits.add(unit);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:if| Status:|| Status:Energie:| Status:(unit| Status:|| Status:Energie:| Status:instanceof| Status:|| Status:Energie:| Status:Rover)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:fleetManager.addRover((Rover)| Status:|| Status:Energie:| Status:unit);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:executeAllMissions()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n[MISSION| Status:|| Status:Energie:| Status:CONTROL]| Status:|| Status:Energie:| Status:Executing| Status:|| Status:Energie:| Status:all| Status:|| Status:Energie:| Status:missions...\n");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:(IMissionUnit| Status:|| Status:Energie:| Status:unit| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:allUnits)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:unit.executeMission();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:generateStatusReport()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n[MISSION| Status:|| Status:Energie:| Status:CONTROL]| Status:|| Status:Energie:| Status:Status| Status:|| Status:Energie:| Status:Report:");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("================================================");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:(IMissionUnit| Status:|| Status:Energie:| Status:unit| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:allUnits)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println(unit.sendReport());
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:NavigationStrategy| Status:|| Status:Energie:| Status:selectStrategyByTerrain(String| Status:|| Status:Energie:| Status:terrain)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:terrain.equalsIgnoreCase("ROCKY")| Status:|| Status:Energie:| Status:?| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:AStarStrategy()| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:GreedyStrategy();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:FleetManager| Status:|| Status:Energie:| Status:getFleetManager()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:fleetManager;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:SensorRegistry| Status:|| Status:Energie:| Status:getSensorRegistry()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:sensorRegistry;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:List<IMissionUnit>| Status:|| Status:Energie:| Status:getAllUnits()| Status:|| Status:Energie:| Status:{| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:allUnits;| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:====================| Status:|| Status:Energie:| Status:SECTION| Status:|| Status:Energie:| Status:7:| Status:|| Status:Energie:| Status:TESTING| Status:|| Status:Energie:| Status:INFRASTRUCTURE| Status:|| Status:Energie:| Status:====================
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:/**
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*| Status:|| Status:Energie:| Status:Comprehensive| Status:|| Status:Energie:| Status:test| Status:|| Status:Energie:| Status:suite| Status:|| Status:Energie:| Status:demonstrating| Status:|| Status:Energie:| Status:all| Status:|| Status:Energie:| Status:testing| Status:|| Status:Energie:| Status:concepts
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:*/
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:class| Status:|| Status:Energie:| Status:ComprehensiveTests| Status:|| Status:Energie:| Status:{
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:testInterfacePolymorphism()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n[TEST]| Status:|| Status:Energie:| Status:Interface| Status:|| Status:Energie:| Status:Polymorphism:");
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:List<IMissionUnit>| Status:|| Status:Energie:| Status:units| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:ArrayList<>();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:units.add(new| Status:|| Status:Energie:| Status:Rover("R1",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Point(0,| Status:|| Status:Energie:| Status:0),| Status:|| Status:Energie:| Status:100,| Status:|| Status:Energie:| Status:"ACTIVE",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:GreedyStrategy()));
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:units.add(new| Status:|| Status:Energie:| Status:Orbiter("O1",| Status:|| Status:Energie:| Status:400));
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:units.add(new| Status:|| Status:Energie:| Status:BaseStation("B1"));
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:units.size()| Status:|| Status:Energie:| Status:==| Status:|| Status:Energie:| Status:3| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Should| Status:|| Status:Energie:| Status:have| Status:|| Status:Energie:| Status:3| Status:|| Status:Energie:| Status:units";
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:(IMissionUnit| Status:|| Status:Energie:| Status:unit| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:units)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:unit| Status:|| Status:Energie:| Status:!=| Status:|| Status:Energie:| Status:null| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Unit| Status:|| Status:Energie:| Status:should| Status:|| Status:Energie:| Status:not| Status:|| Status:Energie:| Status:be| Status:|| Status:Energie:| Status:null";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:unit.sendReport()| Status:|| Status:Energie:| Status:!=| Status:|| Status:Energie:| Status:null| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Report| Status:|| Status:Energie:| Status:should| Status:|| Status:Energie:| Status:not| Status:|| Status:Energie:| Status:be| Status:|| Status:Energie:| Status:null";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Polymorphic| Status:|| Status:Energie:| Status:collection| Status:|| Status:Energie:| Status:works");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Interface| Status:|| Status:Energie:| Status:methods| Status:|| Status:Energie:| Status:invocable");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:testCollectionOperations()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n[TEST]| Status:|| Status:Energie:| Status:Collection| Status:|| Status:Energie:| Status:Operations:");
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:FleetManager| Status:|| Status:Energie:| Status:mgr| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:FleetManager();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Rover| Status:|| Status:Energie:| Status:r1| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Rover("R1",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Point(0,| Status:|| Status:Energie:| Status:0),| Status:|| Status:Energie:| Status:100,| Status:|| Status:Energie:| Status:"ACTIVE",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:GreedyStrategy());
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Rover| Status:|| Status:Energie:| Status:r2| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Rover("R2",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Point(5,| Status:|| Status:Energie:| Status:5),| Status:|| Status:Energie:| Status:80,| Status:|| Status:Energie:| Status:"CHARGING",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:GreedyStrategy());
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:mgr.addRover(r1);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:mgr.addRover(r2);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:mgr.getFleetSize()| Status:|| Status:Energie:| Status:==| Status:|| Status:Energie:| Status:2| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Fleet| Status:|| Status:Energie:| Status:should| Status:|| Status:Energie:| Status:have| Status:|| Status:Energie:| Status:2| Status:|| Status:Energie:| Status:rovers";
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:mgr.removeRover("R1");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:mgr.getFleetSize()| Status:|| Status:Energie:| Status:==| Status:|| Status:Energie:| Status:1| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Fleet| Status:|| Status:Energie:| Status:should| Status:|| Status:Energie:| Status:have| Status:|| Status:Energie:| Status:1| Status:|| Status:Energie:| Status:rover| Status:|| Status:Energie:| Status:after| Status:|| Status:Energie:| Status:removal";
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:ArrayList| Status:|| Status:Energie:| Status:add/remove| Status:|| Status:Energie:| Status:works");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Size| Status:|| Status:Energie:| Status:tracking| Status:|| Status:Energie:| Status:correct");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:testHashMapLookup()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n[TEST]| Status:|| Status:Energie:| Status:HashMap| Status:|| Status:Energie:| Status:Lookup:");
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:SensorRegistry| Status:|| Status:Energie:| Status:registry| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:SensorRegistry();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:SensorReading| Status:|| Status:Energie:| Status:temp| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:SensorReading("TEMP-001",| Status:|| Status:Energie:| Status:-63.0,| Status:|| Status:Energie:| Status:"°C");
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:registry.registerSensor("TEMP-001",| Status:|| Status:Energie:| Status:temp);
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:registry.hasSensor("TEMP-001")| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Should| Status:|| Status:Energie:| Status:find| Status:|| Status:Energie:| Status:registered| Status:|| Status:Energie:| Status:sensor";
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:SensorReading| Status:|| Status:Energie:| Status:retrieved| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:registry.getSensorReading("TEMP-001");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:retrieved| Status:|| Status:Energie:| Status:!=| Status:|| Status:Energie:| Status:null| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Should| Status:|| Status:Energie:| Status:retrieve| Status:|| Status:Energie:| Status:sensor";
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:retrieved| Status:|| Status:Energie:| Status:==| Status:|| Status:Energie:| Status:temp| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Should| Status:|| Status:Energie:| Status:retrieve| Status:|| Status:Energie:| Status:same| Status:|| Status:Energie:| Status:object";
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:registry.getSensorReading("MISSING")| Status:|| Status:Energie:| Status:==| Status:|| Status:Energie:| Status:null| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Missing| Status:|| Status:Energie:| Status:key| Status:|| Status:Energie:| Status:should| Status:|| Status:Energie:| Status:return| Status:|| Status:Energie:| Status:null";
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:HashMap| Status:|| Status:Energie:| Status:put/get| Status:|| Status:Energie:| Status:works");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Null-check| Status:|| Status:Energie:| Status:for| Status:|| Status:Energie:| Status:missing| Status:|| Status:Energie:| Status:keys");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:testStrategyPattern()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n[TEST]| Status:|| Status:Energie:| Status:Strategy| Status:|| Status:Energie:| Status:Pattern:");
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Rover| Status:|| Status:Energie:| Status:rover| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Rover("TEST",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Point(0,| Status:|| Status:Energie:| Status:0),| Status:|| Status:Energie:| Status:100,| Status:|| Status:Energie:| Status:"ACTIVE",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:AStarStrategy());
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:rover.getNavigationStrategy()| Status:|| Status:Energie:| Status:instanceof| Status:|| Status:Energie:| Status:AStarStrategy| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Initial| Status:|| Status:Energie:| Status:strategy| Status:|| Status:Energie:| Status:should| Status:|| Status:Energie:| Status:be| Status:|| Status:Energie:| Status:A*";
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:rover.setNavigationStrategy(new| Status:|| Status:Energie:| Status:GreedyStrategy());
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:assert| Status:|| Status:Energie:| Status:rover.getNavigationStrategy()| Status:|| Status:Energie:| Status:instanceof| Status:|| Status:Energie:| Status:GreedyStrategy| Status:|| Status:Energie:| Status::| Status:|| Status:Energie:| Status:"Should| Status:|| Status:Energie:| Status:swap| Status:|| Status:Energie:| Status:to| Status:|| Status:Energie:| Status:Greedy";
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Strategy| Status:|| Status:Energie:| Status:swapping| Status:|| Status:Energie:| Status:works");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Delegation| Status:|| Status:Energie:| Status:pattern| Status:|| Status:Energie:| Status:functional");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:runAllTests()| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n[SOL| Status:|| Status:Energie:| Status:459]| Status:|| Status:Energie:| Status:RUNNING| Status:|| Status:Energie:| Status:COMPREHENSIVE| Status:|| Status:Energie:| Status:TEST| Status:|| Status:Energie:| Status:SUITE:");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("================================================");
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:try| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:testInterfacePolymorphism();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:testCollectionOperations();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:testHashMapLookup();
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:testStrategyPattern();
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n✓| Status:|| Status:Energie:| Status:ALL| Status:|| Status:Energie:| Status:TESTS| Status:|| Status:Energie:| Status:PASSED");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}| Status:|| Status:Energie:| Status:catch| Status:|| Status:Energie:| Status:(AssertionError| Status:|| Status:Energie:| Status:e)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n✗| Status:|| Status:Energie:| Status:TEST| Status:|| Status:Energie:| Status:FAILED:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:e.getMessage());
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
+
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:====================| Status:|| Status:Energie:| Status:MAIN| Status:|| Status:Energie:| Status:DEMONSTRATION| Status:|| Status:Energie:| Status:====================
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:public| Status:|| Status:Energie:| Status:static| Status:|| Status:Energie:| Status:void| Status:|| Status:Energie:| Status:main(String[]| Status:|| Status:Energie:| Status:args)| Status:|| Status:Energie:| Status:{
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("================================================");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("MARS| Status:|| Status:Energie:| Status:MISSION| Status:|| Status:Energie:| Status:PROGRAMMING| Status:|| Status:Energie:| Status:ACADEMY");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("Lesson| Status:|| Status:Energie:| Status:10:| Status:|| Status:Energie:| Status:Complete| Status:|| Status:Energie:| Status:Reference| Status:|| Status:Energie:| Status:Implementation");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("Sol| Status:|| Status:Energie:| Status:Range:| Status:|| Status:Energie:| Status:411-461| Status:|| Status:Energie:| Status:(51| Status:|| Status:Energie:| Status:Sols)");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("================================================\n");
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Create| Status:|| Status:Energie:| Status:mission| Status:|| Status:Energie:| Status:control
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:MissionControl| Status:|| Status:Energie:| Status:control| Status:|| Status:Energie:| Status:=| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:MissionControl();
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Register| Status:|| Status:Energie:| Status:diverse| Status:|| Status:Energie:| Status:mission| Status:|| Status:Energie:| Status:units| Status:|| Status:Energie:| Status:(demonstrates| Status:|| Status:Energie:| Status:interfaces)
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("[SOL| Status:|| Status:Energie:| Status:415]| Status:|| Status:Energie:| Status:Registering| Status:|| Status:Energie:| Status:mission| Status:|| Status:Energie:| Status:units...");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:control.registerUnit(new| Status:|| Status:Energie:| Status:Rover("Spirit",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Point(0,| Status:|| Status:Energie:| Status:0),| Status:|| Status:Energie:| Status:100,| Status:|| Status:Energie:| Status:"ACTIVE",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:AStarStrategy()));
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:control.registerUnit(new| Status:|| Status:Energie:| Status:Rover("Opportunity",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:Point(10,| Status:|| Status:Energie:| Status:10),| Status:|| Status:Energie:| Status:90,| Status:|| Status:Energie:| Status:"ACTIVE",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:GreedyStrategy()));
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:control.registerUnit(new| Status:|| Status:Energie:| Status:Orbiter("MarsRecon",| Status:|| Status:Energie:| Status:400));
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:control.registerUnit(new| Status:|| Status:Energie:| Status:BaseStation("AlphaBase"));
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Execute| Status:|| Status:Energie:| Status:missions| Status:|| Status:Energie:| Status:(demonstrates| Status:|| Status:Energie:| Status:polymorphism)
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:control.executeAllMissions();
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Status| Status:|| Status:Energie:| Status:report| Status:|| Status:Energie:| Status:(demonstrates| Status:|| Status:Energie:| Status:interface| Status:|| Status:Energie:| Status:methods)
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:control.generateStatusReport();
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Demonstrate| Status:|| Status:Energie:| Status:collections
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n[SOL| Status:|| Status:Energie:| Status:445]| Status:|| Status:Energie:| Status:Fleet| Status:|| Status:Energie:| Status:Management| Status:|| Status:Energie:| Status:(Collections):");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Fleet| Status:|| Status:Energie:| Status:size:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:control.getFleetManager().getFleetSize());
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Total| Status:|| Status:Energie:| Status:energy:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:control.getFleetManager().getTotalEnergy()| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:"%");
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Demonstrate| Status:|| Status:Energie:| Status:HashMap
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n[SOL| Status:|| Status:Energie:| Status:450]| Status:|| Status:Energie:| Status:Sensor| Status:|| Status:Energie:| Status:Registry| Status:|| Status:Energie:| Status:(HashMap):");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:control.getSensorRegistry().registerSensor("TEMP-001",| Status:|| Status:Energie:| Status:new| Status:|| Status:Energie:| Status:SensorReading("TEMP-001",| Status:|| Status:Energie:| Status:-63.0,| Status:|| Status:Energie:| Status:"°C"));
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:Registry| Status:|| Status:Energie:| Status:size:| Status:|| Status:Energie:| Status:"| Status:|| Status:Energie:| Status:+| Status:|| Status:Energie:| Status:control.getSensorRegistry().getRegistrySize());
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Run| Status:|| Status:Energie:| Status:comprehensive| Status:|| Status:Energie:| Status:tests
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:ComprehensiveTests.runAllTests();
+
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status://| Status:|| Status:Energie:| Status:Final| Status:|| Status:Energie:| Status:summary
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\n\n================================================");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("[SOL| Status:|| Status:Energie:| Status:461]| Status:|| Status:Energie:| Status:MISSION| Status:|| Status:Energie:| Status:STATUS:| Status:|| Status:Energie:| Status:Complete| Status:|| Status:Energie:| Status:System| Status:|| Status:Energie:| Status:Operational");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("================================================");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\nREFERENCE| Status:|| Status:Energie:| Status:IMPLEMENTATION| Status:|| Status:Energie:| Status:DEMONSTRATES:");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Interfaces:| Status:|| Status:Energie:| Status:IMissionUnit,| Status:|| Status:Energie:| Status:PowerConsumer,| Status:|| Status:Energie:| Status:NavigationStrategy");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Collections:| Status:|| Status:Energie:| Status:ArrayList<Rover>,| Status:|| Status:Energie:| Status:HashMap<String,| Status:|| Status:Energie:| Status:SensorReading>");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Testing:| Status:|| Status:Energie:| Status:Automated| Status:|| Status:Energie:| Status:test| Status:|| Status:Energie:| Status:methods| Status:|| Status:Energie:| Status:with| Status:|| Status:Energie:| Status:assertions");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Strategy| Status:|| Status:Energie:| Status:Pattern:| Status:|| Status:Energie:| Status:Pluggable| Status:|| Status:Energie:| Status:navigation| Status:|| Status:Energie:| Status:algorithms");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:✓| Status:|| Status:Energie:| Status:Integration:| Status:|| Status:Energie:| Status:All| Status:|| Status:Energie:| Status:concepts| Status:|| Status:Energie:| Status:working| Status:|| Status:Energie:| Status:together| Status:|| Status:Energie:| Status:seamlessly");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:System.out.println("\nSTUDY| Status:|| Status:Energie:| Status:THIS| Status:|| Status:Energie:| Status:REFERENCE| Status:|| Status:Energie:| Status:AFTER| Status:|| Status:Energie:| Status:COMPLETING| Status:|| Status:Energie:| Status:EXERCISES| Status:|| Status:Energie:| Status:1-4");
+| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:| Status:|| Status:Energie:| Status:}
 }

@@ -1,68 +1,68 @@
 /**
- * Exercise 2: Parallel Sensor Data - SOLUTION
+ * Übung 2: Parallel Sensor Data - LÖSUNG
  *
- * This solution demonstrates working with multiple related arrays and introduces
- * the enhanced for-each loop. Your solution may vary in implementation details
+ * Diese Lösung demonstriert working with multiple related arrays and introduces
+ * the enhanced For-Each-Schleife. Your Lösung may vary in Implementierung details
  * while still being completely correct.
  *
- * Key Concepts Demonstrated:
+ * Schlüsselkonzepte Demonstrated:
  * - Parallel array declaration and initialization
  * - Loop-based array population
- * - Enhanced for-each loop vs standard for loop
+ * - Erweiterte For-Each-Schleife vs standard For-Schleife
  * - Multiple accumulator variables
- * - Synchronized parallel array traversal
- * - Combined data analysis
+ * - Synchronized parallel Array-Durchlauf
+ * - Combined data Analyse
  *
- * @author Mars Mission Programming Academy - Solution
+ * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
-public class Exercise02_Solution {
+public class Exercise02_Lösung {
 
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION HEADER
+        // ABSCHNITT 1: MISSIONS-HEADER
         // ===================================================================
 
-        System.out.println("[SOL 138] PARALLEL SENSOR ANALYSIS - Sol 138-144");
+        System.out.println("[SOL 138] PARALLELSENSOR ANALYSIS - Sol 138-144");
         System.out.println("================================================");
 
         // ===================================================================
-        // SECTION 2: INITIALIZE PARALLEL ARRAYS
+        // ABSCHNITT 2: INITIALIZE PARALLELE ARRAYS
         // ===================================================================
 
-        // [Exercise 2.1] Declare two parallel arrays
-        // WHY same size? Parallel arrays must stay synchronized!
+        // [Übung 2.1] Deklariere two parallele Arrays
+        // WHY same size? Parallele Arrays must stay synchronized!
         // Same index in both arrays refers to same Sol
         double[] temperatures = new double[7];
         double[] radiationLevels = new double[7];
 
-        // [Exercise 2.2] Populate temperatures array
-        // WHY loop-based? Demonstrates PRIMARY initialization pattern!
+        // [Übung 2.2] Populate temperatures array
+        // WHY loop-based? Demonstriert PRIMARY initialization pattern!
         // Formula creates gradual warming trend: -45.0, -43.5, -42.0, ...
         for (int i = 0; i < temperatures.length; i++) {
             temperatures[i] = -45.0 + (i * 1.5);
         }
 
-        // [Exercise 2.3] Populate radiation levels array
+        // [Übung 2.3] Populate radiation levels array
         // Same loop pattern, different formula
         // Creates gradual increase: 0.20, 0.23, 0.26, ...
         for (int i = 0; i < radiationLevels.length; i++) {
             radiationLevels[i] = 0.20 + (i * 0.03);
         }
 
-        System.out.println("[SOL 138] Initialized dual sensor arrays:");
-        System.out.println("  Temperature readings: 7 Sols");
-        System.out.println("  Radiation readings: 7 Sols");
+        System.out.println("[SOL 138] Initialisiered dual sensor arrays:");
+        System.out.println("  Temperature Messwerte: 7 Sols");
+        System.out.println("  Radiation Messwerte: 7 Sols");
         System.out.println();
 
         // ===================================================================
-        // SECTION 3: CALCULATE AVERAGE TEMPERATURE (Using FOR-EACH)
+        // ABSCHNITT 3: CALCULATE AVERAGE TEMPERATURE (Using FOR-EACH)
         // ===================================================================
 
         System.out.println("[SOL 138] Calculating average temperature...");
 
-        // [Exercise 2.4] Calculate average using FOR-EACH loop
+        // [Übung 2.4] Berechne average using FOR-EACH loop
         // WHY for-each? We only need values, not indices!
         // CLEANER than: for (int i = 0; i < temperatures.length; i++)
         double totalTemp = 0.0;
@@ -72,17 +72,17 @@ public class Exercise02_Solution {
         }
 
         double avgTemp = totalTemp / temperatures.length;
-        System.out.println("Average temperature: " + String.format("%.1f", avgTemp) + " °C");
+        System.out.println("Average Temperatur: " + String.format("%.1f", avgTemp) + " °C");
 
         // ===================================================================
-        // SECTION 4: CALCULATE AVERAGE RADIATION (Using STANDARD FOR)
+        // ABSCHNITT 4: CALCULATE AVERAGE RADIATION (Using STANDARD FOR)
         // ===================================================================
 
         System.out.println("[SOL 138] Calculating average radiation...");
 
-        // [Exercise 2.5] Calculate average using STANDARD for loop
+        // [Übung 2.5] Berechne average using STANDARD For-Schleife
         // WHY standard for? To demonstrate comparison with for-each!
-        // Both work for averages - this shows the choice is yours
+        // Both work for averages - this zeigt the choice is yours
         double totalRad = 0.0;
 
         for (int i = 0; i < radiationLevels.length; i++) {
@@ -95,10 +95,10 @@ public class Exercise02_Solution {
         System.out.println();
 
         // ===================================================================
-        // SECTION 5: FIND SOL WITH HIGHEST COMBINED READING
+        // ABSCHNITT 5: FIND SOL WITH HIGHEST COMBINED READING
         // ===================================================================
 
-        // [Exercise 2.6] Find Sol with highest combined reading
+        // [Übung 2.6] Finde Sol with highest combined Messwert
         // WHY standard for? MUST have index to identify Sol number!
         // This is PARALLEL ARRAY SYNCHRONIZATION: same i for both arrays
         double maxCombined = temperatures[0] + radiationLevels[0];
@@ -112,21 +112,21 @@ public class Exercise02_Solution {
             }
         }
 
-        System.out.println("Sol with highest combined reading: Sol " + (138 + maxSolIndex));
-        System.out.println("  Temperature: " + temperatures[maxSolIndex] + " °C");
+        System.out.println("Sol with highest combined Messwert: Sol " + (138 + maxSolIndex));
+        System.out.println("  Temperatur: " + temperatures[maxSolIndex] + " °C");
         System.out.println("  Radiation: " + radiationLevels[maxSolIndex]);
         System.out.println("  Combined value: " + String.format("%.2f", maxCombined));
 
         System.out.println();
 
         // ===================================================================
-        // SECTION 6: COUNT SOLS EXCEEDING THRESHOLDS
+        // ABSCHNITT 6: COUNT SOLS EXCEEDING THRESHOLDS
         // ===================================================================
 
-        // [Exercise 2.7] Count Sols where BOTH thresholds exceeded
-        // WHY standard for? Need parallel array access with same index!
+        // [Übung 2.7] Zähle Sols where BOTH thresholds exceeded
+        // WHY standard for? Need parallel Array-Zugriff with same index!
         // Integration: ARRAYS + CONDITIONALS (Lesson 2) with && operator
-        int highReadingCount = 0;
+        int highReadingZähle = 0;
 
         for (int i = 0; i < temperatures.length; i++) {
             if (temperatures[i] > -40.0 && radiationLevels[i] > 0.30) {
@@ -137,11 +137,11 @@ public class Exercise02_Solution {
         System.out.println("Sols exceeding safety thresholds: " + highReadingCount);
 
         // ===================================================================
-        // SECTION 7: MISSION SUMMARY
+        // ABSCHNITT 7: MISSION SUMMARY
         // ===================================================================
 
         System.out.println("================================================");
-        System.out.println("[SOL 144] MISSION STATUS: Parallel sensor analysis complete");
+        System.out.println("[SOL 144] MISSIONSSTATUS: Parallel sensor Analyse vollständig");
     }
 }
 
@@ -152,20 +152,20 @@ public class Exercise02_Solution {
  * For-Each vs Standard For Decision Rationale:
  * ---------------------------------------------
  *
- * USED FOR-EACH (Exercise 2.4 - Temperature Average):
+ * USED FOR-EACH (Übung 2.4 - Temperature Average):
  * - Only need temperature values, not indices
  * - Read-only operation (not modifying array)
  * - Cleaner syntax: for (double temp : temperatures)
  * - No risk of index errors
  *
- * USED STANDARD FOR (Exercise 2.5 - Radiation Average):
+ * USED STANDARD FOR (Übung 2.5 - Radiation Average):
  * - Demonstrated for comparison purposes
  * - Could use for-each here too! Both valid
  * - Shows that standard for still works for averages
  *
- * MUST USE STANDARD FOR (Exercise 2.6, 2.7):
- * - Exercise 2.6: Need index to calculate Sol number (138 + i)
- * - Exercise 2.7: Need parallel access to both arrays with same index
+ * MUST USE STANDARD FOR (Übung 2.6, 2.7):
+ * - Übung 2.6: Need index um zu berechnen Sol number (138 + i)
+ * - Übung 2.7: Need parallel access to both arrays with same index
  * - For-each cannot provide index information
  * - For-each cannot synchronize multiple arrays
  *
@@ -180,7 +180,7 @@ public class Exercise02_Solution {
  * CRITICAL: Both arrays MUST have same length!
  * If lengths differ, synchronization breaks!
  *
- * Combined Reading Calculation Trace (Exercise 2.6):
+ * Combined Reading Calculation Trace (Übung 2.6):
  * ---------------------------------------------------
  * i=0: -45.0 + 0.20 = -44.80
  * i=1: -43.5 + 0.23 = -43.27
@@ -190,12 +190,12 @@ public class Exercise02_Solution {
  * i=5: -37.5 + 0.35 = -37.15
  * i=6: -36.0 + 0.38 = -35.62 ← MAXIMUM
  *
- * Common Mistakes Avoided:
+ * Häufige Fehler Avoided:
  * ------------------------
  * ✅ Used same size for both arrays (synchronization requirement)
  * ✅ Chose appropriate loop style for each task
  * ✅ Used same index i for both arrays in parallel operations
- * ✅ Initialized accumulators before loops
+ * ✅ Initialisiered accumulators before loops
  * ✅ Divided by correct array.length for averages
  *
  * Alternative Approaches:
@@ -205,22 +205,22 @@ public class Exercise02_Solution {
  *       totalRad += rad;
  *   }
  *
- * Could track all matching Sols in Exercise 2.7:
+ * Could track all matching Sols in Übung 2.7:
  *   Instead of just counting, store indices of matches
  *   Requires ArrayList or additional array
  *
  * Integration with Previous Lessons:
  * ----------------------------------
- * LESSON 1 (Variables): Multiple parallel arrays, accumulators
+ * LESSON 1 (Variables): Multiple parallele Arrays, accumulators
  * LESSON 2 (Conditionals): Multi-criteria check with &&
- * LESSON 3 (Loops): For loops, accumulator pattern
- * LESSON 4 (Arrays): Parallel arrays, for-each introduction
+ * LESSON 3 (Loops): For-Schleifes, accumulator pattern
+ * LESSON 4 (Arrays): Parallele Arrays, for-each Einführung
  *
  * Connection to Learning Objectives:
  * ----------------------------------
- * ✓ Objective 3: Enhanced for-each loop demonstrated
- * ✓ Objective 7: Parallel arrays for related data
+ * ✓ Objective 3: Erweiterte For-Each-Schleife demonstrated
+ * ✓ Objective 7: Parallele Arrays for related data
  * ✓ Objective 11: When to use for vs for-each explained
- * ✓ Objective 6: Accumulator pattern with arrays
+ * ✓ Objective 6: Accumulator pattern mit Arrays
  * ✓ Objective 8: Integration with conditionals (&&)
  */

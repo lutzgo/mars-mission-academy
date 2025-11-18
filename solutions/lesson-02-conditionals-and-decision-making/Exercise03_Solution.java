@@ -1,7 +1,7 @@
 /**
- * Exercise 3 Solution: Navigation with Multi-Sensor Logic
+ * Übung 3 Solution: Navigation with Multi-Sensor Logic
  *
- * This solution demonstrates one correct approach to Exercise 3.
+ * This solution demonstrates one correct approach to Übung 3.
  * Your solution may differ in wording and still be correct!
  *
  * Key Concepts Demonstrated:
@@ -23,7 +23,7 @@ public class Exercise03_Solution {
 
 
         // ===================================================================
-        // SECTION 1: SENSOR READINGS
+        // ABSCHNITT 1: SENSOR READINGS
         // ===================================================================
 
         boolean obstacleLeft = false;
@@ -44,43 +44,43 @@ public class Exercise03_Solution {
 
 
         // ===================================================================
-        // SECTION 2: HAZARD DETECTION (Using || Operator)
+        // ABSCHNITT 2: HAZARD DETECTION (Using || Operator)
         // ===================================================================
 
-        // [Exercise 3.1] Obstacle detection with || operator
-        // WHY || (OR): If EITHER sensor detects an obstacle, we must stop.
-        // We don't need BOTH sensors to trigger - ANY obstacle is dangerous.
+        // [Übung 3.1] Obstacle detection with || operator
+        // WHY || (OR): If EITHER Sensor detects an obstacle, we must stop.
+        // We don't need BOTH Sensors to trigger - ANY obstacle is dangerous.
         //
-        // The || operator is true if:
-        // - obstacleLeft is true, OR
-        // - obstacleRight is true, OR
+        // The || operator wahr ist if:
+        // - obstacleLeft wahr ist, OR
+        // - obstacleRight wahr ist, OR
         // - BOTH are true
         //
         // With obstacleLeft = false, obstacleRight = true:
-        // - false || true = true → condition is true, stop!
+        // - false || true = true → condition wahr ist, stop!
         if (obstacleLeft || obstacleRight) {
             System.out.println("Hazard Detection: Obstacle detected - STOPPING");
 
             // Nested if-else to provide specific details about which side
-            // WHY nested: Only check details if outer condition is true
+            // WHY nested: Only check details if outer condition wahr ist
             if (obstacleLeft && obstacleRight) {
-                // Both sensors triggered - worst case
+                // Both Sensors triggered - worst case
                 System.out.println("  → Obstacles on BOTH sides");
             } else if (obstacleLeft) {
-                // Only left sensor triggered
+                // Only left Sensor triggered
                 System.out.println("  → Obstacle on LEFT side");
             } else {
-                // Only right sensor triggered (our current case)
+                // Only right Sensor triggered (our current case)
                 System.out.println("  → Obstacle on RIGHT side");
             }
         }
 
 
         // ===================================================================
-        // SECTION 3: NAVIGATION DECISION TREE (else-if Chain)
+        // ABSCHNITT 3: NAVIGATION DECISION TREE (else-if Chain)
         // ===================================================================
 
-        // [Exercise 3.2] Complete navigation decision tree
+        // [Übung 3.2] Complete navigation decision tree
         // WHY this ordering: Check most critical hazards first!
         // - Cliff is most dangerous (could destroy rover)
         // - Obstacles are next (could damage equipment)
@@ -119,15 +119,15 @@ public class Exercise03_Solution {
             // DEFAULT/SAFE CASE: No hazards detected
             // Only reached if ALL above conditions are false
             System.out.println("Navigation: Path clear - FULL SPEED");
-            System.out.println("  → All sensors nominal");
+            System.out.println("  → All Sensors nominal");
         }
 
 
         // ===================================================================
-        // SECTION 4: SENSOR FUSION SUMMARY
+        // ABSCHNITT 4: SENSOR FUSION SUMMARY
         // ===================================================================
 
-        // [Exercise 3.3] Count active hazard sensors
+        // [Übung 3.3] Count active hazard Sensors
         // WHY separate if statements (not else-if):
         // We want to check ALL conditions and count ALL hazards,
         // not stop at the first true condition.
@@ -138,7 +138,7 @@ public class Exercise03_Solution {
 
         int hazardCount = 0;
 
-        // Check each sensor independently and increment count
+        // Check each Sensor independently and increment count
         // These are NOT else-if because we want to count all hazards
         if (obstacleLeft) {
             hazardCount++;
@@ -153,11 +153,11 @@ public class Exercise03_Solution {
             hazardCount++;
         }
 
-        System.out.println("Sensor Fusion: " + hazardCount + " of 4 sensors report hazards");
+        System.out.println("Sensor Fusion: " + hazardCount + " of 4 Sensors report hazards");
 
 
         // ===================================================================
-        // OUTPUT SECTION (PROVIDED - DO NOT MODIFY)
+        // AUSGABEABSCHNITT (BEREITGESTELLT - NICHT ÄNDERN)
         // ===================================================================
         System.out.println();
         System.out.println("==================================================");
@@ -174,12 +174,12 @@ public class Exercise03_Solution {
 }
 
 /*
- * SOLUTION NOTES:
+ * LÖSUNGSNOTIZEN:
  * ===============
  *
  * Understanding || (OR) Operator:
  * -------------------------------
- * The || operator is true if ANY condition is true:
+ * The || operator wahr ist if ANY condition wahr ist:
  *
  * Truth Table for ||:
  * true  || true  = true
@@ -207,7 +207,7 @@ public class Exercise03_Solution {
  *     // Could miss cliff if obstacle also detected!
  * }
  *
- * CORRECT ORDER (safe):
+ * KORREKT ORDER (safe):
  * if (cliffAhead) {
  *     // Most critical first
  * } else if (obstacleLeft || obstacleRight) {
@@ -247,20 +247,20 @@ public class Exercise03_Solution {
  * - Avoids repeating obstacle checks
  * - Clear hierarchical decision structure
  *
- * Common Mistakes Avoided:
+ * Häufige Fehler vermieden:
  * ------------------------
  * ❌ if (obstacleLeft && obstacleRight) // WRONG operator
- *    This requires BOTH sensors to trigger before stopping
+ *    This requires BOTH Sensors to trigger before stopping
  *    Dangerous! Should stop if EITHER detects obstacle
  *
- * ✅ if (obstacleLeft || obstacleRight) // CORRECT
- *    Stops if ANY sensor detects obstacle (safer)
+ * ✅ if (obstacleLeft || obstacleRight) // KORREKT
+ *    Stops if ANY Sensor detects obstacle (safer)
  *
  * ❌ if (roughTerrain || !pathClear) // WRONG operator
  *    This triggers if rough terrain OR unclear path
  *    The else-if case for "rough with unclear" becomes unreachable!
  *
- * ✅ if (roughTerrain && !pathClear) // CORRECT
+ * ✅ if (roughTerrain && !pathClear) // KORREKT
  *    Requires BOTH conditions for the specific case
  *
  * ❌ Counting with else-if:
@@ -273,9 +273,9 @@ public class Exercise03_Solution {
  *    if (obstacleRight) hazardCount++;
  *    This correctly counts all hazards
  *
- * Testing Tip:
+ * Testtipp:
  * ------------
- * Try different sensor combinations to see different paths:
+ * Try different Sensor combinations to see different paths:
  * - cliffAhead = true → Should show emergency stop (checked first)
  * - obstacleLeft = true, obstacleRight = true → Both sides message
  * - roughTerrain = true, pathClear = false → Slow speed (25%)
