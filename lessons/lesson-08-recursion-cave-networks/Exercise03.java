@@ -1,8 +1,8 @@
 /**
- * Exercise 3: Merge Sort - Divide and Conquer
+ * Übung 3: Merge Sort - Divide and Conquer
  * Sol 342-351 (10 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Divide-and-conquer strategy with recursion
  * - Understanding split phase vs merge phase
  * - Recursive sorting on subarrays
@@ -10,7 +10,7 @@
  * - Conceptual "n log n" efficiency
  * - Integration: sort with Merge Sort, search with binary search
  *
- * Time Estimate: 70-90 minutes
+ * Time Estimate: 70-90 Minuten
  * Scaffolding Level: Light (20% provided)
  *
  * Mars Mission Programming Academy
@@ -49,9 +49,9 @@ public class Exercise03 {
         System.out.println("\n[SOL 347] INTEGRATION: SORT + SEARCH");
         System.out.println("================================================");
         System.out.println("Using binary search to locate sample 273...");
-        int searchResult = mission.binarySearch(mineralSamples, 273);
-        if (searchResult != -1) {
-            System.out.println("Found at index " + searchResult + ": " + mineralSamples[searchResult]);
+        int searchErgebnis = mission.binarySearch(mineralSamples, 273);
+        if (searchErgebnis != -1) {
+            System.out.println("Found at index " + searchErgebnis + ": " + mineralSamples[searchErgebnis]);
         } else {
             System.out.println("Not found");
         }
@@ -61,10 +61,10 @@ public class Exercise03 {
         mission.explainEfficiency();
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 351] MISSION STATUS: Archives sorted efficiently");
+        System.out.println("[SOL 351] MISSIONSSTATUS: Archives sorted efficiently");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 3 Complete ===");
+        System.out.println("\n=== Übung 3 Complete ===");
     }
 
     // ======================================================================
@@ -72,7 +72,7 @@ public class Exercise03 {
     // ======================================================================
 
     /**
-     * TODO 3.1, 3.2, 3.3: Implement Merge Sort (recursive)
+     * TODO 3.1, 3.2, 3.3: Implementiere Merge Sort (recursive)
      *
      * DIVIDE-AND-CONQUER CONCEPT:
      * 1. DIVIDE: Split array into two halves
@@ -85,16 +85,16 @@ public class Exercise03 {
      * - Base case: pile of 1 (already sorted)
      * - Merge: combine two sorted piles into one sorted pile
      *
-     * TODO 3.1: Implement base case
+     * TODO 3.1: Implementiere base case
      * - If left >= right, array segment has 0 or 1 element
      * - Already sorted! Just return
      * - This prevents infinite recursion
      *
-     * TODO 3.2: Implement split phase
-     * - Calculate midpoint: mid = (left + right) / 2
+     * TODO 3.2: Implementiere split phase
+     * - Berechne midpoint: mid = (left + right) / 2
      * - This divides problem in half
      *
-     * TODO 3.3: Implement recursive calls
+     * TODO 3.3: Implementiere recursive calls
      * - Sort left half: mergeSort(array, left, mid)
      * - Sort right half: mergeSort(array, mid + 1, right)
      * - After both calls return, both halves are sorted
@@ -114,33 +114,33 @@ public class Exercise03 {
      *
      * EXPECTED BEHAVIOR:
      * Input:  [305, 102, 458, 201, 389, 156, 273, 412]
-     * Output: [102, 156, 201, 273, 305, 389, 412, 458]
+     * Ausgabe: [102, 156, 201, 273, 305, 389, 412, 458]
      *
      * @param array Array to sort
      * @param left Left boundary (inclusive)
      * @param right Right boundary (inclusive)
      */
     public void mergeSort(int[] array, int left, int right) {
-        // TODO 3.1: Implement base case
-        // HINT: if (left >= right) return;
-        // HINT: This means 0 or 1 element (already sorted)
+        // TODO 3.1: Implementiere base case
+        // HINWEIS: if (left >= right) return;
+        // HINWEIS: This means 0 or 1 element (already sorted)
         // YOUR CODE HERE
 
-        // Display split visualization
+        // Zeige an split visualization
         displayMergeSortTree(array, left, right, visualizationDepth, "SPLITTING");
         visualizationDepth++;
 
-        // TODO 3.2: Implement split phase (calculate midpoint)
-        // HINT: int mid = (left + right) / 2;
+        // TODO 3.2: Implementiere split phase (calculate midpoint)
+        // HINWEIS: int mid = (left + right) / 2;
         // YOUR CODE HERE
 
-        // TODO 3.3: Implement recursive calls on each half
-        // HINT: mergeSort(array, left, mid);        // Sort left half
-        // HINT: mergeSort(array, mid + 1, right);   // Sort right half
+        // TODO 3.3: Implementiere recursive calls on each half
+        // HINWEIS: mergeSort(array, left, mid);        // Sort left half
+        // HINWEIS: mergeSort(array, mid + 1, right);   // Sort right half
         // YOUR CODE HERE
 
         // TODO 3.4: Call merge to combine sorted halves
-        // HINT: merge(array, left, mid, right);
+        // HINWEIS: merge(array, left, mid, right);
         // YOUR CODE HERE
 
         visualizationDepth--;
@@ -148,13 +148,13 @@ public class Exercise03 {
     }
 
     /**
-     * TODO 3.4: Implement merge helper method
+     * TODO 3.4: Implementiere merge helper method
      *
      * MERGE CONCEPT:
      * Combines two sorted subarrays into one sorted array.
      * - Left subarray: array[left...mid]
      * - Right subarray: array[mid+1...right]
-     * - Result: array[left...right] is sorted
+     * - Ergebnis: array[left...right] is sorted
      *
      * ALGORITHM:
      * 1. Create temporary arrays for left and right halves
@@ -175,31 +175,31 @@ public class Exercise03 {
      * @param right End of right subarray
      */
     private void merge(int[] array, int left, int mid, int right) {
-        // Calculate sizes of temporary arrays
+        // Berechne sizes of temporary arrays
         int leftSize = mid - left + 1;
         int rightSize = right - mid;
 
         // TODO 3.4: Create temporary arrays
-        // HINT: int[] leftArray = new int[leftSize];
-        // HINT: int[] rightArray = new int[rightSize];
+        // HINWEIS: int[] leftArray = new int[leftSize];
+        // HINWEIS: int[] rightArray = new int[rightSize];
         // YOUR CODE HERE
 
         // TODO 3.4: Copy data to temporary arrays
-        // HINT: Use loops to copy array[left...mid] to leftArray
-        // HINT: and array[mid+1...right] to rightArray
+        // HINWEIS: Use loops to copy array[left...mid] to leftArray
+        // HINWEIS: and array[mid+1...right] to rightArray
         // YOUR CODE HERE
 
         // TODO 3.4: Merge temporary arrays back into original
-        // HINT: Use three index variables: i (left array), j (right array), k (merged array)
-        // HINT: Compare leftArray[i] and rightArray[j]
-        // HINT: Copy smaller one to array[k]
-        // HINT: Increment appropriate indices
+        // HINWEIS: Use three index variables: i (left array), j (right array), k (merged array)
+        // HINWEIS: Compare leftArray[i] and rightArray[j]
+        // HINWEIS: Copy smaller one to array[k]
+        // HINWEIS: Increment appropriate indices
         // YOUR CODE HERE
 
         // TODO 3.4: Copy remaining elements (if any)
-        // HINT: One of the arrays might have leftover elements
-        // HINT: Copy all remaining from leftArray
-        // HINT: Copy all remaining from rightArray
+        // HINWEIS: One of the arrays might have leftover elements
+        // HINWEIS: Copy all remaining from leftArray
+        // HINWEIS: Copy all remaining from rightArray
         // YOUR CODE HERE
     }
 
@@ -207,7 +207,7 @@ public class Exercise03 {
      * TODO 3.7: Integrate with binary search from Lesson 6
      *
      * Binary search only works on SORTED arrays.
-     * This demonstrates why sorting is important!
+     * Dies demonstriert why sorting is important!
      *
      * BINARY SEARCH REMINDER:
      * - Divide array in half repeatedly
@@ -220,11 +220,11 @@ public class Exercise03 {
      * @return Index of target, or -1 if not found
      */
     public int binarySearch(int[] array, int target) {
-        // TODO 3.7: Implement binary search (recursive version)
-        // HINT: You can copy from Lesson 6 or implement fresh
-        // HINT: Base case: left > right (not found)
-        // HINT: Calculate mid, check if target found
-        // HINT: Recurse on left or right half
+        // TODO 3.7: Implementiere binary search (recursive version)
+        // HINWEIS: Du kannst copy from Lesson 6 or implement fresh
+        // HINWEIS: Base case: left > right (not found)
+        // HINWEIS: Berechne mid, check if target found
+        // HINWEIS: Recurse on left or right half
         // YOUR CODE HERE
 
         return binarySearchHelper(array, target, 0, array.length - 1);
@@ -245,7 +245,7 @@ public class Exercise03 {
             return -1;
         }
 
-        // Calculate midpoint
+        // Berechne midpoint
         int mid = (left + right) / 2;
 
         // Check if target found
@@ -266,7 +266,7 @@ public class Exercise03 {
     // ======================================================================
 
     /**
-     * Display recursion tree for Merge Sort.
+     * Zeige an recursion tree for Merge Sort.
      * Shows split and merge phases visually.
      *
      * @param array Array being sorted
@@ -291,7 +291,7 @@ public class Exercise03 {
     }
 
     /**
-     * Display a subarray (portion of array).
+     * Zeige an a subarray (portion of array).
      *
      * @param array Full array
      * @param left Start index
@@ -338,7 +338,7 @@ public class Exercise03 {
     // ======================================================================
 
     /**
-     * Display array contents.
+     * Zeige an array contents.
      *
      * @param array Array to display
      */
@@ -488,7 +488,7 @@ public class Exercise03 {
         int target = 273;
         int index = binarySearch(testArray, target);
 
-        System.out.println("Searching for " + target + ": Found at index " + index);
+        System.out.println("Suche for " + target + ": Found at index " + index);
         boolean pass = (index != -1 && testArray[index] == target);
         System.out.println("Status: " + (pass ? "PASS - Search found correct element" : "FAIL"));
     }
@@ -516,19 +516,19 @@ public class Exercise03 {
      * Helper to check if array is sorted.
      *
      * @param array Array to check
-     * @return true if sorted in ascending order
+     * @return wahr if sorted in ascending order
      */
     private boolean checkSorted(int[] array) {
         for (int i = 0; i < array.length - 1; i++) {
             if (array[i] > array[i + 1]) {
-                return false;
+                return falsch;
             }
         }
-        return true;
+        return wahr;
     }
 
     /**
-     * Runs all Exercise 3 tests
+     * Runs all Übung 3 tests
      */
     public void runAllTests() {
         System.out.println("=== RUNNING EXERCISE 3 TESTS ===\n");
@@ -546,7 +546,7 @@ public class Exercise03 {
     }
 
     // ======================================================================
-    // EXPECTED OUTPUT
+    // ERWARTETE AUSGABE
     // ======================================================================
     //
     // [SOL 342] CAVERN ARCHIVES - Merge Sort
@@ -612,15 +612,15 @@ public class Exercise03 {
     //     - Merge Sort is ~100× faster!
     //
     // ================================================
-    // [SOL 351] MISSION STATUS: Archives sorted efficiently
+    // [SOL 351] MISSIONSSTATUS: Archives sorted efficiently
     // ================================================
     //
-    // === Exercise 3 Complete ===
+    // === Übung 3 Complete ===
     //
     // ======================================================================
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
     // 1. Why is the base case "left >= right" instead of just "array.length == 1"?

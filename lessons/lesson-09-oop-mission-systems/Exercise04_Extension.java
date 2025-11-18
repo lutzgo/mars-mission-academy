@@ -1,56 +1,56 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 9: Object-Oriented Programming (Building Mission Systems)
- * Exercise 4: Integration Challenge - Complete OOP System Design
+ * Lektion 9: Objektorientierte Programmierung (Aufbau von Missionssystemen)
+ * Übung 4: Integration Challenge - Complete OOP System Design
  *
- * Mission Brief: Design Your Own Intelligent System Using All OOP Principles
- * Sol Range: 405-410 (6 Sols, extendable to 413 if needed)
- * Scaffolding Level: 10% provided
+ * Missionsbeschreibung: Design Your Own Intelligent System Using All OOP Principles
+ * Sol-Bereich: 405-410 (6 Sols, extendable zu 413 if needed)
+ * Gerüst-Level: 10% bereitgestellt
  *
- * LEARNING OBJECTIVES:
- * - Design complete OOP system from requirements
- * - Apply encapsulation, inheritance, and polymorphism cohesively
+ * LERNZIELE:
+ * - Design complete OOP system von requirements
+ * - Anwendung encapsulation, inheritance, und polymorphism cohesively
  * - Make architectural decisions about class structure
- * - Create polymorphic system controller
- * - Justify design choices and understand trade-offs
- * - Demonstrate mastery of all OOP concepts from Exercises 1-3
+ * - Erstellung polymorphic system controller
+ * - Justify design choices und understand trade-offs
+ * - Demonstrate mastery of all OOP-Konzepte von Exercises 1-3
  *
- * MISSION CONTEXT:
- * Mission Control needs another intelligent system to support Mars operations.
- * You will design and implement either a Life Support System or Navigation System
- * using all OOP principles you've learned. This is YOUR design - think through
- * the class hierarchy, choose appropriate fields and methods, and create a
+ * MISSIONSKONTEXT:
+ * Mission Control needs another intelligent system zu support Mars operations.
+ * You wird design und implement either a Life Support System oder Navigation System
+ * using all OOP principles you've learned. Dies ist YOUR design - think through
+ * der Klasse hierarchy, choose appropriate Felds und methods, und create a
  * cohesive, extensible system.
  *
  * DESIGN CHALLENGE:
  * ================
- * Apply everything you've learned:
- * - Classes & Objects: What objects exist in your system?
- * - Encapsulation: What data needs protection? What's the public interface?
- * - Inheritance: What features are shared? What's specialized?
- * - Polymorphism: How can your controller manage diverse components uniformly?
+ * Anwendung everything you've learned:
+ * - Klassen & Objekte: What objects exist in your system?
+ * - Kapselung: What data needs protection? What's the public interface?
+ * - Vererbung: What features sind shared? What's specialized?
+ * - Polymorphismus: How kann your controller manage diverse components uniformly?
  *
  * SYSTEM OPTIONS:
  * ==============
  *
  * OPTION A: Life Support System
  * ------------------------------
- * Base Class: LifeSupportUnit
- * - Common fields: unitID, powerLevel, operationalStatus, alertLevel
+ * Base Klasse: LifeSupportUnit
+ * - Common Felds: unitID, powerLevel, operationalStatus, alertLevel
  * - Abstract method: performEmergencyProtocol()
  *
- * Subclasses:
+ * Unterklassees:
  * 1. OxygenGenerator
- *    - Fields: productionRate (L/min), purityLevel (%), tankCapacity
- *    - Methods: generateOxygen(), adjustProductionRate(), checkPurity()
+ *    - Felder: productionRate (L/min), purityLevel (%), tankCapacity
+ *    - Methoden: generateOxygen(), adjustProductionRate(), checkPurity()
  *
  * 2. WaterRecycler
- *    - Fields: recoveryRate (%), filterCondition, waterQuality
- *    - Methods: recycleWater(), replaceFilter(), testWaterQuality()
+ *    - Felder: recoveryRate (%), filterCondition, waterQuality
+ *    - Methoden: recycleWater(), replaceFilter(), testWaterQuality()
  *
  * 3. TemperatureRegulator
- *    - Fields: currentTemp, targetTemp, adjustmentMode (AUTO/MANUAL)
- *    - Methods: regulate(), setTargetTemp(), switchMode()
+ *    - Felder: currentTemp, targetTemp, adjustmentMode (AUTO/MANUAL)
+ *    - Methoden: regulate(), setTargetTemp(), switchMode()
  *
  * System Controller: LifeSupportControl
  * - Manages LifeSupportUnit[] array polymorphically
@@ -59,22 +59,22 @@
  *
  * OPTION B: Navigation System
  * ----------------------------
- * Base Class: NavigationModule
- * - Common fields: moduleID, accuracy, calibrationStatus, powerDraw
+ * Base Klasse: NavigationModule
+ * - Common Felds: moduleID, accuracy, calibrationStatus, powerDraw
  * - Abstract method: performCalibration()
  *
- * Subclasses:
+ * Unterklassees:
  * 1. GPSModule
- *    - Fields: satelliteCount, signalStrength, coordinatePrecision
- *    - Methods: acquirePosition(), updateSatellites(), getCoordinates()
+ *    - Felder: satelliteCount, signalStrength, coordinatePrecision
+ *    - Methoden: acquirePosition(), updateSatellites(), getCoordinates()
  *
  * 2. CompassModule
- *    - Fields: heading, magneticDeviation, stability
- *    - Methods: getHeading(), compensateMagnetic(), stabilize()
+ *    - Felder: heading, magneticDeviation, stability
+ *    - Methoden: getHeading(), compensateMagnetic(), stabilize()
  *
  * 3. TerrainMapper
- *    - Fields: mappingResolution, scanRange, dataStorage
- *    - Methods: scanTerrain(), processData(), exportMap()
+ *    - Felder: mappingResolution, scanRange, dataStorage
+ *    - Methoden: scanTerrain(), processData(), exportMap()
  *
  * System Controller: NavigationControl
  * - Manages NavigationModule[] array polymorphically
@@ -85,82 +85,82 @@
  * ==================================================
  * [SOL 405] INTEGRATION CHALLENGE - Life Support System
  * ================================================
- * System design: LifeSupportUnit base class
- * Subclasses: OxygenGenerator, WaterRecycler, TemperatureRegulator
+ * System design: LifeSupportUnit Basisklasse
+ * Unterklassees: OxygenGenerator, WaterRecycler, TemperatureRegulator
  *
  * [SOL 406] SYSTEM INITIALIZATION:
- * Creating life support components:
+ * Erstelle life support components:
  *   + OxygenGenerator: Primary-O2 (LSU-001)
  *   + WaterRecycler: AquaRestore (LSU-002)
  *   + TemperatureRegulator: ClimateControl (LSU-003)
  *
  * [SOL 408] SYSTEM STATUS CHECK:
- * [Status reports showing polymorphic behavior...]
+ * [Status reports showing polymorphic Verhalten...]
  *
  * [SOL 409] EMERGENCY PROTOCOL TEST:
  * Simulating pressure drop...
- *   → OxygenGenerator: Increasing production to 150%
+ *   → OxygenGenerator: Increasing production zu 150%
  *   → WaterRecycler: Entering conservation mode
  *   → TemperatureRegulator: Maintaining stable temperature
- * All systems responding correctly to emergency
+ * All systems responding correctly zu emergency
  *
  * [SOL 410] REFLECTION:
  * Design Decisions:
- *   - LifeSupportUnit base class ensures all components share monitoring interface
- *   - Encapsulation protects critical life support parameters
- *   - Polymorphism allows SystemController to manage diverse components uniformly
- *   - Each subclass implements performEmergencyProtocol() differently
- *   - Easy to extend: future components (CO2Scrubber) fit seamlessly into hierarchy
+ *   - LifeSupportUnit Basisklasse ensures all components share monitoring interface
+ *   - Encapsulation schützt critical life support parameters
+ *   - Polymorphism allows SystemController zu manage diverse components uniformly
+ *   - Each Unterklasse implements performEmergencyProtocol() differently
+ *   - Easy zu extend: future components (CO2Scrubber) fit seamlessly into hierarchy
  */
 
-public class Exercise04_Extension {
+public class Exercise04_Erweiterung {
 
     /**
      * TODO 4.1: Choose your system design
      * ==================================
-     * Decision: I choose to implement: [ LIFE SUPPORT SYSTEM / NAVIGATION SYSTEM ]
+     * Decision: I choose zu implement: [ LIFE SUPPORT SYSTEM / NAVIGATION SYSTEM ]
      *
      * Rationale: [Explain why you chose this system]
      *
-     * Document your choice here before proceeding with implementation.
+     * Document your choice here before proceeding mit implementation.
      */
 
 
     /**
-     * TODO 4.2: Design your base class
+     * TODO 4.2: Design your Basisklasse
      * =================================
      *
      * DESIGN SPECIFICATION (Complete BEFORE coding):
      * ---------------------------------------------
      * Base Class Name: _________________
      *
-     * Common Fields (all subclasses share):
+     * Common Fields (all Unterklassees share):
      * 1. _________________  (type: _______, purpose: _________________)
      * 2. _________________  (type: _______, purpose: _________________)
      * 3. _________________  (type: _______, purpose: _________________)
      * 4. _________________  (type: _______, purpose: _________________)
      *
-     * Abstract Methods (subclasses must implement):
+     * Abstract Methods (Unterklassees muss implement):
      * 1. _________________  (purpose: _________________)
      *
-     * Concrete Methods (inherited by all subclasses):
+     * Concrete Methods (inherited by all Unterklassees):
      * 1. _________________  (purpose: _________________)
      * 2. _________________  (purpose: _________________)
      *
      * Access Modifiers:
-     * - Fields should be: [ private / protected ] because _________________
-     * - Methods should be: [ private / public / protected ] because _________________
+     * - Fields sollte be: [ private / protected ] because _________________
+     * - Methods sollte be: [ private / public / protected ] because _________________
      *
      * Why abstract class? _________________
      */
 
-    // TODO 4.4: Implement your base class here
+    // TODO 4.4: Implementierung your Basisklasse here
     // HINT: Review Exercise02.java MissionEquipment pattern
-    // HINT: Review Exercise03.java abstract class and abstract methods
+    // HINT: Review Exercise03.java abstract class und abstract methods
 
 
     /**
-     * TODO 4.3: Design your three subclasses
+     * TODO 4.3: Design your three Unterklassees
      * ======================================
      *
      * SUBCLASS 1 DESIGN:
@@ -168,17 +168,17 @@ public class Exercise04_Extension {
      * Class Name: _________________
      * Purpose: _________________
      *
-     * Specialized Fields:
+     * Specialized Felder:
      * 1. _________________  (type: _______, purpose: _________________)
      * 2. _________________  (type: _______, purpose: _________________)
      * 3. _________________  (type: _______, purpose: _________________)
      *
-     * Specialized Methods:
+     * Specialized Methoden:
      * 1. _________________  (purpose: _________________)
      * 2. _________________  (purpose: _________________)
      *
-     * Abstract Method Implementation:
-     * - How will this subclass implement the abstract method? _________________
+     * Abstract Method Implementierung:
+     * - How wird this Unterklasse implement the abstract method? _________________
      *
      *
      * SUBCLASS 2 DESIGN:
@@ -186,17 +186,17 @@ public class Exercise04_Extension {
      * Class Name: _________________
      * Purpose: _________________
      *
-     * Specialized Fields:
+     * Specialized Felder:
      * 1. _________________  (type: _______, purpose: _________________)
      * 2. _________________  (type: _______, purpose: _________________)
      * 3. _________________  (type: _______, purpose: _________________)
      *
-     * Specialized Methods:
+     * Specialized Methoden:
      * 1. _________________  (purpose: _________________)
      * 2. _________________  (purpose: _________________)
      *
-     * Abstract Method Implementation:
-     * - How will this subclass implement the abstract method? _________________
+     * Abstract Method Implementierung:
+     * - How wird this Unterklasse implement the abstract method? _________________
      *
      *
      * SUBCLASS 3 DESIGN:
@@ -204,23 +204,23 @@ public class Exercise04_Extension {
      * Class Name: _________________
      * Purpose: _________________
      *
-     * Specialized Fields:
+     * Specialized Felder:
      * 1. _________________  (type: _______, purpose: _________________)
      * 2. _________________  (type: _______, purpose: _________________)
      * 3. _________________  (type: _______, purpose: _________________)
      *
-     * Specialized Methods:
+     * Specialized Methoden:
      * 1. _________________  (purpose: _________________)
      * 2. _________________  (purpose: _________________)
      *
-     * Abstract Method Implementation:
-     * - How will this subclass implement the abstract method? _________________
+     * Abstract Method Implementierung:
+     * - How wird this Unterklasse implement the abstract method? _________________
      */
 
-    // TODO 4.5: Implement your three subclasses here
+    // TODO 4.5: Implementierung your three Unterklassees here
     // HINT: Review Exercise02.java for inheritance patterns (extends, super)
-    // HINT: Each subclass needs constructor, specialized methods, abstract method implementation
-    // HINT: Override displayStatus() or equivalent to show specialized information
+    // HINT: Each Unterklasse needs constructor, specialized methods, abstract method implementation
+    // HINT: Override displayStatus() oder equivalent zu show specialized information
 
 
     /**
@@ -232,12 +232,12 @@ public class Exercise04_Extension {
      * Controller Class Name: _________________
      * Purpose: _________________
      *
-     * Fields:
+     * Felder:
      * 1. _________________ [] components;  // Polymorphic array
      * 2. int componentCount;
      * 3. int capacity;
      *
-     * Methods:
+     * Methoden:
      * 1. Constructor - _________________
      * 2. addComponent() - _________________
      * 3. removeComponent() - _________________
@@ -248,10 +248,10 @@ public class Exercise04_Extension {
      * How does polymorphism help here? _________________
      */
 
-    // TODO 4.7: Implement your system controller here
+    // TODO 4.7: Implementierung your system controller here
     // HINT: Review Exercise03.java MissionControl pattern
-    // HINT: Use base class type for array: BaseClass[] array
-    // HINT: Polymorphic methods iterate through array and call methods on base class references
+    // HINT: Verwendung Basisklasse type for array: BaseClass[] array
+    // HINT: Polymorphic methods iterate through array und call methods auf Basisklasse references
 
 
     /**
@@ -260,25 +260,25 @@ public class Exercise04_Extension {
      *
      * TESTING WORKFLOW:
      * ----------------
-     * 1. Compile all classes (base class, subclasses, controller)
-     * 2. Create controller instance:
-     *    Right-click [YourController] → new [YourController](10)
-     * 3. Create subclass instances:
-     *    - new [Subclass1](...parameters...)
-     *    - new [Subclass2](...parameters...)
-     *    - new [Subclass3](...parameters...)
-     * 4. Add components to controller:
+     * 1. Compile all classes (Basisklasse, Unterklassees, controller)
+     * 2. Erstellung controller Instanz:
+     *    Rechtsklick [YourController] → new [YourController](10)
+     * 3. Erstellung Unterklasse Instanzs:
+     *    - new [Unterklasse1](...parameters...)
+     *    - new [Unterklasse2](...parameters...)
+     *    - new [Unterklasse3](...parameters...)
+     * 4. Add components zu controller:
      *    - controller.addComponent(component1)
      *    - controller.addComponent(component2)
      *    - etc.
-     * 5. Test polymorphic commands:
-     *    - Invoke command methods on controller
-     *    - Observe how each component responds differently
+     * 5. Test polymorphic Befehls:
+     *    - Rufe auf Befehl methods auf controller
+     *    - Beobachte how each component responds differently
      * 6. Test edge cases:
      *    - Invalid parameters
      *    - Capacity limits
      *    - Emergency scenarios
-     * 7. Inspect objects to verify encapsulation
+     * 7. Inspect objects zu verify encapsulation
      *
      * TEST SCENARIOS TO TRY:
      * ---------------------
@@ -286,7 +286,7 @@ public class Exercise04_Extension {
      * - Edge case test (zero values, max capacity)
      * - Emergency scenario test
      * - Adding/removing components dynamically
-     * - Verify polymorphism (same command, different behaviors)
+     * - Verify polymorphism (same Befehl, different Verhaltens)
      *
      * DOCUMENT YOUR TEST RESULTS:
      * --------------------------
@@ -302,30 +302,30 @@ public class Exercise04_Extension {
 
 
     /**
-     * TODO 4.9: Reflection on your design
+     * TODO 4.9: Reflection auf your design
      * ===================================
      *
-     * Answer these questions to demonstrate your understanding:
+     * Answer these questions zu demonstrate your understanding:
      *
      * 1. ENCAPSULATION:
-     *    Q: Why did you make your fields private/protected?
+     *    Q: Why did you make your Felds private/protected?
      *    A: _________________
      *
-     *    Q: How does encapsulation protect your system?
+     *    Q: How does encapsulation schützenyour system?
      *    A: _________________
      *
-     *    Q: What would happen if fields were public?
+     *    Q: What would happen if Felds waren public?
      *    A: _________________
      *
      *
      * 2. INHERITANCE:
-     *    Q: Why did you choose these common fields for the base class?
+     *    Q: Why did you choose these common Felds für den Basisklasse?
      *    A: _________________
      *
      *    Q: How does inheritance reduce code duplication in your design?
      *    A: _________________
      *
-     *    Q: Could you have designed this without inheritance? What would be different?
+     *    Q: Could you haben designed this without inheritance? What would sein different?
      *    A: _________________
      *
      *
@@ -333,18 +333,18 @@ public class Exercise04_Extension {
      *    Q: How does your controller use polymorphism?
      *    A: _________________
      *
-     *    Q: What happens at runtime when you call a polymorphic method?
+     *    Q: What happens bei runtime when you call a polymorphic method?
      *    A: _________________
      *
-     *    Q: How would you add a 4th component type to your system?
+     *    Q: How would you add a 4th component type zu your system?
      *    A: _________________
      *
      *
      * 4. EXTENSIBILITY:
-     *    Q: If requirements change, which parts of your design are easy to modify?
+     *    Q: If requirements change, which parts of your design sind easy zu modify?
      *    A: _________________
      *
-     *    Q: Which parts would be hard to change?
+     *    Q: Which parts would sein hard zu change?
      *    A: _________________
      *
      *    Q: How did OOP principles make your system more maintainable?
@@ -352,32 +352,32 @@ public class Exercise04_Extension {
      *
      *
      * 5. REAL-WORLD APPLICATION:
-     *    Q: How would you apply these OOP concepts to a non-Mars project?
+     *    Q: How would you apply these OOP-Konzepte zu a non-Mars project?
      *    A: _________________
      *
-     *    Q: What real-world systems could benefit from polymorphic design?
+     *    Q: What real-world systems could benefit von polymorphic design?
      *    A: _________________
      */
 
 
     /**
-     * Main method - Test your complete system
+     * Hauptmethode - Test your complete system
      */
     public static void main(String[] args) {
         System.out.println("[SOL 405] INTEGRATION CHALLENGE - [Your System Name]");
         System.out.println("================================================");
         System.out.println("System design: [Base Class Name]");
-        System.out.println("Subclasses: [List your subclasses]");
+        System.out.println("Unterklassees: [List your Unterklassees]");
         System.out.println();
 
-        // TODO: Implement your testing code here
-        // 1. Create controller instance
-        // 2. Create component instances
-        // 3. Add components to controller
-        // 4. Test polymorphic commands
+        // TODO: Implementierung your testing code here
+        // 1. Erstellung controller Instanz
+        // 2. Erstellung component Instanzs
+        // 3. Add components zu controller
+        // 4. Test polymorphic Befehls
         // 5. Display results
 
-        System.out.println("\n[SOL 410] MISSION STATUS: [Your system] operational and extensible");
+        System.out.println("\n[SOL 410] MISSIONSSTATUS: [Your system] operational und erweiterbar");
         System.out.println("================================================");
         System.out.println("\nKEY LEARNINGS:");
         System.out.println("  1. [Your learning 1]");
@@ -386,7 +386,7 @@ public class Exercise04_Extension {
         System.out.println("  4. [Your learning 4]");
         System.out.println("  5. [Your learning 5]");
         System.out.println("\nYOU HAVE MASTERED OBJECT-ORIENTED PROGRAMMING!");
-        System.out.println("Ready for Lesson 10: Data Structures & Design Patterns!");
+        System.out.println("Ready for Lektion 10: Data Structures & Design Patterns!");
     }
 
 
@@ -397,37 +397,37 @@ public class Exercise04_Extension {
      * Step-by-step approach:
      * ---------------------
      * 1. Complete ALL design specification comments FIRST (TODO 4.1-4.3, 4.6)
-     * 2. Review Exercise02.java and Exercise03.java for patterns
-     * 3. Implement base class (abstract, with common fields/methods)
-     * 4. Implement first subclass completely and test it
-     * 5. Implement remaining subclasses following the same pattern
-     * 6. Implement controller class with polymorphic array
-     * 7. Implement polymorphic command methods in controller
-     * 8. Test on BlueJ object bench interactively
+     * 2. Review Exercise02.java und Exercise03.java for patterns
+     * 3. Implementierung Basisklasse (abstract, mit common Felds/methods)
+     * 4. Implementierung first Unterklasse completely und test it
+     * 5. Implementierung remaining Unterklassees following the same pattern
+     * 6. Implementierung controller class mit polymorphic array
+     * 7. Implementierung polymorphic Befehl methods in controller
+     * 8. Test auf BlueJ object bench interactively
      * 9. Write main() method demonstrating system functionality
      * 10. Complete reflection questions (TODO 4.9)
      *
-     * Common pitfalls to avoid:
+     * Common pitfalls zu avoid:
      * ------------------------
-     * - Forgetting to call super() in subclass constructors
-     * - Not implementing all abstract methods in subclasses
-     * - Making base class concrete instead of abstract
-     * - Public fields instead of private/protected
+     * - Forgetting zu call super() in Unterklasse constructors
+     * - Not implementing all abstract methods in Unterklassees
+     * - Making Basisklasse concrete instead of abstract
+     * - Public Felds instead of private/protected
      * - Forgetting @Override annotation
      * - Not validating inputs in setters
      * - Hard-coding types instead of using polymorphism
      *
      * Success criteria:
      * ----------------
-     * ✓ Base class is abstract with at least one abstract method
-     * ✓ All three subclasses extend base class correctly
-     * ✓ All subclasses implement abstract methods
-     * ✓ Controller uses polymorphic array (base class type)
-     * ✓ Polymorphic commands work on diverse component types
-     * ✓ Encapsulation enforced (private/protected fields)
+     * ✓ Basisklasse ist abstract mit bei least one abstract method
+     * ✓ All three Unterklassees extend Basisklasse correctly
+     * ✓ All Unterklassees implement abstract methods
+     * ✓ Controller uses polymorphic array (Basisklasse type)
+     * ✓ Polymorphic Befehls work auf diverse component types
+     * ✓ Encapsulation enforced (private/protected Felds)
      * ✓ System compiles without errors
-     * ✓ Testing demonstrates polymorphic behavior
+     * ✓ Testing demonstriert polymorphic Verhalten
      * ✓ Reflection answers demonstrate understanding
-     * ✓ Design is cohesive and extensible
+     * ✓ Design ist cohesive und extensible
      */
 }

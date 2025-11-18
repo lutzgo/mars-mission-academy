@@ -1,8 +1,8 @@
 /**
- * Exercise 4: Quick Sort Challenge
+ * Übung 4: Quick Sort Challenge
  * Sol 352-358 (6 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Pivot-based partitioning strategy
  * - In-place recursive sorting
  * - Algorithmic design decisions (pivot selection)
@@ -10,7 +10,7 @@
  * - Open-ended problem solving
  * - Creative application of recursion
  *
- * Time Estimate: 80-100 minutes
+ * Time Estimate: 80-100 Minuten
  * Scaffolding Level: Minimal (10% provided)
  *
  * Mars Mission Programming Academy
@@ -52,10 +52,10 @@ public class Exercise04_Extension {
         mission.compareAlgorithms();
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 358] MISSION STATUS: All recursive algorithms mastered");
+        System.out.println("[SOL 358] MISSIONSSTATUS: All recursive algorithms mastered");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 4 Complete ===");
+        System.out.println("\n=== Übung 4 Complete ===");
     }
 
     // ======================================================================
@@ -63,7 +63,7 @@ public class Exercise04_Extension {
     // ======================================================================
 
     /**
-     * TODO 4.3, 4.4: Implement Quick Sort (recursive)
+     * TODO 4.3, 4.4: Implementiere Quick Sort (recursive)
      *
      * QUICK SORT CONCEPT:
      * 1. Choose a "pivot" element
@@ -81,7 +81,7 @@ public class Exercise04_Extension {
      * - Pivot crate is now in correct position
      * - Repeat for each partition
      *
-     * TODO 4.3: Implement Quick Sort structure
+     * TODO 4.3: Implementiere Quick Sort structure
      * - Base case: low >= high (0 or 1 element)
      * - Call partition to get pivot's final position
      * - Recursively sort left partition: quickSort(array, low, pivotIndex - 1)
@@ -97,35 +97,35 @@ public class Exercise04_Extension {
      * @param high Ending index
      */
     public void quickSort(int[] array, int low, int high) {
-        // TODO 4.3: Implement base case
-        // HINT: if (low >= high) return;
+        // TODO 4.3: Implementiere base case
+        // HINWEIS: if (low >= high) return;
         // YOUR CODE HERE
 
         // TODO 4.3: Call partition to get pivot index
-        // HINT: int pivotIndex = partition(array, low, high);
+        // HINWEIS: int pivotIndex = partition(array, low, high);
         // YOUR CODE HERE
 
         // TODO 4.3: Recursively sort left partition
-        // HINT: quickSort(array, low, pivotIndex - 1);
+        // HINWEIS: quickSort(array, low, pivotIndex - 1);
         // YOUR CODE HERE
 
         // TODO 4.3: Recursively sort right partition
-        // HINT: quickSort(array, pivotIndex + 1, high);
+        // HINWEIS: quickSort(array, pivotIndex + 1, high);
         // YOUR CODE HERE
     }
 
     /**
-     * TODO 4.4, 4.5: Implement partition helper method
+     * TODO 4.4, 4.5: Implementiere partition helper method
      *
      * PARTITION ALGORITHM (Lomuto partition scheme):
      * 1. Choose pivot (based on strategy)
-     * 2. Initialize partition index i = low - 1
+     * 2. Initialisiere partition index i = low - 1
      * 3. For each element from low to high-1:
      *    - If element ≤ pivot:
      *      - Increment i
      *      - Swap array[i] with current element
      * 4. Place pivot in correct position: swap array[i+1] with pivot
-     * 5. Return pivot's final index (i+1)
+     * 5. Gib zurück pivot's final index (i+1)
      *
      * VISUALIZATION EXAMPLE:
      * Before partition (pivot = 28):
@@ -153,11 +153,11 @@ public class Exercise04_Extension {
      * - MIDDLE: pivot = array[(low + high) / 2]
      * - RANDOM: pivot = array[random index between low and high]
      *
-     * TODO 4.5: Implement partitioning logic
-     * - Swap pivot to end (for easier processing)
+     * TODO 4.5: Implementiere partitioning logic
+     * - Swap pivot to end (for easier verarbeite)
      * - Partition elements around pivot value
      * - Place pivot in final sorted position
-     * - Return pivot's final index
+     * - Gib zurück pivot's final index
      *
      * @param array Array to partition
      * @param low Starting index
@@ -166,19 +166,19 @@ public class Exercise04_Extension {
      */
     private int partition(int[] array, int low, int high) {
         // TODO 4.4: Choose pivot based on strategy
-        // HINT: int pivotIndex = choosePivotIndex(low, high);
-        // HINT: Swap pivot to end for easier processing
+        // HINWEIS: int pivotIndex = choosePivotIndex(low, high);
+        // HINWEIS: Swap pivot to end for easier verarbeite
         // YOUR CODE HERE
 
-        // TODO 4.5: Implement partition logic
-        // HINT: Use partition index i = low - 1
-        // HINT: Loop through array from low to high-1
-        // HINT: If element ≤ pivot, increment i and swap
-        // HINT: After loop, place pivot in correct position
-        // HINT: Return final pivot index
+        // TODO 4.5: Implementiere partition logic
+        // HINWEIS: Use partition index i = low - 1
+        // HINWEIS: Loop through array from low to high-1
+        // HINWEIS: If element ≤ pivot, increment i and swap
+        // HINWEIS: After loop, place pivot in correct position
+        // HINWEIS: Gib zurück final pivot index
         // YOUR CODE HERE
 
-        // Placeholder - replace with your implementation
+        // Placeholder - replace with your Implementierung
         return low;
     }
 
@@ -196,8 +196,8 @@ public class Exercise04_Extension {
      * @return Index of chosen pivot
      */
     private int choosePivotIndex(int low, int high) {
-        // TODO 4.6: Implement pivot selection
-        // HINT: switch (pivotStrategy) case FIRST/LAST/MIDDLE/RANDOM
+        // TODO 4.6: Implementiere pivot selection
+        // HINWEIS: switch (pivotStrategy) case FIRST/LAST/MIDDLE/RANDOM
         // YOUR CODE HERE
 
         // Placeholder
@@ -228,11 +228,11 @@ public class Exercise04_Extension {
         System.out.println("Reason: ");
         switch (pivotStrategy) {
             case "FIRST":
-                System.out.println("  Simple implementation, good for random data");
+                System.out.println("  Simple Implementierung, good for random data");
                 System.out.println("  Warning: Worst-case O(n²) on already-sorted data");
                 break;
             case "LAST":
-                System.out.println("  Simple implementation, traditional approach");
+                System.out.println("  Simple Implementierung, traditional approach");
                 System.out.println("  Warning: Worst-case O(n²) on reverse-sorted data");
                 break;
             case "MIDDLE":
@@ -280,7 +280,7 @@ public class Exercise04_Extension {
 
         System.out.println("WHEN TO USE EACH:");
         System.out.println("  Use Merge Sort when:");
-        System.out.println("    - You need guaranteed O(n log n) performance");
+        System.out.println("    - Du brauchst guaranteed O(n log n) performance");
         System.out.println("    - Stability is important");
         System.out.println("    - Sorting linked lists");
         System.out.println();
@@ -301,7 +301,7 @@ public class Exercise04_Extension {
     }
 
     /**
-     * Display array contents.
+     * Zeige an array contents.
      *
      * @param array Array to display
      */
@@ -321,15 +321,15 @@ public class Exercise04_Extension {
     // ======================================================================
 
     /**
-     * TODO 4.8 (EXTENSION): Implement alternative pivot strategy and compare
+     * TODO 4.8 (EXTENSION): Implementiere alternative pivot strategy and compare
      *
      * Try implementing multiple pivot strategies and comparing their performance
      * on different types of input data.
      *
      * Challenge ideas:
-     * 1. Implement all 4 pivot strategies (FIRST, LAST, MIDDLE, RANDOM)
+     * 1. Implementiere all 4 pivot strategies (FIRST, LAST, MIDDLE, RANDOM)
      * 2. Test each on: random, sorted, reverse-sorted, partially-sorted data
-     * 3. Count comparisons/swaps for each strategy
+     * 3. Zähle comparisons/swaps for each strategy
      * 4. Analyze which strategy performs best on which data type
      */
     public void extensionChallenge() {
@@ -341,17 +341,17 @@ public class Exercise04_Extension {
         int[] sortedData = {10, 20, 30, 40, 50, 60, 70, 80, 90};
         int[] reverseData = {90, 80, 70, 60, 50, 40, 30, 20, 10};
 
-        // TODO 4.8: Implement comparison of strategies
+        // TODO 4.8: Implementiere comparison of strategies
         // Test each strategy on each data type
         // Measure performance characteristics
-        // Analyze results
+        // Analyze Ergebniss
 
-        System.out.println("TODO: Implement strategy comparison");
+        System.out.println("ZU ERLEDIGEN: Implementiere strategy comparison");
         System.out.println("Consider tracking:");
         System.out.println("  - Number of comparisons");
         System.out.println("  - Number of swaps");
         System.out.println("  - Recursion depth");
-        System.out.println("  - Best/worst case scenarios");
+        System.out.println("  - Best/worst case Szenarien");
     }
 
     // ======================================================================
@@ -517,19 +517,19 @@ public class Exercise04_Extension {
      * Helper to check if array is sorted.
      *
      * @param array Array to check
-     * @return true if sorted in ascending order
+     * @return wahr if sorted in ascending order
      */
     private boolean checkSorted(int[] array) {
         for (int i = 0; i < array.length - 1; i++) {
             if (array[i] > array[i + 1]) {
-                return false;
+                return falsch;
             }
         }
-        return true;
+        return wahr;
     }
 
     /**
-     * Runs all Exercise 4 tests
+     * Runs all Übung 4 tests
      */
     public void runAllTests() {
         System.out.println("=== RUNNING EXERCISE 4 TESTS ===\n");
@@ -547,7 +547,7 @@ public class Exercise04_Extension {
     }
 
     // ======================================================================
-    // EXPECTED OUTPUT
+    // ERWARTETE AUSGABE
     // ======================================================================
     //
     // [SOL 352] RESOURCE PRIORITIZATION - Quick Sort
@@ -591,15 +591,15 @@ public class Exercise04_Extension {
     //     - Average-case performance priority
     //
     // ================================================
-    // [SOL 358] MISSION STATUS: All recursive algorithms mastered
+    // [SOL 358] MISSIONSSTATUS: All recursive algorithms mastered
     // ================================================
     //
-    // === Exercise 4 Complete ===
+    // === Übung 4 Complete ===
     //
     // ======================================================================
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
     // TODO 4.7: Algorithm Comparison Reflection
@@ -613,7 +613,7 @@ public class Exercise04_Extension {
     // 3. Why does pivot choice matter for Quick Sort performance?
     //    Think about: Balanced vs unbalanced partitions
     //
-    // 4. What happens if you always choose the first element as pivot
+    // 4. What happens if you always choose the erstes Element as pivot
     //    on an already-sorted array?
     //    Think about: Worst-case O(n²) behavior
     //

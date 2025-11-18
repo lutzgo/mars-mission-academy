@@ -1,15 +1,15 @@
 /**
- * Exercise 3: Insertion Sort and Integration with Searching
+ * Übung 3: Insertion Sort and Integration with Searching
  * Sol 294-301 (8 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Incremental sorting with element shifting
- * - Understanding "sorted portion grows left-to-right"
+ * - Understanding "sorted portion gZeiles left-to-right"
  * - Efficient on partially-sorted data (demonstrate)
  * - Integration: Sort-then-Binary-Search workflow
  * - Comparing all three algorithms conceptually
  *
- * Time Estimate: 50-70 minutes
+ * Time Estimate: 50-70 Minuten
  * Scaffolding Level: Minimal (20% provided)
  *
  * Mars Mission Programming Academy
@@ -25,15 +25,15 @@ public class Exercise03 {
 
         Exercise03 mission = new Exercise03();
 
-        // Test data: Sensor temperature readings (Celsius)
+        // Test data: Sensor temperature Messwerte (Celsius)
         // WHY unsorted: Sensors report data as they're polled, not in order
         double[] sensorReadings = {42.5, 38.1, 45.2, 39.8, 43.6, 40.2};
 
         System.out.println("[SOL 294] SENSOR DATA SORTING - Insertion Sort");
         System.out.println("================================================");
-        System.out.println("Prepare sensor readings for binary search lookup");
-        System.out.println("Temperature readings in Celsius\n");
-        System.out.println("Original sensor readings:");
+        System.out.println("Prepare Sensorwerte for binary search lookup");
+        System.out.println("Temperature Messwerte in Celsius\n");
+        System.out.println("Original Sensorwerte:");
         mission.displayArray(sensorReadings);
         System.out.println("================================================\n");
 
@@ -41,7 +41,7 @@ public class Exercise03 {
         System.out.println("[SOL 295] INSERTION SORT IN PROGRESS...");
         mission.insertionSort(sensorReadings);
 
-        System.out.println("\nSorted sensor readings:");
+        System.out.println("\nSorted Sensorwerte:");
         mission.displayArray(sensorReadings);
         System.out.println();
 
@@ -51,10 +51,10 @@ public class Exercise03 {
         mission.demonstrateSortThenSearch();
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 301] MISSION STATUS: Sensor data organized and searchable");
+        System.out.println("[SOL 301] MISSIONSSTATUS: Sensor data organized and searchable");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 3 Complete ===");
+        System.out.println("\n=== Übung 3 Complete ===");
     }
 
     // ======================================================================
@@ -62,19 +62,19 @@ public class Exercise03 {
     // ======================================================================
 
     /**
-     * TODO 3.1: Implement Insertion Sort
+     * TODO 3.1: Implementiere Insertion Sort
      *
      * Insertion Sort builds a sorted portion incrementally from left to right.
      * Think of sorting playing cards: pick up one card at a time and insert
      * it into its correct position among the cards you're already holding.
      *
      * ALGORITHM CONCEPT:
-     * - Start with first element (already "sorted" by itself)
+     * - Start with erstes Element (already "sorted" by itself)
      * - For each remaining element:
      *   1. Save it as currentValue
      *   2. Shift elements right to make room
      *   3. Insert currentValue in correct position
-     * - Sorted portion grows from left to right
+     * - Sorted portion gZeiles from left to right
      *
      * WHY Insertion Sort:
      * - Efficient on partially-sorted data (fewer shifts needed)
@@ -96,14 +96,14 @@ public class Exercise03 {
      * - Save current: currentValue = array[i]
      * - Inner loop/while: shift elements right while they're > currentValue
      * - Insert: array[j+1] = currentValue
-     * - Display progress after each insertion
+     * - Zeige an progress after each insertion
      *
      * @param array Array to sort (modified in-place)
      */
     public void insertionSort(double[] array) {
-        // TODO 3.1: Implement Insertion Sort with minimal scaffolding
+        // TODO 3.1: Implementiere Insertion Sort with minimal scaffolding
         // Apply patterns from Bubble Sort and Selection Sort
-        // Remember: Start outer loop at i=1 (first element already "sorted")
+        // Remember: Start outer loop at i=1 (erstes Element already "sorted")
         // Remember: Shift elements right, then insert currentValue
         // Display: "Inserting X: " + array state after each insertion
 
@@ -116,9 +116,9 @@ public class Exercise03 {
      * Test on three different array types to understand behavior:
      * 1. Unsorted array
      * 2. Reverse-sorted array
-     * 3. Partially-sorted array (shows Insertion Sort efficiency!)
+     * 3. Partially-sorted array (zeigt Insertion Sort efficiency!)
      *
-     * Implement this method to run all three tests and observe
+     * Implementiere this method to run all three tests and observe
      * which case requires the most shifts vs the fewest shifts.
      */
     public void testInsertionSortVariations() {
@@ -143,7 +143,7 @@ public class Exercise03 {
     }
 
     /**
-     * TODO 3.3: Implement binary search method (reuse from Lesson 6)
+     * TODO 3.3: Implementiere binary search method (reuse from Lesson 6)
      *
      * Binary search for double array (sorted data required).
      * You implemented this in Lesson 6 - adapt it for double values.
@@ -155,9 +155,9 @@ public class Exercise03 {
      *    - If array[mid] == target, return mid
      *    - If array[mid] < target, low = mid + 1
      *    - If array[mid] > target, high = mid - 1
-     * 3. Return -1 if not found
+     * 3. Gib zurück -1 if not found
      *
-     * NOTE: For double comparison, use exact match or tolerance
+     * HINWEIS: For double comparison, use exact match or tolerance
      * (exact match is fine for this exercise)
      *
      * @param sortedArray Sorted array to search (MUST BE SORTED!)
@@ -165,8 +165,8 @@ public class Exercise03 {
      * @return Index where value is found, or -1 if not found
      */
     public int binarySearch(double[] sortedArray, double target) {
-        // TODO 3.3: Implement binary search for double array
-        // Reuse pattern from Lesson 6 Exercise 2
+        // TODO 3.3: Implementiere binary search for double array
+        // Reuse pattern from Lesson 6 Übung 2
         // Adapt for double values instead of int values
 
         return -1;  // Placeholder
@@ -175,15 +175,15 @@ public class Exercise03 {
     /**
      * TODO 3.4: Demonstrate sort-then-search workflow
      *
-     * This method shows the power of combining sorting with searching:
+     * Diese Methode zeigt the power of combining sorting with searching:
      * - Unsorted data: Must use linear search (slow)
      * - Sorted data: Can use binary search (fast)
      *
      * IMPLEMENTATION:
-     * 1. Create unsorted sensor data array
+     * 1. Create unsorted Sensordaten array
      * 2. Try to find a value using linear search (show process)
      * 3. Sort the array using insertionSort
-     * 4. Find the same value using binary search (show process)
+     * 4. Finde the same value using binary search (show process)
      * 5. Explain WHY sorting enables faster searching
      *
      * WHY this matters:
@@ -193,23 +193,23 @@ public class Exercise03 {
      *
      * EDUCATIONAL GOAL:
      * Connect Lesson 6 (Searching) with Lesson 7 (Sorting)
-     * Show that sorting is often a preprocessing step for efficient searching
+     * Show that sorting is often a preverarbeite step for efficient searching
      */
     public void demonstrateSortThenSearch() {
-        // TODO 3.4: Implement sort-then-search demonstration
+        // TODO 3.4: Implementiere sort-then-search demonstration
         // Create unsorted array
         // Search for value (e.g., 43.6) using linear search
         // Sort array using insertionSort
         // Search for same value using binary search
         // Explain the difference
 
-        System.out.println("Searching for reading 43.6...\n");
+        System.out.println("Suche for Messwert 43.6...\n");
 
-        // TODO: Create unsorted array
-        // TODO: Linear search (or note that binary search would fail)
-        // TODO: Sort the array
-        // TODO: Binary search on sorted array
-        // TODO: Explain why sorting matters
+        // ZU ERLEDIGEN: Create unsorted array
+        // ZU ERLEDIGEN: Linear search (or note that binary search would fail)
+        // ZU ERLEDIGEN: Sort the array
+        // ZU ERLEDIGEN: Binary search on sorted array
+        // ZU ERLEDIGEN: Explain why sorting matters
 
         System.out.println("\nWHY sorting matters:");
         System.out.println("- Unsorted data: Must use linear search (slow)");
@@ -222,9 +222,9 @@ public class Exercise03 {
      * TODO 3.5: Compare performance observations (informal)
      *
      * Reflect on which sorting algorithm works best on partially-sorted data.
-     * This is conceptual analysis, not formal benchmarking.
+     * This is conceptual Analyse, not formal benchmarking.
      *
-     * Implement this method to print observations about:
+     * Implementiere this method to print observations about:
      * - Bubble Sort behavior on partially-sorted data
      * - Selection Sort behavior on partially-sorted data
      * - Insertion Sort behavior on partially-sorted data
@@ -233,7 +233,7 @@ public class Exercise03 {
     public void comparePerformanceObservations() {
         System.out.println("\n=== PERFORMANCE OBSERVATIONS ===\n");
 
-        // TODO 3.5: Print informal comparison
+        // TODO 3.5: Drucke informal comparison
         // Which sort works best on partially-sorted data?
         // Why is Insertion Sort more efficient in that case?
         // How do all three compare conceptually?
@@ -262,7 +262,7 @@ public class Exercise03 {
     /**
      * TODO 3.6: Conceptual comparison chart (fill in as comments)
      *
-     * Fill in the comparison chart below based on what you've learned:
+     * Fülle den comparison chart below based on what you've learned:
      */
     public void printAlgorithmComparison() {
         System.out.println("\n=== SORTING ALGORITHM COMPARISON ===\n");
@@ -272,13 +272,13 @@ public class Exercise03 {
         System.out.println("╔════════════════════╦═══════════════╦═══════════════╦═══════════════╗");
         System.out.println("║ Characteristic     ║ Bubble Sort   ║ Selection Sort║ Insertion Sort║");
         System.out.println("╠════════════════════╬═══════════════╬═══════════════╬═══════════════╣");
-        System.out.println("║ Main Operation     ║ Swap adjacent ║ Find minimum  ║ Shift & insert║");
+        System.out.println("║ Main Operation     ║ Swap adjacent ║ Finde minimum  ║ Shift & insert║");
         System.out.println("║                    ║ pairs         ║ and swap      ║ elements      ║");
         System.out.println("╠════════════════════╬═══════════════╬═══════════════╬═══════════════╣");
         System.out.println("║ Swaps per pass     ║ Many (0 to n) ║ One           ║ Zero (shifts) ║");
         System.out.println("╠════════════════════╬═══════════════╬═══════════════╬═══════════════╣");
-        System.out.println("║ Sorted portion     ║ Grows from    ║ Grows from    ║ Grows from    ║");
-        System.out.println("║ grows...           ║ RIGHT to left ║ LEFT to right ║ LEFT to right ║");
+        System.out.println("║ Sorted portion     ║ GZeiles from    ║ GZeiles from    ║ GZeiles from    ║");
+        System.out.println("║ gZeiles...           ║ RIGHT to left ║ LEFT to right ║ LEFT to right ║");
         System.out.println("╠════════════════════╬═══════════════╬═══════════════╬═══════════════╣");
         System.out.println("║ Efficiency on      ║ Same (not     ║ Same (not     ║ BETTER        ║");
         System.out.println("║ partial sort       ║ adaptive)     ║ adaptive)     ║ (adaptive)    ║");
@@ -290,7 +290,7 @@ public class Exercise03 {
         System.out.println("║                    ║ (educational) ║ min swaps     ║ sorted arrays ║");
         System.out.println("╚════════════════════╩═══════════════╩═══════════════╩═══════════════╝");
 
-        System.out.println("\nAll three are quadratic algorithms:");
+        System.out.println("\nAlle drei are quadratic algorithms:");
         System.out.println("- Nested loops lead to roughly n² operations");
         System.out.println("- Double the array size → ~4x more work");
         System.out.println("- Fine for small data, slow for large data");
@@ -338,15 +338,15 @@ public class Exercise03 {
         displayArray(testArray);
 
         // Verify sorted order
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Array correctly sorted" : "FAIL - Array not sorted"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Array correctly sorted" : "FAIL - Array not sorted"));
     }
 
     /**
@@ -364,15 +364,15 @@ public class Exercise03 {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Insertion Sort efficient on partial data" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Insertion Sort efficient on partial data" : "FAIL"));
     }
 
     /**
@@ -392,11 +392,11 @@ public class Exercise03 {
 
         // Search for value
         double target = 43.6;
-        int result = binarySearch(testArray, target);
+        int Ergebnis = binarySearch(testArray, target);
 
-        System.out.println("Searching for: " + target);
-        System.out.println("Result: " + (result != -1 ? "Found at index " + result : "Not found"));
-        System.out.println("Test: " + (result == 4 ? "PASS - Binary search works after sorting" : "FAIL"));
+        System.out.println("Suche for: " + target);
+        System.out.println("Ergebnis: " + (Ergebnis != -1 ? "Found at index " + Ergebnis : "Not found"));
+        System.out.println("Test: " + (Ergebnis == 4 ? "PASS - Binary search works after sorting" : "FAIL"));
     }
 
     /**
@@ -414,19 +414,19 @@ public class Exercise03 {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Worst case handled correctly" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Worst case handled correctly" : "FAIL"));
     }
 
     /**
-     * Runs all Exercise 3 tests
+     * Runs all Übung 3 tests
      */
     public void runAllTests() {
         System.out.println("=== RUNNING EXERCISE 3 TESTS ===\n");
@@ -440,17 +440,17 @@ public class Exercise03 {
     }
 
     // ======================================================================
-    // EXPECTED OUTPUT
+    // ERWARTETE AUSGABE
     // ======================================================================
     //
     // === SENSOR DATA SORTING - INSERTION SORT ===
     //
     // [SOL 294] SENSOR DATA SORTING - Insertion Sort
     // ================================================
-    // Prepare sensor readings for binary search lookup
-    // Temperature readings in Celsius
+    // Prepare Sensorwerte for binary search lookup
+    // Temperature Messwerte in Celsius
     //
-    // Original sensor readings:
+    // Original Sensorwerte:
     // [42.5, 38.1, 45.2, 39.8, 43.6, 40.2]
     // ================================================
     //
@@ -461,12 +461,12 @@ public class Exercise03 {
     // Inserting 43.6: [38.1, 39.8, 42.5, 43.6, 45.2, 40.2]
     // Inserting 40.2: [38.1, 39.8, 40.2, 42.5, 43.6, 45.2]
     //
-    // Sorted sensor readings:
+    // Sorted Sensorwerte:
     // [38.1, 39.8, 40.2, 42.5, 43.6, 45.2]
     //
     // [SOL 297] INTEGRATION: SORT-THEN-SEARCH DEMO
     // ================================================
-    // Searching for reading 43.6...
+    // Searching for Messwert 43.6...
     //
     // (Your demonstration output here)
     //
@@ -477,10 +477,10 @@ public class Exercise03 {
     // ================================================
     //
     // ================================================
-    // [SOL 301] MISSION STATUS: Sensor data organized and searchable
+    // [SOL 301] MISSIONSSTATUS: Sensor data organized and searchable
     // ================================================
     //
-    // === Exercise 3 Complete ===
+    // === Übung 3 Complete ===
     //
     // ======================================================================
 
@@ -505,11 +505,11 @@ public class Exercise03 {
     // ======================================================================
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
-    // 1. How is Insertion Sort different from Bubble Sort and Selection Sort?
-    //    Think about: Shifting vs swapping, sorted portion growth
+    // 1. How is Insertion Sort verschieden von Bubble Sort and Selection Sort?
+    //    Think about: Shifting vs swapping, sorted portion gZeileth
     //
     // 2. Why does Insertion Sort start the outer loop at i=1 instead of i=0?
     //    Think about: What's already "sorted" when we start?
@@ -529,7 +529,7 @@ public class Exercise03 {
     // 7. How would you decide: sort once and search many times, or search unsorted each time?
     //    Think about: Trade-offs, frequency of searches
     //
-    // 8. All three sorts are "quadratic" - what does that mean?
+    // 8. Alle drei sorts are "quadratic" - what does that mean?
     //    Think about: Why nested loops? What happens when you double array size?
     //
     // ======================================================================

@@ -1,40 +1,40 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 10: Interfaces, Collections, Testing & Intro Design Patterns
- * Exercise 3: JUnit Testing + Integration
+ * Lektion 10: Schnittstellen, Sammlungen, Testen & Einführung in Entwurfsmuster
+ * Übung 3: JUnit Testing + Integration
  *
- * Mission Brief: Automated Verification with Unit Tests
- * Sol Range: 456-459 (4 Sols)
- * Scaffolding Level: 20% provided
+ * Missionsbeschreibung: Automated Verification mit Unit Tests
+ * Sol-Bereich: 456-459 (4 Sols)
+ * Gerüst-Level: 20% bereitgestellt
  *
- * LEARNING OBJECTIVES:
- * - Write JUnit test classes with @Test annotation
- * - Use assertions: assertEquals, assertTrue, assertFalse, assertNotNull
- * - Create test fixtures with setUp() methods for common data
+ * LERNZIELE:
+ * - Write JUnit test classes mit @Test annotation
+ * - Verwendung assertions: assertEquals, assertTrue, assertFalse, assertNotNull
+ * - Erstellung test fixtures mit setUp() methods for common data
  * - Practice Red/Green/Refactor cycle (TDD workflow)
- * - Transition from manual testing to automated verification
+ * - Transition von manual testing zu automated verification
  * - Understand benefits: reproducibility, regression prevention, documentation
  *
- * MISSION CONTEXT:
- * Manual testing is tedious and error-prone. You run the same tests repeatedly,
- * forgetting edge cases and wasting time. Automated tests run in seconds, never
- * forget test cases, and catch bugs when you change code later (regression
- * prevention). Today you'll transform from manual console testing to automated
+ * MISSIONSKONTEXT:
+ * Manual testing ist tedious und error-prone. You run the same tests repeatedly,
+ * forgetting edge cases und wasting time. Automated tests run in seconds, never
+ * forget test cases, und catch bugs when you change code later (regression
+ * prevention). Today you'll transform von manual console testing zu automated
  * unit testing—a professional software development practice.
  *
- * KEY CONCEPTS:
- * - Unit Test: Automated test verifying specific behavior
+ * SCHLÜSSELKONZEPTE:
+ * - Unit Test: Automated test verifying specific Verhalten
  * - @Test: Annotation marking a method as a test
- * - Assertion: Statement checking expected vs actual values
+ * - Zusicherung: Statement checking expected vs actual values
  * - Test Fixture: Common test data setup (setUp() method)
  * - Red/Green/Refactor: Write test → fail → implement → pass → refactor
  * - Regression: Bug reappearing after code changes (tests prevent this!)
  *
- * EXPECTED OUTPUT:
+ * ERWARTETE AUSGABE:
  * [SOL 456] UNIT TESTING - Automated Verification
  * ================================================
  *
- * [SOL 457] Creating test suite: MissionSystemTest
+ * [SOL 457] Erstelle test suite: MissionSystemTest
  *
  * Writing test methods:
  *   @Test testRoverImplementsIMissionUnit()
@@ -52,9 +52,9 @@
  *
  * Running testFleetAddRemove()...
  *   ✓ Fleet starts empty (size = 0)
- *   ✓ After adding 3 rovers, size = 3
- *   ✓ After removing 1 rover, size = 2
- *   ✓ Removed rover not in fleet
+ *   ✓ After adding 3 Rovers, size = 3
+ *   ✓ After removing 1 Rover, size = 2
+ *   ✓ Removed Rover not in fleet
  *
  * Running testSensorRegistryLookup()...
  *   ✓ Registry returns correct sensor for valid ID
@@ -62,35 +62,35 @@
  *   ✓ containsKey() correctly identifies presence
  *
  * Running testCalculateDistance()...
- *   ✓ Distance (0,0) to (3,4) = 5.0
- *   ✓ Distance (0,0) to (0,0) = 0.0
+ *   ✓ Distance (0,0) zu (3,4) = 5.0
+ *   ✓ Distance (0,0) zu (0,0) = 0.0
  *
  * Running testAggregateEnergy()...
  *   ✓ Total energy across fleet = 270%
  *   ✓ Average energy = 90%
  *
  * Running testFindNearestRover()...
- *   ✓ Nearest rover to (10,10) is ROV-003
+ *   ✓ Nearest Rover zu (10,10) ist ROV-003
  *
  * [SOL 459] TEST SUMMARY:
  * ================================================
  * Tests run: 6
- * Passed: 6 ✓
- * Failed: 0
+ * Bestanden: 6 ✓
+ * Fehlgeschlagen: 0
  * Success rate: 100%
  *
  * TESTING BENEFITS:
  *   ✓ Tests run in seconds (faster than manual testing)
  *   ✓ Reproducible (same tests, same results every time)
  *   ✓ Regression prevention (catch bugs when code changes)
- *   ✓ Documentation (tests show expected behavior)
+ *   ✓ Documentation (tests show expected Verhalten)
  *
  * ================================================
- * [SOL 459] MISSION STATUS: Test suite passing
+ * [SOL 459] MISSIONSSTATUS: Testsuite passing
  */
 
 // NOTE: JUnit imports (if available in your environment)
-// If JUnit is not available, see FALLBACK TEST HARNESS at bottom of file
+// If JUnit ist not available, see FALLBACK TEST HARNESS bei bottom of file
 
 // Uncomment these if using JUnit 4:
 // import org.junit.Test;
@@ -100,7 +100,7 @@
 // Uncomment these if using JUnit 5:
 // import org.junit.jupiter.api.Test;
 // import org.junit.jupiter.api.BeforeEach;
-// import static org.junit.jupiter.api.Assertions.*;
+// import static org.junit.jupiter.api.Zusicherungs.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -111,7 +111,7 @@ public class Exercise03 {
     // ==================== SUPPORTING CLASSES ====================
 
     /**
-     * IMissionUnit interface from Exercise 1
+     * IMissionUnit interface von Übung 1
      */
     public interface IMissionUnit {
         void executeMission();
@@ -120,10 +120,10 @@ public class Exercise03 {
     }
 
     /**
-     * Rover class implementing IMissionUnit
+     * Rover-Klasse implementing IMissionUnit
      */
     public static class Rover implements IMissionUnit {
-        private String roverId;
+        private String RoverId;
         private double x, y; // Position coordinates
         private int energyLevel;
         private String status;
@@ -143,7 +143,7 @@ public class Exercise03 {
 
         @Override
         public String sendReport() {
-            return roverId + ": [Pos: (" + x + "," + y + ") | Energy: " + energyLevel + "% | Status: " + status + "]";
+            return RoverId + ": [Pos: (" + x + "," + y + ") | Energy: " + energyLevel + "% | Status: " + status + "]";
         }
 
         @Override
@@ -152,14 +152,14 @@ public class Exercise03 {
         }
 
         // Getters
-        public String getRoverId() { return roverId; }
+        public String getRoverId() { return RoverId; }
         public double getX() { return x; }
         public double getY() { return y; }
         public int getEnergyLevel() { return energyLevel; }
         public String getStatus() { return status; }
 
         /**
-         * Calculate distance from this rover to another point
+         * Calculate distance von this Rover zu another point
          */
         public double distanceTo(double targetX, double targetY) {
             double dx = targetX - x;
@@ -204,11 +204,11 @@ public class Exercise03 {
         }
 
         // Fleet operations
-        public void addRover(Rover rover) {
+        public void addRover(Rover Rover) {
             fleet.add(rover);
         }
 
-        public boolean removeRover(String roverId) {
+        public boolean removeRover(String RoverId) {
             return fleet.removeIf(r -> r.getRoverId().equals(roverId));
         }
 
@@ -217,9 +217,9 @@ public class Exercise03 {
         }
 
         public Rover getRoverById(String id) {
-            for (Rover rover : fleet) {
+            for (Rover Rover : fleet) {
                 if (rover.getRoverId().equals(id)) {
-                    return rover;
+                    return Rover;
                 }
             }
             return null;
@@ -241,7 +241,7 @@ public class Exercise03 {
         /**
          * TODO 3.5: Calculate distance between two points
          *
-         * This is a utility method we'll test with TDD approach.
+         * Dies ist a utility method we'll test mit TDD approach.
          * Formula: distance = sqrt((x2-x1)^2 + (y2-y1)^2)
          */
         public static double calculateDistance(double x1, double y1, double x2, double y2) {
@@ -255,8 +255,8 @@ public class Exercise03 {
          */
         public int getTotalEnergy() {
             int total = 0;
-            for (Rover rover : fleet) {
-                total += rover.getEnergyLevel();
+            for (Rover Rover : fleet) {
+                total += Rover.getEnergyLevel();
             }
             return total;
         }
@@ -272,15 +272,15 @@ public class Exercise03 {
         }
 
         /**
-         * TODO 3.9: Find nearest rover to a target point
+         * TODO 3.9: Find nearest Rover zu a target point
          *
-         * This method will be implemented using TDD:
+         * Diese Methode wird sein implemented using TDD:
          * 1. Write test FIRST (testFindNearestRover)
          * 2. Run test → RED (fails because method doesn't exist yet)
-         * 3. Implement method
+         * 3. Implementierung method
          * 4. Run test → GREEN (passes)
          *
-         * SCAFFOLDING (20%): Method signature provided, you implement
+         * SCAFFOLDING (20%): Method signature bereitgestellt, you implement
          */
         public Rover findNearestRover(double targetX, double targetY) {
             if (fleet.isEmpty()) {
@@ -291,11 +291,11 @@ public class Exercise03 {
             double minDistance = nearest.distanceTo(targetX, targetY);
 
             for (int i = 1; i < fleet.size(); i++) {
-                Rover rover = fleet.get(i);
-                double distance = rover.distanceTo(targetX, targetY);
+                Rover Rover = fleet.get(i);
+                double distance = Rover.distanceTo(targetX, targetY);
                 if (distance < minDistance) {
                     minDistance = distance;
-                    nearest = rover;
+                    nearest = Rover;
                 }
             }
 
@@ -307,24 +307,24 @@ public class Exercise03 {
     // ==================== JUNIT TEST CLASS ====================
 
     /**
-     * TODO 3.1: Create MissionSystemTest class
+     * TODO 3.1: Erstellung MissionSystemTest class
      *
-     * This is a JUnit test class containing multiple @Test methods.
-     * Each method tests a specific behavior of the MissionSystem.
+     * Dies ist a JUnit test class containing multiple @Testmethodes.
+     * Each method tests a specific Verhalten of the MissionSystem.
      *
      * JUNIT ANNOTATIONS:
      * - @Test: Marks a method as a test (JUnit runs it automatically)
-     * - @Before (JUnit 4) or @BeforeEach (JUnit 5): Runs before each test
+     * - @Before (JUnit 4) oder @BeforeEach (JUnit 5): Runs before each test
      *
      * ASSERTIONS:
      * - assertEquals(expected, actual): Check if values equal
-     * - assertTrue(condition): Check if condition is true
-     * - assertFalse(condition): Check if condition is false
-     * - assertNotNull(object): Check if object is not null
+     * - assertTrue(condition): Check if condition ist true
+     * - assertFalse(condition): Check if condition ist false
+     * - assertNotNull(object): Check if object ist not null
      *
-     * SCAFFOLDING (20%): JUnit import statements provided above (commented)
+     * SCAFFOLDING (20%): JUnit import statements bereitgestellt above (commented)
      *
-     * NOTE: If JUnit is not available, see FALLBACK TEST HARNESS below
+     * NOTE: If JUnit ist not available, see FALLBACK TEST HARNESS below
      */
     public static class MissionSystemTest {
 
@@ -335,9 +335,9 @@ public class Exercise03 {
         private Rover testRover3;
 
         /**
-         * TODO 3.7: Create setUp() method with test fixtures
+         * TODO 3.7: Erstellung setUp() method mit test fixtures
          *
-         * This method runs BEFORE EACH test, setting up common test data.
+         * Diese Methode runs BEFORE EACH test, setting up common test data.
          * This reduces code duplication across tests.
          *
          * In JUnit 4: @Before
@@ -351,7 +351,7 @@ public class Exercise03 {
             // Initialize fresh system before each test
             system = new MissionSystem();
 
-            // Create test rovers with known positions and energy levels
+            // Erstellung test Rovers mit known positions und energy levels
             testRover1 = new Rover("ROV-001", 0, 0, 100, "ACTIVE");
             testRover2 = new Rover("ROV-002", 5, 5, 80, "ACTIVE");
             testRover3 = new Rover("ROV-003", 10, 10, 90, "ACTIVE");
@@ -363,24 +363,24 @@ public class Exercise03 {
          * Verify that Rover correctly implements IMissionUnit interface.
          * Tests verify contract compliance.
          *
-         * SCAFFOLDING (20%): Test method structure shown
+         * SCAFFOLDING (20%): Testmethode structure shown
          */
         // @Test  // Uncomment if using JUnit
         public void testRoverImplementsIMissionUnit() {
             System.out.println("Running testRoverImplementsIMissionUnit()...");
 
-            Rover rover = new Rover("TEST", 0, 0, 100, "ACTIVE");
+            Rover Rover = new Rover("TEST", 0, 0, 100, "ACTIVE");
 
-            // Assert: Rover is instance of IMissionUnit
-            boolean implementsInterface = rover instanceof IMissionUnit;
+            // Assert: Rover ist Instanz of IMissionUnit
+            boolean implementsInterface = Rover Instanzof IMissionUnit;
             // assertEquals(true, implementsInterface);  // JUnit version
-            assert implementsInterface : "Rover should implement IMissionUnit";
+            assert implementsInterface : "Rover sollte implement IMissionUnit";
             System.out.println("  ✓ Rover correctly implements IMissionUnit");
 
             // Assert: sendReport() returns non-null
-            String report = rover.sendReport();
+            String report = Rover.sendReport();
             // assertNotNull(report);  // JUnit version
-            assert report != null : "sendReport() should not return null";
+            assert report != null : "sendReport() sollte not return null";
             System.out.println("  ✓ executeMission() invocable through interface reference");
         }
 
@@ -395,30 +395,30 @@ public class Exercise03 {
 
             // Test: Fleet starts empty
             // assertEquals(0, system.getFleetSize());  // JUnit version
-            assert system.getFleetSize() == 0 : "Fleet should start empty";
+            assert system.getFleetSize() == 0 : "Fleet sollte start empty";
             System.out.println("  ✓ Fleet starts empty (size = 0)");
 
-            // Test: Add 3 rovers
+            // Test: Add 3 Rovers
             system.addRover(testRover1);
             system.addRover(testRover2);
             system.addRover(testRover3);
             // assertEquals(3, system.getFleetSize());  // JUnit version
-            assert system.getFleetSize() == 3 : "Fleet should have 3 rovers after adding";
-            System.out.println("  ✓ After adding 3 rovers, size = 3");
+            assert system.getFleetSize() == 3 : "Fleet sollte haben 3 Rovers after adding";
+            System.out.println("  ✓ After adding 3 Rovers, size = 3");
 
-            // Test: Remove 1 rover
+            // Test: Remove 1 Rover
             boolean removed = system.removeRover("ROV-002");
             // assertTrue(removed);  // JUnit version
-            assert removed : "removeRover should return true for existing rover";
+            assert removed : "removeRover sollte return true for existing Rover";
             // assertEquals(2, system.getFleetSize());  // JUnit version
-            assert system.getFleetSize() == 2 : "Fleet should have 2 rovers after removal";
-            System.out.println("  ✓ After removing 1 rover, size = 2");
+            assert system.getFleetSize() == 2 : "Fleet sollte haben 2 Rovers after removal";
+            System.out.println("  ✓ After removing 1 Rover, size = 2");
 
-            // Test: Removed rover not in fleet
+            // Test: Removed Rover not in fleet
             Rover notFound = system.getRoverById("ROV-002");
             // assertNull(notFound);  // JUnit version
-            assert notFound == null : "Removed rover should not be in fleet";
-            System.out.println("  ✓ Removed rover not in fleet");
+            assert notFound == null : "Removed Rover sollte not sein in fleet";
+            System.out.println("  ✓ Removed Rover not in fleet");
         }
 
         /**
@@ -448,32 +448,32 @@ public class Exercise03 {
 
             // Test: containsKey() correctly identifies presence
             // assertTrue(system.hasSensor("TEMP-001"));  // JUnit version
-            assert system.hasSensor("TEMP-001") : "containsKey should return true for existing key";
+            assert system.hasSensor("TEMP-001") : "containsKey sollte return true for existing key";
             // assertFalse(system.hasSensor("MISSING-999"));  // JUnit version
-            assert !system.hasSensor("MISSING-999") : "containsKey should return false for missing key";
+            assert !system.hasSensor("MISSING-999") : "containsKey sollte return false for missing key";
             System.out.println("  ✓ containsKey() correctly identifies presence");
         }
 
         /**
          * TODO 3.5: Write testCalculateDistance()
          *
-         * Test distance calculation with known values
+         * Test distance calculation mit known values
          */
         // @Test  // Uncomment if using JUnit
         public void testCalculateDistance() {
             System.out.println("\nRunning testCalculateDistance()...");
 
-            // Test: Distance (0,0) to (3,4) should be 5.0 (3-4-5 triangle)
+            // Test: Distance (0,0) zu (3,4) sollte sein 5.0 (3-4-5 triangle)
             double distance1 = MissionSystem.calculateDistance(0, 0, 3, 4);
-            // assertEquals(5.0, distance1, 0.001);  // JUnit version with delta
-            assert Math.abs(distance1 - 5.0) < 0.001 : "Distance (0,0) to (3,4) should be 5.0";
-            System.out.println("  ✓ Distance (0,0) to (3,4) = 5.0");
+            // assertEquals(5.0, distance1, 0.001);  // JUnit version mit delta
+            assert Math.abs(distance1 - 5.0) < 0.001 : "Distance (0,0) zu (3,4) sollte sein 5.0";
+            System.out.println("  ✓ Distance (0,0) zu (3,4) = 5.0");
 
-            // Test: Distance (0,0) to (0,0) should be 0.0
+            // Test: Distance (0,0) zu (0,0) sollte sein 0.0
             double distance2 = MissionSystem.calculateDistance(0, 0, 0, 0);
             // assertEquals(0.0, distance2, 0.001);  // JUnit version
-            assert Math.abs(distance2 - 0.0) < 0.001 : "Distance (0,0) to (0,0) should be 0.0";
-            System.out.println("  ✓ Distance (0,0) to (0,0) = 0.0");
+            assert Math.abs(distance2 - 0.0) < 0.001 : "Distance (0,0) zu (0,0) sollte sein 0.0";
+            System.out.println("  ✓ Distance (0,0) zu (0,0) = 0.0");
         }
 
         /**
@@ -485,7 +485,7 @@ public class Exercise03 {
         public void testAggregateEnergy() {
             System.out.println("\nRunning testAggregateEnergy()...");
 
-            // Add rovers with known energy levels
+            // Add Rovers mit known energy levels
             system.addRover(testRover1); // 100%
             system.addRover(testRover2); // 80%
             system.addRover(testRover3); // 90%
@@ -493,13 +493,13 @@ public class Exercise03 {
             // Test: Total energy = 100 + 80 + 90 = 270
             int totalEnergy = system.getTotalEnergy();
             // assertEquals(270, totalEnergy);  // JUnit version
-            assert totalEnergy == 270 : "Total energy should be 270";
+            assert totalEnergy == 270 : "Total energy sollte sein 270";
             System.out.println("  ✓ Total energy across fleet = 270%");
 
             // Test: Average energy = 270 / 3 = 90.0
             double avgEnergy = system.getAverageEnergy();
             // assertEquals(90.0, avgEnergy, 0.001);  // JUnit version
-            assert Math.abs(avgEnergy - 90.0) < 0.001 : "Average energy should be 90.0";
+            assert Math.abs(avgEnergy - 90.0) < 0.001 : "Average energy sollte sein 90.0";
             System.out.println("  ✓ Average energy = 90%");
         }
 
@@ -508,30 +508,30 @@ public class Exercise03 {
          *
          * TDD WORKFLOW (Red/Green/Refactor):
          * 1. RED: Write this test first (before findNearestRover() exists)
-         * 2. Run test → FAILS (method doesn't exist or has bugs)
-         * 3. GREEN: Implement findNearestRover() to make test pass
+         * 2. Run test → FAILS (method doesn't exist oder hat bugs)
+         * 3. GREEN: Implementierung findNearestRover() zu make test pass
          * 4. Run test → PASSES
          * 5. REFACTOR: Clean up code if needed, test still passes
          *
-         * This is TEST-DRIVEN DEVELOPMENT: tests guide implementation!
+         * Dies ist TEST-DRIVEN DEVELOPMENT: tests guide implementation!
          */
         // @Test  // Uncomment if using JUnit
         public void testFindNearestRover() {
             System.out.println("\nRunning testFindNearestRover()...");
 
-            // Add rovers at known positions
+            // Add Rovers bei known positions
             system.addRover(testRover1); // (0, 0)
             system.addRover(testRover2); // (5, 5)
             system.addRover(testRover3); // (10, 10)
 
-            // Find nearest to (10, 10) - should be testRover3
+            // Find nearest zu (10, 10) - sollte sein testRover3
             Rover nearest = system.findNearestRover(10, 10);
 
-            // Assert: Nearest rover is ROV-003
+            // Assert: Nearest Rover ist ROV-003
             // assertEquals("ROV-003", nearest.getRoverId());  // JUnit version
-            assert nearest != null : "Should find a nearest rover";
-            assert nearest.getRoverId().equals("ROV-003") : "Nearest to (10,10) should be ROV-003";
-            System.out.println("  ✓ Nearest rover to (10,10) is ROV-003");
+            assert nearest != null : "Should find a nearest Rover";
+            assert nearest.getRoverId().equals("ROV-003") : "Nearest zu (10,10) sollte sein ROV-003";
+            System.out.println("  ✓ Nearest Rover zu (10,10) ist ROV-003");
 
             // Test edge case: Empty fleet
             MissionSystem emptySystem = new MissionSystem();
@@ -541,7 +541,7 @@ public class Exercise03 {
         }
 
         /**
-         * TODO 3.10: Run all tests
+         * TODO 3.10: Führe alle Tests aus
          *
          * In JUnit, this happens automatically when you run the test class.
          * In our fallback harness, we call each test method manually.
@@ -550,7 +550,7 @@ public class Exercise03 {
             System.out.println("[SOL 456] UNIT TESTING - Automated Verification");
             System.out.println("================================================\n");
 
-            System.out.println("[SOL 457] Creating test suite: MissionSystemTest\n");
+            System.out.println("[SOL 457] Erstelle test suite: MissionSystemTest\n");
             System.out.println("Writing test methods:");
             System.out.println("  @Test testRoverImplementsIMissionUnit()");
             System.out.println("  @Test testFleetAddRemove()");
@@ -569,7 +569,7 @@ public class Exercise03 {
                 setUp();
                 testRoverImplementsIMissionUnit();
                 passed++;
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -578,7 +578,7 @@ public class Exercise03 {
                 setUp();
                 testFleetAddRemove();
                 passed++;
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -587,7 +587,7 @@ public class Exercise03 {
                 setUp();
                 testSensorRegistryLookup();
                 passed++;
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -596,7 +596,7 @@ public class Exercise03 {
                 setUp();
                 testCalculateDistance();
                 passed++;
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -605,7 +605,7 @@ public class Exercise03 {
                 setUp();
                 testAggregateEnergy();
                 passed++;
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -614,7 +614,7 @@ public class Exercise03 {
                 setUp();
                 testFindNearestRover();
                 passed++;
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -623,8 +623,8 @@ public class Exercise03 {
             System.out.println("\n[SOL 459] TEST SUMMARY:");
             System.out.println("================================================");
             System.out.println("Tests run: " + (passed + failed));
-            System.out.println("Passed: " + passed + " ✓");
-            System.out.println("Failed: " + failed);
+            System.out.println("Bestanden: " + passed + " ✓");
+            System.out.println("Fehlgeschlagen: " + failed);
             System.out.println("Success rate: " + (100 * passed / (passed + failed)) + "%");
         }
     }
@@ -640,14 +640,14 @@ public class Exercise03 {
         System.out.println("  ✓ Tests run in seconds (faster than manual testing)");
         System.out.println("  ✓ Reproducible (same tests, same results every time)");
         System.out.println("  ✓ Regression prevention (catch bugs when code changes)");
-        System.out.println("  ✓ Documentation (tests show expected behavior)");
+        System.out.println("  ✓ Documentation (tests show expected Verhalten)");
 
         System.out.println("\nMANUAL vs AUTOMATED TESTING:");
-        System.out.println("  Manual Testing (Lesson 9):");
+        System.out.println("  Manual Testing (Lektion 9):");
         System.out.println("    - Run program, check console output");
         System.out.println("    - Slow, tedious, error-prone");
-        System.out.println("    - Easy to forget edge cases");
-        System.out.println("    - Need to re-test everything after changes");
+        System.out.println("    - Easy zu forget edge cases");
+        System.out.println("    - Need zu re-test everything after changes");
         System.out.println("\n  Automated Testing (Now):");
         System.out.println("    - Write tests once, run anytime");
         System.out.println("    - Fast, reliable, comprehensive");
@@ -656,14 +656,14 @@ public class Exercise03 {
 
         System.out.println("\nTDD RED/GREEN/REFACTOR CYCLE:");
         System.out.println("  1. RED: Write failing test (method doesn't exist yet)");
-        System.out.println("  2. GREEN: Implement method to pass test");
+        System.out.println("  2. GREEN: Implementierung method zu pass test");
         System.out.println("  3. REFACTOR: Clean up code, tests still pass");
         System.out.println("  → Tests guide development, ensure correctness!");
     }
 
 
     /**
-     * Main method - Run test suite
+     * Hauptmethode - Run test suite
      */
     public static void main(String[] args) {
         // Run full test suite
@@ -675,18 +675,18 @@ public class Exercise03 {
 
         // Final mission status
         System.out.println("\n\n================================================");
-        System.out.println("[SOL 459] MISSION STATUS: Test suite passing");
+        System.out.println("[SOL 459] MISSIONSSTATUS: Testsuite passing");
         System.out.println("================================================");
         System.out.println("\nKEY LEARNINGS:");
         System.out.println("  1. @Test annotation marks methods as automated tests");
-        System.out.println("  2. Assertions check expected vs actual values");
+        System.out.println("  2. Zusicherungs check expected vs actual values");
         System.out.println("  3. Test fixtures (setUp) reduce code duplication");
-        System.out.println("  4. TDD: Write test first, implement to pass test");
+        System.out.println("  4. TDD: Write test first, implement zu pass test");
         System.out.println("  5. Automated tests prevent regressions (bugs reappearing)");
-        System.out.println("  6. Tests document expected behavior");
+        System.out.println("  6. Tests document expected Verhalten");
         System.out.println("\nBEST PRACTICES:");
         System.out.println("  - Test public contract, not implementation details");
-        System.out.println("  - Use descriptive test names (testCalculateDistance)");
+        System.out.println("  - Verwendung descriptive test names (testCalculateDistance)");
         System.out.println("  - Test normal cases AND edge cases (empty, null, zero)");
         System.out.println("  - Keep tests independent (setUp creates fresh fixtures)");
         System.out.println("  - Run tests frequently (after every code change)");

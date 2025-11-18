@@ -1,10 +1,10 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 10: Interfaces, Collections, Testing & Intro Design Patterns
+ * Lektion 10: Schnittstellen, Sammlungen, Testen & Einführung in Entwurfsmuster
  * COMPLETE REFERENCE IMPLEMENTATION
  *
- * Mission Brief: Comprehensive Reference Demonstrating All Concepts
- * Sol Range: 411-461 (51 Sols total)
+ * Missionsbeschreibung: Comprehensive Reference Demonstrating All Concepts
+ * Sol-Bereich: 411-461 (51 Sols total)
  *
  * PURPOSE:
  * This file serves as a COMPLETE REFERENCE showing all four pillars:
@@ -15,16 +15,16 @@
  *
  * USAGE:
  * - Study this file AFTER completing Exercises 1-4
- * - Use as reference for understanding complete integration
- * - Compare your solutions to this professional implementation
- * - Observe best practices and design patterns
+ * - Verwendung as reference for understanding complete integration
+ * - Compare your solutions zu this professional implementation
+ * - Beobachte best practices und design patterns
  *
- * NOTE: This is a REFERENCE ONLY file. Students should complete exercises
+ * NOTE: Dies ist a NUR ALS REFERENZ file. Students sollte complete exercises
  * independently before studying this comprehensive solution.
  *
  * TABLE OF CONTENTS:
  * 1. Interface Definitions (IMissionUnit, PowerConsumer, NavigationStrategy)
- * 2. Implementing Classes (Rover, Orbiter, BaseStation)
+ * 2. Implementing Klassen (Rover, Orbiter, BaseStation)
  * 3. Collection Management (FleetManager, SensorRegistry)
  * 4. Testing Infrastructure (MissionSystemTest)
  * 5. Strategy Pattern (AStarStrategy, GreedyStrategy)
@@ -41,10 +41,10 @@ public class MarsCollections_REFERENCE_ONLY {
      * IMissionUnit - Primary interface defining mission unit contract
      *
      * DESIGN RATIONALE:
-     * - Interface provides unified protocol for diverse unit types
+     * - Interface bietet unified protocol for diverse unit types
      * - Enables polymorphic collections (List<IMissionUnit>)
-     * - Mission Control doesn't need to know specific types
-     * - Easy to add new unit types by implementing interface
+     * - Mission Control doesn't need zu know specific types
+     * - Easy zu add new unit types by implementing interface
      */
     public interface IMissionUnit {
         void executeMission();
@@ -59,7 +59,7 @@ public class MarsCollections_REFERENCE_ONLY {
      * DESIGN RATIONALE:
      * - Separate interface for power-related concerns
      * - Rover implements both IMissionUnit AND PowerConsumer
-     * - Demonstrates multiple interface implementation
+     * - Demonstriert multiple interface implementation
      */
     public interface PowerConsumer {
         int getEnergyLevel();
@@ -74,7 +74,7 @@ public class MarsCollections_REFERENCE_ONLY {
      * DESIGN RATIONALE:
      * - Defines algorithm contract for navigation
      * - Enables runtime strategy swapping
-     * - Isolates algorithm from client code (Rover)
+     * - Isolates algorithm von client code (Rover)
      */
     public interface NavigationStrategy {
         Path navigate(Point start, Point end);
@@ -86,7 +86,7 @@ public class MarsCollections_REFERENCE_ONLY {
     // ==================== SECTION 2: HELPER CLASSES ====================
 
     /**
-     * Point - Represents 2D coordinates
+     * Point - Repräsentiert 2D coordinates
      */
     public static class Point {
         private double x, y;
@@ -112,7 +112,7 @@ public class MarsCollections_REFERENCE_ONLY {
     }
 
     /**
-     * Path - Navigation path with waypoints
+     * Path - Navigation path mit waypoints
      */
     public static class Path {
         private List<Point> waypoints;
@@ -134,7 +134,7 @@ public class MarsCollections_REFERENCE_ONLY {
     }
 
     /**
-     * SensorReading - Encapsulates sensor data
+     * SensorReading - Encapsulates Sensordaten
      */
     public static class SensorReading {
         private String sensorId;
@@ -169,11 +169,11 @@ public class MarsCollections_REFERENCE_ONLY {
      * DESIGN HIGHLIGHTS:
      * - Multiple interface implementation
      * - Holds NavigationStrategy (Strategy pattern)
-     * - Integrates with collections (stored in ArrayList)
-     * - Fully testable with JUnit
+     * - Integrates mit collections (stored in ArrayList)
+     * - Fully testable mit JUnit
      */
     public static class Rover implements IMissionUnit, PowerConsumer {
-        private String roverId;
+        private String RoverId;
         private Point position;
         private int energyLevel;
         private String status;
@@ -190,7 +190,7 @@ public class MarsCollections_REFERENCE_ONLY {
         // IMissionUnit implementation
         @Override
         public void executeMission() {
-            System.out.println("[ROVER " + roverId + "] Executing mission...");
+            System.out.println("[ROVER " + RoverId + "] Führe aus mission...");
             System.out.println("  → Scanning terrain");
             consumeEnergy(15);
             System.out.println("  → Energy consumed: 15%");
@@ -198,7 +198,7 @@ public class MarsCollections_REFERENCE_ONLY {
 
         @Override
         public String sendReport() {
-            return roverId + ": [Type: Rover | Pos: " + position + " | Energy: " + energyLevel + "% | Status: " + status + "]";
+            return RoverId + ": [Type: Rover | Pos: " + position + " | Energy: " + energyLevel + "% | Status: " + status + "]";
         }
 
         @Override
@@ -232,14 +232,14 @@ public class MarsCollections_REFERENCE_ONLY {
             return energyLevel >= required;
         }
 
-        // Navigation with Strategy pattern
+        // Navigation mit Strategy pattern
         public Path navigate(Point destination) {
             if (!hasEnoughEnergy(20)) {
                 System.out.println("  ⚠ Insufficient energy for navigation");
                 return null;
             }
 
-            System.out.println("[ROVER " + roverId + "] Navigating to " + destination);
+            System.out.println("[ROVER " + RoverId + "] Navigating zu " + destination);
             Path path = navigationStrategy.navigate(position, destination);
             consumeEnergy(20);
             position = destination; // Update position after navigation
@@ -255,7 +255,7 @@ public class MarsCollections_REFERENCE_ONLY {
         }
 
         // Getters
-        public String getRoverId() { return roverId; }
+        public String getRoverId() { return RoverId; }
         public Point getPosition() { return position; }
         public String getStatus() { return status; }
     }
@@ -276,7 +276,7 @@ public class MarsCollections_REFERENCE_ONLY {
 
         @Override
         public void executeMission() {
-            System.out.println("[ORBITER " + orbiterId + "] Executing orbital mission...");
+            System.out.println("[ORBITER " + orbiterId + "] Führe aus orbital mission...");
             altitude += 2;
             System.out.println("  → Orbit adjusted: " + altitude + "km");
             System.out.println("  → High-res imagery captured");
@@ -317,7 +317,7 @@ public class MarsCollections_REFERENCE_ONLY {
 
         @Override
         public void executeMission() {
-            System.out.println("[BASESTATION " + stationId + "] Executing station operations...");
+            System.out.println("[BASESTATION " + stationId + "] Führe aus station operations...");
             System.out.println("  → Communications relay active");
             System.out.println("  → Weather monitoring: " + temperature + "°C");
         }
@@ -364,7 +364,7 @@ public class MarsCollections_REFERENCE_ONLY {
             }
 
             path.addWaypoint(end);
-            path.setTotalDistance(distance * 1.3); // Longer due to obstacles
+            path.setTotalDistance(distance * 1.3); // Longer due zu obstacles
             path.setEstimatedTime((int) (distance * 3));
 
             return path;
@@ -413,7 +413,7 @@ public class MarsCollections_REFERENCE_ONLY {
     // ==================== SECTION 5: COLLECTION MANAGERS ====================
 
     /**
-     * FleetManager - Manages rover collection with ArrayList
+     * FleetManager - Manages Rover collection mit ArrayList
      */
     public static class FleetManager {
         private ArrayList<Rover> fleet;
@@ -422,7 +422,7 @@ public class MarsCollections_REFERENCE_ONLY {
             this.fleet = new ArrayList<>();
         }
 
-        public void addRover(Rover rover) {
+        public void addRover(Rover Rover) {
             fleet.add(rover);
         }
 
@@ -431,9 +431,9 @@ public class MarsCollections_REFERENCE_ONLY {
         }
 
         public Rover getRoverById(String id) {
-            for (Rover rover : fleet) {
+            for (Rover Rover : fleet) {
                 if (rover.getRoverId().equals(id)) {
-                    return rover;
+                    return Rover;
                 }
             }
             return null;
@@ -441,7 +441,7 @@ public class MarsCollections_REFERENCE_ONLY {
 
         public List<Rover> findRoversByStatus(String status) {
             List<Rover> matches = new ArrayList<>();
-            for (Rover rover : fleet) {
+            for (Rover Rover : fleet) {
                 if (rover.getStatus().equals(status)) {
                     matches.add(rover);
                 }
@@ -451,8 +451,8 @@ public class MarsCollections_REFERENCE_ONLY {
 
         public int getTotalEnergy() {
             int total = 0;
-            for (Rover rover : fleet) {
-                total += rover.getEnergyLevel();
+            for (Rover Rover : fleet) {
+                total += Rover.getEnergyLevel();
             }
             return total;
         }
@@ -463,11 +463,11 @@ public class MarsCollections_REFERENCE_ONLY {
             Rover nearest = fleet.get(0);
             double minDist = nearest.getPosition().distanceTo(target);
 
-            for (Rover rover : fleet) {
-                double dist = rover.getPosition().distanceTo(target);
+            for (Rover Rover : fleet) {
+                double dist = Rover.getPosition().distanceTo(target);
                 if (dist < minDist) {
                     minDist = dist;
-                    nearest = rover;
+                    nearest = Rover;
                 }
             }
             return nearest;
@@ -483,7 +483,7 @@ public class MarsCollections_REFERENCE_ONLY {
     }
 
     /**
-     * SensorRegistry - Manages sensor data with HashMap
+     * SensorRegistry - Manages Sensordaten mit HashMap
      */
     public static class SensorRegistry {
         private HashMap<String, SensorReading> registry;
@@ -546,13 +546,13 @@ public class MarsCollections_REFERENCE_ONLY {
 
         public void registerUnit(IMissionUnit unit) {
             allUnits.add(unit);
-            if (unit instanceof Rover) {
+            if (unit Instanzof Rover) {
                 fleetManager.addRover((Rover) unit);
             }
         }
 
         public void executeAllMissions() {
-            System.out.println("\n[MISSION CONTROL] Executing all missions...\n");
+            System.out.println("\n[MISSION CONTROL] Führe aus all missions...\n");
             for (IMissionUnit unit : allUnits) {
                 unit.executeMission();
                 System.out.println();
@@ -585,18 +585,18 @@ public class MarsCollections_REFERENCE_ONLY {
     public static class ComprehensiveTests {
 
         public static void testInterfacePolymorphism() {
-            System.out.println("\n[TEST] Interface Polymorphism:");
+            System.out.println("\n[TEST] Interface Polymorphismus:");
 
             List<IMissionUnit> units = new ArrayList<>();
             units.add(new Rover("R1", new Point(0, 0), 100, "ACTIVE", new GreedyStrategy()));
             units.add(new Orbiter("O1", 400));
             units.add(new BaseStation("B1"));
 
-            assert units.size() == 3 : "Should have 3 units";
+            assert units.size() == 3 : "Should haben 3 units";
 
             for (IMissionUnit unit : units) {
-                assert unit != null : "Unit should not be null";
-                assert unit.sendReport() != null : "Report should not be null";
+                assert unit != null : "Unit sollte not sein null";
+                assert unit.sendReport() != null : "Report sollte not sein null";
             }
 
             System.out.println("  ✓ Polymorphic collection works");
@@ -612,10 +612,10 @@ public class MarsCollections_REFERENCE_ONLY {
 
             mgr.addRover(r1);
             mgr.addRover(r2);
-            assert mgr.getFleetSize() == 2 : "Fleet should have 2 rovers";
+            assert mgr.getFleetSize() == 2 : "Fleet sollte haben 2 Rovers";
 
             mgr.removeRover("R1");
-            assert mgr.getFleetSize() == 1 : "Fleet should have 1 rover after removal";
+            assert mgr.getFleetSize() == 1 : "Fleet sollte haben 1 Rover after removal";
 
             System.out.println("  ✓ ArrayList add/remove works");
             System.out.println("  ✓ Size tracking correct");
@@ -634,7 +634,7 @@ public class MarsCollections_REFERENCE_ONLY {
             assert retrieved != null : "Should retrieve sensor";
             assert retrieved == temp : "Should retrieve same object";
 
-            assert registry.getSensorReading("MISSING") == null : "Missing key should return null";
+            assert registry.getSensorReading("MISSING") == null : "Missing key sollte return null";
 
             System.out.println("  ✓ HashMap put/get works");
             System.out.println("  ✓ Null-check for missing keys");
@@ -643,12 +643,12 @@ public class MarsCollections_REFERENCE_ONLY {
         public static void testStrategyPattern() {
             System.out.println("\n[TEST] Strategy Pattern:");
 
-            Rover rover = new Rover("TEST", new Point(0, 0), 100, "ACTIVE", new AStarStrategy());
+            Rover Rover = new Rover("TEST", new Point(0, 0), 100, "ACTIVE", new AStarStrategy());
 
-            assert rover.getNavigationStrategy() instanceof AStarStrategy : "Initial strategy should be A*";
+            assert Rover.getNavigationStrategy() Instanzof AStarStrategy : "Initial strategy sollte sein A*";
 
-            rover.setNavigationStrategy(new GreedyStrategy());
-            assert rover.getNavigationStrategy() instanceof GreedyStrategy : "Should swap to Greedy";
+            Rover.setNavigationStrategy(new GreedyStrategy());
+            assert Rover.getNavigationStrategy() Instanzof GreedyStrategy : "Should swap zu Greedy";
 
             System.out.println("  ✓ Strategy swapping works");
             System.out.println("  ✓ Delegation pattern functional");
@@ -665,7 +665,7 @@ public class MarsCollections_REFERENCE_ONLY {
                 testStrategyPattern();
 
                 System.out.println("\n✓ ALL TESTS PASSED");
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("\n✗ TEST FAILED: " + e.getMessage());
             }
         }
@@ -677,24 +677,24 @@ public class MarsCollections_REFERENCE_ONLY {
     public static void main(String[] args) {
         System.out.println("================================================");
         System.out.println("MARS MISSION PROGRAMMING ACADEMY");
-        System.out.println("Lesson 10: Complete Reference Implementation");
-        System.out.println("Sol Range: 411-461 (51 Sols)");
+        System.out.println("Lektion 10: Complete Reference Implementierung");
+        System.out.println("Sol-Bereich: 411-461 (51 Sols)");
         System.out.println("================================================\n");
 
-        // Create mission control
+        // Erstellung mission control
         MissionControl control = new MissionControl();
 
-        // Register diverse mission units (demonstrates interfaces)
+        // Register diverse mission units (demonstriert interfaces)
         System.out.println("[SOL 415] Registering mission units...");
         control.registerUnit(new Rover("Spirit", new Point(0, 0), 100, "ACTIVE", new AStarStrategy()));
         control.registerUnit(new Rover("Opportunity", new Point(10, 10), 90, "ACTIVE", new GreedyStrategy()));
         control.registerUnit(new Orbiter("MarsRecon", 400));
         control.registerUnit(new BaseStation("AlphaBase"));
 
-        // Execute missions (demonstrates polymorphism)
+        // Execute missions (demonstriert polymorphism)
         control.executeAllMissions();
 
-        // Status report (demonstrates interface methods)
+        // Status report (demonstriert interface methods)
         control.generateStatusReport();
 
         // Demonstrate collections
@@ -712,12 +712,12 @@ public class MarsCollections_REFERENCE_ONLY {
 
         // Final summary
         System.out.println("\n\n================================================");
-        System.out.println("[SOL 461] MISSION STATUS: Complete System Operational");
+        System.out.println("[SOL 461] MISSIONSSTATUS: Complete System Operational");
         System.out.println("================================================");
         System.out.println("\nREFERENCE IMPLEMENTATION DEMONSTRATES:");
-        System.out.println("  ✓ Interfaces: IMissionUnit, PowerConsumer, NavigationStrategy");
-        System.out.println("  ✓ Collections: ArrayList<Rover>, HashMap<String, SensorReading>");
-        System.out.println("  ✓ Testing: Automated test methods with assertions");
+        System.out.println("  ✓ Schnittstellen: IMissionUnit, PowerConsumer, NavigationStrategy");
+        System.out.println("  ✓ Sammlungen: ArrayList<Rover>, HashMap<String, SensorReading>");
+        System.out.println("  ✓ Testing: Automated test methods mit assertions");
         System.out.println("  ✓ Strategy Pattern: Pluggable navigation algorithms");
         System.out.println("  ✓ Integration: All concepts working together seamlessly");
         System.out.println("\nSTUDY THIS REFERENCE AFTER COMPLETING EXERCISES 1-4");

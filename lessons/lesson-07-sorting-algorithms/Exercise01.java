@@ -1,15 +1,15 @@
 /**
- * Exercise 1: Bubble Sort Basics
+ * Übung 1: Bubble Sort Basics
  * Sol 254-277 (24 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Pairwise comparison and swapping mechanics
  * - Nested loop structure (outer loop for passes, inner loop for comparisons)
  * - Swapping with temp variable: temp = a; a = b; b = temp;
  * - Understanding why "largest element bubbles to end" each pass
  * - Loop optimization: inner loop can reduce range each pass
  *
- * Time Estimate: 45-60 minutes
+ * Time Estimate: 45-60 Minuten
  * Scaffolding Level: Heavy (60% provided)
  *
  * Mars Mission Programming Academy
@@ -43,10 +43,10 @@ public class Exercise01 {
         System.out.println("\nSorted task urgencies:");
         mission.displayArray(taskUrgencies);
         System.out.println("================================================");
-        System.out.println("[SOL 277] MISSION STATUS: Priority sorting complete");
+        System.out.println("[SOL 277] MISSIONSSTATUS: Priority sorting vollständig");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 1 Complete ===");
+        System.out.println("\n=== Übung 1 Complete ===");
     }
 
     // ======================================================================
@@ -54,20 +54,20 @@ public class Exercise01 {
     // ======================================================================
 
     /**
-     * TODO 1.1: Implement basic swap method
+     * TODO 1.1: Implementiere basic swap method
      *
      * This helper method swaps two elements in an array at positions i and j.
      * Swapping is fundamental to Bubble Sort!
      *
      * STEPS:
-     * 1. Create a temp variable to save array[i]
+     * 1. Erstelle eine temp variable to save array[i]
      * 2. Copy array[j] to array[i]
      * 3. Copy the saved temp value to array[j]
      *
      * WHY temp variable is needed:
      * - Cannot swap in-place without saving one value first
      * - If you do: array[i] = array[j]; array[j] = array[i];
-     * - Result: BOTH positions have array[j]'s value! Original array[i] is LOST!
+     * - Ergebnis: BOTH positions have array[j]'s value! Original array[i] is LOST!
      *
      * COMMON MISTAKE:
      * ❌ array[i] = array[j]; array[j] = array[i];  // Loses data!
@@ -78,20 +78,20 @@ public class Exercise01 {
      * After:  array = [30, 20, 10]
      *
      * @param array The array containing elements to swap
-     * @param i Index of first element
+     * @param i Index of erstes Element
      * @param j Index of second element
      */
     public void swap(int[] array, int i, int j) {
-        // TODO: Implement three-step swap using temp variable
-        // HINT: Step 1 - int temp = array[i];
-        // HINT: Step 2 - array[i] = array[j];
-        // HINT: Step 3 - array[j] = temp;
+        // ZU ERLEDIGEN: Implementiere three-step swap using temp variable
+        // HINWEIS: Step 1 - int temp = array[i];
+        // HINWEIS: Step 2 - array[i] = array[j];
+        // HINWEIS: Step 3 - array[j] = temp;
 
         // Your code here
     }
 
     /**
-     * TODO 1.2, 1.3, 1.4, 1.5, 1.6: Implement Bubble Sort
+     * TODO 1.2, 1.3, 1.4, 1.5, 1.6: Implementiere Bubble Sort
      *
      * Bubble Sort works by repeatedly comparing adjacent elements and swapping
      * them if they're out of order. Largest elements "bubble" to the end.
@@ -115,17 +115,17 @@ public class Exercise01 {
      * - Outer loop: i from 0 to array.length-1 (need n-1 passes)
      * - Inner loop: j from 0 to array.length-i-1
      *   WHY array.length-i-1?
-     *   - Need to access array[j+1], so can't go to last element (array.length-1)
+     *   - Need to access array[j+1], so can't go to letztes Element (array.length-1)
      *   - Already have i elements sorted at end, skip those (-i)
      *   - Final boundary: array.length - i - 1
      *
      * IMPLEMENTATION STRUCTURE:
      *
-     * TODO 1.2: Implement outer loop for number of passes
+     * TODO 1.2: Implementiere outer loop for number of passes
      * for (int i = 0; i < array.length - 1; i++) {
      *     Display: "[SOL " + (256 + i * 2) + "] Pass " + (i + 1) + ":"
      *
-     *     TODO 1.3: Implement inner loop for pairwise comparisons
+     *     TODO 1.3: Implementiere inner loop for pairwise comparisons
      *     for (int j = 0; j < array.length - i - 1; j++) {
      *
      *         TODO 1.4: Add swap call when elements out of order
@@ -133,7 +133,7 @@ public class Exercise01 {
      *         If array[j] > array[j + 1], call swap(array, j, j + 1)
      *     }
      *
-     *     TODO 1.5: Display array state after each pass (trace)
+     *     TODO 1.5: Zeige an array state after each pass (trace)
      *     Display: "After pass " + (i + 1) + ": " and show array
      * }
      *
@@ -148,25 +148,25 @@ public class Exercise01 {
      * Pass 3: [42, 61, 58, 73, 89, 105]  (73 bubbled to position)
      * Pass 4: [42, 58, 61, 73, 89, 105]  (61 bubbled to position)
      * Pass 5: [42, 58, 61, 73, 89, 105]  (58 bubbled to position)
-     * Output: [42, 58, 61, 73, 89, 105]
+     * Ausgabe: [42, 58, 61, 73, 89, 105]
      *
      * @param array Array to sort (modified in-place)
      */
     public void bubbleSort(int[] array) {
-        // TODO 1.2: Implement outer loop for number of passes
-        // HINT: for (int i = 0; i < array.length - 1; i++)
-        // HINT: Print: "[SOL " + (256 + i * 2) + "] Pass " + (i + 1) + ":"
+        // TODO 1.2: Implementiere outer loop for number of passes
+        // HINWEIS: for (int i = 0; i < array.length - 1; i++)
+        // HINWEIS: Print: "[SOL " + (256 + i * 2) + "] Pass " + (i + 1) + ":"
 
-            // TODO 1.3: Implement inner loop for pairwise comparisons
-            // HINT: for (int j = 0; j < array.length - i - 1; j++)
+            // TODO 1.3: Implementiere inner loop for pairwise comparisons
+            // HINWEIS: for (int j = 0; j < array.length - i - 1; j++)
 
                 // TODO 1.4: Add swap call when elements out of order
-                // HINT: if (array[j] > array[j + 1])
-                // HINT: Call swap(array, j, j + 1)
+                // HINWEIS: if (array[j] > array[j + 1])
+                // HINWEIS: Call swap(array, j, j + 1)
 
-            // TODO 1.5: Display array state after each pass
-            // HINT: System.out.print("After pass " + (i + 1) + ": ");
-            // HINT: Call displayArray(array);
+            // TODO 1.5: Zeige an array state after each pass
+            // HINWEIS: System.out.print("After pass " + (i + 1) + ": ");
+            // HINWEIS: Call displayArray(array);
 
         // Your code here
     }
@@ -212,15 +212,15 @@ public class Exercise01 {
         displayArray(testArray);
 
         // Verify sorted order
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Array correctly sorted" : "FAIL - Array not sorted"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Array correctly sorted" : "FAIL - Array not sorted"));
     }
 
     /**
@@ -241,7 +241,7 @@ public class Exercise01 {
         displayArray(testArray);
 
         boolean swapCorrect = (testArray[1] == val3Before && testArray[3] == val1Before);
-        System.out.println("Result: " + (swapCorrect ? "PASS - Elements correctly swapped" : "FAIL"));
+        System.out.println("Ergebnis: " + (swapCorrect ? "PASS - Elements correctly swapped" : "FAIL"));
     }
 
     /**
@@ -259,15 +259,15 @@ public class Exercise01 {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Worst case handled correctly" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Worst case handled correctly" : "FAIL"));
     }
 
     /**
@@ -285,19 +285,19 @@ public class Exercise01 {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Already sorted array remains sorted" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Already sorted array remains sorted" : "FAIL"));
     }
 
     /**
-     * Runs all Exercise 1 tests
+     * Runs all Übung 1 tests
      */
     public void runAllTests() {
         System.out.println("=== RUNNING EXERCISE 1 TESTS ===\n");
@@ -311,7 +311,7 @@ public class Exercise01 {
     }
 
     // ======================================================================
-    // EXPECTED OUTPUT
+    // ERWARTETE AUSGABE
     // ======================================================================
     //
     // === TASK PRIORITY SORTING - BUBBLE SORT ===
@@ -339,10 +339,10 @@ public class Exercise01 {
     // Sorted task urgencies:
     // [42, 58, 61, 73, 89, 105]
     // ================================================
-    // [SOL 277] MISSION STATUS: Priority sorting complete
+    // [SOL 277] MISSIONSSTATUS: Priority sorting vollständig
     // ================================================
     //
-    // === Exercise 1 Complete ===
+    // === Übung 1 Complete ===
     //
     // ======================================================================
 
@@ -365,7 +365,7 @@ public class Exercise01 {
     // ======================================================================
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
     // 1. Why is a temp variable necessary when swapping two elements?

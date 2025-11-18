@@ -1,36 +1,38 @@
 /**
- * Exercise 4: Integrated Mission Logic (Extension Challenge)
+ * Übung 4: Integrierte Missionslogik (Erweiterungsaufgabe)
  *
- * PROGRESSION: Complete Exercises 01-03 before attempting this exercise.
- *              This is Exercise 4 of 4 - OPTIONAL EXTENSION.
+ * PROGRESSION: Führen Sie Übungen 01-03 aus, bevor Sie diese Übung versuchen.
+ *              Dies ist Übung 4 von 4 - OPTIONALE ERWEITERUNG.
  *
- * ⭐ EXTENSION CHALLENGE: This exercise is optional and more challenging.
- * It integrates all concepts from Exercises 1-3 into a real-world mission
- * scenario. Take your time and use the reference implementation as a guide!
+ * ⭐ ERWEITERUNGSAUFGABE: Diese Übung ist optional und anspruchsvoller.
+ * Sie integriert alle Konzepte aus Übungen 1-3 in ein reales Missionszenario.
+ * Nehmen Sie sich Zeit und verwenden Sie die Referenzimplementierung als Anleitung!
  *
- * Mission Context: You are implementing the rover's sample collection system,
- * which requires verification of multiple complex conditions before proceeding.
- * The rover must check battery level (outer condition), then temperature range
- * (nested), then terrain stability and hazard status (deeply nested) before
- * determining if sample collection is safe.
+ * Missionskontext: Sie implementieren das Probensammlungssystem des Rovers,
+ * das die Überprüfung mehrerer komplexer Bedingungen vor dem Fortfahren erfordert.
+ * Der Rover muss den Batteriepegel (äußere Bedingung) prüfen, dann den
+ * Temperaturbereich (verschachtelt), dann die Terrain-Stabilität und den
+ * Gefahrenstatus (tiefer verschachtelt), bevor er bestimmt, ob die Probensammlung
+ * sicher ist.
  *
- * Task: Build a complete nested conditional decision tree that combines all
- * boolean operators (&&, ||, !) to implement a professional mission protocol.
+ * Aufgabe: Erstellen Sie einen vollständigen verschachtelten Bedingungsentscheidungsbaum,
+ * der alle booleschen Operatoren (&&, ||, !) kombiniert, um ein professionelles
+ * Missionsprotokoll zu implementieren.
  *
- * Learning Focus:
- * - Nested conditionals (conditions within conditions)
- * - Combining all boolean operators (&&, ||, !)
- * - Complex decision trees
- * - Order of evaluation understanding
- * - Real-world integrated scenarios
+ * Lernfokus:
+ * - Verschachtelte Bedingungen (Bedingungen in Bedingungen)
+ * - Kombinieren aller booleschen Operatoren (&&, ||, !)
+ * - Komplexe Entscheidungsbäume
+ * - Verständnis der Reihenfolge der Bewertung
+ * - Reale integrierte Szenarien
  *
- * Integration: Uses ALL operators learned in Exercises 1-3
- * - Comparison operators: ==, !=, <, >, <=, >= (Exercise 1)
- * - AND operator && (Exercise 2)
- * - OR operator || (Exercise 3)
- * - NOT operator ! (Exercise 2-3)
+ * Integration: Verwendet ALLE Operatoren aus Übungen 1-3
+ * - Vergleichsoperatoren: ==, !=, <, >, <=, >= (Übung 1)
+ * - UND-Operator && (Übung 2)
+ * - ODER-Operator || (Übung 3)
+ * - NICHT-Operator ! (Übung 2-3)
  *
- * Estimated Time: 30-45 minutes
+ * Geschätzte Zeit: 30-45 Minuten
  *
  * @author Mars Mission Programming Academy
  * @version 1.0
@@ -39,156 +41,157 @@ public class Exercise04_Extension {
 
     public static void main(String[] args) {
 
-        System.out.println("[SOL 89] SAMPLE COLLECTION PROTOCOL INITIATED");
+        System.out.println("[SOL 89] PROBENSAMMLUNGSPROTOKOLL EINGELEITET");
         System.out.println("==================================================");
 
 
         // ===================================================================
-        // SECTION 1: MISSION PARAMETERS
+        // ABSCHNITT 1: MISSIONSPARAMETER
         // ===================================================================
-        // These variables represent all the conditions needed for safe
-        // sample collection. Values are set to allow successful collection.
+        // Diese Variablen stellen alle Bedingungen dar, die für die sichere
+        // Probensammlung erforderlich sind. Werte sind eingestellt, um erfolgreiche
+        // Sammlung zu ermöglichen.
 
-        int battery = 65;                      // Percentage
+        int battery = 65;                      // Prozentanteil
         double temperature = -35.2;            // Celsius
-        boolean terrainStable = true;          // Terrain analysis result
-        boolean hazardDetected = false;        // Hazard detection status
-        boolean sampleTargetNearby = true;     // Sample proximity
-        boolean emergencyOverride = false;     // Emergency protocol
+        boolean terrainStable = true;          // Terrain-Analyseergebnis
+        boolean hazardDetected = false;        // Gefahrenerkennung Status
+        boolean sampleTargetNearby = true;     // Proben-Nähe
+        boolean emergencyOverride = false;     // Notfallprotokoll
 
-        System.out.println("Mission Parameters:");
-        System.out.println("  Battery Level: " + battery + "%");
-        System.out.println("  Temperature: " + temperature + " C");
-        System.out.println("  Terrain Stable: " + terrainStable);
-        System.out.println("  Hazards Detected: " + hazardDetected);
-        System.out.println("  Sample Target Nearby: " + sampleTargetNearby);
+        System.out.println("Missionsparameter:");
+        System.out.println("  Batteriepegel: " + battery + "%");
+        System.out.println("  Temperatur: " + temperature + " C");
+        System.out.println("  Terrain stabil: " + terrainStable);
+        System.out.println("  Gefahren erkannt: " + hazardDetected);
+        System.out.println("  Probenziel in der Nähe: " + sampleTargetNearby);
         System.out.println();
-        System.out.println("Evaluating collection conditions...");
+        System.out.println("Bewertet Sammlungsbedingungen...");
         System.out.println();
 
 
         // ===================================================================
-        // SECTION 2: SAMPLE COLLECTION DECISION TREE (Nested Conditionals)
+        // ABSCHNITT 2: PROBENSAMMLUNGS-ENTSCHEIDUNGSBAUM (Verschachtelte Bedingungen)
         // ===================================================================
-        // This is a complex nested decision tree. Each inner condition is
-        // only checked if the outer condition passes. This creates efficient
-        // logic that checks critical resources first.
+        // Dies ist ein komplexer verschachtelter Entscheidungsbaum. Jede innere
+        // Bedingung wird nur geprüft, wenn die äußere Bedingung erfüllt ist.
+        // Dies erzeugt effiziente Logik, die kritische Ressourcen zuerst prüft.
         //
-        // Structure Overview:
-        // IF battery sufficient
-        //   IF temperature in range
-        //     IF terrain safe AND no hazards
-        //       IF sample nearby
-        //         → Proceed with collection
-        //       ELSE → Sample too far
-        //     ELSE → Terrain unsafe
-        //   ELSE → Temperature out of range
-        // ELSE → Battery insufficient
+        // Strukturübersicht:
+        // IF Batterie ausreichend
+        //   IF Temperatur im Bereich
+        //     IF Terrain sicher UND keine Gefahren
+        //       IF Probe in der Nähe
+        //         → Mit Sammlung fortfahren
+        //       ELSE → Probe zu weit weg
+        //     ELSE → Terrain unsicher
+        //   ELSE → Temperatur außerhalb des Bereichs
+        // ELSE → Batterie unzureichend
 
-        // TODO: [Exercise 4.1] Write the OUTER condition checking battery:
-        // IF battery > 50:
-        //   Print: "✓ Battery Check: " + battery + "% - PASS (Sufficient for operations)"
+        // TODO: [Übung 4.1] Schreiben Sie die ÄUSSERE Bedingung zur Überprüfung der Batterie:
+        // IF Batterie > 50:
+        //   Geben Sie aus: "✓ Batterie-Prüfung: " + battery + "% - BESTANDEN (Ausreichend für Operationen)"
         //
-        // This is the first check because battery is the most critical resource.
-        // No point checking other conditions if we don't have power!
+        // Dies ist die erste Prüfung, da die Batterie die kritischste Ressource ist.
+        // Es hat keinen Sinn, andere Bedingungen zu prüfen, wenn wir keinen Strom haben!
 
 
-            // TODO: [Exercise 4.2] Write NESTED condition checking temperature range:
-            // IF temperature > -40 AND temperature < 10:
-            //   Print: "✓ Temperature Check: " + temperature + " C - PASS (Within operating range)"
+            // TODO: [Übung 4.2] Schreiben Sie VERSCHACHTELTE Bedingung zur Überprüfung des Temperaturbereichs:
+            // IF Temperatur > -40 UND Temperatur < 10:
+            //   Geben Sie aus: "✓ Temperatur-Prüfung: " + temperature + " C - BESTANDEN (Im Betriebsbereich)"
             //
-            // This checks if temperature is in the safe range between -40 and 10.
-            // Note: We need BOTH conditions to be true (temperature in the range).
+            // Dies prüft, ob die Temperatur im sicheren Bereich zwischen -40 und 10 liegt.
+            // Beachten Sie: Wir benötigen BEIDE Bedingungen als wahr (Temperatur im Bereich).
 
 
-                // TODO: [Exercise 4.3] Write DEEPER NESTED condition for terrain and hazards:
-                // IF terrainStable AND !hazardDetected:
-                //   Print: "✓ Terrain Stability: STABLE - PASS"
-                //   Print: "✓ Hazard Detection: No hazards detected - PASS"
+                // TODO: [Übung 4.3] Schreiben Sie TIEFER VERSCHACHTELTE Bedingung für Terrain und Gefahren:
+                // IF Terrain stabil UND !Gefahr erkannt:
+                //   Geben Sie aus: "✓ Terrain-Stabilität: STABIL - BESTANDEN"
+                //   Geben Sie aus: "✓ Gefahrenerkennung: Keine Gefahren erkannt - BESTANDEN"
                 //
-                // Both terrain must be stable AND no hazards detected.
-                // The ! operator reverses hazardDetected (we want it to be false/not detected).
+                // Sowohl das Terrain muss stabil sein ALS AUCH keine Gefahren erkannt.
+                // Der ! Operator kehrt hazardDetected um (wir möchten, dass es falsch/nicht erkannt ist).
 
 
-                    // TODO: [Exercise 4.4] Write DEEPEST NESTED condition for sample proximity:
-                    // IF sampleTargetNearby:
-                    //   Print: "✓ Sample Proximity: Target within 5m - PASS"
-                    //   Print: ""  (blank line)
-                    //   Print: "=================================================="
-                    //   Print: "DECISION: ALL CONDITIONS MET"
-                    //   Print: "=================================================="
-                    //   Print: "→ Initiating sample collection sequence"
-                    //   Print: "→ Deploying collection arm"
-                    //   Print: "→ Sample secured - Collection successful"
+                    // TODO: [Übung 4.4] Schreiben Sie TIEFSTE VERSCHACHTELTE Bedingung für Proben-Nähe:
+                    // IF Probenziel in der Nähe:
+                    //   Geben Sie aus: "✓ Proben-Nähe: Ziel innerhalb von 5m - BESTANDEN"
+                    //   Geben Sie aus: ""  (leere Zeile)
+                    //   Geben Sie aus: "=================================================="
+                    //   Geben Sie aus: "ENTSCHEIDUNG: ALLE BEDINGUNGEN ERFÜLLT"
+                    //   Geben Sie aus: "=================================================="
+                    //   Geben Sie aus: "→ Starte Probensammlungs-Sequenz"
+                    //   Geben Sie aus: "→ Sammelarm wird ausgefahren"
+                    //   Geben Sie aus: "→ Probe gesichert - Sammlung erfolgreich"
                     //
-                    // ELSE (sample not nearby):
-                    //   Print: "✗ Sample Proximity: Target not in range - FAIL"
-                    //   Print: ""  (blank line)
-                    //   Print: "DECISION: Sample target too far"
-                    //   Print: "→ Navigation to sample location required"
+                    // ELSE (Probe nicht in der Nähe):
+                    //   Geben Sie aus: "✗ Proben-Nähe: Ziel außerhalb des Bereichs - NICHT BESTANDEN"
+                    //   Geben Sie aus: ""  (leere Zeile)
+                    //   Geben Sie aus: "ENTSCHEIDUNG: Probenziel zu weit weg"
+                    //   Geben Sie aus: "→ Navigation zum Probenort erforderlich"
                     //
-                    // This is the innermost check - only reached if all outer conditions passed.
+                    // Dies ist die innerste Prüfung - nur erreichbar, wenn alle äußeren Bedingungen erfüllt sind.
 
 
 
 
-                // TODO: [Exercise 4.5] Write ELSE for terrain/hazard failure:
-                // ELSE (terrain or hazard problem):
-                //   Print: "✗ Terrain/Hazard Check: FAIL"
-                //   Print: ""  (blank line)
-                //   Print: "DECISION: Terrain unsafe for sample collection"
-                //   Print: "→ Aborting collection procedure"
+                // TODO: [Übung 4.5] Schreiben Sie ELSE für Terrain/Gefahren-Fehler:
+                // ELSE (Terrain- oder Gefahren-Problem):
+                //   Geben Sie aus: "✗ Terrain/Gefahren-Prüfung: NICHT BESTANDEN"
+                //   Geben Sie aus: ""  (leere Zeile)
+                //   Geben Sie aus: "ENTSCHEIDUNG: Terrain unsicher für Probensammlung"
+                //   Geben Sie aus: "→ Sammlungsverfahren wird abgebrochen"
                 //
-                // This handles the case where terrain is unstable OR hazard detected.
+                // Dies behandelt den Fall, in dem das Terrain instabil ODER Gefahr erkannt.
 
 
 
 
-            // TODO: [Exercise 4.6] Write ELSE for temperature failure:
-            // ELSE (temperature out of range):
-            //   Print: "✗ Temperature Check: " + temperature + " C - FAIL"
-            //   Print: "  (Operating range: -40 to 10 C)"
-            //   Print: ""  (blank line)
-            //   Print: "DECISION: Temperature out of safe operating range"
-            //   Print: "→ Sample collection postponed"
+            // TODO: [Übung 4.6] Schreiben Sie ELSE für Temperatur-Fehler:
+            // ELSE (Temperatur außerhalb des Bereichs):
+            //   Geben Sie aus: "✗ Temperatur-Prüfung: " + temperature + " C - NICHT BESTANDEN"
+            //   Geben Sie aus: "  (Betriebsbereich: -40 bis 10 C)"
+            //   Geben Sie aus: ""  (leere Zeile)
+            //   Geben Sie aus: "ENTSCHEIDUNG: Temperatur außerhalb des sicheren Betriebsbereichs"
+            //   Geben Sie aus: "→ Probensammlung verschoben"
             //
-            // This handles temperature being too cold (< -40) or too warm (> 10).
+            // Dies behandelt Temperaturen, die zu kalt (< -40) oder zu warm (> 10) sind.
 
 
 
 
-        // TODO: [Exercise 4.7] Write ELSE for battery failure:
-        // ELSE (battery insufficient):
-        //   Print: "✗ Battery Check: " + battery + "% - FAIL (Minimum 50% required)"
-        //   Print: ""  (blank line)
-        //   Print: "DECISION: Insufficient battery for sample collection"
-        //   Print: "→ Returning to charging station"
+        // TODO: [Übung 4.7] Schreiben Sie ELSE für Batterie-Fehler:
+        // ELSE (Batterie unzureichend):
+        //   Geben Sie aus: "✗ Batterie-Prüfung: " + battery + "% - NICHT BESTANDEN (Mindestens 50% erforderlich)"
+        //   Geben Sie aus: ""  (leere Zeile)
+        //   Geben Sie aus: "ENTSCHEIDUNG: Unzureichende Batterie für Probensammlung"
+        //   Geben Sie aus: "→ Rückkehr zur Ladestation"
         //
-        // This is the outermost else - battery too low to even consider collection.
+        // Dies ist die äußerste else - Batterie zu niedrig, um Sammlung überhaupt in Betracht zu ziehen.
 
 
 
 
         // ===================================================================
-        // SECTION 3: EMERGENCY OVERRIDE LOGIC (Complex Boolean Expression)
+        // ABSCHNITT 3: NOTFALLÜBERSCHREIBUNGS-LOGIK (Komplexer boolescher Ausdruck)
         // ===================================================================
-        // Sometimes mission control can override normal protocols in
-        // emergencies. This demonstrates complex boolean expressions.
+        // Manchmal kann die Missionsleitung normale Protokolle im Notfall
+        // außer Kraft setzen. Dies demonstriert komplexe boolesche Ausdrücke.
 
         System.out.println();
-        System.out.println("--- Emergency Protocol Check ---");
+        System.out.println("--- Notfallprotokoll-Prüfung ---");
 
-        // TODO: [Exercise 4.8] Write a complex condition using parentheses:
-        // IF (battery > 30 AND sampleTargetNearby) OR emergencyOverride:
-        //   Print: "Emergency Override: Available if needed"
-        //   Print: "  → Mission control can authorize risky collection"
+        // TODO: [Übung 4.8] Schreiben Sie eine komplexe Bedingung mit Klammern:
+        // IF (Batterie > 30 UND Probenziel in der Nähe) ODER Notfallüberschreibung:
+        //   Geben Sie aus: "Notfallüberschreibung: Verfügbar, falls erforderlich"
+        //   Geben Sie aus: "  → Missionsleitung kann riskante Sammlung genehmigen"
         // ELSE:
-        //   Print: "Emergency Override: Not available"
-        //   Print: "  → Conditions too dangerous for any collection attempt"
+        //   Geben Sie aus: "Notfallüberschreibung: Nicht verfügbar"
+        //   Geben Sie aus: "  → Bedingungen zu gefährlich für jeden Sammlungsversuch"
         //
-        // Hint: Use parentheses to group the AND conditions before the OR.
-        // The logic is: (good battery AND target nearby) OR override authorized
-        // This shows how to combine && and || with proper precedence.
+        // Hinweis: Verwenden Sie Klammern, um die UND-Bedingungen vor dem ODER zu gruppieren.
+        // Die Logik ist: (gute Batterie UND Ziel in der Nähe) ODER Überschreibung genehmigt
+        // Dies zeigt, wie Sie && und || mit korrekter Priorität kombinieren.
 
 
 
@@ -198,69 +201,71 @@ public class Exercise04_Extension {
 
 
         // ===================================================================
-        // OUTPUT SECTION (PROVIDED - DO NOT MODIFY)
+        // AUSGABEABSCHNITT (BEREITGESTELLT - NICHT ÄNDERN)
         // ===================================================================
         System.out.println();
         System.out.println("==================================================");
-        System.out.println("[SOL 89] MISSION PROTOCOL EVALUATION COMPLETE");
+        System.out.println("[SOL 89] MISSIONSPROTOKOLL-EVALUIERUNG ABGESCHLOSSEN");
         System.out.println("==================================================");
     }
 }
 
 /*
- * EXPECTED OUTPUT (when all TODOs are completed correctly with default values):
+ * ERWARTETE AUSGABE (wenn alle TODOs korrekt mit Standardwerten abgeschlossen sind):
  * ==============================================================================
- * [SOL 89] SAMPLE COLLECTION PROTOCOL INITIATED
+ * [SOL 89] PROBENSAMMLUNGSPROTOKOLL EINGELEITET
  * ==================================================
- * Mission Parameters:
- *   Battery Level: 65%
- *   Temperature: -35.2 C
- *   Terrain Stable: true
- *   Hazards Detected: false
- *   Sample Target Nearby: true
+ * Missionsparameter:
+ *   Batteriepegel: 65%
+ *   Temperatur: -35.2 C
+ *   Terrain stabil: true
+ *   Gefahren erkannt: false
+ *   Probenziel in der Nähe: true
  *
- * Evaluating collection conditions...
+ * Bewertet Sammlungsbedingungen...
  *
- * ✓ Battery Check: 65% - PASS (Sufficient for operations)
- * ✓ Temperature Check: -35.2 C - PASS (Within operating range)
- * ✓ Terrain Stability: STABLE - PASS
- * ✓ Hazard Detection: No hazards detected - PASS
- * ✓ Sample Proximity: Target within 5m - PASS
- *
- * ==================================================
- * DECISION: ALL CONDITIONS MET
- * ==================================================
- * → Initiating sample collection sequence
- * → Deploying collection arm
- * → Sample secured - Collection successful
- *
- * --- Emergency Protocol Check ---
- * Emergency Override: Available if needed
- *   → Mission control can authorize risky collection
+ * ✓ Batterie-Prüfung: 65% - BESTANDEN (Ausreichend für Operationen)
+ * ✓ Temperatur-Prüfung: -35.2 C - BESTANDEN (Im Betriebsbereich)
+ * ✓ Terrain-Stabilität: STABIL - BESTANDEN
+ * ✓ Gefahrenerkennung: Keine Gefahren erkannt - BESTANDEN
+ * ✓ Proben-Nähe: Ziel innerhalb von 5m - BESTANDEN
  *
  * ==================================================
- * [SOL 89] MISSION PROTOCOL EVALUATION COMPLETE
+ * ENTSCHEIDUNG: ALLE BEDINGUNGEN ERFÜLLT
+ * ==================================================
+ * → Starte Probensammlungs-Sequenz
+ * → Sammelarm wird ausgefahren
+ * → Probe gesichert - Sammlung erfolgreich
+ *
+ * --- Notfallprotokoll-Prüfung ---
+ * Notfallüberschreibung: Verfügbar, falls erforderlich
+ *   → Missionsleitung kann riskante Sammlung genehmigen
+ *
+ * ==================================================
+ * [SOL 89] MISSIONSPROTOKOLL-EVALUIERUNG ABGESCHLOSSEN
  * ==================================================
  *
- * REFLECTION QUESTIONS:
+ * REFLEXIONSFRAGEN:
  * =====================
- * 1. Trace the execution path with the given values. Which conditions are
- *    evaluated in what order? Draw a tree diagram showing the path taken.
+ * 1. Verfolgen Sie den Ausführungspfad mit den angegebenen Werten. Welche Bedingungen
+ *    werden in welcher Reihenfolge ausgewertet? Zeichnen Sie ein Baumdiagramm, das
+ *    den genommenen Pfad zeigt.
  *
- * 2. Why is it important to check battery level BEFORE checking more detailed
- *    conditions like terrain stability? (Hint: efficiency and early exit logic)
+ * 2. Warum ist es wichtig, den Batteriepegel VOR detaillierteren Bedingungen wie
+ *    der Terrain-Stabilität zu prüfen? (Hinweis: Effizienz und Early-Exit-Logik)
  *
- * 3. Change temperature to -50. What output changes? Which nested conditions
- *    are never evaluated? Why?
+ * 3. Ändern Sie die Temperatur auf -50. Was ändert sich in der Ausgabe? Welche
+ *    verschachtelten Bedingungen werden nie ausgewertet? Warum?
  *
- * 4. How would you refactor deeply nested conditionals to make the code more
- *    readable? (Advanced: research "guard clauses" or "early return" patterns)
+ * 4. Wie würden Sie tief verschachtelte Bedingungen umgestalten, um den Code lesbarer
+ *    zu machen? (Fortgeschritten: Recherchieren Sie "Guard Clauses" oder "Early Return"
+ *    Muster)
  *
- * 5. What happens if you remove the parentheses from the emergency override
- *    condition? Does operator precedence matter?
+ * 5. Was passiert, wenn Sie die Klammern aus der Notfallüberschreibungs-Bedingung
+ *    entfernen? Ist die Operator-Priorität wichtig?
  *
- * CONGRATULATIONS! 🎉
- * You've completed all 4 exercises and mastered conditional logic in Java!
- * You can now make the Mars rover autonomous intelligent decisions based on
- * complex sensor data and mission constraints.
+ * GLÜCKWUNSCH!
+ * Sie haben alle 4 Übungen abgeschlossen und beherrschen die Bedingungslogik in Java!
+ * Sie können jetzt dem Mars-Rover intelligente autonome Entscheidungen treffen lassen,
+ * die auf komplexen Sensordaten und Missionsbeschränkungen basieren.
  */

@@ -1,21 +1,21 @@
 /**
- * Exercise 1: Basic Variable Declaration
+ * Übung 1: Grundlegende Variablendeklaration
  *
- * PROGRESSION: This is Exercise 1 of 4. Complete this exercise first.
- *              After completing this, move on to Exercise02.java.
+ * PROGRESSION: Dies ist Übung 1 von 4. Schließe diese Übung zuerst ab.
+ *              Fahre danach mit Exercise02.java fort.
  *
- * Mission Context: As a Mars mission engineer, you need to store critical
- * sensor readings for monitoring the rover's environment. This exercise
- * practices the fundamental skill of declaring and initializing variables
- * to hold different types of data.
+ * Missionskontext: Als Mars-Missionsingenieur musst du kritische
+ * Sensormesswerte speichern, um die Umgebung des Rovers zu überwachen. Diese Übung
+ * trainiert die grundlegende Fähigkeit, Variablen zu deklarieren und zu initialisieren,
+ * um verschiedene Datentypen zu speichern.
  *
- * Task: Complete the variable declarations below to store Mars sensor data.
- * Follow the TODO instructions carefully and pay attention to data types.
+ * Aufgabe: Vervollständige die Variablendeklarationen unten, um Mars-Sensordaten zu speichern.
+ * Folge den TODO-Anweisungen sorgfältig und achte auf die Datentypen.
  *
- * Learning Focus:
- * - Variable declaration syntax
- * - Choosing appropriate data types
- * - Initializing variables with values
+ * Lernfokus:
+ * - Syntax der Variablendeklaration
+ * - Auswahl geeigneter Datentypen
+ * - Initialisierung von Variablen mit Werten
  *
  * @author Mars Mission Programming Academy
  * @version 1.0
@@ -23,68 +23,68 @@
 public class Exercise01 {
 
     /**
-     * Main method - Practice declaring and initializing variables.
+     * Main-Methode - Übe das Deklarieren und Initialisieren von Variablen.
      *
-     * @param args Command line arguments (not used)
+     * @param args Kommandozeilenargumente (nicht verwendet)
      */
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION METADATA
+        // ABSCHNITT 1: MISSIONS-METADATEN
         // ===================================================================
-        // Mission days are whole numbers (no decimals needed).
-        // Use 'int' for whole numbers.
+        // Missionstage sind ganze Zahlen (keine Dezimalstellen erforderlich).
+        // Verwende 'int' für ganze Zahlen.
 
-        // TODO: [Exercise 1.1] Declare an int variable named 'missionDay' and set it to 15
-
-
-        // Sensor IDs are text labels used to identify equipment.
-        // Use 'String' for text data.
-
-        // TODO: [Exercise 1.2] Declare a String variable named 'sensorId' and set it to "TEMP-ALPHA"
+        // TODO: [Übung 1.1] Deklariere eine int-Variable namens 'missionDay' und setze sie auf 15
 
 
+        // Sensor-IDs sind Textlabels zur Identifizierung von Geräten.
+        // Verwende 'String' für Textdaten.
 
-        // ===================================================================
-        // SECTION 2: ENVIRONMENTAL SENSOR READINGS
-        // ===================================================================
-        // Temperature measurements need decimal precision.
-        // Use 'double' for numbers with decimal places.
-
-        // TODO: [Exercise 1.3] Declare a double variable named 'temperature' and set it to -52.7
-
-
-        // Atmospheric pressure also requires decimal precision.
-
-        // TODO: [Exercise 1.4] Declare a double variable named 'pressure' and set it to 620.5
-
-
-        // CO₂ levels are measured as percentages with decimal precision.
-
-        // TODO: [Exercise 1.5] Declare a double variable named 'co2Level' and set it to 96.1
+        // TODO: [Übung 1.2] Deklariere eine String-Variable namens 'sensorId' und setze sie auf "TEMP-ALPHA"
 
 
 
         // ===================================================================
-        // OUTPUT SECTION (PROVIDED - DO NOT MODIFY)
+        // ABSCHNITT 2: UMWELTSENSOR-MESSWERTE
         // ===================================================================
-        // This section prints your variables to verify they're declared correctly.
-        // Once you complete the TODOs above, this will display the sensor readings.
+        // Temperaturmessungen benötigen Dezimalpräzision.
+        // Verwende 'double' für Zahlen mit Dezimalstellen.
 
-        System.out.println("Mission Day: " + missionDay);
-        System.out.println("Sensor ID: " + sensorId);
-        System.out.println("Temperature: " + temperature + " C");
-        System.out.println("Pressure: " + pressure + " Pa");
-        System.out.println("CO2 Level: " + co2Level + "%");
+        // TODO: [Übung 1.3] Deklariere eine double-Variable namens 'temperature' und setze sie auf -52.7
+
+
+        // Auch der atmosphärische Druck erfordert Dezimalpräzision.
+
+        // TODO: [Übung 1.4] Deklariere eine double-Variable namens 'pressure' und setze sie auf 620.5
+
+
+        // CO₂-Werte werden als Prozentsätze mit Dezimalpräzision gemessen.
+
+        // TODO: [Übung 1.5] Deklariere eine double-Variable namens 'co2Level' und setze sie auf 96.1
+
+
+
+        // ===================================================================
+        // AUSGABEABSCHNITT (VORGEGEBEN - NICHT ÄNDERN)
+        // ===================================================================
+        // Dieser Abschnitt gibt deine Variablen aus, um zu überprüfen, ob sie korrekt deklariert sind.
+        // Sobald du die TODOs oben vervollständigst, werden die Sensormesswerte angezeigt.
+
+        System.out.println("Missionstag: " + missionDay);
+        System.out.println("Sensor-ID: " + sensorId);
+        System.out.println("Temperatur: " + temperature + " C");
+        System.out.println("Druck: " + pressure + " Pa");
+        System.out.println("CO2-Wert: " + co2Level + "%");
     }
 }
 
 /*
- * EXPECTED OUTPUT (when all TODOs are completed):
- * ================================================
- * Mission Day: 15
- * Sensor ID: TEMP-ALPHA
- * Temperature: -52.7 C
- * Pressure: 620.5 Pa
- * CO2 Level: 96.1%
+ * ERWARTETE AUSGABE (wenn alle TODOs vervollständigt sind):
+ * =========================================================
+ * Missionstag: 15
+ * Sensor-ID: TEMP-ALPHA
+ * Temperatur: -52.7 C
+ * Druck: 620.5 Pa
+ * CO2-Wert: 96.1%
  */

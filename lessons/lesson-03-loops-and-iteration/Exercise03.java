@@ -1,27 +1,30 @@
 /**
- * Exercise 3: Data Pattern Analysis with Conditional Logic
+ * Übung 3: Datenmuster-Analyse mit bedingter Logik
  *
- * PROGRESSION: Complete Exercise02.java before starting. This is Exercise 3 of 4.
- *              After completing this, optionally move on to Exercise04_Extension.java.
+ * FORTSCHRITT: Schließe Exercise02.java ab, bevor du anfängst. Dies ist
+ * Übung 3 von 4. Danach gehe optional zu Exercise04_Extension.java über.
  *
- * Mission Context: The rover must analyze extended sensor data to identify
- * concerning patterns over time: dangerous temperatures, low battery periods,
- * and high radiation events. This requires combining loop iteration with
- * conditional decision-making to categorize and count different event types.
+ * Mission Context: Der Rover muss erweiterte Sensordaten analysieren, um
+ * besorgniserregende Muster im Laufe der Zeit zu identifizieren:
+ * gefährliche Temperaturen, niedrige Batteriephasen und Hochstrahlungs-
+ * ereignisse. Dies erfordert das Kombinieren von Schleifeniterationen mit
+ * bedingter Entscheidungsfindung, um verschiedene Ereignistypen zu
+ * kategorisieren und zu zählen.
  *
- * INTEGRATION NOTE: This exercise combines concepts from all three lessons!
- * - Lesson 1: Variables (temperature, battery, radiation)
- * - Lesson 2: Conditionals (if/else-if chains, thresholds)
- * - Lesson 3: Loops (for loop with multiple accumulators)
+ * INTEGRATIONSMERKMAL: Diese Übung kombiniert Konzepte aus allen drei
+ * Lektionen!
+ * - Lektion 1: Variablen (Temperatur, Batterie, Strahlung)
+ * - Lektion 2: Bedingungen (if/else-if Ketten, Schwellenwerte)
+ * - Lektion 3: Schleifen (for-Schleife mit mehreren Akkulatoren)
  *
- * Learning Focus:
- * - Integrating for loops with if/else conditionals
- * - Multiple accumulators for different categories
- * - Conditional counting and classification
- * - Calculating percentages and statistics
- * - Comprehensive data reporting
+ * Lernziele:
+ * - Integration von for-Schleifen mit if/else-Bedingungen
+ * - Mehrere Akkulatoren für verschiedene Kategorien
+ * - Bedingte Zählung und Klassifizierung
+ * - Berechnung von Prozentsätzen und Statistiken
+ * - Umfassende Datenberichterstellung
  *
- * Estimated Time: 25-30 minutes
+ * Geschätzte Zeit: 25-30 Minuten
  *
  * @author Mars Mission Programming Academy
  * @version 1.0
@@ -29,16 +32,16 @@
 public class Exercise03 {
 
     /**
-     * Main method - Analyze sensor data patterns over extended time period.
+     * Hauptmethode - Analysiere Sensordatenmuster über einen längeren Zeitraum.
      *
-     * @param args Command line arguments (not used)
+     * @param args Befehlszeilenargumente (nicht verwendet)
      */
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION HEADER
+        // ABSCHNITT 1: MISSIONSHEADER
         // ===================================================================
-        // This section is provided - displays mission information
+        // Dieser Abschnitt ist vorgegeben - zeigt Missionssinformationen
 
         System.out.println("[SOL 102] EXTENDED SENSOR PATTERN ANALYSIS");
         System.out.println("================================================");
@@ -46,103 +49,110 @@ public class Exercise03 {
         System.out.println();
 
         // ===================================================================
-        // SECTION 2: INITIALIZE CATEGORY COUNTERS
+        // ABSCHNITT 2: KATEGORIEZÄHLER INITIALISIEREN
         // ===================================================================
-        // You'll need separate counters for each category of event.
-        // All counters must be initialized to 0 before the loop starts.
+        // Du brauchst separate Zähler für jede Ereigniskategorie.
+        // Alle Zähler müssen auf 0 initialisiert werden, bevor die Schleife
+        // startet.
 
-        // TODO: [Exercise 3.1] Declare and initialize an int variable named
-        //       'extremeColdCount' and set it to 0
-        //       This counts Sols with temperature < -60°C
-
-
-        // TODO: [Exercise 3.2] Declare and initialize an int variable named
-        //       'lowBatteryCount' and set it to 0
-        //       This counts Sols with battery < 20%
+        // TODO: [Übung 3.1] Deklariere und initialisiere eine int-Variable
+        // namens 'extremeColdCount' und setze sie auf 0
+        // Dies zählt Sols mit Temperatur < -60°C
 
 
-        // TODO: [Exercise 3.3] Declare and initialize an int variable named
-        //       'highRadiationCount' and set it to 0
-        //       This counts Sols with radiation >= 0.3
+        // TODO: [Übung 3.2] Deklariere und initialisiere eine int-Variable
+        // namens 'lowBatteryCount' und setze sie auf 0
+        // Dies zählt Sols mit Batterie < 20%
 
 
-        // TODO: [Exercise 3.4] Declare and initialize an int variable named
-        //       'normalOpsCount' and set it to 0
-        //       This counts Sols with normal conditions
+        // TODO: [Übung 3.3] Deklariere und initialisiere eine int-Variable
+        // namens 'highRadiationCount' und setze sie auf 0
+        // Dies zählt Sols mit Strahlung >= 0.3
 
 
-        // ===================================================================
-        // SECTION 3: ANALYZE MULTI-SOL SENSOR DATA
-        // ===================================================================
-        // Your task: Process 20 Sols of data (Sol 102 to 121) and classify each
-        // Sol based on sensor readings.
+        // TODO: [Übung 3.4] Deklariere und initialisiere eine int-Variable
+        // namens 'normalOpsCount' und setze sie auf 0
+        // Dies zählt Sols mit normalen Bedingungen
 
-        // TODO: [Exercise 3.5] Write a for loop to process Sol 102 through Sol 121
-        //       Initialization: int sol = 102
-        //       Condition: sol <= 121
-        //       Increment: sol++
-
-
-            // Simulate sensor readings for this Sol
-            // (These formulas create varied but realistic values)
-
-            // TODO: [Exercise 3.6] Get sensor readings for this Sol:
-            //       Declare these three variables with these formulas:
-            //
-            //       double temperature = -50.0 + ((sol % 10) - 5) * 3;
-            //       int battery = 30 + (sol % 40);
-            //       double radiation = 0.15 + (sol % 8) * 0.03;
-            //
-            //       (Copy these three lines - these simulate realistic sensor data)
-
-
-
-
-            // Now classify this Sol based on the sensor readings
-            // Use Lesson 2 conditional logic with if/else-if chain!
-
-            // TODO: [Exercise 3.7] Implement conditional logic to classify this Sol
-            //       Use an if/else-if/else chain to check conditions IN THIS ORDER:
-            //
-            //       1. if temperature < -60
-            //          - Increment extremeColdCount
-            //          - Set String status = "EXTREME COLD EVENT"
-            //
-            //       2. else if battery < 20
-            //          - Increment lowBatteryCount
-            //          - Set String status = "LOW BATTERY EVENT"
-            //
-            //       3. else if radiation >= 0.3
-            //          - Increment highRadiationCount
-            //          - Set String status = "HIGH RADIATION EVENT"
-            //
-            //       4. else
-            //          - Increment normalOpsCount
-            //          - Set String status = "NORMAL OPERATIONS"
-            //
-            //       HINT: Declare String status before the if statement, then
-            //             assign it inside each branch
-
-            String status;  // Declare here, assign in if/else blocks
-
-
-
-
-
-
-
-
-            // TODO: [Exercise 3.8] Display per-Sol classification message
-            //       Format: "[SOL " + sol + "] Temp: " + temperature + "°C | Battery: " + battery + "% | Radiation: " + radiation + " | Status: " + status
-            //       This shows the sensor readings and classification for each Sol
-
-
-        // End of for loop
 
         // ===================================================================
-        // SECTION 4: STATISTICAL SUMMARY REPORT
+        // ABSCHNITT 3: MEHRFACH-SOL SENSORDATEN ANALYSIEREN
         // ===================================================================
-        // Now calculate statistics from the accumulated category counts.
+        // Deine Aufgabe: Verarbeite 20 Sols Daten (Sol 102 bis 121) und
+        // klassifiziere jeden Sol basierend auf Sensorablesungen.
+
+        // TODO: [Übung 3.5] Schreibe eine for-Schleife, um Sol 102 bis Sol
+        // 121 zu verarbeiten
+        // Initialisierung: int sol = 102
+        // Bedingung: sol <= 121
+        // Inkrementierung: sol++
+
+
+            // Simuliere Sensorablesungen für diesen Sol
+            // (Diese Formeln erzeugen unterschiedliche aber realistische Werte)
+
+            // TODO: [Übung 3.6] Hole Sensorablesungen für diesen Sol:
+            // Deklariere diese drei Variablen mit diesen Formeln:
+            //
+            // double temperature = -50.0 + ((sol % 10) - 5) * 3;
+            // int battery = 30 + (sol % 40);
+            // double radiation = 0.15 + (sol % 8) * 0.03;
+            //
+            // (Kopiere diese drei Zeilen - diese simulieren realistische
+            // Sensordaten)
+
+
+
+
+            // Jetzt klassifiziere diesen Sol basierend auf den
+            // Sensorablesungen
+            // Verwende die bedingte Logik aus Lektion 2 mit if/else-if Kette!
+
+            // TODO: [Übung 3.7] Implementiere die bedingte Logik, um diesen Sol
+            // zu klassifizieren
+            // Verwende eine if/else-if/else Kette, um Bedingungen IN DIESER
+            // REIHENFOLGE zu überprüfen:
+            //
+            // 1. if temperature < -60
+            //    - Inkrementiere extremeColdCount
+            //    - Setze String status = "EXTREME COLD EVENT"
+            //
+            // 2. else if battery < 20
+            //    - Inkrementiere lowBatteryCount
+            //    - Setze String status = "LOW BATTERY EVENT"
+            //
+            // 3. else if radiation >= 0.3
+            //    - Inkrementiere highRadiationCount
+            //    - Setze String status = "HIGH RADIATION EVENT"
+            //
+            // 4. else
+            //    - Inkrementiere normalOpsCount
+            //    - Setze String status = "NORMAL OPERATIONS"
+            //
+            // HINWEIS: Deklariere String status vor der if-Anweisung, dann
+            //          weise es in jedem Zweig zu
+
+            String status;  // Deklariere hier, weise in if/else Blöcken zu
+
+
+
+
+
+
+
+
+            // TODO: [Übung 3.8] Zeige Pro-Sol-Klassifizierungsmeldung an
+            // Format: "[SOL " + sol + "] Temp: " + temperature + "°C | Battery: "
+            // + battery + "% | Radiation: " + radiation + " | Status: " + status
+            // Dies zeigt die Sensorablesungen und Klassifizierung für jeden Sol
+
+
+        // Ende der for-Schleife
+
+        // ===================================================================
+        // ABSCHNITT 4: STATISTISCHE ZUSAMMENFASSUNGSBERICHT
+        // ===================================================================
+        // Jetzt berechne Statistiken aus den angesammelten Kategoriezählungen.
 
         System.out.println();
         System.out.println("================================================");
@@ -150,25 +160,25 @@ public class Exercise03 {
         System.out.println("Total Sols analyzed: 20");
         System.out.println();
 
-        // TODO: [Exercise 3.9] Calculate percentages for each category
-        //       For each category, calculate: (count / 20.0) * 100
+        // TODO: [Übung 3.9] Berechne Prozentsätze für jede Kategorie
+        // Für jede Kategorie berechne: (count / 20.0) * 100
         //
-        //       IMPORTANT: Use 20.0 (not 20) for double division!
+        // WICHTIG: Verwende 20.0 (nicht 20) für double-Division!
         //
-        //       Declare these four double variables:
-        //       - extremeColdPercent
-        //       - lowBatteryPercent
-        //       - highRadiationPercent
-        //       - normalOpsPercent
+        // Deklariere diese vier double-Variablen:
+        // - extremeColdPercent
+        // - lowBatteryPercent
+        // - highRadiationPercent
+        // - normalOpsPercent
         //
-        //       Calculate each using the formula above
+        // Berechne jeden mit der obigen Formel
 
 
 
 
 
-        // TODO: [Exercise 3.10] Display the comprehensive analysis report
-        //       Display four lines showing count and percentage for each category:
+        // TODO: [Übung 3.10] Zeige den umfassenden Analysebericht an
+        // Zeige vier Zeilen mit Anzahl und Prozentsatz für jede Kategorie:
         //
         //       "Extreme cold events: " + extremeColdCount + " (" + extremeColdPercent + "%)"
         //       "Low battery events: " + lowBatteryCount + " (" + lowBatteryPercent + "%)"
@@ -181,23 +191,23 @@ public class Exercise03 {
 
         System.out.println();
 
-        // TODO: [Exercise 3.11] Display safety recommendations based on the data
-        //       Add some conditional recommendations. For example:
+        // TODO: [Übung 3.11] Zeige Sicherheitsempfehlungen basierend auf den Daten an
+        // Füge einige bedingte Empfehlungen hinzu. Zum Beispiel:
         //
         //       if (extremeColdCount > 0) {
         //           System.out.println("RECOMMENDATION: Extreme cold events detected - Monitor heating systems");
         //       }
         //
-        //       Add similar recommendations for lowBatteryCount and highRadiationCount
+        // Füge ähnliche Empfehlungen für lowBatteryCount und highRadiationCount hinzu
 
 
 
 
 
         // ===================================================================
-        // SECTION 5: MISSION STATUS
+        // ABSCHNITT 5: MISSIONSSTATUS
         // ===================================================================
-        // This section is provided - displays final status
+        // Dieser Abschnitt ist vorgegeben - zeigt den Endstatus
 
         System.out.println("================================================");
         System.out.println("[SOL 121] MISSION STATUS: ANALYSIS COMPLETE");
@@ -205,7 +215,7 @@ public class Exercise03 {
 }
 
 /*
- * EXPECTED OUTPUT (when all TODOs are completed):
+ * ERWARTETE AUSGABE (wenn alle TODOs abgeschlossen sind):
  * ================================================
  * [SOL 102] EXTENDED SENSOR PATTERN ANALYSIS
  * ================================================
@@ -247,29 +257,32 @@ public class Exercise03 {
  * [SOL 121] MISSION STATUS: ANALYSIS COMPLETE
  *
  *
- * REFLECTION QUESTIONS:
+ * REFLEXIONSFRAGEN:
  * =====================
- * After completing this exercise, think about these questions:
+ * Überlege dir nach dieser Übung folgende Fragen:
  *
- * 1. Why do we initialize all category counters to 0 before the loop starts?
- *    What would happen if you forgot to initialize one of them?
+ * 1. Warum initialisieren wir alle Kategoriezähler auf 0, bevor die
+ *    Schleife startet? Was würde passieren, wenn du einen vergisst zu
+ *    initialisieren?
  *
- * 2. What would happen if you changed the order of the if/else-if conditions?
- *    For example, what if you checked battery first, then temperature?
- *    Would any Sols be classified differently?
+ * 2. Was würde passieren, wenn du die Reihenfolge der if/else-if
+ *    Bedingungen änderst? Wenn du zum Beispiel zuerst die Batterie
+ *    überprüfst, dann die Temperatur? Würden einige Sols anders
+ *    klassifiziert?
  *
- * 3. How does this exercise combine concepts from all three lessons?
- *    - What did you use from Lesson 1 (Variables)?
- *    - What did you use from Lesson 2 (Conditionals)?
- *    - What did you use from Lesson 3 (Loops)?
+ * 3. Wie kombiniert diese Übung Konzepte aus allen drei Lektionen?
+ *    - Was hast du aus Lektion 1 (Variablen) verwendet?
+ *    - Was hast du aus Lektion 2 (Bedingungen) verwendet?
+ *    - Was hast du aus Lektion 3 (Schleifen) verwendet?
  *
- * 4. If you wanted to track the TOTAL temperature across all 20 Sols
- *    (to calculate an average), what would you need to add?
- *    HINT: Think about Exercise 2's accumulator pattern
+ * 4. Wenn du die GESAMTTEMPERATUR über alle 20 Sols verfolgen möchtest
+ *    (um einen Durchschnitt zu berechnen), was müsstest du hinzufügen?
+ *    HINWEIS: Denke an das Akkumulatormuster von Übung 2
  *
- * 5. Why calculate percentages after the loop completes, not inside the loop?
+ * 5. Warum Prozentsätze nach Schleifenabschluss berechnen, nicht
+ *    innerhalb der Schleife?
  *
- * 6. The formula (count / 20.0) * 100 calculates percentages.
- *    Why use 20.0 instead of 20? What's the difference?
- *    HINT: This relates to integer vs. double division
+ * 6. Die Formel (count / 20.0) * 100 berechnet Prozentsätze.
+ *    Warum 20.0 statt 20 verwenden? Was ist der Unterschied?
+ *    HINWEIS: Dies bezieht sich auf Integer- vs. Double-Division
  */

@@ -1,34 +1,36 @@
 /**
- * Exercise 3: Navigation with Multi-Sensor Logic
+ * Übung 3: Navigation mit Multi-Sensor-Logik
  *
- * PROGRESSION: Complete Exercise02.java before starting this exercise.
- *              This is Exercise 3 of 4.
+ * PROGRESSION: Führen Sie Exercise02.java aus, bevor Sie diese Übung starten.
+ *              Dies ist Übung 3 von 4.
  *
- * Mission Context: The rover's navigation system uses multiple sensors
- * (proximity sensors, cliff detectors, terrain analyzers) to choose safe
- * paths. You'll implement decision logic that responds to various sensor
- * combinations, where ANY sensor detecting a hazard should trigger protective
- * actions.
+ * Missionskontext: Das Navigationssystem des Rovers verwendet mehrere Sensoren
+ * (Näherungssensoren, Abgrund-Erkennungen, Terrain-Analyzer), um sichere Wege
+ * zu wählen. Sie implementieren Entscheidungslogik, die auf verschiedene
+ * Sensorkombinationen reagiert, wobei JEDER Sensor, der eine Gefahr erkennt,
+ * Schutzmaßnahmen auslösen sollte.
  *
- * Task: Build else-if chains and use the || (OR) operator to create
- * multi-sensor navigation logic that prioritizes safety checks appropriately.
+ * Aufgabe: Erstellen Sie else-if-Ketten und verwenden Sie den || (ODER) Operator,
+ * um Multi-Sensor-Navigationslogik zu erstellen, die Sicherheitsprüfungen
+ * angemessen priorisiert.
  *
- * Learning Focus:
- * - else-if chains for multiple exclusive paths
- * - Logical OR operator (||) for alternative conditions
- * - Multi-sensor decision making
- * - Importance of proper else-if ordering
+ * Lernfokus:
+ * - else-if-Ketten für mehrere exklusive Pfade
+ * - Logischer ODER-Operator (||) für alternative Bedingungen
+ * - Multi-Sensor-Entscheidungsfindung
+ * - Wichtigkeit der richtigen Reihenfolge von else-if-Anweisungen
  *
- * New Concept: || (OR) Operator
- * - ANY condition being true makes the combined condition true
- * - Example: if (obstacleLeft || obstacleRight) means
- *   "if there's an obstacle on the left OR on the right (or both)"
- * - Only false if ALL conditions are false
+ * Neues Konzept: || (ODER) Operator
+ * - Wenn EINE Bedingung wahr ist, ist die kombinierte Bedingung wahr
+ * - Beispiel: if (obstacleLeft || obstacleRight) bedeutet
+ *   "wenn auf der linken ODER rechten Seite ein Hindernis vorhanden ist (oder beide)"
+ * - Nur falsch, wenn ALLE Bedingungen falsch sind
  *
- * Important: Order of else-if statements matters! Put most critical/specific
- * conditions first to ensure they're checked before more general ones.
+ * Wichtig: Die Reihenfolge der else-if-Anweisungen ist wichtig! Setzen Sie
+ * die kritischsten/spezifischsten Bedingungen zuerst, um sicherzustellen, dass
+ * sie vor allgemeineren überprüft werden.
  *
- * Estimated Time: 25-30 minutes
+ * Geschätzte Zeit: 25-30 Minuten
  *
  * @author Mars Mission Programming Academy
  * @version 1.0
@@ -37,52 +39,52 @@ public class Exercise03 {
 
     public static void main(String[] args) {
 
-        System.out.println("[SOL 74] NAVIGATION SYSTEM ACTIVE");
+        System.out.println("[SOL 74] NAVIGATIONSSYSTEM AKTIV");
         System.out.println("==================================================");
 
 
         // ===================================================================
-        // SECTION 1: SENSOR READINGS
+        // ABSCHNITT 1: SENSORDATEN
         // ===================================================================
-        // These boolean sensors represent navigation hazard detection.
-        // true = hazard detected, false = no hazard
+        // Diese booleschen Sensoren stellen die Gefahrenerkennung der Navigation dar.
+        // true = Gefahr erkannt, false = keine Gefahr
 
-        boolean obstacleLeft = false;       // Left proximity sensor
-        boolean obstacleRight = true;       // Right proximity sensor (DETECTED!)
-        boolean cliffAhead = false;         // Cliff detection sensor
-        boolean roughTerrain = false;       // Terrain stability sensor
-        boolean pathClear = true;           // Path analysis result
+        boolean obstacleLeft = false;       // Linker Näherungssensor
+        boolean obstacleRight = true;       // Rechter Näherungssensor (ERKANNT!)
+        boolean cliffAhead = false;         // Abgrund-Erkennungssensor
+        boolean roughTerrain = false;       // Terrain-Stabilitätssensor
+        boolean pathClear = true;           // Pfadanalyse-Ergebnis
 
-        System.out.println("Navigation Sensor Status:");
-        System.out.println("  Obstacle Left: " + obstacleLeft);
-        System.out.println("  Obstacle Right: " + obstacleRight);
-        System.out.println("  Cliff Ahead: " + cliffAhead);
-        System.out.println("  Rough Terrain: " + roughTerrain);
-        System.out.println("  Path Clear: " + pathClear);
+        System.out.println("Navigationssensor Status:");
+        System.out.println("  Hindernis links: " + obstacleLeft);
+        System.out.println("  Hindernis rechts: " + obstacleRight);
+        System.out.println("  Abgrund voraus: " + cliffAhead);
+        System.out.println("  Raues Gelände: " + roughTerrain);
+        System.out.println("  Weg frei: " + pathClear);
         System.out.println();
-        System.out.println("Analyzing navigation path...");
+        System.out.println("Analysiere Navigationspfad...");
         System.out.println();
 
 
         // ===================================================================
-        // SECTION 2: HAZARD DETECTION (Using || Operator)
+        // ABSCHNITT 2: GEFAHRENERKENNUNG (Mit || Operator)
         // ===================================================================
-        // If ANY proximity sensor detects an obstacle, the rover must stop
-        // immediately. This is a perfect use case for the || (OR) operator.
+        // Wenn EINER Näherungssensor ein Hindernis erkennt, muss der Rover sofort
+        // anhalten. Dies ist ein perfektes Anwendungsbeispiel für den || (ODER) Operator.
 
-        // TODO: [Exercise 3.1] Write an if statement:
-        // IF obstacleLeft OR obstacleRight (either one being true triggers this):
-        //   Print: "Hazard Detection: Obstacle detected - STOPPING"
-        //   Then write nested if-else to specify which side:
-        //     IF obstacleLeft AND obstacleRight:
-        //       Print: "  → Obstacles on BOTH sides"
-        //     ELSE IF obstacleLeft:
-        //       Print: "  → Obstacle on LEFT side"
+        // TODO: [Übung 3.1] Schreiben Sie eine if-Anweisung:
+        // IF Hindernis links ODER Hindernis rechts (eine wahr löst dies aus):
+        //   Geben Sie aus: "Gefahrenerkennung: Hindernis erkannt - STOPPT"
+        //   Schreiben Sie dann verschachtelte if-else, um die Seite anzugeben:
+        //     IF Hindernis links UND Hindernis rechts:
+        //       Geben Sie aus: "  → Hindernisse auf BEIDEN Seiten"
+        //     ELSE IF Hindernis links:
+        //       Geben Sie aus: "  → Hindernis auf LINKER Seite"
         //     ELSE:
-        //       Print: "  → Obstacle on RIGHT side"
+        //       Geben Sie aus: "  → Hindernis auf RECHTER Seite"
         //
-        // Hint: Use || for the outer condition. The nested if-else-if provides details.
-        // This shows how you can combine || in the outer check with && in nested checks.
+        // Hinweis: Verwenden Sie || für die äußere Bedingung. Die verschachtelte if-else-if liefert Details.
+        // Dies zeigt, wie Sie || in der äußeren Prüfung mit && in verschachtelten Prüfungen kombinieren können.
 
 
 
@@ -97,35 +99,35 @@ public class Exercise03 {
 
 
         // ===================================================================
-        // SECTION 3: NAVIGATION DECISION TREE (else-if Chain)
+        // ABSCHNITT 3: NAVIGATIONSENTSCHEIDUNGSBAUM (else-if-Kette)
         // ===================================================================
-        // Build a comprehensive navigation decision tree using else-if.
-        // IMPORTANT: Order matters! Check most critical hazards first.
+        // Erstellen Sie einen umfassenden Navigationsentscheidungsbaum mit else-if.
+        // WICHTIG: Die Reihenfolge ist wichtig! Prüfen Sie zuerst die kritischsten Gefahren.
 
-        // TODO: [Exercise 3.2] Write a complete if-else-if-else chain:
+        // TODO: [Übung 3.2] Schreiben Sie eine vollständige if-else-if-else-Kette:
         //
-        // IF cliffAhead (most critical - check first):
-        //   Print: "Navigation: Cliff detected ahead - EMERGENCY STOP"
-        //   Print: "  → Reversing to safe distance"
+        // IF Abgrund voraus (am kritischsten - zuerst prüfen):
+        //   Geben Sie aus: "Navigation: Abgrund voraus erkannt - NOTFALLSTOPP"
+        //   Geben Sie aus: "  → Rückwärts auf sichere Entfernung"
         //
-        // ELSE IF obstacleLeft OR obstacleRight (already checked above, but for chain):
-        //   Print: "Navigation: Obstacle detected - Recalculating route"
+        // ELSE IF Hindernis links ODER Hindernis rechts (bereits oben geprüft, aber für Kette):
+        //   Geben Sie aus: "Navigation: Hindernis erkannt - Route wird neu berechnet"
         //
-        // ELSE IF roughTerrain AND !pathClear (both conditions needed):
-        //   Print: "Navigation: Rough terrain with unclear path - SLOW SPEED"
-        //   Print: "  → Reducing speed to 25%"
+        // ELSE IF Raues Gelände UND !Weg frei (beide Bedingungen erforderlich):
+        //   Geben Sie aus: "Navigation: Raues Gelände mit unklarem Weg - LANGSAME GESCHWINDIGKEIT"
+        //   Geben Sie aus: "  → Geschwindigkeit wird auf 25% reduziert"
         //
-        // ELSE IF roughTerrain (rough terrain but path is clear):
-        //   Print: "Navigation: Rough terrain detected - Moderate speed"
-        //   Print: "  → Reducing speed to 50%"
+        // ELSE IF Raues Gelände (raues Gelände aber Weg ist frei):
+        //   Geben Sie aus: "Navigation: Raues Gelände erkannt - Moderate Geschwindigkeit"
+        //   Geben Sie aus: "  → Geschwindigkeit wird auf 50% reduziert"
         //
-        // ELSE (all checks passed - safe to proceed):
-        //   Print: "Navigation: Path clear - FULL SPEED"
-        //   Print: "  → All sensors nominal"
+        // ELSE (alle Prüfungen bestanden - sicher fortzufahren):
+        //   Geben Sie aus: "Navigation: Weg frei - VOLLE GESCHWINDIGKEIT"
+        //   Geben Sie aus: "  → Alle Sensoren nominal"
         //
-        // Hint: Notice the ordering - we check cliff first (most dangerous),
-        // then obstacles, then terrain conditions, then default to clear path.
-        // This ordering ensures critical hazards aren't missed.
+        // Hinweis: Beachten Sie die Reihenfolge - wir prüfen zuerst den Abgrund (am gefährlichsten),
+        // dann Hindernisse, dann Terrain-Bedingungen, dann auf klaren Weg. Diese Reihenfolge stellt
+        // sicher, dass kritische Gefahren nicht übersehen werden.
 
 
 
@@ -136,35 +138,6 @@ public class Exercise03 {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-        // ===================================================================
-        // SECTION 4: SENSOR FUSION SUMMARY
-        // ===================================================================
-        // Count how many sensors report hazards (demonstrates complex logic)
-
-        // TODO: [Exercise 3.3] Count and report active hazard sensors
-        // Create an int variable called hazardCount and set it to 0
-        // Use separate if statements (NOT else-if) to increment count for each:
-        //   if obstacleLeft: hazardCount++
-        //   if obstacleRight: hazardCount++
-        //   if cliffAhead: hazardCount++
-        //   if roughTerrain: hazardCount++
-        // Then print: "Sensor Fusion: " + hazardCount + " of 4 sensors report hazards"
-        //
-        // Hint: We use separate if statements (not else-if) because we want to
-        // check ALL conditions, not stop at the first true one.
 
 
 
@@ -179,52 +152,83 @@ public class Exercise03 {
 
 
         // ===================================================================
-        // OUTPUT SECTION (PROVIDED - DO NOT MODIFY)
+        // ABSCHNITT 4: SENSORFUSIONS-ZUSAMMENFASSUNG
+        // ===================================================================
+        // Zählen Sie, wie viele Sensoren Gefahren melden (demonstriert komplexe Logik)
+
+        // TODO: [Übung 3.3] Aktive Gefahrensensoren zählen und melden
+        // Erstellen Sie eine int-Variable namens hazardCount und setzen Sie sie auf 0
+        // Verwenden Sie separate if-Anweisungen (KEINE else-if), um die Anzahl für jede zu erhöhen:
+        //   if Hindernis links: hazardCount++
+        //   if Hindernis rechts: hazardCount++
+        //   if Abgrund voraus: hazardCount++
+        //   if Raues Gelände: hazardCount++
+        // Geben Sie dann aus: "Sensorfusion: " + hazardCount + " von 4 Sensoren melden Gefahren"
+        //
+        // Hinweis: Wir verwenden separate if-Anweisungen (nicht else-if), weil wir ALLE
+        // Bedingungen prüfen möchten, nicht bei der ersten wahren stoppen.
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // ===================================================================
+        // AUSGABEABSCHNITT (BEREITGESTELLT - NICHT ÄNDERN)
         // ===================================================================
         System.out.println();
         System.out.println("==================================================");
-        System.out.println("[SOL 74] NAVIGATION ANALYSIS COMPLETE");
+        System.out.println("[SOL 74] NAVIGATIONSANALYSE ABGESCHLOSSEN");
 
-        // Determine final rover status
+        // Bestimmen Sie den endgültigen Rover-Status
         if (cliffAhead || (obstacleLeft && obstacleRight)) {
-            System.out.println("ROVER STATUS: EMERGENCY STOP");
+            System.out.println("ROVER-STATUS: NOTFALLSTOPP");
         } else if (obstacleLeft || obstacleRight || roughTerrain) {
-            System.out.println("ROVER STATUS: CAUTIOUS NAVIGATION");
+            System.out.println("ROVER-STATUS: VORSICHTIGE NAVIGATION");
         } else {
-            System.out.println("ROVER STATUS: NORMAL NAVIGATION");
+            System.out.println("ROVER-STATUS: NORMALE NAVIGATION");
         }
     }
 }
 
 /*
- * EXPECTED OUTPUT (when all TODOs are completed correctly):
+ * ERWARTETE AUSGABE (wenn alle TODOs korrekt abgeschlossen sind):
  * ==========================================================
- * [SOL 74] NAVIGATION SYSTEM ACTIVE
+ * [SOL 74] NAVIGATIONSSYSTEM AKTIV
  * ==================================================
- * Navigation Sensor Status:
- *   Obstacle Left: false
- *   Obstacle Right: true
- *   Cliff Ahead: false
- *   Rough Terrain: false
- *   Path Clear: true
+ * Navigationssensor Status:
+ *   Hindernis links: false
+ *   Hindernis rechts: true
+ *   Abgrund voraus: false
+ *   Raues Gelände: false
+ *   Weg frei: true
  *
- * Analyzing navigation path...
+ * Analysiere Navigationspfad...
  *
- * Hazard Detection: Obstacle detected - STOPPING
- *   → Obstacle on RIGHT side
- * Navigation: Obstacle detected - Recalculating route
- * Sensor Fusion: 1 of 4 sensors report hazards
+ * Gefahrenerkennung: Hindernis erkannt - STOPPT
+ *   → Hindernis auf RECHTER Seite
+ * Navigation: Hindernis erkannt - Route wird neu berechnet
+ * Sensorfusion: 1 von 4 Sensoren melden Gefahren
  *
  * ==================================================
- * [SOL 74] NAVIGATION ANALYSIS COMPLETE
- * ROVER STATUS: CAUTIOUS NAVIGATION
+ * [SOL 74] NAVIGATIONSANALYSE ABGESCHLOSSEN
+ * ROVER-STATUS: VORSICHTIGE NAVIGATION
  *
- * REFLECTION QUESTION:
- * What would happen if you swapped the order of the cliff detection and
- * obstacle detection in the else-if chain? Why does the order of else-if
- * statements matter? Can some conditions become unreachable if ordered wrong?
+ * REFLEXIONSFRAGE:
+ * Was würde passieren, wenn Sie die Reihenfolge der Abgrund-Erkennung und
+ * Hindernis-Erkennung in der else-if-Kette tauschen? Warum ist die Reihenfolge
+ * von else-if-Anweisungen wichtig? Können einige Bedingungen unerreichbar werden,
+ * wenn sie falsch angeordnet sind?
  *
- * Think about: If you put a very general condition (like checking any obstacle)
- * before a specific condition (like cliff ahead), the specific condition might
- * never execute because the general one catches it first!
+ * Überlegung: Wenn Sie eine sehr allgemeine Bedingung (wie das Überprüfen
+ * eines Hindernisses) vor eine spezifische Bedingung (wie Abgrund voraus)
+ * setzen, könnte die spezifische Bedingung möglicherweise nie ausgeführt werden,
+ * da die allgemeine sie zuerst abfängt!
  */

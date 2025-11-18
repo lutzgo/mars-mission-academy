@@ -1,31 +1,34 @@
 /**
- * Mars Rover Iterations - REFERENCE IMPLEMENTATION ONLY
+ * Mars-Rover Iterationen - NUR REFERENZIMPLEMENTIERUNG
  *
  * ===================================================================
- * THIS FILE IS FOR STUDY AND REFERENCE - DO NOT EDIT
+ * DIESE DATEI IST ZUM STUDIUM UND ALS REFERENZ - NICHT BEARBEITEN
  * ===================================================================
  *
- * This reference implementation demonstrates all loop concepts covered
- * in Lesson 3. Study this code to see working examples of:
+ * Diese Referenzimplementierung demonstriert alle in Lektion 3
+ * behandelten Schleifenkonzepte. Studiere diesen Code, um arbeitende
+ * Beispiele zu sehen für:
  *
- * 1. while loops (countdown sequences)
- * 2. for loops (known iteration counts)
- * 3. do-while loops (syntax introduction only)
- * 4. Nested loops (multi-dimensional operations)
- * 5. Integration with variables (Lesson 1) and conditionals (Lesson 2)
- * 6. Accumulator patterns for data aggregation
+ * 1. while-Schleifen (Abstiegszähler-Sequenzen)
+ * 2. for-Schleifen (bekannte Iterationszahlen)
+ * 3. do-while-Schleifen (nur Syntax-Einführung)
+ * 4. Verschachtelte Schleifen (mehrdimensionale Operationen)
+ * 5. Integration mit Variablen (Lektion 1) und Bedingungen (Lektion 2)
+ * 6. Akkumulatormuster für Datenaggregation
  *
- * Mission Context: This program demonstrates various repetitive operations
- * that a Mars rover performs: system initialization, sensor monitoring over
- * multiple Sols, data pattern analysis, and grid scanning for geological surveys.
+ * Mission Context: Dieses Programm demonstriert verschiedene
+ * wiederholte Operationen, die ein Mars-Rover durchführt:
+ * Systeminitialisierung, Sensorüberwachung über mehrere Sols,
+ * Datenmuster-Analyse und Raster-Scanning für geologische Vermessungen.
  *
- * Learning Objectives Demonstrated:
- * - Loop initialization, condition, and increment/decrement
- * - Choosing appropriate loop types for different scenarios
- * - Avoiding common pitfalls (infinite loops, off-by-one errors, scope issues)
- * - Accumulator patterns for running totals and averages
- * - Nested loop execution order
- * - Integration of loops with conditionals and variables
+ * Demonstrierte Lernziele:
+ * - Schleife Initialisierung, Bedingung und Inkrementierung/Dekrementierung
+ * - Auswahl geeigneter Schleifentypen für verschiedene Szenarien
+ * - Vermeidung häufiger Fallstricke (Endlosschleifen, Off-by-One-Fehler,
+ *   Scope-Probleme)
+ * - Akkumulatormuster für laufende Summen und Durchschnitte
+ * - Ausführungsreihenfolge verschachtelter Schleifen
+ * - Integration von Schleifen mit Bedingungen und Variablen
  *
  * @author Mars Mission Programming Academy
  * @version 1.0
@@ -35,39 +38,41 @@ public class MarsRoverIterations_REFERENCE_ONLY {
     public static void main(String[] args) {
 
         System.out.println("================================================");
-        System.out.println("MARS ROVER ITERATIONS - REFERENCE IMPLEMENTATION");
-        System.out.println("Demonstrating Loop Concepts (Lesson 3)");
+        System.out.println("MARS-ROVER ITERATIONEN - REFERENZIMPLEMENTIERUNG");
+        System.out.println("Demonstration von Schleifenkonzepten (Lektion 3)");
         System.out.println("================================================\n");
 
         // ===============================================================
-        // SECTION 1: WHILE LOOPS - System Initialization Countdown
+        // ABSCHNITT 1: WHILE-SCHLEIFEN - System-Initialisierungs-Abstiegszähler
         // ===============================================================
-        // Demonstrates: while loop with countdown pattern
-        // Use Case: When you need condition-based iteration
-        // Common Pitfall: Forgetting to modify loop control variable
-        //                 (countdown-- is critical!)
+        // Demonstriert: while-Schleife mit Abstiegszählermuster
+        // Use Case: Wenn du bedingungsgesteuerte Iteration brauchst
+        // Häufiger Fallstrick: Vergessen, die Schleifensteuer-Variable zu
+        //                      ändern (countdown-- ist kritisch!)
 
-        System.out.println("[SOL 90] SECTION 1: WHILE LOOP DEMONSTRATION");
+        System.out.println("[SOL 90] ABSCHNITT 1: WHILE-SCHLEIFE DEMONSTRATION");
         System.out.println("================================================");
-        System.out.println("[SOL 90] PRIMARY SYSTEMS COUNTDOWN:\n");
+        System.out.println("[SOL 90] HAUPTSYSTEMABSTIEGSZÄHLER:\n");
 
-        // Initialize countdown variable - this MUST be done before the loop
+        // Initialisiere Abstiegszähler-Variable - das MUSS vor der Schleife
+        // geschehen
         int countdown = 10;
 
-        // while loop checks condition BEFORE each iteration
-        // Loop will repeat as long as countdown > 0 is true
+        // while-Schleife überprüft Bedingung VOR jeder Iteration
+        // Schleife wiederholt sich, solange countdown > 0 wahr ist
         while (countdown > 0) {
             System.out.println("[SOL 90] T-minus " + countdown + " seconds...");
 
-            // CRITICAL: Must modify loop control variable
-            // Without this line, the loop would run forever (infinite loop!)
+            // KRITISCH: Muss die Schleifensteuer-Variable ändern
+            // Ohne diese Zeile würde die Schleife für immer laufen
+            // (Endlosschleife!)
             countdown--;
         }
 
         System.out.println("[SOL 90] PRIMARY SYSTEMS INITIALIZATION COMPLETE\n");
 
-        // Second while loop example: Component activation
-        System.out.println("[SOL 90] COMPONENT ACTIVATION SEQUENCE:\n");
+        // Zweites while-Schleife Beispiel: Komponentenaktivierung
+        System.out.println("[SOL 90] KOMPONENTENAKTIVIERUNGSSEQUENZ:\n");
 
         int componentNumber = 5;
         while (componentNumber > 0) {
@@ -79,43 +84,47 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // SECTION 2: FOR LOOPS - Multi-Sol Sensor Data Processing
+        // ABSCHNITT 2: FOR-SCHLEIFEN - Mehrfach-Sol Sensordaten-Verarbeitung
         // ===============================================================
-        // Demonstrates: for loop with accumulator pattern
-        // Use Case: When you know exact number of iterations needed
-        // Common Pitfall: Off-by-one errors (< vs <=)
+        // Demonstriert: for-Schleife mit Akkumulatormuster
+        // Use Case: Wenn du die genaue Anzahl der Iterationen kennst
+        // Häufiger Fallstrick: Off-by-One-Fehler (< vs <=)
 
-        System.out.println("[SOL 92] SECTION 2: FOR LOOP DEMONSTRATION");
+        System.out.println("[SOL 92] ABSCHNITT 2: FOR-SCHLEIFE DEMONSTRATION");
         System.out.println("================================================");
         System.out.println("Processing temperature data from Sol 92 to Sol 101...\n");
 
-        // Initialize accumulators BEFORE the loop
-        // Why initialize to 0? So we start with empty accumulation
+        // Initialisiere Akkulatoren VOR der Schleife
+        // Warum auf 0 initialisieren? So fangen wir mit leerer Ansammlung an
         double temperatureTotal = 0.0;
         int readingsCount = 0;
 
-        // for loop has three parts:
-        // 1. Initialization: int sol = 92 (starting value)
-        // 2. Condition: sol <= 101 (continue while true)
-        // 3. Increment: sol++ (after each iteration)
+        // for-Schleife hat drei Teile:
+        // 1. Initialisierung: int sol = 92 (Startwert)
+        // 2. Bedingung: sol <= 101 (Fortsetzung, während wahr)
+        // 3. Inkrementierung: sol++ (nach jeder Iteration)
         //
-        // Note: sol <= 101 includes Sol 101 (10 total Sols)
-        //       sol < 101 would stop at Sol 100 (only 9 Sols) - off-by-one error!
+        // Hinweis: sol <= 101 schließt Sol 101 ein (10 Sols insgesamt)
+        //          sol < 101 würde bei Sol 100 stoppen (nur 9 Sols) -
+        //          Off-by-One-Fehler!
         for (int sol = 92; sol <= 101; sol++) {
-            // Simulate temperature reading for this Sol
+            // Simuliere Temperaturablesung für diesen Sol
             double temperature = -45.0 + (sol % 5);
 
-            // Display per-iteration progress
+            // Zeige Pro-Iterations-Fortschritt
             System.out.println("[SOL " + sol + "] Processing reading " +
                              (readingsCount + 1) + ": " + temperature + " °C");
 
-            // Update accumulators inside loop
-            temperatureTotal += temperature;  // Same as: temperatureTotal = temperatureTotal + temperature
+            // Aktualisiere Akkulatoren innerhalb der Schleife
+            temperatureTotal += temperature;  // Dasselbe wie:
+                                             // temperatureTotal =
+                                             // temperatureTotal +
+                                             // temperature
             readingsCount++;
         }
 
-        // Calculate statistics AFTER loop completes
-        // Using accumulators to compute average
+        // Berechne Statistiken, NACHDEM die Schleife abgeschlossen ist
+        // Verwende Akkulatoren, um Durchschnitt zu berechnen
         double averageTemperature = temperatureTotal / readingsCount;
 
         System.out.println("\n================================================");
@@ -126,23 +135,23 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // SECTION 3: DO-WHILE LOOPS - Syntax Introduction
+        // ABSCHNITT 3: DO-WHILE-SCHLEIFEN - Syntax-Einführung
         // ===============================================================
-        // Demonstrates: do-while loop syntax
-        // Use Case: When loop must execute at least once
-        // Key Difference: Checks condition AFTER each iteration
+        // Demonstriert: do-while-Schleife Syntax
+        // Use Case: Wenn Schleife mindestens einmal ausgeführt werden muss
+        // Schlüsselunterschied: Überprüft Bedingung NACH jeder Iteration
         //
-        // NOTE: Students should understand syntax but won't implement
-        //       in exercises. Included for awareness only.
+        // HINWEIS: Schüler sollten Syntax verstehen, werden aber nicht
+        //          in Übungen implementieren. Nur zur Awareness eingefügt.
 
-        System.out.println("[SOL 103] SECTION 3: DO-WHILE LOOP (SYNTAX ONLY)");
+        System.out.println("[SOL 103] ABSCHNITT 3: DO-WHILE-SCHLEIFE (NUR SYNTAX)");
         System.out.println("================================================");
         System.out.println("Communication link retry sequence:\n");
 
         int attempt = 1;
 
-        // do-while executes body first, THEN checks condition
-        // Guarantees at least one execution even if condition is false
+        // do-while führt Körper zuerst aus, dann überprüft Bedingung
+        // Garantiert mindestens eine Ausführung, auch wenn Bedingung falsch
         do {
             System.out.println("[SOL 103] Attempt " + attempt + " to establish communication link");
             attempt++;
@@ -152,31 +161,33 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // SECTION 4: FOR LOOPS + CONDITIONALS - Data Pattern Analysis
+        // ABSCHNITT 4: FOR-SCHLEIFEN + BEDINGUNGEN - Datenmuster-Analyse
         // ===============================================================
-        // Demonstrates: Integration of loops (Lesson 3) with conditionals (Lesson 2)
-        // Use Case: Analyzing data patterns with multiple categories
-        // Common Pitfall: Not initializing all counters before loop
+        // Demonstriert: Integration von Schleifen (Lektion 3) mit Bedingungen
+        // (Lektion 2)
+        // Use Case: Analyse von Datenmustern mit mehreren Kategorien
+        // Häufiger Fallstrick: Nicht alle Zähler vor der Schleife initialisieren
 
-        System.out.println("[SOL 105] SECTION 4: FOR LOOP + CONDITIONAL LOGIC");
+        System.out.println("[SOL 105] ABSCHNITT 4: FOR-SCHLEIFE + BEDINGTE LOGIK");
         System.out.println("================================================");
         System.out.println("Analyzing 20 Sols of sensor data (Sol 105-124)...\n");
 
-        // Initialize category counters - all start at 0
-        // Why 0? We haven't counted anything yet!
+        // Initialisiere Kategoriezähler - alle starten bei 0
+        // Warum 0? Wir haben noch nichts gezählt!
         int extremeColdCount = 0;
         int lowBatteryCount = 0;
         int highRadiationCount = 0;
         int normalOpsCount = 0;
 
-        // Process 20 Sols of data
+        // Verarbeite 20 Sols Daten
         for (int sol = 105; sol <= 124; sol++) {
-            // Simulate sensor readings (using formulas for variety)
+            // Simuliere Sensorablesungen (verwende Formeln für Vielfalt)
             double temperature = -50.0 + ((sol % 10) - 5) * 3;
             int battery = 30 + (sol % 40);
             double radiation = 0.15 + (sol % 8) * 0.03;
 
-            // Classify this Sol based on conditions (integrating Lesson 2!)
+            // Klassifiziere diesen Sol basierend auf Bedingungen
+            // (integriert Lektion 2!)
             String status;
             if (temperature < -60) {
                 extremeColdCount++;
@@ -192,15 +203,16 @@ public class MarsRoverIterations_REFERENCE_ONLY {
                 status = "NORMAL OPERATIONS";
             }
 
-            // Display per-Sol classification
+            // Zeige Pro-Sol-Klassifizierung
             System.out.println("[SOL " + sol + "] Temp: " + temperature + "°C | " +
                              "Battery: " + battery + "% | " +
                              "Radiation: " + radiation + " | " +
                              "Status: " + status);
         }
 
-        // Calculate percentages (20 Sols total)
-        // Using 20.0 (not 20) for double division to get decimal results
+        // Berechne Prozentsätze (20 Sols insgesamt)
+        // Verwende 20.0 (nicht 20) für double-Division, um Dezimalergebnisse zu
+        // erhalten
         double extremeColdPercent = (extremeColdCount / 20.0) * 100;
         double lowBatteryPercent = (lowBatteryCount / 20.0) * 100;
         double highRadiationPercent = (highRadiationCount / 20.0) * 100;
@@ -216,29 +228,31 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // SECTION 5: NESTED LOOPS - Grid Scanning
+        // ABSCHNITT 5: VERSCHACHTELTE SCHLEIFEN - Grid-Scanning
         // ===============================================================
-        // Demonstrates: Nested loop structure and execution order
-        // Use Case: Multi-dimensional operations (rows and columns)
-        // Common Pitfall: Using same variable name for both loops (scope issue)
-        // Key Concept: Inner loop completes fully for each outer loop iteration
+        // Demonstriert: Verschachtelte Schleife Struktur und Ausführungsreihenfolge
+        // Use Case: Mehrdimensionale Operationen (Zeilen und Spalten)
+        // Häufiger Fallstrick: Denselben Variablennamen für beide Schleifen
+        // verwenden (Scope-Problem)
+        // Schlüsselkonzept: Innere Schleife vollendet sich vollständig für jede
+        // äußere Iterations-Iteration
 
-        System.out.println("[SOL 126] SECTION 5: NESTED LOOPS - GRID SCANNING");
+        System.out.println("[SOL 126] ABSCHNITT 5: VERSCHACHTELTE SCHLEIFEN - GRID-SCANNING");
         System.out.println("================================================");
         System.out.println("Geological grid survey: 4 rows x 5 columns\n");
 
         int totalScans = 0;
 
-        // Outer loop: iterates through rows
-        // Using descriptive name 'row' (not 'i') for clarity
+        // Äußere Schleife: iteriert durch Zeilen
+        // Verwende aussagekräftigen Namen 'row' (nicht 'i') zur Klarheit
         for (int row = 1; row <= 4; row++) {
 
-            // Inner loop: iterates through columns
-            // MUST use different variable name than outer loop!
-            // Using descriptive name 'col' (not 'j') for clarity
+            // Innere Schleife: iteriert durch Spalten
+            // MUSS unterschiedlichen Variablennamen als äußere Schleife verwenden!
+            // Verwende aussagekräftigen Namen 'col' (nicht 'j') zur Klarheit
             for (int col = 1; col <= 5; col++) {
 
-                // Simulate terrain classification
+                // Simuliere Geländeklassifizierung
                 String terrainType;
                 if ((row + col) % 3 == 0) {
                     terrainType = "Rocky";
@@ -255,37 +269,40 @@ public class MarsRoverIterations_REFERENCE_ONLY {
             }
         }
 
-        // How many times did the innermost code execute?
-        // outer iterations × inner iterations = 4 rows × 5 columns = 20 total scans
+        // Wie oft wurde der innerste Code ausgeführt?
+        // äußere Iterationen × innere Iterationen = 4 Zeilen × 5 Spalten =
+        // 20 Scans insgesamt
         System.out.println("\n[SOL 126] Grid scan complete.");
         System.out.println("Total positions scanned: " + totalScans);
         System.out.println("Expected: 4 rows × 5 columns = 20 positions");
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // SECTION 6: NESTED LOOPS - Multi-Day Multi-Sensor Collection
+        // ABSCHNITT 6: VERSCHACHTELTE SCHLEIFEN - Mehrfach-Tages
+        // Mehrfach-Sensor-Sammlung
         // ===============================================================
-        // Demonstrates: Nested loops with conditional logic
-        // Use Case: Collecting multiple sensor readings per Sol over multiple Sols
+        // Demonstriert: Verschachtelte Schleifen mit bedingter Logik
+        // Use Case: Sammlung mehrerer Sensorablesungen pro Sol über mehrere Sols
 
-        System.out.println("[SOL 127] SECTION 6: MULTI-DAY DATA COLLECTION");
+        System.out.println("[SOL 127] ABSCHNITT 6: MEHRFACH-TAGES-DATENBESCHAFFUNG");
         System.out.println("================================================");
         System.out.println("Collecting 3 sensor readings per Sol for 4 Sols (Sol 127-130)...\n");
 
         int totalReadings = 0;
         int interestingFindings = 0;
 
-        // Outer loop: iterate through Sols
+        // Äußere Schleife: iteriere durch Sols
         for (int sol = 127; sol <= 130; sol++) {
             System.out.println("[SOL " + sol + "] Daily sensor collection:");
 
-            // Inner loop: collect readings from 3 sensors each Sol
+            // Innere Schleife: sammle Ablesungen von 3 Sensoren pro Sol
             for (int sensor = 1; sensor <= 3; sensor++) {
 
-                // Simulate sensor reading
+                // Simuliere Sensorablesung
                 double reading = 25.0 + (sol * sensor % 15);
 
-                // Apply conditional logic to identify interesting findings
+                // Wende bedingte Logik an, um interessante Befunde zu
+                // identifizieren
                 String classification;
                 if (reading > 35.0) {
                     classification = "INTERESTING";
@@ -302,8 +319,8 @@ public class MarsRoverIterations_REFERENCE_ONLY {
             System.out.println();
         }
 
-        // Calculate summary statistics
-        // Total readings = 4 Sols × 3 sensors = 12 readings
+        // Berechne Zusammenfassungsstatistiken
+        // Gesamtablesungen = 4 Sols × 3 Sensoren = 12 Ablesungen
         double interestingPercent = (interestingFindings / (double)totalReadings) * 100;
 
         System.out.println("================================================");
@@ -316,58 +333,61 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // MISSION COMPLETE
+        // MISSION ABGESCHLOSSEN
         // ===============================================================
 
         System.out.println("================================================");
-        System.out.println("[SOL 130] REFERENCE IMPLEMENTATION COMPLETE");
+        System.out.println("[SOL 130] REFERENZIMPLEMENTIERUNG ABGESCHLOSSEN");
         System.out.println("================================================");
-        System.out.println("You have seen demonstrations of:");
-        System.out.println("✓ while loops (countdown sequences)");
-        System.out.println("✓ for loops (known iteration counts)");
-        System.out.println("✓ do-while loops (syntax awareness)");
-        System.out.println("✓ Nested loops (multi-dimensional operations)");
-        System.out.println("✓ Accumulators (running totals and averages)");
-        System.out.println("✓ Integration with conditionals and variables");
-        System.out.println("\nNow practice these concepts in Exercises 01-04!");
+        System.out.println("Du hast Demonstrationen gesehen von:");
+        System.out.println("✓ while-Schleifen (Abstiegszähler-Sequenzen)");
+        System.out.println("✓ for-Schleifen (bekannte Iterationszahlen)");
+        System.out.println("✓ do-while-Schleifen (Syntax-Awareness)");
+        System.out.println("✓ Verschachtelte Schleifen (mehrdimensionale Operationen)");
+        System.out.println("✓ Akkulatoren (laufende Summen und Durchschnitte)");
+        System.out.println("✓ Integration mit Bedingungen und Variablen");
+        System.out.println("\nÜbe diese Konzepte jetzt in Übungen 01-04!");
         System.out.println("================================================");
     }
 }
 
 /*
- * KEY CONCEPTS DEMONSTRATED:
+ * SCHLÜSSELKONZEPTE DEMONSTRIERT:
  *
- * 1. WHILE LOOPS
- *    - Use when condition-based iteration needed
- *    - Check condition BEFORE each iteration
- *    - Must modify control variable to avoid infinite loops
+ * 1. WHILE-SCHLEIFEN
+ *    - Verwende, wenn bedingungsgesteuerte Iteration nötig ist
+ *    - Überprüfe Bedingung VOR jeder Iteration
+ *    - Muss Steuer-Variable ändern, um Endlosschleifen zu vermeiden
  *
- * 2. FOR LOOPS
- *    - Use when you know exact number of iterations
- *    - Three parts: initialization; condition; increment
- *    - Natural choice for counting through ranges
+ * 2. FOR-SCHLEIFEN
+ *    - Verwende, wenn du die genaue Anzahl der Iterationen kennst
+ *    - Drei Teile: Initialisierung; Bedingung; Inkrementierung
+ *    - Natürliche Wahl zum Durchzählen von Bereichen
  *
- * 3. DO-WHILE LOOPS
- *    - Execute body first, check condition after
- *    - Guarantees at least one execution
- *    - Less common than while/for but useful for specific cases
+ * 3. DO-WHILE-SCHLEIFEN
+ *    - Führe Körper zuerst aus, überprüfe dann Bedingung
+ *    - Garantiert mindestens eine Ausführung
+ *    - Weniger häufig als while/for, aber für spezifische Fälle nützlich
  *
- * 4. NESTED LOOPS
- *    - Loop inside another loop
- *    - Inner loop completes fully for each outer loop iteration
- *    - Total iterations = outer count × inner count
- *    - Use different variable names for outer and inner loops!
+ * 4. VERSCHACHTELTE SCHLEIFEN
+ *    - Schleife innerhalb einer anderen Schleife
+ *    - Innere Schleife vollendet sich vollständig für jede äußere
+ *    Iterations-Iteration
+ *    - Gesamtiterationen = äußere Anzahl × innere Anzahl
+ *    - Verwende unterschiedliche Variablennamen für äußer und inner!
  *
- * 5. ACCUMULATOR PATTERN
- *    - Initialize before loop (usually to 0)
- *    - Update inside loop (add/count each iteration)
- *    - Use after loop (calculate averages, display totals)
+ * 5. AKKUMULATORMUSTER
+ *    - Initialisiere vor Schleife (normalerweise auf 0)
+ *    - Aktualisiere innerhalb Schleife (addiere/zähle bei jeder Iteration)
+ *    - Verwende nach Schleife (berechne Durchschnitte, zeige Summen an)
  *
- * 6. COMMON PITFALLS TO AVOID
- *    - Infinite loops: Always modify loop control variable
- *    - Off-by-one errors: Be careful with < vs <=
- *    - Scope issues: Loop variables only exist inside loop
- *    - Wrong loop choice: Use for when count is known, while otherwise
- *    - Modifying loop variable incorrectly: Let for loop handle increment
- *    - Not resetting accumulators: Initialize before each new use
+ * 6. HÄUFIGE FALLSTRICKE ZUM VERMEIDEN
+ *    - Endlosschleifen: Ändere immer die Schleifensteuer-Variable
+ *    - Off-by-One-Fehler: Sei vorsichtig mit < vs <=
+ *    - Scope-Probleme: Schleifen-Variablen existieren nur innerhalb der Schleife
+ *    - Falsche Schleifenwahl: Verwende for, wenn Anzahl bekannt ist,
+ *    sonst while
+ *    - Schleifen-Variable falsch ändern: Lass for-Schleife Inkrementierung
+ *    handhaben
+ *    - Akkulatoren nicht zurücksetzen: Initialisiere vor jeder neuen Verwendung
  */

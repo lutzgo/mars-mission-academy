@@ -1,15 +1,15 @@
 /**
- * Exercise 1: Basic Recursion Fundamentals
+ * Übung 1: Basic Recursion Fundamentals
  * Sol 306-327 (22 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Identifying base cases and recursive cases
  * - Understanding "descent" (recursive call) vs "return" (base case)
- * - Writing first recursive methods from scratch
+ * - Writing first recursive Methoden from scratch
  * - Tracing recursive execution manually
  * - Cave metaphor: counting rock layers, energy level patterns
  *
- * Time Estimate: 60-75 minutes
+ * Time Estimate: 60-75 Minuten
  * Scaffolding Level: Heavy (60% provided)
  *
  * Mars Mission Programming Academy
@@ -32,8 +32,8 @@ public class Exercise01 {
 
         // Test factorial with cave layer metaphor
         System.out.println("[SOL 308] Calculating depth for 5 layers...");
-        int factorialResult = mission.factorial(5);
-        System.out.println("\nFactorial(5) = " + factorialResult + " total depth units\n");
+        int factorialErgebnis = mission.factorial(5);
+        System.out.println("\nFactorial(5) = " + factorialErgebnis + " total depth units\n");
 
         // Test Fibonacci with energy pattern metaphor
         System.out.println("[SOL 315] Calculating energy patterns (Fibonacci)...");
@@ -44,10 +44,10 @@ public class Exercise01 {
         }
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 327] MISSION STATUS: Basic recursion mastered");
+        System.out.println("[SOL 327] MISSIONSSTATUS: Basic recursion mastered");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 1 Complete ===");
+        System.out.println("\n=== Übung 1 Complete ===");
     }
 
     // ======================================================================
@@ -55,10 +55,10 @@ public class Exercise01 {
     // ======================================================================
 
     /**
-     * TODO 1.1 & 1.2: Implement factorial method with cave layer metaphor
+     * TODO 1.1 & 1.2: Implementiere factorial method with cave layer metaphor
      *
      * RECURSION CONCEPT:
-     * Factorial is a classic example of recursion. Each "layer" of the cave
+     * Factorial is a classic Beispiel of recursion. Each "layer" of the cave
      * multiplies with all the layers below it.
      *
      * DEFINITION:
@@ -69,15 +69,15 @@ public class Exercise01 {
      * CAVE METAPHOR:
      * - Each recursive call descends one layer deeper into the cave
      * - Base case is when we hit the bottom layer (depth 0 or 1)
-     * - As we return, we multiply the current depth by the result from below
+     * - As we return, we multiply the current depth by the Ergebnis from below
      *
      * TODO 1.1: Identify and implement base case
      * - When depth is 0 or 1, return 1 (reached bottom layer)
      * - This prevents infinite recursion!
      *
-     * TODO 1.2: Implement recursive case
-     * - Return depth * factorial(depth - 1)
-     * - This descends one layer deeper and multiplies results as we return
+     * TODO 1.2: Implementiere recursive case
+     * - Gib zurück depth * factorial(depth - 1)
+     * - This descends one layer deeper and multiplies Ergebniss as we return
      *
      * VISUALIZATION:
      * factorial(5)
@@ -102,31 +102,31 @@ public class Exercise01 {
      * @return Product of all layers from depth down to 1
      */
     public int factorial(int depth) {
-        // Display descent visualization
+        // Zeige an descent visualization
         displayCallStack("factorial(" + depth + ")", callDepth, "DESCENDING");
         callDepth++;
 
-        // TODO 1.1: Implement base case
-        // HINT: if (depth <= 1) { ... }
-        // HINT: Display base case reached with displayCallStack
-        // HINT: Return 1
+        // TODO 1.1: Implementiere base case
+        // HINWEIS: if (depth <= 1) { ... }
+        // HINWEIS: Zeige an base case reached with displayCallStack
+        // HINWEIS: Gib zurück 1
         // YOUR CODE HERE
 
-        // TODO 1.2: Implement recursive case
-        // HINT: Calculate result: depth * factorial(depth - 1)
-        // HINT: Display return with displayCallStack
-        // HINT: Return the result
+        // TODO 1.2: Implementiere recursive case
+        // HINWEIS: Berechne Ergebnis: depth * factorial(depth - 1)
+        // HINWEIS: Zeige an return with displayCallStack
+        // HINWEIS: Gib zurück the Ergebnis
         // YOUR CODE HERE
 
         callDepth--;
-        return 0; // Replace this with your implementation
+        return 0; // Replace this with your Implementierung
     }
 
     /**
-     * TODO 1.4 & 1.5: Implement Fibonacci method with energy pattern metaphor
+     * TODO 1.4 & 1.5: Implementiere Fibonacci method with energy pattern metaphor
      *
      * RECURSION CONCEPT:
-     * Fibonacci demonstrates MULTIPLE recursive calls in one method.
+     * Fibonacci demonstriert MULTIPLE recursive calls in one method.
      * Each position's energy equals the sum of the previous two positions.
      *
      * DEFINITION:
@@ -135,17 +135,17 @@ public class Exercise01 {
      * - fibonacci(n) = fibonacci(n-1) + fibonacci(n-2)
      *
      * CAVE METAPHOR:
-     * - Each position represents an energy reading in the cave
-     * - Energy at current position equals energy from two previous readings
-     * - Base cases are the first two readings (0 and 1)
+     * - Each position represents an energy Messwert in the cave
+     * - Energy at current position equals energy from two previous Messwerte
+     * - Base cases are the first two Messwerte (0 and 1)
      *
      * TODO 1.4: Identify and implement base cases
      * - When position is 0, return 0
      * - When position is 1, return 1
      * - These two base cases prevent infinite recursion
      *
-     * TODO 1.5: Implement recursive case
-     * - Return fibonacci(position - 1) + fibonacci(position - 2)
+     * TODO 1.5: Implementiere recursive case
+     * - Gib zurück fibonacci(position - 1) + fibonacci(position - 2)
      * - Notice: TWO recursive calls! This creates a "tree" of calls
      *
      * VISUALIZATION (fibonacci(4)):
@@ -166,7 +166,7 @@ public class Exercise01 {
      * fibonacci(7) → 13
      * fibonacci(10) → 55
      *
-     * NOTE: This is NOT the most efficient implementation (it recalculates
+     * HINWEIS: This is NOT the most efficient Implementierung (it recalculates
      * the same values many times). Future lessons will explore optimization
      * techniques like memoization.
      *
@@ -174,16 +174,16 @@ public class Exercise01 {
      * @return Fibonacci number at that position
      */
     public int fibonacci(int position) {
-        // TODO 1.4: Implement base cases
-        // HINT: if (position == 0) return 0;
-        // HINT: if (position == 1) return 1;
+        // TODO 1.4: Implementiere base cases
+        // HINWEIS: if (position == 0) return 0;
+        // HINWEIS: if (position == 1) return 1;
         // YOUR CODE HERE
 
-        // TODO 1.5: Implement recursive case
-        // HINT: return fibonacci(position - 1) + fibonacci(position - 2);
+        // TODO 1.5: Implementiere recursive case
+        // HINWEIS: return fibonacci(position - 1) + fibonacci(position - 2);
         // YOUR CODE HERE
 
-        return 0; // Replace this with your implementation
+        return 0; // Replace this with your Implementierung
     }
 
     // ======================================================================
@@ -237,9 +237,9 @@ public class Exercise01 {
      */
     public void testFactorialZero() {
         System.out.println("\n=== TEST 1: Factorial(0) - Edge Case ===");
-        int result = factorial(0);
-        System.out.println("Result: " + result);
-        boolean pass = (result == 1);
+        int Ergebnis = factorial(0);
+        System.out.println("Ergebnis: " + Ergebnis);
+        boolean pass = (Ergebnis == 1);
         System.out.println("Status: " + (pass ? "PASS - Base case correct" : "FAIL - Expected 1"));
     }
 
@@ -248,9 +248,9 @@ public class Exercise01 {
      */
     public void testFactorialOne() {
         System.out.println("\n=== TEST 2: Factorial(1) - Edge Case ===");
-        int result = factorial(1);
-        System.out.println("Result: " + result);
-        boolean pass = (result == 1);
+        int Ergebnis = factorial(1);
+        System.out.println("Ergebnis: " + Ergebnis);
+        boolean pass = (Ergebnis == 1);
         System.out.println("Status: " + (pass ? "PASS - Base case correct" : "FAIL - Expected 1"));
     }
 
@@ -259,9 +259,9 @@ public class Exercise01 {
      */
     public void testFactorialFive() {
         System.out.println("\n=== TEST 3: Factorial(5) - Small Value ===");
-        int result = factorial(5);
-        System.out.println("Result: " + result);
-        boolean pass = (result == 120);
+        int Ergebnis = factorial(5);
+        System.out.println("Ergebnis: " + Ergebnis);
+        boolean pass = (Ergebnis == 120);
         System.out.println("Status: " + (pass ? "PASS - Correct value" : "FAIL - Expected 120"));
     }
 
@@ -270,9 +270,9 @@ public class Exercise01 {
      */
     public void testFactorialTen() {
         System.out.println("\n=== TEST 4: Factorial(10) - Medium Value ===");
-        int result = factorial(10);
-        System.out.println("Result: " + result);
-        boolean pass = (result == 3628800);
+        int Ergebnis = factorial(10);
+        System.out.println("Ergebnis: " + Ergebnis);
+        boolean pass = (Ergebnis == 3628800);
         System.out.println("Status: " + (pass ? "PASS - Correct value" : "FAIL - Expected 3628800"));
     }
 
@@ -281,9 +281,9 @@ public class Exercise01 {
      */
     public void testFibonacciZero() {
         System.out.println("\n=== TEST 5: Fibonacci(0) - Edge Case ===");
-        int result = fibonacci(0);
-        System.out.println("Result: " + result);
-        boolean pass = (result == 0);
+        int Ergebnis = fibonacci(0);
+        System.out.println("Ergebnis: " + Ergebnis);
+        boolean pass = (Ergebnis == 0);
         System.out.println("Status: " + (pass ? "PASS - Base case correct" : "FAIL - Expected 0"));
     }
 
@@ -292,9 +292,9 @@ public class Exercise01 {
      */
     public void testFibonacciOne() {
         System.out.println("\n=== TEST 6: Fibonacci(1) - Edge Case ===");
-        int result = fibonacci(1);
-        System.out.println("Result: " + result);
-        boolean pass = (result == 1);
+        int Ergebnis = fibonacci(1);
+        System.out.println("Ergebnis: " + Ergebnis);
+        boolean pass = (Ergebnis == 1);
         System.out.println("Status: " + (pass ? "PASS - Base case correct" : "FAIL - Expected 1"));
     }
 
@@ -303,9 +303,9 @@ public class Exercise01 {
      */
     public void testFibonacciSeven() {
         System.out.println("\n=== TEST 7: Fibonacci(7) - Small Value ===");
-        int result = fibonacci(7);
-        System.out.println("Result: " + result);
-        boolean pass = (result == 13);
+        int Ergebnis = fibonacci(7);
+        System.out.println("Ergebnis: " + Ergebnis);
+        boolean pass = (Ergebnis == 13);
         System.out.println("Status: " + (pass ? "PASS - Correct value" : "FAIL - Expected 13"));
     }
 
@@ -314,14 +314,14 @@ public class Exercise01 {
      */
     public void testFibonacciTen() {
         System.out.println("\n=== TEST 8: Fibonacci(10) - Medium Value ===");
-        int result = fibonacci(10);
-        System.out.println("Result: " + result);
-        boolean pass = (result == 55);
+        int Ergebnis = fibonacci(10);
+        System.out.println("Ergebnis: " + Ergebnis);
+        boolean pass = (Ergebnis == 55);
         System.out.println("Status: " + (pass ? "PASS - Correct value" : "FAIL - Expected 55"));
     }
 
     /**
-     * Runs all Exercise 1 tests
+     * Runs all Übung 1 tests
      */
     public void runAllTests() {
         System.out.println("=== RUNNING EXERCISE 1 TESTS ===\n");
@@ -339,7 +339,7 @@ public class Exercise01 {
     }
 
     // ======================================================================
-    // EXPECTED OUTPUT
+    // ERWARTETE AUSGABE
     // ======================================================================
     //
     // [SOL 306] CAVE EXPLORATION - Basic Recursion
@@ -373,15 +373,15 @@ public class Exercise01 {
     //   Position 7: 13 units
     //
     // ================================================
-    // [SOL 327] MISSION STATUS: Basic recursion mastered
+    // [SOL 327] MISSIONSSTATUS: Basic recursion mastered
     // ================================================
     //
-    // === Exercise 1 Complete ===
+    // === Übung 1 Complete ===
     //
     // ======================================================================
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
     // TODO 1.3: Manual Tracing Exercise
@@ -393,7 +393,7 @@ public class Exercise01 {
     // TODO 1.6: Fibonacci Tracing Exercise
     // Trace fibonacci(4) by hand:
     // - Draw the tree of recursive calls (hint: it branches!)
-    // - Count how many times fibonacci(1) and fibonacci(0) are called
+    // - Zähle how many times fibonacci(1) and fibonacci(0) are called
     // - Notice how the same values are calculated multiple times
     // - Why is this inefficient for large values?
     //
@@ -413,7 +413,7 @@ public class Exercise01 {
     // 5. What would happen if you called factorial(1000)?
     //    Think about: Stack depth, memory limits, StackOverflowError
     //
-    // 6. Can you think of an iterative (loop-based) way to calculate factorial?
+    // 6. Can you think of an iterative (loop-based) way um zu berechnen factorial?
     //    Think about: When is recursion better than iteration?
     //
     // 7. TODO 1.7: Call-stack visualization challenge

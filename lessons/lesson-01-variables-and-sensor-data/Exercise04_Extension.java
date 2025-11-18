@@ -1,30 +1,30 @@
 /**
- * Exercise 4: Extension Challenge (Optional)
+ * Übung 4: Erweiterungsherausforderung (Optional)
  *
- * PROGRESSION: This is Exercise 4 of 4 - the final challenge!
- *              Complete Exercises 1-3 before attempting this optional extension.
+ * PROGRESSION: Dies ist Übung 4 von 4 - die abschließende Herausforderung!
+ *              Beenden Sie die Übungen 1-3 vor dem Versuch dieser optionalen Erweiterung.
  *
- * Mission Context: Congratulations, engineer! You've mastered the basics of
- * variable declaration, calculations, and output formatting. Mission control
- * is impressed with your work and is assigning you an advanced task: expand
- * the rover's sensor monitoring system with additional capabilities.
+ * Mission Context: Glückwunsch, Ingenieur! Sie haben die Grundlagen beherrscht
+ * Variablendeklaration, Berechnungen und Ausgabeformatierung. Mission Control
+ * ist beeindruckt von Ihrer Arbeit und weist Ihnen eine fortgeschrittene Aufgabe zu: Erweitern Sie
+ * das Sensor-Überwachungssystem des Rovers mit zusätzlichen Funktionen.
  *
- * This is an open-ended challenge with minimal scaffolding. Use your creativity
- * and apply what you've learned to build a more comprehensive monitoring system.
+ * Dies ist eine offene Herausforderung mit minimalen Grundgerüsten. Nutzen Sie Ihre Kreativität
+ * und wenden Sie das an, was Sie gelernt haben, um ein umfassenderes Überwachungssystem aufzubauen.
  *
- * Challenge Tasks (choose 2-3 or attempt all):
- * 1. Add 3+ new sensor types (e.g., radiation, humidity, wind speed, UV index)
- * 2. Implement multi-day reporting (store data for 2-3 different sols)
- * 3. Add more complex calculations (e.g., daily trends, differences between days)
- * 4. Create a more elaborate formatted report with sections and headers
- * 5. Add boolean status flags for multiple sensors
- * 6. Calculate derived metrics (e.g., habitability score from multiple sensors)
+ * Herausforderungsaufgaben (wählen Sie 2-3 oder versuchen Sie alle):
+ * 1. Fügen Sie 3+ neue Sensortypen hinzu (z.B. Strahlung, Luftfeuchtigkeit, Windgeschwindigkeit, UV-Index)
+ * 2. Implementieren Sie Mehrtagesmeldungen (speichern Sie Daten für 2-3 verschiedene Missionstage)
+ * 3. Fügen Sie komplexere Berechnungen hinzu (z.B. tägliche Trends, Unterschiede zwischen Tagen)
+ * 4. Erstellen Sie einen detaillierteren formatierten Bericht mit Abschnitten und Überschriften
+ * 5. Fügen Sie boolesche Statusflags für mehrere Sensoren hinzu
+ * 6. Berechnen Sie abgeleitete Metriken (z.B. Bewohnbarkeitswert aus mehreren Sensoren)
  *
  * Learning Focus:
- * - Independent application of learned concepts
- * - Creative problem-solving
- * - Planning and organizing code
- * - Experimentation and exploration
+ * - Unabhängige Anwendung gelernter Konzepte
+ * - Kreatives Problemlösen
+ * - Planung und Organisation von Code
+ * - Experimentieren und Erkundung
  *
  * @author Mars Mission Programming Academy
  * @version 1.0
@@ -32,53 +32,53 @@
 public class Exercise04_Extension {
 
     /**
-     * Main method - Apply your knowledge creatively!
+     * Main method - Wenden Sie Ihr Wissen kreativ an!
      *
      * @param args Command line arguments (not used)
      */
     public static void main(String[] args) {
 
         // ===================================================================
-        // YOUR EXTENSION CODE STARTS HERE
+        // IHR ERWEITERUNGSCODE BEGINNT HIER
         // ===================================================================
-        // Guidelines and suggestions:
+        // Richtlinien und Vorschläge:
         //
-        // NEW SENSOR TYPES TO CONSIDER:
-        // - Radiation level (double): 0.0 to 0.3 millisieverts/day
-        // - Humidity (double): 0.0 to 0.1% (Mars is very dry!)
-        // - Wind speed (double): 0 to 30 m/s
-        // - UV index (double): 1.0 to 9.0
-        // - Dust concentration (double): 0.0 to 100.0 micrograms/m³
-        // - Solar power (double): 0.0 to 100.0% battery charge
-        // - Seismic activity (double): 0.0 to 5.0 magnitude
+        // NEUE SENSORTYPEN ZU BERÜCKSICHTIGEN:
+        // - Strahlungsniveau (double): 0,0 bis 0,3 Millisievert/Tag
+        // - Luftfeuchtigkeit (double): 0,0 bis 0,1% (Der Mars ist sehr trocken!)
+        // - Windgeschwindigkeit (double): 0 bis 30 m/s
+        // - UV-Index (double): 1,0 bis 9,0
+        // - Staubkonzentration (double): 0,0 bis 100,0 Mikrogramm/m³
+        // - Solarenergie (double): 0,0 bis 100,0% Ladung
+        // - Seismische Aktivität (double): 0,0 bis 5,0 Magnitude
         //
-        // MULTI-DAY REPORTING IDEAS:
-        // - Store sensor readings for Sol 10, Sol 11, Sol 12
-        // - Calculate how readings changed between days
-        // - Find the warmest/coldest day
-        // - Calculate multi-day averages
+        // MEHRTAGESMELDUNGS-IDEEN:
+        // - Speichern Sie Sensormessungen für Missionstag 10, Missionstag 11, Missionstag 12
+        // - Berechnen Sie, wie sich die Messwerte zwischen den Tagen änderten
+        // - Finden Sie den wärmsten/kältesten Tag
+        // - Berechnen Sie mehrtägige Durchschnitte
         //
-        // ADVANCED CALCULATIONS:
-        // - Temperature trend: Is it warming or cooling?
-        // - Pressure stability: How much does it vary?
-        // - Habitability score: Combine multiple factors
-        // - Power efficiency: Solar power vs temperature correlation
+        // FORTGESCHRITTENE BERECHNUNGEN:
+        // - Temperaturtrend: Wird es wärmer oder kälter?
+        // - Druckstabilität: Wie sehr variiert es?
+        // - Bewohnbarkeitswert: Kombinieren Sie mehrere Faktoren
+        // - Energieeffizienz: Solarenergie vs. Temperaturkorrelation
         //
-        // FORMATTING CHALLENGES:
-        // - Create a multi-section report with headers
-        // - Add separator lines (====== or ------)
-        // - Group related sensors together
-        // - Add timestamps or detailed sensor status
+        // FORMATIERUNGSHERAUSFORDERUNGEN:
+        // - Erstellen Sie einen Mehrbereichsbericht mit Überschriften
+        // - Fügen Sie Trennlinien hinzu (====== oder ------)
+        // - Gruppieren Sie zusammenhängende Sensoren
+        // - Fügen Sie Zeitstempel oder detaillierte Sensorstatus hinzu
         //
-        // Remember: Stay within the lesson scope!
-        // - Use only variables (no arrays yet)
-        // - Use only basic arithmetic (no conditionals or loops)
-        // - Use only data types covered: int, double, String, boolean
+        // Denken Sie daran: Bleiben Sie im Lektionsbereich!
+        // - Verwenden Sie nur Variablen (noch keine Arrays)
+        // - Verwenden Sie nur grundlegende Arithmetik (keine Bedingungen oder Schleifen)
+        // - Verwenden Sie nur abgedeckte Datentypen: int, double, String, boolean
 
 
-        // TODO: [Extension Challenge] Implement your advanced sensor monitoring system
-        // Plan your approach, declare your variables, perform calculations,
-        // and create formatted output. Be creative!
+        // TODO: [Erweiterungsherausforderung] Implementieren Sie Ihr fortgeschrittenes Sensor-Überwachungssystem
+        // Planen Sie Ihren Ansatz, deklarieren Sie Ihre Variablen, führen Sie Berechnungen durch,
+        // und erstellen Sie formatierte Ausgabe. Seien Sie kreativ!
 
 
 
@@ -93,46 +93,46 @@ public class Exercise04_Extension {
 
 
         // ===================================================================
-        // STRETCH GOALS (for advanced students)
+        // STRETCH GOALS (für fortgeschrittene Schüler)
         // ===================================================================
-        // If you've completed the main challenges, try these:
+        // Wenn Sie die Hauptaufgaben abgeschlossen haben, versuchen Sie diese:
         //
-        // 1. Create a "data quality report" showing which sensors are operational
-        // 2. Calculate percentage changes between days (e.g., "Temperature +5.2%")
-        // 3. Build a comprehensive "mission summary" combining multiple sols
-        // 4. Add sensor calibration data (offset values, accuracy ratings)
-        // 5. Create multiple report formats (summary vs detailed)
+        // 1. Erstellen Sie einen "Datenqualitätsbericht", der zeigt, welche Sensoren betriebsbereit sind
+        // 2. Berechnen Sie prozentuale Änderungen zwischen Tagen (z.B. "Temperatur +5,2%")
+        // 3. Erstellen Sie eine umfassende "Missionszusammenfassung", die mehrere Missionstage kombiniert
+        // 4. Fügen Sie Sensorkalibrierungsdaten hinzu (Offsetwerte, Genauigkeitsbewertungen)
+        // 5. Erstellen Sie mehrere Berichtsformate (Zusammenfassung vs. detailliert)
 
 
     }
 }
 
 /*
- * NOTE: This exercise has no "expected output" because it's open-ended!
- * Your output should demonstrate:
- * - Creative use of variables and data types
- * - Correct arithmetic calculations
- * - Professional, readable formatting
- * - Application of concepts from Exercises 1-3
+ * HINWEIS: Diese Übung hat keine "erwartete Ausgabe", weil sie offenede ist!
+ * Ihre Ausgabe sollte demonstrieren:
+ * - Kreative Nutzung von Variablen und Datentypen
+ * - Korrekte arithmetische Berechnungen
+ * - Professionelle, lesbare Formatierung
+ * - Anwendung von Konzepten aus den Übungen 1-3
  *
- * Example output might look like:
+ * Die Beispielausgabe könnte so aussehen:
  * ================================================
- * [SOL 10] COMPREHENSIVE ENVIRONMENTAL REPORT
+ * [MISSIONSTAG 10] UMFASSENDER UMWELTBERICHT
  * ================================================
- * Temperature: -45.3 C | Pressure: 650 Pa | CO2: 95.2%
- * Radiation: 0.15 mSv/day | UV Index: 4.5
- * Wind Speed: 12.3 m/s | Humidity: 0.03%
- * Solar Power: 78.5% | All Sensors: OPERATIONAL
+ * Temperatur: -45,3 C | Druck: 650 Pa | CO2: 95,2%
+ * Strahlung: 0,15 mSv/Tag | UV-Index: 4,5
+ * Windgeschwindigkeit: 12,3 m/s | Luftfeuchtigkeit: 0,03%
+ * Solarenergie: 78,5% | Alle Sensoren: BETRIEBSBEREIT
  * ================================================
- * [SOL 11] COMPREHENSIVE ENVIRONMENTAL REPORT
+ * [MISSIONSTAG 11] UMFASSENDER UMWELTBERICHT
  * ================================================
- * Temperature: -43.1 C | Pressure: 655 Pa | CO2: 95.3%
- * Radiation: 0.14 mSv/day | UV Index: 4.8
- * Wind Speed: 8.7 m/s | Humidity: 0.04%
- * Solar Power: 82.1% | All Sensors: OPERATIONAL
+ * Temperatur: -43,1 C | Druck: 655 Pa | CO2: 95,3%
+ * Strahlung: 0,14 mSv/Tag | UV-Index: 4,8
+ * Windgeschwindigkeit: 8,7 m/s | Luftfeuchtigkeit: 0,04%
+ * Solarenergie: 82,1% | Alle Sensoren: BETRIEBSBEREIT
  * ================================================
- * MULTI-DAY ANALYSIS:
- * Temperature Change: +2.2 C (warming trend)
- * Average Solar Power: 80.3%
+ * MEHRTAGIGE ANALYSE:
+ * Temperaturänderung: +2,2 C (Wärmungstrend)
+ * Durchschnittliche Solarenergie: 80,3%
  * ================================================
  */

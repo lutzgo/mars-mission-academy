@@ -1,36 +1,36 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 10: Interfaces, Collections, Testing & Intro Design Patterns
- * Exercise 4: Strategy Pattern & Mission Challenge (EXTENSION)
+ * Lektion 10: Schnittstellen, Sammlungen, Testen & Einführung in Entwurfsmuster
+ * Übung 4: Strategy Pattern & Mission Challenge (EXTENSION)
  *
- * Mission Brief: Pluggable Navigation Algorithms
- * Sol Range: 460-461 (2 Sols)
- * Scaffolding Level: 10% provided (minimal guidance - demonstrate mastery!)
+ * Missionsbeschreibung: Pluggable Navigation Algorithms
+ * Sol-Bereich: 460-461 (2 Sols)
+ * Gerüst-Level: 10% bereitgestellt (minimal guidance - demonstrate mastery!)
  *
- * LEARNING OBJECTIVES:
- * - Implement Strategy design pattern for pluggable algorithms
- * - Define strategy interface with algorithm method signature
- * - Create multiple concrete strategy implementations
+ * LERNZIELE:
+ * - Implementierung Strategy design pattern for pluggable algorithms
+ * - Definiere strategy interface mit algorithm method signature
+ * - Erstellung multiple concrete strategy implementations
  * - Demonstrate runtime strategy swapping in context class
- * - Write JUnit tests verifying behavior selection
+ * - Write JUnit tests verifying Verhalten selection
  * - Integrate ALL concepts: interfaces, collections, testing, patterns
  *
- * MISSION CONTEXT:
- * Your rover needs different navigation algorithms for different terrain types.
+ * MISSIONSKONTEXT:
+ * Your Rover needs different navigation algorithms for different terrain types.
  * Rocky terrain requires careful pathfinding (A* algorithm), while flat terrain
  * allows direct navigation (greedy approach). Rather than hardcoding navigation
- * logic into the Rover class, you'll make it PLUGGABLE using the Strategy pattern.
- * This allows swapping algorithms at runtime like swapping rover modules!
+ * logic into the Rover-Klasse, you'll make it PLUGGABLE using the Strategy pattern.
+ * This allows swapping algorithms bei runtime like swapping Rover modules!
  *
- * KEY CONCEPTS:
+ * SCHLÜSSELKONZEPTE:
  * - Strategy Pattern: Defines family of algorithms, encapsulates each, makes them interchangeable
- * - Strategy Interface: Defines algorithm contract (navigate method)
+ * - Strategy Schnittstelle: Defines algorithm contract (navigate method)
  * - Concrete Strategies: AStarStrategy, GreedyStrategy implement different algorithms
- * - Context Class: Rover holds strategy reference and delegates
- * - Runtime Swapping: Change rover behavior without changing rover code
+ * - Context Klasse: Rover holds strategy reference und delegates
+ * - Runtime Swapping: Change Rover Verhalten without changing Rover code
  * - Delegation: Context calls strategy.method() instead of implementing itself
  *
- * EXPECTED OUTPUT:
+ * ERWARTETE AUSGABE:
  * [SOL 460] STRATEGY PATTERN - Pluggable Navigation
  * ================================================
  *
@@ -41,34 +41,34 @@
  *   ✓ AStarStrategy (optimal pathfinding)
  *   ✓ GreedyStrategy (direct navigation)
  *
- * Creating rover fleet with diverse strategies:
+ * Erstelle Rover fleet mit diverse strategies:
  *   + Rover: Spirit (Strategy: A* for rocky terrain)
  *   + Rover: Opportunity (Strategy: Greedy for flat terrain)
  *   + Rover: Curiosity (Strategy: A* for rocky terrain)
  *
  * [SOL 461] MISSION SIMULATION:
  * ================================================
- * Spirit navigating from Base to Zone Delta:
+ * Spirit navigating von Base zu Zone Delta:
  *   Strategy: A* Pathfinding
  *   → Analyzing terrain obstacles...
  *   → Optimal path calculated (12 waypoints)
  *   → Estimated time: 45 minutes
  *   → Path: Base → WP1 → WP2 → ... → Zone Delta
  *
- * Opportunity navigating from Camp to Site Gamma:
+ * Opportunity navigating von Camp zu Site Gamma:
  *   Strategy: Greedy (Direct)
  *   → Direct path calculated (straight line)
  *   → Estimated time: 20 minutes
  *   → Path: Camp → Site Gamma
  *
- * Curiosity navigating from Station to Ridge Alpha:
+ * Curiosity navigating von Station zu Ridge Alpha:
  *   Strategy: A* Pathfinding
  *   → Analyzing terrain obstacles...
  *   → Optimal path calculated (18 waypoints)
  *   → Estimated time: 60 minutes
  *
  * [SOL 461] RUNTIME STRATEGY SWAPPING:
- * Terrain changed to FLAT for Spirit...
+ * Terrain changed zu FLAT for Spirit...
  *   Swapping strategy: A* → Greedy
  *   → New navigation: Direct path
  *   → Time savings: 25 minutes
@@ -79,31 +79,31 @@
  * testNavigationDelegation()... ✓ PASS
  *
  * [SOL 461] STRATEGY PATTERN BENEFITS:
- *   ✓ Algorithms interchangeable at runtime
- *   ✓ New strategies easy to add (implement interface)
+ *   ✓ Algorithms interchangeable bei runtime
+ *   ✓ New strategies easy zu add (implement interface)
  *   ✓ Rover doesn't know strategy details (delegation)
  *   ✓ Testable: mock strategies for unit tests
  *
  * INTEGRATION COMPLETE:
  *   ✓ Interfaces define contracts (IMissionUnit, NavigationStrategy)
  *   ✓ Collections manage dynamic data (List<Rover>, Map<String, Sensor>)
- *   ✓ JUnit tests verify behavior automatically
- *   ✓ Strategy pattern provides pluggable algorithms
+ *   ✓ JUnit tests verify Verhalten automatically
+ *   ✓ Strategy pattern bietet pluggable algorithms
  *
  * ================================================
- * [SOL 461] MISSION STATUS: Complete mission system operational
+ * [SOL 461] MISSIONSSTATUS: Complete mission system operational
  */
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class Exercise04_Extension {
+public class Exercise04_Erweiterung {
 
     // ==================== HELPER CLASSES ====================
 
     /**
-     * Point class - Represents 2D coordinates on Mars surface
+     * Point class - Repräsentiert 2D coordinates auf Mars surface
      */
     public static class Point {
         private double x, y;
@@ -122,7 +122,7 @@ public class Exercise04_Extension {
         }
 
         /**
-         * Calculate distance to another point
+         * Calculate distance zu another point
          */
         public double distanceTo(Point other) {
             double dx = other.x - this.x;
@@ -132,7 +132,7 @@ public class Exercise04_Extension {
     }
 
     /**
-     * Path class - Represents a navigation path with waypoints
+     * Path class - Repräsentiert a navigation path mit waypoints
      */
     public static class Path {
         private List<Point> waypoints;
@@ -186,25 +186,25 @@ public class Exercise04_Extension {
     // ==================== STRATEGY PATTERN IMPLEMENTATION ====================
 
     /**
-     * TODO 4.1: Define NavigationStrategy interface
+     * TODO 4.1: Definiere NavigationStrategy interface
      *
-     * This is the STRATEGY INTERFACE defining the algorithm contract.
-     * Any class implementing this can be used as a navigation strategy.
+     * Dies ist the STRATEGY INTERFACE defining the algorithm contract.
+     * Any class implementing this kann sein used as a navigation strategy.
      *
      * PATTERN STRUCTURE:
-     * - Strategy Interface: Defines algorithm method signature
-     * - Concrete Strategies: Implement different algorithms
-     * - Context: Uses strategy reference, delegates to strategy
+     * - Strategy Schnittstelle: Defines algorithm method signature
+     * - Concrete Strategies: Implementierung different algorithms
+     * - Context: Uses strategy reference, delegates zu strategy
      *
      * SCAFFOLDING (10%): Interface definition prompt only
      */
     public interface NavigationStrategy {
         /**
-         * Calculate navigation path from start to end
+         * Calculate navigation path von start zu end
          *
          * @param start Starting position
          * @param end   Target destination
-         * @return Path object with waypoints and metrics
+         * @return Path object mit waypoints und metrics
          */
         Path navigate(Point start, Point end);
 
@@ -216,10 +216,10 @@ public class Exercise04_Extension {
 
 
     /**
-     * TODO 4.2: Implement AStarStrategy
+     * TODO 4.2: Implementierung AStarStrategy
      *
      * A* pathfinding algorithm - OPTIMAL but SLOWER
-     * Used for rocky terrain with obstacles
+     * Used for rocky terrain mit obstacles
      *
      * SCAFFOLDING (10%): Class structure hint, you implement
      */
@@ -236,7 +236,7 @@ public class Exercise04_Extension {
             // Calculate direct distance
             double directDistance = start.distanceTo(end);
 
-            // A* creates multiple waypoints to avoid obstacles
+            // A* creates multiple waypoints zu avoid obstacles
             // Simplified: create waypoints along indirect route
             int waypointCount = (int) (directDistance / 5) + 2; // More waypoints for complex path
 
@@ -245,7 +245,7 @@ public class Exercise04_Extension {
             // Generate intermediate waypoints (simulating obstacle avoidance)
             for (int i = 1; i < waypointCount - 1; i++) {
                 double ratio = (double) i / (waypointCount - 1);
-                // Add slight deviation to simulate obstacle avoidance
+                // Add slight deviation zu simulate obstacle avoidance
                 double x = start.getX() + (end.getX() - start.getX()) * ratio + Math.sin(i) * 2;
                 double y = start.getY() + (end.getY() - start.getY()) * ratio + Math.cos(i) * 2;
                 path.addWaypoint(new Point(x, y));
@@ -253,11 +253,11 @@ public class Exercise04_Extension {
 
             path.addWaypoint(end); // Destination
 
-            // A* path is longer but avoids obstacles
-            double pathDistance = directDistance * 1.3; // 30% longer due to obstacle avoidance
+            // A* path ist longer but avoids obstacles
+            double pathDistance = directDistance * 1.3; // 30% longer due zu obstacle avoidance
             path.setTotalDistance(pathDistance);
 
-            // Time calculation: ~3 minutes per km, slower due to careful navigation
+            // Time calculation: ~3 minutes per km, slower due zu careful navigation
             int time = (int) (pathDistance * 3);
             path.setEstimatedTime(time);
 
@@ -275,7 +275,7 @@ public class Exercise04_Extension {
 
 
     /**
-     * TODO 4.3: Implement GreedyStrategy
+     * TODO 4.3: Implementierung GreedyStrategy
      *
      * Greedy straight-line navigation - FAST but SUBOPTIMAL
      * Used for flat, obstacle-free terrain
@@ -289,7 +289,7 @@ public class Exercise04_Extension {
             System.out.println("  Strategy: Greedy (Direct)");
             System.out.println("  → Direct path calculated (straight line)");
 
-            // Greedy: straight line from start to end (no waypoints)
+            // Greedy: straight line von start zu end (no waypoints)
             Path path = new Path();
             path.addWaypoint(start);
             path.addWaypoint(end);
@@ -298,7 +298,7 @@ public class Exercise04_Extension {
             double distance = start.distanceTo(end);
             path.setTotalDistance(distance);
 
-            // Time calculation: ~2 minutes per km, faster due to direct route
+            // Time calculation: ~2 minutes per km, faster due zu direct route
             int time = (int) (distance * 2);
             path.setEstimatedTime(time);
 
@@ -317,20 +317,20 @@ public class Exercise04_Extension {
     // ==================== CONTEXT CLASS (ROVER WITH STRATEGY) ====================
 
     /**
-     * TODO 4.4-4.6: Rover class with NavigationStrategy
+     * TODO 4.4-4.6: Rover-Klasse mit NavigationStrategy
      *
-     * This is the CONTEXT CLASS that uses strategies.
-     * It holds a strategy reference and DELEGATES navigation to it.
+     * Dies ist the CONTEXT CLASS that uses strategies.
+     * It holds a strategy reference und DELEGATES navigation zu it.
      *
      * KEY PATTERN ELEMENTS:
-     * - private NavigationStrategy strategy field
+     * - private NavigationStrategy strategy Feld
      * - setNavigationStrategy() for runtime swapping
-     * - navigate() method that DELEGATES to strategy.navigate()
+     * - navigate() method that DELEGATES zu strategy.navigate()
      *
      * SCAFFOLDING (10%): Class structure hint
      */
     public static class Rover {
-        private String roverId;
+        private String RoverId;
         private Point position;
         private NavigationStrategy strategy; // Strategy reference
 
@@ -341,30 +341,30 @@ public class Exercise04_Extension {
         }
 
         /**
-         * TODO 4.5: Implement setNavigationStrategy() for runtime swapping
+         * TODO 4.5: Implementierung setNavigationStrategy() for runtime swapping
          *
-         * This allows changing behavior WITHOUT changing the Rover class!
+         * This allows changing Verhalten WITHOUT changing the Rover-Klasse!
          */
         public void setNavigationStrategy(NavigationStrategy strategy) {
             if (strategy == null) {
-                throw new IllegalArgumentException("Strategy cannot be null");
+                throw new IllegalArgumentException("Strategy kann nicht sein null");
             }
             this.strategy = strategy;
             System.out.println("  Swapping strategy: " + this.strategy.getStrategyName() + " → " + strategy.getStrategyName());
         }
 
         /**
-         * TODO 4.6: Implement navigate() that DELEGATES to strategy
+         * TODO 4.6: Implementierung navigate() that DELEGATES zu strategy
          *
-         * This is DELEGATION: Rover doesn't implement navigation itself,
-         * it asks its strategy to do it!
+         * Dies ist DELEGATION: Rover doesn't implement navigation itself,
+         * it asks its strategy zu do it!
          *
          * PATTERN: return strategy.navigate(start, end);
          */
         public Path navigate(Point destination) {
-            System.out.println(roverId + " navigating from " + position + " to " + destination + ":");
+            System.out.println(roverId + " navigating von " + position + " zu " + destination + ":");
 
-            // DELEGATION: Ask strategy to compute path
+            // DELEGATION: Ask strategy zu compute path
             Path path = strategy.navigate(position, destination);
 
             // Display path summary
@@ -374,7 +374,7 @@ public class Exercise04_Extension {
         }
 
         // Getters
-        public String getRoverId() { return roverId; }
+        public String getRoverId() { return RoverId; }
         public Point getPosition() { return position; }
         public NavigationStrategy getStrategy() { return strategy; }
 
@@ -387,7 +387,7 @@ public class Exercise04_Extension {
     // ==================== MISSION CONTROL WITH STRATEGY SELECTION ====================
 
     /**
-     * TODO 4.7-4.8: MissionControl manages rovers and selects strategies
+     * TODO 4.7-4.8: MissionControl manages Rovers und selects strategies
      */
     public static class MissionControl {
         private List<Rover> fleet;
@@ -396,21 +396,21 @@ public class Exercise04_Extension {
             this.fleet = new ArrayList<>();
         }
 
-        public void addRover(Rover rover) {
+        public void addRover(Rover Rover) {
             fleet.add(rover);
-            System.out.println("  + Rover: " + rover.getRoverId() + " (Strategy: " + rover.getStrategy().getStrategyName() + ")");
+            System.out.println("  + Rover: " + Rover.getRoverId() + " (Strategy: " + Rover.getStrategy().getStrategyName() + ")");
         }
 
         /**
-         * TODO 4.8: Implement selectStrategyByTerrain()
+         * TODO 4.8: Implementierung selectStrategyByTerrain()
          *
-         * Choose optimal strategy based on terrain type.
+         * Choose optimal strategy based auf terrain type.
          *
          * RULES:
          * - ROCKY terrain → A* (careful pathfinding)
          * - FLAT terrain → Greedy (fast direct route)
          *
-         * SCAFFOLDING (10%): Method signature provided
+         * SCAFFOLDING (10%): Method signature bereitgestellt
          */
         public NavigationStrategy selectStrategyByTerrain(String terrain) {
             if (terrain.equalsIgnoreCase("ROCKY")) {
@@ -424,14 +424,14 @@ public class Exercise04_Extension {
         }
 
         /**
-         * Execute missions for all rovers
+         * Execute missions for all Rovers
          */
         public void executeAllMissions(Point destination) {
             System.out.println("\n[SOL 461] MISSION SIMULATION:");
             System.out.println("================================================");
 
-            for (Rover rover : fleet) {
-                rover.navigate(destination);
+            for (Rover Rover : fleet) {
+                Rover.navigate(destination);
                 System.out.println();
             }
         }
@@ -446,7 +446,7 @@ public class Exercise04_Extension {
 
     /**
      * Demonstrate complete integration:
-     * - Interfaces (NavigationStrategy, IMissionUnit from Ex1)
+     * - Interfaces (NavigationStrategy, IMissionUnit von Ex1)
      * - Collections (List<Rover>)
      * - Strategy Pattern (runtime swapping)
      * - Testing (test methods below)
@@ -462,12 +462,12 @@ public class Exercise04_Extension {
         System.out.println("  ✓ AStarStrategy (optimal pathfinding)");
         System.out.println("  ✓ GreedyStrategy (direct navigation)\n");
 
-        System.out.println("Creating rover fleet with diverse strategies:");
+        System.out.println("Erstelle Rover fleet mit diverse strategies:");
 
-        // Create mission control
+        // Erstellung mission control
         MissionControl control = new MissionControl();
 
-        // Create rovers with different strategies
+        // Erstellung Rovers mit different strategies
         Rover spirit = new Rover("Spirit", new Point(0, 0), new AStarStrategy());
         control.addRover(spirit);
 
@@ -482,7 +482,7 @@ public class Exercise04_Extension {
 
         // Demonstrate runtime strategy swapping
         System.out.println("[SOL 461] RUNTIME STRATEGY SWAPPING:");
-        System.out.println("Terrain changed to FLAT for Spirit...");
+        System.out.println("Terrain changed zu FLAT for Spirit...");
         spirit.setNavigationStrategy(new GreedyStrategy());
         spirit.navigate(new Point(60, 60));
     }
@@ -493,7 +493,7 @@ public class Exercise04_Extension {
     /**
      * TODO 4.9: Write tests for Strategy pattern
      *
-     * Test strategy swapping, terrain-based selection, and delegation.
+     * Test strategy swapping, terrain-based selection, und delegation.
      */
     public static class StrategyPatternTest {
 
@@ -503,20 +503,20 @@ public class Exercise04_Extension {
         public static void testStrategySwapping() {
             System.out.println("\nRunning testStrategySwapping()...");
 
-            Rover rover = new Rover("TEST-ROV", new Point(0, 0), new AStarStrategy());
+            Rover Rover = new Rover("TEST-ROV", new Point(0, 0), new AStarStrategy());
 
             // Get initial strategy
-            String initialStrategy = rover.getStrategy().getStrategyName();
-            assert initialStrategy.equals("A* Pathfinding") : "Initial strategy should be A*";
+            String initialStrategy = Rover.getStrategy().getStrategyName();
+            assert initialStrategy.equals("A* Pathfinding") : "Initial strategy sollte sein A*";
 
             // Swap strategy
-            rover.setNavigationStrategy(new GreedyStrategy());
+            Rover.setNavigationStrategy(new GreedyStrategy());
 
             // Verify strategy changed
-            String newStrategy = rover.getStrategy().getStrategyName();
-            assert newStrategy.equals("Greedy (Direct)") : "Strategy should be Greedy after swap";
+            String newStrategy = Rover.getStrategy().getStrategyName();
+            assert newStrategy.equals("Greedy (Direct)") : "Strategy sollte sein Greedy after swap";
 
-            System.out.println("  ✓ Strategy swapping works correctly");
+            System.out.println("  ✓ Strategy swapping funktioniert korrekt");
         }
 
         /**
@@ -529,11 +529,11 @@ public class Exercise04_Extension {
 
             // Test ROCKY terrain selection
             NavigationStrategy rockyStrategy = control.selectStrategyByTerrain("ROCKY");
-            assert rockyStrategy instanceof AStarStrategy : "ROCKY terrain should use A*";
+            assert rockyStrategy Instanzof AStarStrategy : "ROCKY terrain sollte use A*";
 
             // Test FLAT terrain selection
             NavigationStrategy flatStrategy = control.selectStrategyByTerrain("FLAT");
-            assert flatStrategy instanceof GreedyStrategy : "FLAT terrain should use Greedy";
+            assert flatStrategy Instanzof GreedyStrategy : "FLAT terrain sollte use Greedy";
 
             System.out.println("  ✓ Terrain-based selection correct");
         }
@@ -544,17 +544,17 @@ public class Exercise04_Extension {
         public static void testNavigationDelegation() {
             System.out.println("\nRunning testNavigationDelegation()...");
 
-            Rover rover = new Rover("TEST", new Point(0, 0), new GreedyStrategy());
+            Rover Rover = new Rover("TEST", new Point(0, 0), new GreedyStrategy());
 
-            // Navigate and verify path is created
-            Path path = rover.navigate(new Point(10, 10));
+            // Navigate und verify path ist created
+            Path path = Rover.navigate(new Point(10, 10));
 
-            // Verify path was computed by strategy
-            assert path != null : "Path should not be null";
-            assert path.getWaypoints().size() >= 2 : "Path should have at least start and end";
-            assert path.getEstimatedTime() > 0 : "Estimated time should be positive";
+            // Verify path war computed by strategy
+            assert path != null : "Path sollte not sein null";
+            assert path.getWaypoints().size() >= 2 : "Path sollte haben bei least start und end";
+            assert path.getEstimatedTime() > 0 : "Estimated time sollte sein positive";
 
-            System.out.println("  ✓ Navigation delegation works correctly");
+            System.out.println("  ✓ Navigation delegation funktioniert korrekt");
         }
 
         /**
@@ -574,13 +574,13 @@ public class Exercise04_Extension {
             GreedyStrategy greedy = new GreedyStrategy();
             Path greedyPath = greedy.navigate(start, end);
 
-            // A* should have more waypoints (obstacle avoidance)
+            // A* sollte haben more waypoints (obstacle avoidance)
             assert astarPath.getWaypointCount() > greedyPath.getWaypointCount() :
-                    "A* should have more waypoints than Greedy";
+                    "A* sollte haben more waypoints than Greedy";
 
-            // Greedy should be faster (shorter time)
+            // Greedy sollte sein faster (shorter time)
             assert greedyPath.getEstimatedTime() < astarPath.getEstimatedTime() :
-                    "Greedy should be faster than A*";
+                    "Greedy sollte sein faster than A*";
 
             System.out.println("  ✓ Strategy performance characteristics correct");
             System.out.println("    - A* waypoints: " + astarPath.getWaypointCount());
@@ -602,7 +602,7 @@ public class Exercise04_Extension {
                 testStrategySwapping();
                 System.out.println("testStrategySwapping()... ✓ PASS");
                 passed++;
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("testStrategySwapping()... ✗ FAIL: " + e.getMessage());
                 failed++;
             }
@@ -611,7 +611,7 @@ public class Exercise04_Extension {
                 testTerrainBasedSelection();
                 System.out.println("testTerrainBasedSelection()... ✓ PASS");
                 passed++;
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("testTerrainBasedSelection()... ✗ FAIL: " + e.getMessage());
                 failed++;
             }
@@ -620,7 +620,7 @@ public class Exercise04_Extension {
                 testNavigationDelegation();
                 System.out.println("testNavigationDelegation()... ✓ PASS");
                 passed++;
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("testNavigationDelegation()... ✗ FAIL: " + e.getMessage());
                 failed++;
             }
@@ -629,7 +629,7 @@ public class Exercise04_Extension {
                 testStrategyPerformance();
                 System.out.println("testStrategyPerformance()... ✓ PASS");
                 passed++;
-            } catch (AssertionError e) {
+            } catch (ZusicherungError e) {
                 System.out.println("testStrategyPerformance()... ✗ FAIL: " + e.getMessage());
                 failed++;
             }
@@ -646,7 +646,7 @@ public class Exercise04_Extension {
         System.out.println("\n\n[INTEGRATION CHALLENGE] Complete Mission System");
         System.out.println("================================================");
 
-        // 1. INTERFACES: Define contracts
+        // 1. INTERFACES: Definiere contracts
         System.out.println("\n1. INTERFACES:");
         System.out.println("   ✓ NavigationStrategy interface defines algorithm contract");
         System.out.println("   ✓ Multiple classes implement same interface");
@@ -656,24 +656,24 @@ public class Exercise04_Extension {
         MissionControl control = new MissionControl();
         System.out.println("   ✓ List<Rover> manages dynamic fleet");
 
-        // 3. STRATEGY PATTERN: Pluggable behavior
+        // 3. STRATEGY PATTERN: Pluggable Verhalten
         System.out.println("\n3. STRATEGY PATTERN:");
         Rover adaptiveRover = new Rover("Adaptive", new Point(0, 0), control.selectStrategyByTerrain("ROCKY"));
         control.addRover(adaptiveRover);
-        System.out.println("   ✓ Strategy selected based on terrain");
+        System.out.println("   ✓ Strategy selected based auf terrain");
         System.out.println("   ✓ Runtime strategy swapping enabled");
 
         // 4. TESTING: Automated verification
         System.out.println("\n4. TESTING:");
-        System.out.println("   ✓ Automated tests verify behavior");
-        System.out.println("   ✓ Regression prevention with test suite");
+        System.out.println("   ✓ Automated tests verify Verhalten");
+        System.out.println("   ✓ Regression prevention mit test suite");
 
         System.out.println("\n✓ INTEGRATION COMPLETE: All concepts working together!");
     }
 
 
     /**
-     * Main method - Run complete demonstration
+     * Hauptmethode - Run complete demonstration
      */
     public static void main(String[] args) {
         // Main strategy pattern demonstration
@@ -684,8 +684,8 @@ public class Exercise04_Extension {
 
         // Display strategy pattern benefits
         System.out.println("\n[SOL 461] STRATEGY PATTERN BENEFITS:");
-        System.out.println("  ✓ Algorithms interchangeable at runtime");
-        System.out.println("  ✓ New strategies easy to add (implement interface)");
+        System.out.println("  ✓ Algorithms interchangeable bei runtime");
+        System.out.println("  ✓ New strategies easy zu add (implement interface)");
         System.out.println("  ✓ Rover doesn't know strategy details (delegation)");
         System.out.println("  ✓ Testable: mock strategies for unit tests");
 
@@ -695,26 +695,26 @@ public class Exercise04_Extension {
         System.out.println("\nINTEGRATION COMPLETE:");
         System.out.println("  ✓ Interfaces define contracts (IMissionUnit, NavigationStrategy)");
         System.out.println("  ✓ Collections manage dynamic data (List<Rover>, Map<String, Sensor>)");
-        System.out.println("  ✓ JUnit tests verify behavior automatically");
-        System.out.println("  ✓ Strategy pattern provides pluggable algorithms");
+        System.out.println("  ✓ JUnit tests verify Verhalten automatically");
+        System.out.println("  ✓ Strategy pattern bietet pluggable algorithms");
 
         // Final mission status
         System.out.println("\n\n================================================");
-        System.out.println("[SOL 461] MISSION STATUS: Complete mission system operational");
+        System.out.println("[SOL 461] MISSIONSSTATUS: Complete mission system operational");
         System.out.println("================================================");
         System.out.println("\nKEY LEARNINGS:");
         System.out.println("  1. Strategy pattern makes algorithms interchangeable");
         System.out.println("  2. Interface defines algorithm contract");
         System.out.println("  3. Concrete strategies implement different algorithms");
-        System.out.println("  4. Context (Rover) delegates to strategy");
-        System.out.println("  5. Runtime swapping changes behavior without changing code");
-        System.out.println("  6. Delegation pattern: object asks another to do work");
+        System.out.println("  4. Context (Rover) delegates zu strategy");
+        System.out.println("  5. Runtime swapping changes Verhalten without changing code");
+        System.out.println("  6. Delegation pattern: object asks another zu do work");
         System.out.println("\nWHEN TO USE STRATEGY PATTERN:");
         System.out.println("  - Multiple algorithms for same operation");
-        System.out.println("  - Need to swap algorithms at runtime");
-        System.out.println("  - Want to isolate algorithm from client code");
+        System.out.println("  - Need zu swap algorithms bei runtime");
+        System.out.println("  - Want zu isolate algorithm von client code");
         System.out.println("  - Have conditional logic for algorithm selection");
-        System.out.println("\nCONGRATULATIONS: Lesson 10 Complete!");
-        System.out.println("You've mastered interfaces, collections, testing, and design patterns!");
+        System.out.println("\nCONGRATULATIONS: Lektion 10 Complete!");
+        System.out.println("You've mastered interfaces, collections, testing, und design patterns!");
     }
 }

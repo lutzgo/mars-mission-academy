@@ -3,15 +3,15 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Mars Rover Recursion - Complete Reference Implementation
+ * Mars Rover Recursion - Complete Reference Implementierung
  *
- * This file demonstrates ALL recursive patterns covered in Lesson 8:
+ * Diese Datei demonstriert ALL recursive patterns behandelt in Lesson 8:
  * - Basic recursion (factorial, Fibonacci)
  * - Recursive traversal (depth-first cave exploration)
  * - Divide-and-conquer sorting (Merge Sort)
  * - Pivot-based partitioning (Quick Sort)
  *
- * DO NOT MODIFY THIS FILE - Use as reference only!
+ * DIESE DATEI NICHT ÄNDERN - Use as reference only!
  *
  * Mars Mission Programming Academy
  * Lesson 8: Recursion (Cave Networks)
@@ -43,8 +43,8 @@ public class MarsRoverRecursion_REFERENCE_ONLY {
     // ======================================================================
 
     /**
-     * Factorial - classic recursive example.
-     * Demonstrates single recursive call with simple base case.
+     * Factorial - classic recursive Beispiel.
+     * Demonstriert single recursive call with simple base case.
      */
     public int factorial(int n) {
         // Base case: factorial of 0 or 1 is 1
@@ -57,7 +57,7 @@ public class MarsRoverRecursion_REFERENCE_ONLY {
     }
 
     /**
-     * Fibonacci - demonstrates multiple recursive calls.
+     * Fibonacci - demonstriert multiple recursive calls.
      * Shows tree-like recursion pattern.
      */
     public int fibonacci(int n) {
@@ -70,7 +70,7 @@ public class MarsRoverRecursion_REFERENCE_ONLY {
     }
 
     /**
-     * Sum to N - demonstrates accumulation pattern.
+     * Sum to N - demonstriert accumulation pattern.
      */
     public int sumToN(int n) {
         if (n <= 0) return 0;
@@ -78,7 +78,7 @@ public class MarsRoverRecursion_REFERENCE_ONLY {
     }
 
     /**
-     * Power function - demonstrates multiplication accumulation.
+     * Power function - demonstriert multiplication accumulation.
      */
     public int power(int base, int exponent) {
         if (exponent == 0) return 1;
@@ -125,7 +125,7 @@ public class MarsRoverRecursion_REFERENCE_ONLY {
         // Add current chamber to visited list
         visited.add(chamber.getName());
 
-        // Update maximum depth
+        // Aktualisiere maximum depth
         if (depth > maxDepthReached) {
             maxDepthReached = depth;
         }
@@ -142,12 +142,12 @@ public class MarsRoverRecursion_REFERENCE_ONLY {
     }
 
     /**
-     * Count nodes in tree structure.
+     * Zähle nodes in tree structure.
      */
     public int countNodes(CaveNode node) {
         if (node == null) return 0;
 
-        int count = 1;  // Count this node
+        int count = 1;  // Zähle this node
         for (CaveNode branch : node.getBranches()) {
             count += countNodes(branch);  // Add counts from all branches
         }
@@ -155,7 +155,7 @@ public class MarsRoverRecursion_REFERENCE_ONLY {
     }
 
     /**
-     * Find maximum depth of tree.
+     * Finde maximum depth of tree.
      */
     public int findMaxDepth(CaveNode node, int currentDepth) {
         if (node == null) return currentDepth;
@@ -197,7 +197,7 @@ public class MarsRoverRecursion_REFERENCE_ONLY {
     }
 
     /**
-     * Merge helper - combines two sorted subarrays.
+     * Merge helper - kombiniert two sorted subarrays.
      */
     private void merge(int[] array, int left, int mid, int right) {
         // Create temporary arrays for left and right halves
@@ -273,7 +273,7 @@ public class MarsRoverRecursion_REFERENCE_ONLY {
         // Choose pivot based on strategy
         int pivotIndex = choosePivotIndex(low, high);
 
-        // Swap pivot to end for easier processing
+        // Swap pivot to end for easier verarbeite
         swap(array, pivotIndex, high);
         int pivot = array[high];
 
@@ -338,7 +338,7 @@ public class MarsRoverRecursion_REFERENCE_ONLY {
             return -1;
         }
 
-        // Calculate midpoint
+        // Berechne midpoint
         int mid = (left + right) / 2;
 
         // Check if target found

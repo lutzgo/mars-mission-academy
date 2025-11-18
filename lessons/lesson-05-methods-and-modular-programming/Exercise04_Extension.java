@@ -1,14 +1,14 @@
 /**
- * Exercise 4: Mission Data Analyzer (Extension Challenge)
+ * Übung 4: Mission Data Analyzer (Extension Challenge)
  * Sol 204-212 (9 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Full integration of Lessons 1-5
- * - Arrays (Lesson 4) processed with methods (Lesson 5)
- * - Student-designed modular solution
+ * - Arrays (Lesson 4) processed with Methoden (Lesson 5)
+ * - Student-designed modular Lösung
  * - Comprehensive application of all concepts
  *
- * Time Estimate: 55-70 minutes
+ * Time Estimate: 55-70 Minuten
  * Scaffolding Level: Minimal (10% provided)
  *
  * THIS IS YOUR CHANCE TO DESIGN THE MODULAR ARCHITECTURE!
@@ -25,9 +25,9 @@ public class Exercise04_Extension {
         System.out.println("[SOL 204] MISSION DATA ANALYSIS - INITIATED");
         System.out.println("================================================\n");
 
-        // Mission data collected over Sol 204-212 (9 Sols)
+        // Missionsdaten collected over Sol 204-212 (9 Sols)
 
-        // Temperature readings (Celsius) for each Sol
+        // Temperature Messwerte (Celsius) for each Sol
         double[] temperatures = {-42.5, -38.9, -45.1, -40.3, -43.2,
                                  -39.7, -44.5, -41.8, -42.9};
 
@@ -35,69 +35,69 @@ public class Exercise04_Extension {
         double[] radiationLevels = {0.22, 0.19, 0.25, 0.21, 0.23,
                                     0.20, 0.24, 0.22, 0.21};
 
-        // Pressure readings (kPa) for each Sol
+        // Pressure Messwerte (kPa) for each Sol
         double[] pressureReadings = {98.5, 99.2, 97.8, 98.9, 99.5,
                                      98.3, 99.1, 98.7, 99.0};
 
-        // TODO: Design and implement your modular solution!
-        // Create methods to analyze this data
-        // Call your methods here to generate a complete analysis report
+        // ZU ERLEDIGEN: Design and implement your modular Lösung!
+        // Create Methoden to analyze this data
+        // Call your Methoden here to generate a vollständig Analyse report
 
         System.out.println("\n================================================");
         System.out.println("[SOL 212] DATA ANALYSIS COMPLETE");
     }
 
     // ======================================================================
-    // TODO: CREATE YOUR METHODS BELOW THIS LINE
+    // ZU ERLEDIGEN: CREATE YOUR METHODS BELOW THIS LINE
     // ======================================================================
 
-    // Design your modular solution here!
+    // Design your modular Lösung here!
     //
     // SUGGESTED METHODS (these are just ideas - design your own!):
     //
-    // Calculation methods (return values):
+    // Calculation Methoden (return values):
     // - calculateAverage(double[] data) - returns double
     // - findMinimum(double[] data) - returns double
     // - findMaximum(double[] data) - returns double
     // - countAboveThreshold(double[] data, double threshold) - returns int
     // - countBelowThreshold(double[] data, double threshold) - returns int
     //
-    // Display methods (void):
+    // Zeige an Methoden (void):
     // - displayStatistics(String dataType, double min, double max, double avg)
     // - displaySeparator()
     //
     // Main coordinator (void):
-    // - generateAnalysisReport() - calls all other methods to create comprehensive report
+    // - generateAnalysisReport() - calls all other Methoden to create comprehensive report
     //
     // Remember: These are SUGGESTIONS, not requirements!
-    // Design the solution that makes sense to YOU.
+    // Design the Lösung that makes sense to YOU.
 
     // ======================================================================
     // REQUIRED ANALYSIS OPERATIONS
     // ======================================================================
     //
-    // Your solution should analyze all three data types:
+    // Your Lösung should analyze all three data types:
     //
-    // 1. TEMPERATURE ANALYSIS:
-    //    - Calculate average temperature
-    //    - Find coldest temperature (minimum)
-    //    - Find warmest temperature (maximum)
-    //    - Count readings below -43°C
+    // 1. TEMPERATURANALYSE:
+    //    - Berechne average temperature
+    //    - Finde coldest temperature (minimum)
+    //    - Finde warmest temperature (maximum)
+    //    - Zähle Messwerte below -43°C
     //
     // 2. RADIATION ANALYSIS:
-    //    - Calculate average radiation
-    //    - Find lowest radiation
-    //    - Find highest radiation
-    //    - Count readings above 0.23 mSv/h
+    //    - Berechne average radiation
+    //    - Finde lowest radiation
+    //    - Finde highest radiation
+    //    - Zähle Messwerte above 0.23 mSv/h
     //
     // 3. PRESSURE ANALYSIS:
-    //    - Calculate average pressure
-    //    - Find minimum pressure
-    //    - Find maximum pressure
-    //    - Count readings in safe range (98.0-99.5 kPa)
+    //    - Berechne average pressure
+    //    - Finde minimum pressure
+    //    - Finde maximum pressure
+    //    - Zähle Messwerte in safe range (98.0-99.5 kPa)
     //
     // 4. OVERALL MISSION SUMMARY:
-    //    - Display all statistics in organized format
+    //    - Zeige an all statistics in organized format
     //    - Identify any concerning trends
     //    - Generate comprehensive report
     //
@@ -108,23 +108,23 @@ public class Exercise04_Extension {
     // ======================================================================
     //
     // THINK ABOUT:
-    // - Which methods can be reused for all three data types?
+    // - Which Methoden can be reused for all three data types?
     //   (Hint: calculateAverage, findMinimum, findMaximum work for any array!)
     //
-    // - Which methods need to be data-specific?
+    // - Which Methoden need to be data-specific?
     //   (Hint: threshold values differ for each sensor type)
     //
-    // - Should methods that CALCULATE return values or print?
-    //   (Remember: "Calculate = return, Display = print")
+    // - Should Methoden that CALCULATE return values or print?
+    //   (Remember: "Berechne = return, Zeige an = print")
     //
-    // - How can you break the problem into 6-10 methods?
+    // - How can you break the problem into 6-10 Methoden?
     //   (Think: one method, one job)
     //
     // INTEGRATION REMINDERS:
-    // - Lesson 1 (Variables): Store calculated results
+    // - Lesson 1 (Variables): Store calculated Ergebniss
     // - Lesson 2 (Conditionals): Filter data based on thresholds
     // - Lesson 3 (Loops): Process array elements
-    // - Lesson 4 (Arrays): Data structures holding sensor readings
+    // - Lesson 4 (Arrays): Data structures holding Sensorwerte
     // - Lesson 5 (Methods): Modular organization of all logic
     //
     // ======================================================================
@@ -158,7 +158,7 @@ public class Exercise04_Extension {
     // YOUR METHODS GO HERE
     // ======================================================================
 
-    // TODO: Design and implement your methods below
+    // ZU ERLEDIGEN: Design and implement your Methoden below
 
 
 
@@ -173,21 +173,21 @@ public class Exercise04_Extension {
     // ======================================================================
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
-    // 1. How did you decide which methods to create?
+    // 1. How did you decide which Methoden to create?
     //    Think about: breaking down the problem, identifying repeated operations
     //
-    // 2. Which methods could be reused for all three data types (temperature,
+    // 2. Which Methoden could be reused for all three data types (temperature,
     //    radiation, pressure)?
-    //    Think about: generic vs. specific methods
+    //    Think about: generic vs. specific Methoden
     //
-    // 3. How does breaking the problem into methods make debugging easier?
-    //    Think about: testing individual methods, isolating problems
+    // 3. How does breaking the problem into Methoden make debugging easier?
+    //    Think about: testing individual Methoden, isolating problems
     //
     // 4. If you needed to add a fourth data type (battery levels), how many
-    //    new methods would you need to write?
+    //    new Methoden would du brauchst to write?
     //    Think about: reusability of your design
     //
     // 5. What did you learn about modular design from this exercise?

@@ -1,15 +1,15 @@
 /**
- * Exercise 4: Extension Challenge - Mission Timeline Optimization
+ * Übung 4: Extension Challenge - Mission Timeline Optimization
  * Sol 302-305 (4 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Open-ended mission-driven problem solving
  * - Choosing appropriate sorting algorithm for scenario
  * - Combining multiple sorts or applying to multi-field data
  * - Creative synthesis of all sorting concepts
- * - Student-designed solution architecture
+ * - Student-designed Lösung architecture
  *
- * Time Estimate: 60-80 minutes
+ * Time Estimate: 60-80 Minuten
  * Scaffolding Level: Minimal (10% provided)
  *
  * Mars Mission Programming Academy
@@ -28,7 +28,7 @@ public class Exercise04_Extension {
         System.out.println("[SOL 302] MISSION TIMELINE OPTIMIZATION");
         System.out.println("================================================");
 
-        // Display unsorted timeline
+        // Zeige an unsorted timeline
         mission.displayUnsortedTimeline();
 
         System.out.println("\n[SOL 303] SORTING TIMELINE...");
@@ -36,10 +36,10 @@ public class Exercise04_Extension {
         mission.sortTimeline();
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 305] MISSION STATUS: Timeline optimized and ready");
+        System.out.println("[SOL 305] MISSIONSSTATUS: Timeline optimized and ready");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 4 Complete ===");
+        System.out.println("\n=== Übung 4 Complete ===");
     }
 
     // ======================================================================
@@ -58,21 +58,21 @@ public class Exercise04_Extension {
      *
      * QUESTIONS TO CONSIDER:
      * 1. How do you compare two events?
-     * 2. Can you use parallel arrays (one for Sol, one for time, one for description)?
+     * 2. Can you use parallele Arrays (one for Sol, one for time, one for description)?
      * 3. Or create a simple Event class? (OOP preview - Lesson 9)
      * 4. Which sorting algorithm is best for this scenario?
-     * 5. Do you need to sort twice (once by Sol, once by time)?
+     * 5. Do du brauchst to sort twice (once by Sol, once by time)?
      *
      * This is YOUR design decision!
      */
 
-    // Parallel arrays approach (one option):
+    // Parallele Arrays approach (one option):
     private int[] eventSols;
     private String[] eventTimes;
     private String[] eventDescriptions;
 
     /**
-     * Initialize mission timeline data (unsorted chronologically)
+     * Initialisiere mission timeline data (unsorted chronologically)
      */
     public void initializeTimeline() {
         // TODO 4.1: Understand this data structure
@@ -94,7 +94,7 @@ public class Exercise04_Extension {
      *
      * DECISION CRITERIA:
      * - Timeline data is likely logged chronologically (partially ordered)
-     * - Small dataset (5 events in example, might be more in real system)
+     * - Small dataset (5 events in Beispiel, might be more in real system)
      * - Multi-field sorting required (Sol + Time)
      * - Need stable sort? (preserve order of events at same time)
      *
@@ -117,18 +117,18 @@ public class Exercise04_Extension {
      */
 
     /**
-     * TODO 4.3: Implement chosen sort for chronological ordering
+     * TODO 4.3: Implementiere chosen sort for chronological ordering
      *
-     * MINIMAL SCAFFOLDING - You design the solution!
+     * MINIMAL SCAFFOLDING - You design the Lösung!
      *
      * Requirements:
      * 1. Sort events chronologically (Sol first, time second)
-     * 2. Handle parallel arrays or create your own data structure
-     * 3. Display intermediate steps (like previous exercises)
+     * 2. Handle parallele Arrays or create your own data structure
+     * 3. Zeige an intermediate steps (like previous exercises)
      * 4. Explain your approach in comments
      *
-     * HINT: For parallel arrays, swap all three arrays at same indices
-     * HINT: For comparison, check Sol first:
+     * HINWEIS: For parallele Arrays, swap all three arrays at same indices
+     * HINWEIS: For comparison, check Sol first:
      *       if (sol1 < sol2) → event1 comes first
      *       if (sol1 == sol2) → compare times
      *       if (sol1 > sol2) → event2 comes first
@@ -136,15 +136,15 @@ public class Exercise04_Extension {
      * EXTENSION: Could you implement multiple algorithms and compare?
      */
     public void sortTimeline() {
-        // TODO 4.3: Implement your chosen sorting solution
+        // TODO 4.3: Implementiere your chosen sorting Lösung
 
         initializeTimeline();
 
-        System.out.println("Algorithm chosen: (TODO: fill in your choice)");
-        System.out.println("Reason: (TODO: explain why you chose this algorithm)");
+        System.out.println("Algorithm chosen: (ZU ERLEDIGEN: fill in your choice)");
+        System.out.println("Reason: (ZU ERLEDIGEN: explain why you chose this algorithm)");
         System.out.println();
 
-        // TODO: Implement sorting logic here
+        // ZU ERLEDIGEN: Implementiere sorting logic here
         // Remember to handle multi-field sorting (Sol + Time)
 
         System.out.println("\n[SOL 304] SORTED TIMELINE:");
@@ -152,21 +152,21 @@ public class Exercise04_Extension {
     }
 
     /**
-     * TODO 4.4: Display sorted timeline with event descriptions
+     * TODO 4.4: Zeige an sorted timeline with event descriptions
      *
      * Format each event clearly showing:
      * - Sol number
      * - Time of day
      * - Event description
      *
-     * Example format:
+     * Beispiel Format:
      * [SOL 254 08:00] Supply delivery expected
      * [SOL 254 20:00] System diagnostics
      * [SOL 255 16:45] Crew meeting - mission review
      * etc.
      */
     public void displaySortedTimeline() {
-        // TODO 4.4: Display sorted timeline
+        // TODO 4.4: Zeige an sorted timeline
         // Make sure events are in chronological order
         // Format clearly for mission planning purposes
 
@@ -175,7 +175,7 @@ public class Exercise04_Extension {
     }
 
     /**
-     * Display unsorted timeline (provided)
+     * Zeige an unsorted timeline (provided)
      */
     public void displayUnsortedTimeline() {
         initializeTimeline();
@@ -191,7 +191,7 @@ public class Exercise04_Extension {
      *
      * ADVANCED CHALLENGES:
      *
-     * Challenge 1: Implement TWO different sorting algorithms
+     * Challenge 1: Implementiere TWO different sorting algorithms
      * - Sort timeline using Insertion Sort
      * - Sort timeline using Selection Sort
      * - Compare which feels more natural for this problem
@@ -206,15 +206,15 @@ public class Exercise04_Extension {
      * - Secondary sort: By time (ascending)
      * - Tertiary sort: By description (alphabetically)
      *
-     * Challenge 4: Create a MissionEvent class (OOP preview)
-     * - Instead of parallel arrays, create Event objects
-     * - Implement comparison logic within the class
+     * Challenge 4: Erstelle eine MissionEvent class (OOP preview)
+     * - Instead of parallele Arrays, create Event objects
+     * - Implementiere comparison logic within the class
      * - Sort array of Event objects
      */
     public void extendedChallenges() {
         System.out.println("\n=== EXTENDED CHALLENGES ===\n");
 
-        // TODO 4.5: Implement one or more extension challenges
+        // TODO 4.5: Implementiere one or more extension challenges
         // This is completely optional but great practice!
 
         System.out.println("Extension challenges not yet implemented.");
@@ -228,7 +228,7 @@ public class Exercise04_Extension {
     /**
      * TODO 4.6: Reflection - Why this algorithm? Would another work better?
      *
-     * After implementing your solution, reflect:
+     * After implementing your Lösung, reflect:
      * - Did your chosen algorithm work well? Why or why not?
      * - Would a different algorithm have been better?
      * - What trade-offs did you consider?
@@ -256,14 +256,14 @@ public class Exercise04_Extension {
     // ======================================================================
 
     /**
-     * Helper: Swap elements in parallel arrays
-     * (If you use parallel arrays approach)
+     * Helper: Swap elements in parallele Arrays
+     * (If you use parallele Arrays approach)
      *
      * @param i First index
      * @param j Second index
      */
     public void swapEvents(int i, int j) {
-        // TODO: Implement swap for all three parallel arrays
+        // ZU ERLEDIGEN: Implementiere swap for all three parallele Arrays
         // Swap eventSols[i] with eventSols[j]
         // Swap eventTimes[i] with eventTimes[j]
         // Swap eventDescriptions[i] with eventDescriptions[j]
@@ -278,25 +278,25 @@ public class Exercise04_Extension {
      * @return negative if event1 < event2, 0 if equal, positive if event1 > event2
      */
     public int compareEvents(int index1, int index2) {
-        // TODO: Implement comparison logic
+        // ZU ERLEDIGEN: Implementiere comparison logic
         // Compare Sol numbers first
         // If same Sol, compare times
-        // Return appropriate comparison value
+        // Gib zurück appropriate comparison value
 
         return 0;  // Placeholder
     }
 
     /**
      * Helper: Convert time string to minutes (if needed)
-     * Example: "14:30" → 14*60 + 30 = 870 minutes
+     * Beispiel: "14:30" → 14*60 + 30 = 870 minutes
      *
      * @param time Time string in "HH:MM" format
      * @return Total minutes since midnight
      */
     public int timeToMinutes(String time) {
-        // TODO: Parse time string and convert to minutes
-        // HINT: time.split(":") gives you hours and minutes
-        // HINT: Integer.parseInt() converts string to int
+        // ZU ERLEDIGEN: Parse time string and convert to minutes
+        // HINWEIS: time.split(":") gives you hours and minutes
+        // HINWEIS: Integer.parseInt() converts string to int
 
         return 0;  // Placeholder
     }
@@ -315,15 +315,15 @@ public class Exercise04_Extension {
         sortTimeline();
 
         // Verify Sol order
-        boolean solsCorrect = true;
+        boolean solsCorrect = wahr;
         for (int i = 0; i < eventSols.length - 1; i++) {
             if (eventSols[i] > eventSols[i + 1]) {
-                solsCorrect = false;
+                solsCorrect = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (solsCorrect ? "PASS - Events sorted by Sol" : "FAIL"));
+        System.out.println("Ergebnis: " + (solsCorrect ? "PASS - Events sorted by Sol" : "FAIL"));
     }
 
     /**
@@ -340,17 +340,17 @@ public class Exercise04_Extension {
         sortTimeline();
 
         // Verify time order for same Sol
-        boolean timesCorrect = true;
+        boolean timesCorrect = wahr;
         for (int i = 0; i < eventTimes.length - 1; i++) {
             int time1 = timeToMinutes(eventTimes[i]);
             int time2 = timeToMinutes(eventTimes[i + 1]);
             if (time1 > time2) {
-                timesCorrect = false;
+                timesCorrect = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (timesCorrect ? "PASS - Same-Sol events sorted by time" : "FAIL"));
+        System.out.println("Ergebnis: " + (timesCorrect ? "PASS - Same-Sol events sorted by time" : "FAIL"));
     }
 
     /**
@@ -401,7 +401,7 @@ public class Exercise04_Extension {
     }
 
     /**
-     * Runs all Exercise 4 tests
+     * Runs all Übung 4 tests
      */
     public void runAllTests() {
         System.out.println("=== RUNNING EXERCISE 4 TESTS ===\n");
@@ -415,7 +415,7 @@ public class Exercise04_Extension {
     }
 
     // ======================================================================
-    // EXPECTED OUTPUT (Example - yours may vary based on approach)
+    // ERWARTETE AUSGABE (Beispiel - yours may vary based on approach)
     // ======================================================================
     //
     // === MISSION TIMELINE OPTIMIZATION ===
@@ -443,10 +443,10 @@ public class Exercise04_Extension {
     //   [SOL 256 14:30] Rover maintenance scheduled
     //
     // ================================================
-    // [SOL 305] MISSION STATUS: Timeline optimized and ready
+    // [SOL 305] MISSIONSSTATUS: Timeline optimized and ready
     // ================================================
     //
-    // === Exercise 4 Complete ===
+    // === Übung 4 Complete ===
     //
     // ======================================================================
 
@@ -474,7 +474,7 @@ public class Exercise04_Extension {
     // ======================================================================
     //
     // 1. Data structure choice:
-    //    - Parallel arrays (simple, uses existing knowledge)
+    //    - Parallele Arrays (simple, uses existing knowledge)
     //    - Custom Event class (cleaner, OOP preview)
     //    - Which feels more natural for this problem?
     //
@@ -491,19 +491,19 @@ public class Exercise04_Extension {
     //    - Which is most elegant?
     //
     // 4. Scalability:
-    //    - Would your solution work for 1000 events?
+    //    - Would your Lösung work for 1000 events?
     //    - Would you choose differently for larger scale?
-    //    - When would you need a more efficient algorithm?
+    //    - When would du brauchst a more efficient algorithm?
     //
     // 5. Real-world considerations:
     //    - Should original timeline be preserved?
-    //    - Do you need to sort in-place or create new array?
+    //    - Do du brauchst to sort in-place or create new array?
     //    - How would you handle invalid data (missing Sol/time)?
     //
     // ======================================================================
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
     // 1. Why did you choose your specific sorting algorithm?
@@ -513,7 +513,7 @@ public class Exercise04_Extension {
     //    Think about: Your approach, alternatives, trade-offs
     //
     // 3. What challenges did you face in this open-ended problem?
-    //    Think about: Design decisions, implementation difficulties
+    //    Think about: Design decisions, Implementierung difficulties
     //
     // 4. Would you choose differently for 1000 events vs 5 events?
     //    Think about: Scalability, efficiency, algorithm choice
@@ -527,7 +527,7 @@ public class Exercise04_Extension {
     // 7. If you implemented extensions, what did you discover?
     //    Think about: Multiple algorithms, stability, OOP approach
     //
-    // 8. How would you explain your solution to another student?
+    // 8. How would you explain your Lösung to another student?
     //    Think about: Key decisions, rationale, lessons learned
     //
     // ======================================================================

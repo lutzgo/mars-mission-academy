@@ -1,50 +1,58 @@
 /**
- * Exercise 4: Grid Scan and Multi-Dimensional Data Collection
+ * Übung 4: Grid-Scan und Mehrfach-Sensor-Datenbeschaffung
  *
- * EXTENSION CHALLENGE - OPTIONAL
+ * ERWEITERUNGSHERAUSFORDERUNG - OPTIONAL
  *
- * PROGRESSION: Complete Exercises 01-03 first. This is an OPTIONAL extension
- *              exercise for students who want additional challenge.
+ * FORTSCHRITT: Schließe zuerst Übungen 01-03 ab. Dies ist eine OPTIONALE
+ * Erweiterungsübung für Schüler, die eine zusätzliche Herausforderung
+ * wünschen.
  *
- * Mission Context: The rover must conduct systematic geological surveys by
- * scanning grid areas and collecting multi-day, multi-sensor datasets. This
- * requires nested loops to iterate through rows and columns, or days and
- * sensors. This represents real-world complexity in autonomous rover operations.
+ * Mission Context: Der Rover muss systematische geologische Vermessungen
+ * durchführen, indem er Rasterflächen scannt und Mehrfach-Tage-,
+ * Mehrfach-Sensor-Datensätze sammelt. Dies erfordert verschachtelte
+ * Schleifen, um durch Zeilen und Spalten oder Tage und Sensoren zu
+ * iterieren. Dies stellt die reale Komplexität in autonomen
+ * Roveroperationen dar.
  *
- * INTEGRATION NOTE: This exercise uses ALL concepts from the curriculum!
- * - Lesson 1: Variables (sensor data, counters, accumulators)
- * - Lesson 2: Conditionals (classifying findings)
- * - Lesson 3: Loops (nested loops for multi-dimensional operations)
+ * INTEGRATIONSMERKMAL: Diese Übung verwendet ALLE Konzepte des
+ * Lehrplans!
+ * - Lektion 1: Variablen (Sensordaten, Zähler, Akkulatoren)
+ * - Lektion 2: Bedingungen (Klassifizierung von Befunden)
+ * - Lektion 3: Schleifen (verschachtelte Schleifen für
+ * mehrdimensionale Operationen)
  *
- * Learning Focus:
- * - Nested loop structure (loop inside another loop)
- * - Nested loop execution order understanding
- * - Multi-dimensional iteration patterns
- * - Calculating total iterations (outer × inner)
- * - Integration of all programming concepts learned so far
+ * Lernziele:
+ * - Verschachtelte Schleife Struktur (Schleife innerhalb einer anderen
+ * Schleife)
+ * - Verschachtelte Schleife Ausführungsreihenfolge verstehen
+ * - Mehrdimensionale Iterationsmuster
+ * - Berechnung der Gesamtiterationen (äußer × inner)
+ * - Integration aller bislang gelernten Programmierkonzepte
  *
- * Estimated Time: 30-45 minutes
+ * Geschätzte Zeit: 30-45 Minuten
  *
  * ===================================================================
- * Understanding Nested Loop Execution Order
+ * Verständnis der Ausführungsreihenfolge verschachtelter Schleifen
  * ===================================================================
- * A nested loop has an outer loop and an inner loop.
+ * Eine verschachtelte Schleife hat eine äußere Schleife und eine innere
+ * Schleife.
  *
- * Key concept: For EACH iteration of the outer loop, the inner loop
- * completes ALL of its iterations.
+ * Schlüsselkonzept: Für JEDE Iteration der äußeren Schleife, vollendet
+ * die innere Schleife ALLE ihre Iterationen.
  *
- * Example:
- *   for (int row = 1; row <= 3; row++) {      // Outer: 3 iterations
- *       for (int col = 1; col <= 4; col++) {  // Inner: 4 iterations
- *           // This code runs 3 × 4 = 12 times total
+ * Beispiel:
+ *   for (int row = 1; row <= 3; row++) {      // Äußer: 3 Iterationen
+ *       for (int col = 1; col <= 4; col++) {  // Inner: 4 Iterationen
+ *           // Dieser Code läuft 3 × 4 = 12 Mal insgesamt
  *       }
  *   }
  *
- * Total iterations = outer iterations × inner iterations
+ * Gesamtiterationen = äußere Iterationen × innere Iterationen
  *
- * IMPORTANT: Use different variable names for outer and inner loops!
- * - Good: row and col, day and sensor, sol and reading
- * - Bad: i and i (scope conflict!), x and x
+ * WICHTIG: Verwende unterschiedliche Variablennamen für äußere und innere
+ * Schleifen!
+ * - Gut: row und col, day und sensor, sol und reading
+ * - Schlecht: i und i (Scope-Konflikt!), x und x
  * ===================================================================
  *
  * @author Mars Mission Programming Academy
@@ -53,16 +61,16 @@
 public class Exercise04_Extension {
 
     /**
-     * Main method - Implement grid scanning and multi-day data collection.
+     * Hauptmethode - Implementiere Grid-Scan und Mehrfach-Tages-Datenbeschaffung.
      *
-     * @param args Command line arguments (not used)
+     * @param args Befehlszeilenargumente (nicht verwendet)
      */
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION HEADER
+        // ABSCHNITT 1: MISSIONSHEADER
         // ===================================================================
-        // This section is provided - displays mission information
+        // Dieser Abschnitt ist vorgegeben - zeigt Missionssinformationen
 
         System.out.println("[SOL 122] GEOLOGICAL SURVEY SYSTEM INITIATED");
         System.out.println("================================================");
@@ -70,75 +78,78 @@ public class Exercise04_Extension {
         System.out.println();
 
         // ===================================================================
-        // PART A: GRID AREA SCAN
+        // TEIL A: GRID-FLÄCHENSCAN
         // ===================================================================
-        // Your task: Scan a 4×5 grid area (4 rows, 5 columns per row)
-        // using nested loops.
+        // Deine Aufgabe: Scanne eine 4×5 Rasterfläche (4 Zeilen, 5 Spalten pro
+        // Zeile) mit verschachtelten Schleifen.
 
         System.out.println("[SOL 122] PART A: GRID AREA SCAN");
         System.out.println("------------------------------------------------");
         System.out.println("Scanning geological grid: 4 rows × 5 columns\n");
 
-        // TODO: [Exercise 4.1] Initialize a counter for total scans
-        //       Declare int totalScans = 0
-        //       This will track how many grid positions we scan
+        // TODO: [Übung 4.1] Initialisiere einen Zähler für Gesamtscans
+        // Deklariere int totalScans = 0
+        // Dies verfolgt, wie viele Rasterpositionen wir scannen
 
 
-        // TODO: [Exercise 4.2] Implement the OUTER loop for rows
-        //       This loop should iterate through rows 1 to 4
-        //       Use a descriptive variable name: 'row' (not 'i')
+        // TODO: [Übung 4.2] Implementiere die ÄUßERE Schleife für Zeilen
+        // Diese Schleife sollte durch Zeilen 1 bis 4 iterieren
+        // Verwende einen aussagekräftigen Variablennamen: 'row' (nicht 'i')
         //
-        //       for (int row = 1; row <= 4; row++) {
+        // for (int row = 1; row <= 4; row++) {
 
 
-            // TODO: [Exercise 4.3] Implement the INNER loop for columns
-            //       This loop should iterate through columns 1 to 5
-            //       Use a descriptive variable name: 'col' (not 'j')
-            //       IMPORTANT: Must be different from outer loop variable!
+            // TODO: [Übung 4.3] Implementiere die INNERE Schleife für Spalten
+            // Diese Schleife sollte durch Spalten 1 bis 5 iterieren
+            // Verwende einen aussagekräftigen Variablennamen: 'col'
+            // (nicht 'j')
+            // WICHTIG: Muss unterschiedlich von der äußeren Schleife sein!
             //
-            //       for (int col = 1; col <= 5; col++) {
+            // for (int col = 1; col <= 5; col++) {
 
 
-                // Simulate terrain detection for this grid position
-                // (This formula creates varied terrain types)
+                // Simuliere Geländeerkennung für diese Rasterposition
+                // (Diese Formel erzeugt unterschiedliche Geländetypen)
 
-                // TODO: [Exercise 4.4] Classify terrain and display scan message
-                //       Use this conditional logic:
+                // TODO: [Übung 4.4] Klassifiziere Gelände und zeige Scanmeldung
+                // Verwende diese bedingte Logik:
                 //
-                //       String terrainType;
-                //       if ((row + col) % 3 == 0) {
-                //           terrainType = "Rocky";
-                //       } else if ((row + col) % 3 == 1) {
-                //           terrainType = "Sandy";
-                //       } else {
-                //           terrainType = "Mixed";
-                //       }
+                // String terrainType;
+                // if ((row + col) % 3 == 0) {
+                //     terrainType = "Rocky";
+                // } else if ((row + col) % 3 == 1) {
+                //     terrainType = "Sandy";
+                // } else {
+                //     terrainType = "Mixed";
+                // }
                 //
-                //       Then display:
-                //       "[SOL 122] Scanning position [" + row + "," + col + "]: " + terrainType + " terrain detected"
+                // Zeige dann:
+                // "[SOL 122] Scanning position [" + row + "," + col + "]: " +
+                // terrainType + " terrain detected"
 
 
 
 
 
 
-                // TODO: [Exercise 4.5] Increment the totalScans counter
-                //       Each position scanned increases the count
+                // TODO: [Übung 4.5] Inkrementiere den totalScans-Zähler
+                // Jede gescannte Position erhöht die Anzahl
 
 
-            // End of inner loop (columns)
+            // Ende der inneren Schleife (Spalten)
 
-        // End of outer loop (rows)
+        // Ende der äußeren Schleife (Zeilen)
 
-        // TODO: [Exercise 4.6] Display grid scan summary
-        //       After both loops complete, display:
-        //       - Blank line
-        //       - "[SOL 122] Grid scan complete."
-        //       - "Total positions scanned: " + totalScans
-        //       - "Expected: 4 rows × 5 columns = 20 positions"
-        //       - Separator line (48 dashes)
+        // TODO: [Übung 4.6] Zeige Zusammenfassung des Grid-Scans
+        // Nach Abschluss beider Schleifen anzeigen:
+        // - Leerzeile
+        // - "[SOL 122] Grid scan complete."
+        // - "Total positions scanned: " + totalScans
+        // - "Expected: 4 rows × 5 columns = 20 positions"
+        // - Trennlinie (48 Bindestriche)
         //
-        //       This helps verify your nested loops worked correctly!
+        // Dies hilft zu überprüfen, ob deine verschachtelten Schleifen
+        // richtig funktioniert haben!
 
 
 
@@ -148,106 +159,110 @@ public class Exercise04_Extension {
         System.out.println();
 
         // ===================================================================
-        // PART B: MULTI-DAY MULTI-SENSOR DATA COLLECTION
+        // TEIL B: MEHRFACH-TAGES MEHRFACH-SENSOR-DATENBESCHAFFUNG
         // ===================================================================
-        // Your task: Collect 3 sensor readings per Sol for 7 Sols (Sol 123-129)
-        // using nested loops with conditional logic.
+        // Deine Aufgabe: Sammle 3 Sensorablesungen pro Sol für 7 Sols
+        // (Sol 123-129) mit verschachtelten Schleifen und bedingter Logik.
 
         System.out.println("[SOL 123] PART B: MULTI-DAY DATA COLLECTION");
         System.out.println("------------------------------------------------");
         System.out.println("Collecting 3 sensor readings per Sol for 7 Sols (Sol 123-129)...\n");
 
-        // TODO: [Exercise 4.7] Initialize counters for data collection
-        //       Declare and initialize:
-        //       - int totalReadings = 0 (count all readings)
-        //       - int interestingFindings = 0 (count readings above threshold)
+        // TODO: [Übung 4.7] Initialisiere Zähler für Datenbeschaffung
+        // Deklariere und initialisiere:
+        // - int totalReadings = 0 (zähle alle Ablesungen)
+        // - int interestingFindings = 0 (zähle Ablesungen über dem Schwellenwert)
 
 
 
-        // TODO: [Exercise 4.8] Implement the OUTER loop for Sols
-        //       This loop should iterate through Sol 123 to Sol 129 (7 Sols)
-        //       Use variable name: 'sol'
+        // TODO: [Übung 4.8] Implementiere die ÄUßERE Schleife für Sols
+        // Diese Schleife sollte durch Sol 123 bis Sol 129 iterieren (7 Sols)
+        // Verwende Variablennamen: 'sol'
         //
-        //       for (int sol = 123; sol <= 129; sol++) {
+        // for (int sol = 123; sol <= 129; sol++) {
 
 
-            // Display daily header
+            // Zeige täglichen Header
             System.out.println("[SOL " + sol + "] Daily sensor collection:");
 
-            // TODO: [Exercise 4.9] Implement the INNER loop for sensors
-            //       This loop should iterate through sensors 1 to 3
-            //       Use variable name: 'sensor' (different from 'sol'!)
+            // TODO: [Übung 4.9] Implementiere die INNERE Schleife für Sensoren
+            // Diese Schleife sollte durch Sensoren 1 bis 3 iterieren
+            // Verwende Variablennamen: 'sensor' (unterschiedlich von 'sol'!)
             //
-            //       for (int sensor = 1; sensor <= 3; sensor++) {
+            // for (int sensor = 1; sensor <= 3; sensor++) {
 
 
-                // Simulate a sensor reading for this Sol and sensor
+                // Simuliere eine Sensorablesung für diesen Sol und Sensor
 
-                // TODO: [Exercise 4.10] Generate sensor reading
-                //       Declare: double reading = 25.0 + (sol * sensor % 15);
-                //       This formula creates varied realistic readings
+                // TODO: [Übung 4.10] Generiere Sensorablesung
+                // Deklariere: double reading = 25.0 + (sol * sensor % 15);
+                // Diese Formel erzeugt unterschiedliche realistische Ablesungen
 
 
-                // TODO: [Exercise 4.11] Apply conditional logic to classify reading
-                //       Declare String classification
+                // TODO: [Übung 4.11] Wende bedingte Logik an, um
+                // Ablesung zu klassifizieren
+                // Deklariere String classification
                 //
-                //       if (reading > 35.0) {
-                //           classification = "INTERESTING";
-                //           // Also increment interestingFindings here
-                //       } else {
-                //           classification = "NORMAL";
-                //       }
+                // if (reading > 35.0) {
+                //     classification = "INTERESTING";
+                //     // Inkrementiere auch interestingFindings hier
+                // } else {
+                //     classification = "NORMAL";
+                // }
 
 
 
 
 
 
-                // TODO: [Exercise 4.12] Display per-sensor message with indentation
-                //       Format: "  [SOL " + sol + "] Sensor " + sensor + ": " + reading + " (" + classification + ")"
-                //       Note the two spaces at the start for indentation
+                // TODO: [Übung 4.12] Zeige Pro-Sensor-Meldung mit Einrückung an
+                // Format: "  [SOL " + sol + "] Sensor " + sensor + ": " + reading +
+                // " (" + classification + ")"
+                // Beachte die zwei Leerzeichen am Anfang zur Einrückung
 
 
-                // TODO: [Exercise 4.13] Increment totalReadings counter
+                // TODO: [Übung 4.13] Inkrementiere totalReadings-Zähler
 
 
-            // End of inner loop (sensors)
+            // Ende der inneren Schleife (Sensoren)
 
-            // Add blank line after each Sol's readings
+            // Füge Leerzeile nach jedem Sol's Ablesungen hinzu
             System.out.println();
 
-        // End of outer loop (Sols)
+        // Ende der äußeren Schleife (Sols)
 
         // ===================================================================
-        // SECTION 4: COMPREHENSIVE MISSION REPORT
+        // ABSCHNITT 4: UMFASSENDER MISSIONSBERICHT
         // ===================================================================
-        // Display overall statistics from both parts
+        // Zeige Gesamtstatistiken aus beiden Teilen
 
         System.out.println("================================================");
         System.out.println("[SOL 129] COMPREHENSIVE MISSION REPORT");
         System.out.println("================================================");
         System.out.println();
 
-        // TODO: [Exercise 4.14] Display PART A statistics
-        //       Display:
-        //       "PART A - Grid Survey Results:"
-        //       "  Total positions scanned: " + totalScans
-        //       "  Grid dimensions: 4 rows × 5 columns"
-        //       Blank line
+        // TODO: [Übung 4.14] Zeige TEIL A Statistiken an
+        // Zeige:
+        // "PART A - Grid Survey Results:"
+        // "  Total positions scanned: " + totalScans
+        // "  Grid dimensions: 4 rows × 5 columns"
+        // Leerzeile
 
 
 
 
-        // TODO: [Exercise 4.15] Display PART B statistics and calculate percentage
-        //       Declare: double interestingPercent = (interestingFindings / (double)totalReadings) * 100;
+        // TODO: [Übung 4.15] Zeige TEIL B Statistiken und berechne Prozentsatz
+        // Deklariere: double interestingPercent = (interestingFindings /
+        // (double)totalReadings) * 100;
         //
-        //       Display:
-        //       "PART B - Multi-Day Collection Results:"
-        //       "  Total Sols monitored: 7"
-        //       "  Total readings collected: " + totalReadings
-        //       "  Expected: 7 Sols × 3 sensors = 21 readings"
-        //       "  Interesting findings: " + interestingFindings + " (" + interestingPercent + "%)"
-        //       Blank line
+        // Zeige:
+        // "PART B - Multi-Day Collection Results:"
+        // "  Total Sols monitored: 7"
+        // "  Total readings collected: " + totalReadings
+        // "  Expected: 7 Sols × 3 sensors = 21 readings"
+        // "  Interesting findings: " + interestingFindings + " (" +
+        // interestingPercent + "%)"
+        // Leerzeile
 
 
 
@@ -256,19 +271,19 @@ public class Exercise04_Extension {
 
 
 
-        // TODO: [Exercise 4.16] Generate mission recommendations
-        //       Based on the data, provide recommendations. For example:
+        // TODO: [Übung 4.16] Generiere Missionsempfehlungen
+        // Basierend auf den Daten Empfehlungen geben. Zum Beispiel:
         //
-        //       if (interestingPercent > 30.0) {
-        //           System.out.println("RECOMMENDATION: High percentage of interesting findings");
-        //           System.out.println("                Recommend extended monitoring in this area");
-        //       } else if (interestingPercent > 10.0) {
-        //           System.out.println("RECOMMENDATION: Moderate interesting findings detected");
-        //           System.out.println("                Continue standard monitoring protocols");
-        //       } else {
-        //           System.out.println("RECOMMENDATION: Low interesting findings");
-        //           System.out.println("                Area suitable for routine operations");
-        //       }
+        // if (interestingPercent > 30.0) {
+        //     System.out.println("RECOMMENDATION: High percentage of interesting findings");
+        //     System.out.println("                Recommend extended monitoring in this area");
+        // } else if (interestingPercent > 10.0) {
+        //     System.out.println("RECOMMENDATION: Moderate interesting findings detected");
+        //     System.out.println("                Continue standard monitoring protocols");
+        // } else {
+        //     System.out.println("RECOMMENDATION: Low interesting findings");
+        //     System.out.println("                Area suitable for routine operations");
+        // }
 
 
 
@@ -278,9 +293,9 @@ public class Exercise04_Extension {
 
 
         // ===================================================================
-        // SECTION 5: MISSION STATUS
+        // ABSCHNITT 5: MISSIONSSTATUS
         // ===================================================================
-        // This section is provided - displays final status
+        // Dieser Abschnitt ist vorgegeben - zeigt den Endstatus
 
         System.out.println();
         System.out.println("================================================");
@@ -291,7 +306,7 @@ public class Exercise04_Extension {
 }
 
 /*
- * EXPECTED OUTPUT (when all TODOs are completed):
+ * ERWARTETE AUSGABE (wenn alle TODOs abgeschlossen sind):
  * ================================================
  * [SOL 122] GEOLOGICAL SURVEY SYSTEM INITIATED
  * ================================================
@@ -360,37 +375,40 @@ public class Exercise04_Extension {
  * ================================================
  *
  *
- * REFLECTION QUESTIONS:
+ * REFLEXIONSFRAGEN:
  * =====================
- * After completing this exercise, think about these questions:
+ * Überlege dir nach dieser Übung folgende Fragen:
  *
- * 1. Trace the execution: When the outer loop is at row=2, what values
- *    does the inner loop variable (col) take? List them in order.
+ * 1. Verfolge die Ausführung: Wenn die äußere Schleife bei row=2 ist,
+ *    welche Werte nimmt die innere Schleifenvariable (col) an? Listenliste
+ *    sie der Reihe nach auf.
  *
- * 2. How many total times does the innermost loop body execute in Part A
- *    (grid scan)? Can you predict this BEFORE running the program?
- *    HINT: outer iterations × inner iterations
+ * 2. Wie oft führt der Schleifenkörper insgesamt in Teil A (Grid-Scan) aus?
+ *    Kannst du dies VOR dem Ausführen des Programms vorhersagen?
+ *    HINWEIS: äußere Iterationen × innere Iterationen
  *
- * 3. What would happen if you used the same variable name for both the
- *    outer and inner loops (e.g., both named 'i')? Why is this a problem?
- *    HINT: Think about variable scope
+ * 3. Was würde passieren, wenn du denselben Variablennamen für die äußere
+ *    und innere Schleife verwendest (z.B. beide heißen 'i')? Warum ist das
+ *    ein Problem? HINWEIS: Denke über Variablenbereich nach
  *
- * 4. In Part B, how many total readings are collected? Show your calculation.
- *    Does the totalReadings counter match your prediction?
+ * 4. In Teil B, wie viele Ablesungen insgesamt werden gesammelt? Zeige
+ *    deine Berechnung. Passt der totalReadings-Zähler zu deiner
+ *    Vorhersage?
  *
- * 5. How does this exercise combine concepts from all three lessons?
- *    Give specific examples of:
- *    - Lesson 1 concepts (variables)
- *    - Lesson 2 concepts (conditionals)
- *    - Lesson 3 concepts (loops)
+ * 5. Wie kombiniert diese Übung Konzepte aus allen drei Lektionen?
+ *    Gebe spezifische Beispiele für:
+ *    - Lektion 1 Konzepte (Variablen)
+ *    - Lektion 2 Konzepte (Bedingungen)
+ *    - Lektion 3 Konzepte (Schleifen)
  *
- * 6. If you wanted to scan a 10×10 grid instead of 4×5, what would you
- *    need to change? How many total positions would be scanned?
+ * 6. Wenn du statt einer 4×5 ein 10×10 Raster scannen möchtest, was
+ *    müsstest du ändern? Wie viele Positionen würden insgesamt gescannt?
  *
- * 7. Challenge: Can you calculate the average sensor reading from Part B?
- *    What additional variable(s) would you need?
- *    HINT: Think about the accumulator pattern from Exercise 2
+ * 7. Herausforderung: Kannst du die durchschnittliche Sensorablesung aus
+ *    Teil B berechnen? Welche zusätzliche(n) Variable(n) brauchst du?
+ *    HINWEIS: Denke an das Akkumulatormuster von Übung 2
  *
- * 8. Why is it important to use descriptive variable names like 'row' and 'col'
- *    instead of generic names like 'i' and 'j' in nested loops?
+ * 8. Warum ist es wichtig, aussagekräftige Variablennamen wie 'row' und
+ *    'col' statt generischer Namen wie 'i' und 'j' in verschachtelten
+ *    Schleifen zu verwenden?
  */

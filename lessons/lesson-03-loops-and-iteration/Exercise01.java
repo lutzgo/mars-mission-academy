@@ -1,38 +1,41 @@
 /**
- * Exercise 1: System Startup Countdown Sequence
+ * Übung 1: Abstiegszähler für Systemstart-Sequenz
  *
- * PROGRESSION: This is Exercise 1 of 4. Complete this exercise first.
- *              After completing this, move on to Exercise02.java.
+ * FORTSCHRITT: Dies ist Übung 1 von 4. Beginne mit dieser Übung.
+ *              Danach gehe zu Exercise02.java über.
  *
- * Mission Context: As a Mars mission systems engineer, you must implement
- * the rover's startup countdown sequence. Before daily operations begin,
- * critical systems initialize with countdown timers to ensure proper
- * sequencing. Your task is to implement countdown sequences that announce
- * each step and confirm completion.
+ * Mission Context: Als Ingenieur für die Marsmissions-Systeme musst du
+ * die Abstiegszähler-Sequenz des Rovers implementieren. Vor Beginn der
+ * täglichen Operationen werden kritische Systeme mit Abstiegszählern
+ * initialisiert, um richtige Reihenfolge zu sichern. Deine Aufgabe ist es,
+ * Abstiegszähler-Sequenzen zu implementieren, die jeden Schritt ankündigen
+ * und den Abschluss bestätigen.
  *
- * Learning Focus:
- * - while loop syntax and structure
- * - Loop control variable initialization
- * - Decrement operator and countdown patterns
- * - Loop termination conditions
- * - Avoiding infinite loops
+ * Lernziele:
+ * - while-Schleife Syntax und Struktur
+ * - Schleifen-Steuer-Variableninitialisierung
+ * - Dekrementoperator und Abstiegszählermuster
+ * - Schleifenbeendigungsbedingungen
+ * - Vermeidung von Endlosschleifen
  *
- * Estimated Time: 15-20 minutes
+ * Geschätzte Zeit: 15-20 Minuten
  *
  * ===================================================================
- * CRITICAL: Avoid Infinite Loops!
+ * KRITISCH: Endlosschleifen vermeiden!
  * ===================================================================
- * An infinite loop runs forever because the loop condition never becomes
- * false. This happens when you forget to modify the loop control variable.
+ * Eine Endlosschleife läuft ewig, weil die Schleifenbedingung nie falsch
+ * wird. Dies passiert, wenn man vergisst, die Schleifensteuer-Variable
+ * zu ändern.
  *
- * For COUNTDOWN: You MUST use countdown-- to decrease the value
- * For COUNT-UP: You MUST use counter++ to increase the value
+ * Für ABSTIEGSZÄHLER: Du MUSST countdown-- verwenden, um den Wert zu
+ * verringern
+ * Für HOCHZÄHLER: Du MUSST counter++ verwenden, um den Wert zu erhöhen
  *
- * Without this, your loop will never stop!
+ * Ohne dies wird deine Schleife nie enden!
  *
- * If your program gets stuck:
- * - In BlueJ, click the "Terminate" button in the Terminal window
- * - Or close the Terminal window to stop the program
+ * Wenn dein Programm stecken bleibt:
+ * - In BlueJ klicke auf die "Terminate"-Schaltfläche im Terminal-Fenster
+ * - Oder schließe das Terminal-Fenster, um das Programm zu stoppen
  * ===================================================================
  *
  * @author Mars Mission Programming Academy
@@ -41,86 +44,89 @@
 public class Exercise01 {
 
     /**
-     * Main method - Implement rover system initialization countdown.
+     * Hauptmethode - Implementiere den Abstiegszähler für die Rover-Systeminitialisierung.
      *
-     * @param args Command line arguments (not used)
+     * @param args Befehlszeilenargumente (nicht verwendet)
      */
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION HEADER
+        // ABSCHNITT 1: MISSIONSHEADER
         // ===================================================================
-        // This section is provided - displays mission information
+        // Dieser Abschnitt ist vorgegeben - zeigt Missionssinformationen
 
         System.out.println("[SOL 90] ROVER SYSTEM INITIALIZATION SEQUENCE");
         System.out.println("================================================");
 
         // ===================================================================
-        // SECTION 2: PRIMARY COUNTDOWN SEQUENCE
+        // ABSCHNITT 2: HAUPTABSTIEGSZÄHLER-SEQUENZ
         // ===================================================================
-        // Your task: Implement a countdown from 10 to 1 using a while loop.
-        // Each iteration should display the current countdown value.
+        // Deine Aufgabe: Implementiere einen Abstiegszähler von 10 bis 1 mit
+        // einer while-Schleife. Jede Iteration zeigt den aktuellen Zählwert.
 
         System.out.println("[SOL 90] PRIMARY SYSTEMS COUNTDOWN:");
 
-        // TODO: [Exercise 1.1] Declare and initialize an int variable named 'countdown'
-        //       Set it to 10 (the starting countdown value)
+        // TODO: [Übung 1.1] Deklariere und initialisiere eine int-Variable
+        // namens 'countdown' und setze sie auf 10 (der Startzählwert)
 
 
-        // TODO: [Exercise 1.2] Write a while loop that continues as long as countdown > 0
-        //       HINT: while (condition) { ... }
-        //       The condition should be: countdown > 0
+        // TODO: [Übung 1.2] Schreibe eine while-Schleife, die läuft, solange
+        // countdown > 0. HINWEIS: while (bedingung) { ... }
+        // Die Bedingung sollte sein: countdown > 0
 
 
-            // TODO: [Exercise 1.3] Inside the loop, display the countdown message
-            //       Format: "[SOL 90] T-minus " + countdown + " seconds..."
-            //       HINT: Use System.out.println()
+            // TODO: [Übung 1.3] Zeige die Abstiegszähl-Nachricht an
+            // Format: "[SOL 90] T-minus " + countdown + " seconds..."
+            // HINWEIS: Verwende System.out.println()
 
 
-            // TODO: [Exercise 1.4] Decrement the countdown variable
-            //       IMPORTANT: Without this line, the loop will run FOREVER!
-            //       HINT: Use countdown-- to decrease the value by 1
+            // TODO: [Übung 1.4] Dekrementiere die countdown-Variable
+            // WICHTIG: Ohne diese Zeile läuft die Schleife EWIG!
+            // HINWEIS: Verwende countdown-- um den Wert um 1 zu verringern
 
 
-        // End of while loop
+        // Ende der while-Schleife
 
-        // TODO: [Exercise 1.5] After the loop completes, display completion message
-        //       Message: "[SOL 90] PRIMARY SYSTEMS INITIALIZATION COMPLETE"
-        //       Add a blank line after (use System.out.println();)
+        // TODO: [Übung 1.5] Zeige nach Schleifenende die Abschlussmeldung
+        // Nachricht: "[SOL 90] PRIMARY SYSTEMS INITIALIZATION COMPLETE"
+        // Füge eine Leerzeile nach (verwende System.out.println();)
 
 
 
         // ===================================================================
-        // SECTION 3: COMPONENT ACTIVATION COUNTDOWN
+        // ABSCHNITT 3: KOMPONENTEN-AKTIVIERUNGS-ABSTIEGSZÄHLER
         // ===================================================================
-        // Your task: Implement another countdown from 5 to 1 for component activation.
+        // Deine Aufgabe: Implementiere einen weiteren Abstiegszähler von 5
+        // bis 1 für die Komponentenaktivierung.
 
         System.out.println("[SOL 90] COMPONENT ACTIVATION SEQUENCE:");
 
-        // TODO: [Exercise 1.6] Declare and initialize an int variable named 'component'
-        //       Set it to 5 (activating 5 components in reverse order)
+        // TODO: [Übung 1.6] Deklariere und initialisiere eine int-Variable
+        // namens 'component' und setze sie auf 5 (aktiviere 5 Komponenten
+        // in umgekehrter Reihenfolge)
 
 
-        // TODO: [Exercise 1.7] Write a while loop that continues as long as component > 0
-        //       This is similar to the previous loop but with a different variable
+        // TODO: [Übung 1.7] Schreibe eine while-Schleife, die läuft, solange
+        // component > 0. Dies ist ähnlich wie die vorherige Schleife mit
+        // einer anderen Variablen
 
 
-            // TODO: [Exercise 1.8] Inside the loop, display activation message
-            //       Format: "[SOL 90] Activating component " + component + "..."
+            // TODO: [Übung 1.8] Zeige die Aktivierungsmeldung an
+            // Format: "[SOL 90] Activating component " + component + "..."
 
 
-            // Don't forget to decrement! (component--)
+            // Vergiss nicht zu dekrementieren! (component--)
 
 
-        // End of while loop
+        // Ende der while-Schleife
 
         System.out.println("[SOL 90] ALL COMPONENTS ACTIVATED");
         System.out.println();
 
         // ===================================================================
-        // SECTION 4: MISSION STATUS SUMMARY
+        // ABSCHNITT 4: MISSIONSSTATUS-ZUSAMMENFASSUNG
         // ===================================================================
-        // This section is provided - displays final status
+        // Dieser Abschnitt ist vorgegeben - zeigt den Endstatus
 
         System.out.println("================================================");
         System.out.println("[SOL 90] MISSION STATUS: ROVER OPERATIONAL");
@@ -128,7 +134,7 @@ public class Exercise01 {
 }
 
 /*
- * EXPECTED OUTPUT (when all TODOs are completed):
+ * ERWARTETE AUSGABE (wenn alle TODOs abgeschlossen sind):
  * ================================================
  * [SOL 90] ROVER SYSTEM INITIALIZATION SEQUENCE
  * ================================================
@@ -157,23 +163,24 @@ public class Exercise01 {
  * [SOL 90] MISSION STATUS: ROVER OPERATIONAL
  *
  *
- * REFLECTION QUESTIONS:
+ * REFLEXIONSFRAGEN:
  * =====================
- * After completing this exercise, think about these questions:
+ * Überlege dir nach dieser Übung folgende Fragen:
  *
- * 1. What would happen if you forgot the countdown-- statement inside the
- *    while loop? Why is this dangerous?
+ * 1. Was würde passieren, wenn du die countdown-- Anweisung in der
+ *    while-Schleife vergisst? Warum ist das gefährlich?
  *
- * 2. Why do we use countdown > 0 instead of countdown >= 0 as the loop
- *    condition? What difference does it make?
- *    HINT: Try changing it and see what happens!
+ * 2. Warum verwenden wir countdown > 0 statt countdown >= 0 als
+ *    Schleifenbedingung? Welchen Unterschied macht das?
+ *    HINWEIS: Versuche es zu ändern und schau, was passiert!
  *
- * 3. How many times does the while loop execute? Can you predict this
- *    before running the program?
- *    HINT: The countdown starts at 10 and goes while countdown > 0
+ * 3. Wie oft führt die while-Schleife aus? Kannst du dies vorhersagen,
+ *    bevor du das Programm ausführst?
+ *    HINWEIS: Der Abstiegszähler startet bei 10 und läuft solange
+ *    countdown > 0
  *
- * 4. What would you need to change to count down from 20 instead of 10?
+ * 4. Was musst du ändern, um von 20 statt von 10 abwärts zu zählen?
  *
- * 5. Could you use a for loop instead of a while loop for this countdown?
- *    Would that be better or worse? Why?
+ * 5. Könntest du statt einer while-Schleife eine for-Schleife für diesen
+ *    Abstiegszähler verwenden? Wäre das besser oder schlechter? Warum?
  */
