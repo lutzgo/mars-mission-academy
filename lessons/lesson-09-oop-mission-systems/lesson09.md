@@ -1,103 +1,103 @@
 ==========================================================================
-     MARS MISSION PROGRAMMING ACADEMY - LESSON 09: OOP
+     MARS MISSION PROGRAMMING ACADEMY - LEKTION 09: OOP
 ================================================================================
     [o==o]   |====|   /|\         SOL 359-410 (52 SOLS)
             |====|   / | \
             |====|     |
 ================================================================================
 
-# Lesson 9: Object-Oriented Programming (Building Mission Systems)
+# Lektion 9: Objektorientierte Programmierung (Aufbau von Missionen-Systemen)
 
-**Mission Brief**: Designing Intelligent Systems on Mars
-**Sol Range**: Sol 359-410 (52 Sols)
-**Complexity Level**: Advanced
-**Prerequisites**: Lessons 1-8
-
----
-
-## Table of Contents
-
-1. [Introduction](#introduction)
-2. [Classes and Objects](#classes-and-objects)
-3. [Encapsulation](#encapsulation)
-4. [Inheritance](#inheritance)
-5. [Polymorphism](#polymorphism)
-6. [Integration - Bringing It All Together](#integration)
-7. [Testing Strategy](#testing-strategy)
-8. [Common Pitfalls and Troubleshooting](#common-pitfalls)
-9. [Forward References to Lesson 10](#forward-references)
-10. [Glossary](#glossary)
+**Missionsbefehl**: Intelligente Systeme auf dem Mars entwerfen
+**Sol-Bereich**: Sol 359-410 (52 Sols)
+**Schwierigkeitsgrad**: Fortgeschritten
+**Voraussetzungen**: Lektionen 1-8
 
 ---
 
-## Introduction
+## Inhaltsverzeichnis
 
-Welcome to Lesson 9, where you'll learn the fundamental principles of **Object-Oriented Programming (OOP)**—one of the most powerful paradigms in software engineering. By the end of this lesson, you'll be able to design and build complex, maintainable systems using four core OOP concepts:
+1. [Einführung](#einführung)
+2. [Klassen und Objekte](#klassen-und-objekte)
+3. [Kapselung](#kapselung)
+4. [Vererbung](#vererbung)
+5. [Polymorphie](#polymorphie)
+6. [Integration - Alles zusammenbringen](#integration)
+7. [Teststrategie](#teststrategie)
+8. [Häufige Fehler und Problembehebung](#häufige-fehler)
+9. [Verweise auf Lektion 10](#verweise)
+10. [Glossar](#glossar)
 
-1. **Classes & Objects**: Creating blueprints for data and behavior
-2. **Encapsulation**: Hiding details and protecting data integrity
-3. **Inheritance**: Creating specialized versions that share common features
-4. **Polymorphism**: Managing diverse types uniformly through a common interface
+---
 
-### Why Object-Oriented Programming?
+## Einführung
 
-Up until now, you've been writing **procedural code**—sequences of instructions that operate on data. OOP offers a fundamentally different approach: you model your programs as **objects** that interact with each other, much like real-world entities.
+Willkommen zu Lektion 9, in der du die grundlegenden Prinzipien der **Objektorientierten Programmierung (OOP)** lernst – eines der mächtigsten Paradigmen in der Softwareentwicklung. Am Ende dieser Lektion wirst du in der Lage sein, komplexe, wartbare Systeme mit vier grundlegenden OOP-Konzepten zu entwerfen und zu erstellen:
 
-**Benefits of OOP**:
-- **Organization**: Code structure mirrors problem structure
-- **Reusability**: Write common code once, inherit everywhere
-- **Maintainability**: Changes are localized to specific classes
-- **Extensibility**: Add new types without modifying existing code
-- **Natural Modeling**: Objects represent real-world entities intuitively
+1. **Klassen & Objekte**: Entwürfe für Daten und Verhalten erstellen
+2. **Kapselung**: Details verbergen und Datenintegrität schützen
+3. **Vererbung**: Spezialisierte Versionen erstellen, die gemeinsame Eigenschaften nutzen
+4. **Polymorphie**: Vielfältige Typen einheitlich über eine gemeinsame Schnittstelle verwalten
 
-### Mission Context
+### Warum Objektorientierte Programmierung?
 
-Your Mars mission has become increasingly complex. You're managing rovers, drills, solar panels, life support systems, and navigation modules. Each piece of equipment has unique capabilities, but they also share common features. OOP provides the perfect framework for organizing this complexity.
+Bisher hast du **prozedurale Code** geschrieben – Sequenzen von Anweisungen, die auf Daten operieren. OOP bietet einen grundlegend anderen Ansatz: du modellierst deine Programme als **Objekte**, die miteinander interagieren, ähnlich wie Entitäten in der realen Welt.
 
-**What You'll Build**:
-- **Exercise 1**: Rover class with encapsulation (Sol 359-380)
-- **Exercise 2**: MissionEquipment hierarchy with inheritance (Sol 381-393)
-- **Exercise 3**: Fleet management system with polymorphism (Sol 394-404)
-- **Exercise 4**: Your own intelligent system design (Sol 405-410)
+**Vorteile der OOP**:
+- **Organisation**: Codestruktur spiegelt Problemstruktur wider
+- **Wiederverwendbarkeit**: Schreibe gemeinsamen Code einmal, vererbe überall
+- **Wartbarkeit**: Änderungen sind auf spezifische Klassen begrenzt
+- **Erweiterbarkeit**: Füge neue Typen hinzu, ohne vorhandenen Code zu ändern
+- **Natürliche Modellierung**: Objekte repräsentieren reale Entitäten intuitiv
 
-### Learning Progression
+### Missionskontext
 
-This lesson follows a carefully structured progression:
+Deine Mars-Mission ist zunehmend komplexer geworden. Du verwaltest Rover, Bohrer, Solarpanels, Lebenserhaltungssysteme und Navigationsmodule. Jedes Gerät hat einzigartige Fähigkeiten, aber sie teilen auch gemeinsame Eigenschaften. OOP bietet das perfekte Rahmenwerk, um diese Komplexität zu organisieren.
 
-1. **60% Scaffolding** (Exercise 1): Learn classes and encapsulation with extensive guidance
-2. **40% Scaffolding** (Exercise 2): Apply inheritance with moderate guidance
-3. **20% Scaffolding** (Exercise 3): Implement polymorphism with minimal guidance
-4. **10% Scaffolding** (Exercise 4): Design your own system with conceptual prompts only
+**Was du aufbauen wirst**:
+- **Übung 1**: Rover-Klasse mit Kapselung (Sol 359-380)
+- **Übung 2**: MissionEquipment-Hierarchie mit Vererbung (Sol 381-393)
+- **Übung 3**: Flottenverwaltungssystem mit Polymorphie (Sol 394-404)
+- **Übung 4**: Dein eigenes intelligentes System-Design (Sol 405-410)
 
-By Exercise 4, you'll be designing complete OOP systems independently!
+### Lernfortschritt
+
+Diese Lektion folgt einem sorgfältig strukturierten Fortschritt:
+
+1. **60% Gerüst** (Übung 1): Erlernte Klassen und Kapselung mit umfassender Anleitung
+2. **40% Gerüst** (Übung 2): Wende Vererbung mit gemäßigter Anleitung an
+3. **20% Gerüst** (Übung 3): Implementiere Polymorphie mit minimaler Anleitung
+4. **10% Gerüst** (Übung 4): Entwerfe dein eigenes System mit nur konzeptionellen Hinweisen
+
+Nach Übung 4 wirst du komplette OOP-Systeme unabhängig entwerfen!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Classes and Objects
+## Klassen und Objekte
 
-### The Fundamental Concept
+### Das grundlegende Konzept
 
-A **class** is a **blueprint** that defines what data (fields) and behaviors (methods) objects of that type will have. An **object** is a **specific instance** created from that blueprint.
+Eine **Klasse** ist ein **Entwurf**, der definiert, welche Daten (Attribute) und Verhalten (Methoden) Objekte dieses Typs haben werden. Ein **Objekt** ist eine **spezifische Instanz**, die aus diesem Entwurf erstellt wird.
 
-**Analogy**: Think of a class as an architectural blueprint for a house. The blueprint defines rooms, dimensions, and features. Each house built from that blueprint is an object—a specific, tangible instance.
+**Analogie**: Denke an eine Klasse als architektonischen Entwurf für ein Haus. Der Entwurf definiert Zimmer, Abmessungen und Eigenschaften. Jedes Haus, das aus diesem Entwurf gebaut wird, ist ein Objekt – eine spezifische, greifbare Instanz.
 
-### Anatomy of a Class
+### Aufbau einer Klasse
 
 ```java
 public class Rover {
-    // FIELDS (data) - what the object knows
+    // ATTRIBUTE (Daten) - was das Objekt weiß
     private String roverId;
     private int energyLevel;
 
-    // CONSTRUCTOR - how the object is initialized
+    // KONSTRUKTOR - wie das Objekt initialisiert wird
     public Rover(String id, int energy) {
         this.roverId = id;
         this.energyLevel = energy;
     }
 
-    // METHODS (behavior) - what the object can do
+    // METHODEN (Verhalten) - was das Objekt tun kann
     public void move(String destination) {
-        // Implementation...
+        // Implementierung...
     }
 
     public int getEnergyLevel() {
@@ -106,53 +106,53 @@ public class Rover {
 }
 ```
 
-**Components Explained**:
+**Komponenten erklärt**:
 
-1. **Fields (Instance Variables)**:
-   - Store the object's **state** (data)
-   - Each object has its own copy of these fields
-   - Usually declared `private` for encapsulation (more on this soon)
+1. **Attribute (Instanzvariablen)**:
+   - Speichern den **Zustand** des Objekts (Daten)
+   - Jedes Objekt hat seine eigene Kopie dieser Attribute
+   - Werden normalerweise `private` deklariert, um Kapselung zu erzwingen (mehr dazu später)
 
-2. **Constructor**:
-   - Special method with the **same name as the class**
-   - **No return type** (not even `void`)
-   - Called automatically when you create a new object with `new`
-   - Initializes the object's fields
+2. **Konstruktor**:
+   - Besondere Methode mit dem **gleichen Namen wie die Klasse**
+   - **Kein Rückgabetyp** (nicht einmal `void`)
+   - Wird automatisch aufgerufen, wenn du ein neues Objekt mit `new` erstellst
+   - Initialisiert die Attribute des Objekts
 
-3. **Methods (Instance Methods)**:
-   - Define what the object can **do** (behavior)
-   - Can access and modify the object's fields
-   - Called on specific object instances
+3. **Methoden (Instanzmethoden)**:
+   - Definieren, was das Objekt **tun kann** (Verhalten)
+   - Können auf die Attribute des Objekts zugreifen und sie verändern
+   - Werden auf spezifischen Objektinstanzen aufgerufen
 
-### Creating Objects (Instantiation)
+### Erstelle von Objekten (Instanziierung)
 
-Once you've defined a class, you create objects using the `new` keyword:
+Sobald du eine Klasse definiert hast, erstellst du Objekte mit dem Schlüsselwort `new`:
 
 ```java
-// Create a new Rover object
+// Erstelle ein neues Rover-Objekt
 Rover spirit = new Rover("Spirit", 100);
 Rover opportunity = new Rover("Opportunity", 95);
 
-// Each object is independent
+// Jedes Objekt ist unabhängig
 spirit.move("Exploration Zone Alpha");
 opportunity.move("Research Station Beta");
 
-// Each has its own energy level
-System.out.println(spirit.getEnergyLevel());     // 85 (moved, consumed energy)
-System.out.println(opportunity.getEnergyLevel()); // 80 (moved, consumed energy)
+// Jedes hat sein eigenes Energieniveau
+System.out.println(spirit.getEnergyLevel());     // 85 (bewegte, verbrauchte Energie)
+System.out.println(opportunity.getEnergyLevel()); // 80 (bewegte, verbrauchte Energie)
 ```
 
-**Key Point**: `spirit` and `opportunity` are **separate objects** created from the same `Rover` class blueprint. They have independent state—modifying one doesn't affect the other.
+**Wichtiger Punkt**: `spirit` und `opportunity` sind **separate Objekte**, die aus dem gleichen `Rover`-Klassenentwurf erstellt werden. Sie haben unabhängigen Zustand – das Ändern eines beeinträchtigt nicht das andere.
 
 
 [ASCII Diagram Description: Class as blueprint on left creates multiple object instances on right with different field values, demonstrating one-to-many relationship.]
 
 ```
-  CLASS (Blueprint)                   OBJECTS (Instances)
+  KLASSE (Entwurf)                    OBJEKTE (Instanzen)
 
   +----------------+                 +------------------+
   | Rover          |                 | Rover            |
-  |----------------|   creates -->   |------------------|
+  |----------------|   erstellt -->  |------------------|
   | - roverId      |                 | - roverId: "R1"  |
   | - energyLevel  |                 | - energyLevel: 85|
   | - location     |                 | - location: "A3" |
@@ -162,7 +162,7 @@ System.out.println(opportunity.getEnergyLevel()); // 80 (moved, consumed energy)
   +----------------+                 +------------------+
 
                                      +------------------+
-                          creates -> | Rover            |
+                          erstellt -> | Rover            |
                                      |------------------|
                                      | - roverId: "R2"  |
                                      | - energyLevel: 92|
@@ -172,97 +172,97 @@ System.out.println(opportunity.getEnergyLevel()); // 80 (moved, consumed energy)
                                      | + recharge()     |
                                      +------------------+
 
-  One class blueprint creates many independent objects.
+  Ein Klassenentwurf erstellt viele unabhängige Objekte.
 ```
 
-**Caption:** Each object has its own copy of the fields defined in the class. Changing one object's energy level doesn't affect another object's energy level.
+**Beschriftung:** Jedes Objekt hat seine eigene Kopie der Attribute, die in der Klasse definiert sind. Das Ändern des Energieniveaus eines Objekts beeinträchtigt nicht das Energieniveau eines anderen Objekts.
 
 
-### The `this` Keyword
+### Das Schlüsselwort `this`
 
-Inside a class, `this` refers to **the current object instance**—the specific object whose method is being called.
+Innerhalb einer Klasse bezieht sich `this` auf **die aktuelle Objektinstanz** – das spezifische Objekt, dessen Methode gerade aufgerufen wird.
 
 ```java
 public class Rover {
     private String roverId;
 
     public Rover(String roverId) {
-        // 'this.roverId' refers to the field
-        // 'roverId' refers to the parameter
+        // 'this.roverId' bezieht sich auf das Attribut
+        // 'roverId' bezieht sich auf den Parameter
         this.roverId = roverId;
     }
 
     public void displayInfo() {
-        // 'this' refers to the current object
+        // 'this' bezieht sich auf das aktuelle Objekt
         System.out.println("This rover is: " + this.roverId);
     }
 }
 ```
 
-**When to Use `this`**:
-- **Required**: When parameter names match field names (constructor above)
-- **Clarification**: To explicitly indicate you're referring to a field
-- **Method Chaining**: Return `this` to chain method calls (advanced)
+**Wann man `this` verwendet**:
+- **Erforderlich**: Wenn Parameternamen mit Attributnamen übereinstimmen (Konstruktor oben)
+- **Klarstellung**: Um explizit anzuzeigen, dass du dich auf ein Attribut beziehst
+- **Methodenverkettung**: Gibt `this` zurück, um Methodenaufrufe zu verketten (fortgeschritten)
 
-**Common Misunderstanding**: You don't *always* need `this` when accessing fields:
+**Häufiges Missverständnis**: Du benötigst `this` nicht *immer*, wenn du auf Attribute zugreifst:
 
 ```java
 public void showEnergy() {
-    // These are equivalent:
-    System.out.println(this.energyLevel);  // Explicit
-    System.out.println(energyLevel);       // Implicit (preferred when unambiguous)
+    // Diese sind gleichwertig:
+    System.out.println(this.energyLevel);  // Explizit
+    System.out.println(energyLevel);       // Implizit (bevorzugt, wenn eindeutig)
 }
 ```
 
-### Classes vs. Objects: Key Differences
+### Klassen vs. Objekte: Schlüsselunterschiede
 
-| **Class** | **Object** |
+| **Klasse** | **Objekt** |
 |-----------|------------|
-| Blueprint/template | Specific instance |
-| Defines structure | Has actual data |
-| Written once | Can create many |
-| `Rover` (the concept) | `spirit`, `opportunity` (specific rovers) |
+| Entwurf/Vorlage | Spezifische Instanz |
+| Definiert Struktur | Hat tatsächliche Daten |
+| Einmal geschrieben | Viele erstellen |
+| `Rover` (das Konzept) | `spirit`, `opportunity` (spezifische Rover) |
 
-### BlueJ Object Bench
+### BlueJ-Objektbank
 
-BlueJ provides the **object bench**—a visual area where you can see and interact with objects:
+BlueJ bietet die **Objektbank** – einen visuellen Bereich, in dem du Objekte sehen und mit ihnen interagieren kannst:
 
-**Creating Objects on the Bench**:
-1. Compile your class (click "Compile")
-2. Right-click the class icon
-3. Select `new Rover(...)` (or your class name)
-4. Enter constructor parameters in the dialog
-5. Object appears on the bench with a name (e.g., `rover1`)
+**Erstelle von Objekten auf der Bank**:
+1. Kompiliere deine Klasse (klicke auf "Compile")
+2. Klicke mit der rechten Maustaste auf das Klassensymbol
+3. Wähle `new Rover(...)` (oder deinen Klassennamen)
+4. Gib Konstruktorparameter im Dialog ein
+5. Objekt erscheint auf der Bank mit einem Namen (z.B. `rover1`)
 
-**Interacting with Objects**:
-- **Right-click object** → **Invoke method**: Call methods on the object
-- **Right-click object** → **Inspect**: View all field values
-- **Observe state changes**: Invoke methods, then inspect to see how fields changed
+**Interaktion mit Objekten**:
+- **Rechtsklick auf Objekt** → **Methode aufrufen**: Rufe Methoden auf dem Objekt auf
+- **Rechtsklick auf Objekt** → **Prüfen**: Sehe alle Attributwerte
+- **Beobachte Zustandsänderungen**: Rufe Methoden auf, dann überprüfe, wie sich Attribute geändert haben
 
-**Benefits**:
-- **Visual Learning**: See objects as tangible entities
-- **Interactive Testing**: Experiment without writing test code
-- **Debugging**: Inspect internal state at any time
+**Vorteile**:
+- **Visuelles Lernen**: Sehe Objekte als greifbare Entitäten
+- **Interaktives Testen**: Experimentiere ohne Testcode zu schreiben
+- **Debugging**: Überprüfe den internen Zustand jederzeit
 
-### Practical Example: Rover Class
+### Praktisches Beispiel: Rover-Klasse
 
-Let's build a complete `Rover` class step-by-step:
+Bauen wir eine komplette `Rover`-Klasse schrittweise:
 
 ```java
 public class Rover {
-    // Step 1: Define fields (what a rover "knows")
+    // Schritt 1: Definiere Attribute (was ein Rover "weiß")
     private String roverId;
     private int energyLevel;
     private String location;
 
-    // Step 2: Constructor (how to create a rover)
+    // Schritt 2: Konstruktor (wie man einen Rover erstellt)
     public Rover(String id, int energy, String loc) {
         this.roverId = id;
         this.energyLevel = energy;
         this.location = loc;
     }
 
-    // Step 3: Getters (read-only access to fields)
+    // Schritt 3: Getter (Nur-Lese-Zugriff auf Attribute)
     public String getRoverId() {
         return roverId;
     }
@@ -275,7 +275,7 @@ public class Rover {
         return location;
     }
 
-    // Step 4: Behavior methods (what a rover can "do")
+    // Schritt 4: Verhaltensmethoden (was ein Rover "tun kann")
     public void move(String destination) {
         if (energyLevel < 15) {
             System.out.println("ERROR: Insufficient energy.");
@@ -296,92 +296,92 @@ public class Rover {
 }
 ```
 
-**Using the Rover Class**:
+**Verwendung der Rover-Klasse**:
 
 ```java
-// Create two independent rovers
+// Erstelle zwei unabhängige Rover
 Rover spirit = new Rover("Spirit", 100, "Base Camp");
 Rover opportunity = new Rover("Opportunity", 90, "Landing Site");
 
-// Operate Spirit
-spirit.move("Crater Rim");        // Energy: 85%
-spirit.move("Rock Formation");    // Energy: 70%
-spirit.recharge(30);              // Energy: 100%
+// Betreibe Spirit
+spirit.move("Crater Rim");        // Energie: 85 %
+spirit.move("Rock Formation");    // Energie: 70 %
+spirit.recharge(30);              // Energie: 100 %
 
-// Operate Opportunity independently
-opportunity.move("Sand Dunes");   // Energy: 75%
+// Betreibe Opportunity unabhängig
+opportunity.move("Sand Dunes");   // Energie: 75 %
 
-// Each rover has its own state
+// Jeder Rover hat seinen eigenen Zustand
 System.out.println(spirit.getLocation());      // "Rock Formation"
 System.out.println(opportunity.getLocation()); // "Sand Dunes"
 ```
 
-### Common Pitfalls
+### Häufige Fehler
 
-**Pitfall 1: Forgetting `new`**
+**Fehler 1: `new` vergessen**
 ```java
-Rover spirit;  // Declares a variable, but NO object yet!
+Rover spirit;  // Deklariert eine Variable, aber KEIN Objekt!
 spirit.move("Camp");  // ERROR: NullPointerException
 
-// FIX: Use 'new' to create the object
+// FIX: Verwende 'new', um das Objekt zu erstellen
 Rover spirit = new Rover("Spirit", 100, "Base");
 ```
 
-**Pitfall 2: Confusing Class and Object**
+**Fehler 2: Klasse und Objekt verwechseln**
 ```java
-// WRONG: Can't call instance methods on the class
-Rover.move("Camp");  // ERROR: Can't call instance method on class name
+// FALSCH: Kann nicht instance-Methoden auf der Klasse aufrufen
+Rover.move("Camp");  // ERROR: Kann nicht instance-Methode auf Klassennamen aufrufen
 
-// CORRECT: Call instance methods on objects
+// RICHTIG: Rufe instance-Methoden auf Objekten auf
 Rover spirit = new Rover("Spirit", 100, "Base");
-spirit.move("Camp");  // ✓ Correct
+spirit.move("Camp");  // ✓ Korrekt
 ```
 
-**Pitfall 3: Incorrect Constructor Syntax**
+**Fehler 3: Falsche Konstruktorsyntax**
 ```java
-// WRONG: Constructor has a return type
-public void Rover(String id) { ... }  // This is NOT a constructor!
+// FALSCH: Konstruktor hat einen Rückgabetyp
+public void Rover(String id) { ... }  // Das ist KEIN Konstruktor!
 
-// CORRECT: Constructor has no return type
-public Rover(String id) { ... }  // ✓ Valid constructor
+// RICHTIG: Konstruktor hat keinen Rückgabetyp
+public Rover(String id) { ... }  // ✓ Gültiger Konstruktor
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Encapsulation
+## Kapselung
 
-### The Principle
+### Das Prinzip
 
-**Encapsulation** means **hiding internal details** and exposing only what's necessary through a **public interface**. It's about protecting an object's data and ensuring it can only be modified in controlled ways.
+**Kapselung** bedeutet **interne Details verbergen** und nur das Notwendige über eine **öffentliche Schnittstelle** offenlegen. Es geht darum, die Daten eines Objekts zu schützen und sicherzustellen, dass sie nur auf kontrollierte Weise geändert werden können.
 
-**Real-World Analogy**: A car's steering wheel, pedals, and dashboard are your **public interface**—you interact with the car through these. The internal engine mechanics are **hidden** (encapsulated)—you don't directly manipulate pistons or fuel injection.
+**Real-World-Analogie**: Das Lenkrad, die Pedale und das Armaturenbrett eines Autos sind deine **öffentliche Schnittstelle** – du interagierst mit dem Auto über diese. Die inneren Motormechaniken sind **verborgen** (gekapselt) – du manipulierst nicht direkt Kolben oder Einspritzung.
 
-### Why Encapsulation Matters
+### Warum Kapselung wichtig ist
 
-**Problem Without Encapsulation**:
+**Problem ohne Kapselung**:
 ```java
 public class Rover {
-    public int energyLevel;  // PUBLIC field - anyone can modify!
+    public int energyLevel;  // ÖFFENTLICHES Attribut - jeder kann es ändern!
 }
 
-// Elsewhere in code:
+// Anderswo im Code:
 Rover spirit = new Rover();
-spirit.energyLevel = -50;  // OOPS! Invalid state!
-spirit.energyLevel = 200;  // OOPS! Energy should be 0-100!
+spirit.energyLevel = -50;  // OOPS! Ungültiger Zustand!
+spirit.energyLevel = 200;  // OOPS! Energie sollte 0-100 sein!
 ```
 
-Without encapsulation, there's **no control** over data integrity. Anyone can set invalid values, breaking your object's invariants.
+Ohne Kapselung gibt es **keine Kontrolle** über die Datenintegrität. Jeder kann ungültige Werte setzen und die Invarianten deines Objekts brechen.
 
-**Solution With Encapsulation**:
+**Lösung mit Kapselung**:
 ```java
 public class Rover {
-    private int energyLevel;  // PRIVATE field - hidden from outside
+    private int energyLevel;  // PRIVATES Attribut - von außen verborgen
 
-    // PUBLIC method with validation - controlled access!
+    // ÖFFENTLICHE Methode mit Validierung - kontrollierter Zugriff!
     public void setEnergyLevel(int energy) {
         if (energy < 0) {
             System.out.println("ERROR: Energy cannot be negative.");
-            return;  // Reject invalid value
+            return;  // Lehne ungültige Werte ab
         }
         if (energy > 100) {
             System.out.println("WARNING: Energy capped at 100%.");
@@ -396,49 +396,49 @@ public class Rover {
     }
 }
 
-// Now invalid values are rejected:
+// Jetzt werden ungültige Werte abgelehnt:
 Rover spirit = new Rover();
-spirit.setEnergyLevel(-50);  // Error message, field unchanged
-spirit.setEnergyLevel(200);  // Capped at 100
+spirit.setEnergyLevel(-50);  // Fehlermeldung, Attribut unverändert
+spirit.setEnergyLevel(200);  // Gedeckelt bei 100
 ```
 
-### Access Modifiers
+### Zugriffmodifizierer
 
-Java provides **access modifiers** to control visibility:
+Java bietet **Zugriffmodifizierer** zur Kontrolle der Sichtbarkeit:
 
-| **Modifier** | **Visibility** | **Use Case** |
+| **Modifizierer** | **Sichtbarkeit** | **Anwendungsfall** |
 |--------------|----------------|--------------|
-| `private` | Only within the same class | Fields (almost always) |
-| `public` | Anywhere | Methods (public interface), Classes |
-| `protected` | Same class + subclasses + same package | Fields in inheritance hierarchies |
-| (default) | Same package only | Rarely used explicitly |
+| `private` | Nur in der gleichen Klasse | Attribute (fast immer) |
+| `public` | Überall | Methoden (öffentliche Schnittstelle), Klassen |
+| `protected` | Gleiche Klasse + Subklassen + gleiches Paket | Attribute in Vererbungshierarchien |
+| (default) | Nur im gleichen Paket | Wird selten explizit verwendet |
 
 **Best Practice**:
-- **Fields**: Almost always `private` (encapsulation)
-- **Methods**: `public` if part of the class's interface, `private` if internal helper
-- **Classes**: `public` if meant to be used by others
+- **Attribute**: Fast immer `private` (Kapselung)
+- **Methoden**: `public`, wenn teil der Klassenschnittstelle, `private`, wenn interner Helfer
+- **Klassen**: `public`, wenn sie von anderen verwendet werden sollen
 
-### Getters and Setters
+### Getter und Setter
 
-**Getter**: Method that **returns** a private field's value (read access)
-**Setter**: Method that **modifies** a private field's value (write access, with validation)
+**Getter**: Methode, die den Wert eines privaten Attributs **zurückgibt** (Lesezugriff)
+**Setter**: Methode, die den Wert eines privaten Attributs **ändert** (Schreibzugriff, mit Validierung)
 
 ```java
 public class Rover {
     private String roverId;
     private int energyLevel;
 
-    // GETTER for roverId (read-only access)
+    // GETTER für roverId (Nur-Lese-Zugriff)
     public String getRoverId() {
         return roverId;
     }
 
-    // GETTER for energyLevel
+    // GETTER für energyLevel
     public int getEnergyLevel() {
         return energyLevel;
     }
 
-    // SETTER for energyLevel (with validation!)
+    // SETTER für energyLevel (mit Validierung!)
     public void setEnergyLevel(int energy) {
         if (energy < 0 || energy > 100) {
             System.out.println("ERROR: Energy must be 0-100.");
@@ -447,21 +447,21 @@ public class Rover {
         this.energyLevel = energy;
     }
 
-    // Note: No setter for roverId - it's read-only!
-    // Once set in constructor, it cannot be changed
+    // Hinweis: Kein Setter für roverId - es ist nur-lesen!
+    // Einmal im Konstruktor gesetzt, kann es nicht geändert werden
 }
 ```
 
-**Naming Conventions**:
-- Getter: `get` + FieldName (capitalized): `getEnergyLevel()`
-- Setter: `set` + FieldName (capitalized): `setEnergyLevel(int)`
-- Boolean getter: `is` + FieldName: `isActive()` (for boolean fields)
+**Namenkonventionen**:
+- Getter: `get` + Attributname (großgeschrieben): `getEnergyLevel()`
+- Setter: `set` + Attributname (großgeschrieben): `setEnergyLevel(int)`
+- Boolean Getter: `is` + Attributname: `isActive()` (für boolesche Attribute)
 
-### Benefits of Encapsulation
+### Vorteile der Kapselung
 
-**1. Data Integrity**
+**1. Datenintegrität**
 ```java
-// Setter ensures energy stays within valid range
+// Setter stellt sicher, dass Energie im gültigen Bereich bleibt
 public void setEnergyLevel(int energy) {
     if (energy < 0) energy = 0;
     if (energy > 100) energy = 100;
@@ -469,32 +469,32 @@ public void setEnergyLevel(int energy) {
 }
 ```
 
-**2. Flexibility to Change Implementation**
+**2. Flexibilität, die Implementierung zu ändern**
 ```java
-// Version 1: Store energy as percentage (0-100)
+// Version 1: Speichere Energie als Prozentsatz (0-100)
 private int energyLevel;
 
-// Later, change to decimal (0.0-1.0) internally
+// Später, ändere zu Dezimal (0,0-1,0) intern
 private double energyLevel;
 
-// PUBLIC INTERFACE doesn't change!
+// ÖFFENTLICHE SCHNITTSTELLE ändert sich nicht!
 public int getEnergyLevel() {
-    return (int)(energyLevel * 100);  // Convert internally
+    return (int)(energyLevel * 100);  // Konvertiere intern
 }
 
 public void setEnergyLevel(int energy) {
-    this.energyLevel = energy / 100.0;  // Convert internally
+    this.energyLevel = energy / 100,0;  // Konvertiere intern
 }
 
-// External code using getEnergyLevel() doesn't break!
+// Externer Code, der getEnergyLevel() verwendet, bricht nicht!
 ```
 
-**3. Easier Debugging**
+**3. Einfacheres Debugging**
 ```java
 public void setEnergyLevel(int energy) {
-    System.out.println("DEBUG: Setting energy to " + energy);  // Log changes
+    System.out.println("DEBUG: Setting energy to " + energy);  // Protokolliere Änderungen
     if (energy < 0) {
-        // Add breakpoint here to catch invalid states
+        // Breakpoint hier hinzufügen, um ungültige Zustände zu erfassen
         System.out.println("ERROR: Invalid energy!");
         return;
     }
@@ -502,36 +502,36 @@ public void setEnergyLevel(int energy) {
 }
 ```
 
-If `energyLevel` were public, you'd have no single point to log or debug changes—modifications could happen *anywhere* in your codebase!
+Wenn `energyLevel` öffentlich wäre, hättest du keinen einzigen Punkt zum Protokollieren oder Debuggen von Änderungen – Änderungen könnten *überall* in deiner Codebasis erfolgen!
 
-### Encapsulation in Practice
+### Kapselung in der Praxis
 
-Let's see encapsulation applied to a complete Rover class:
+Schauen wir uns Kapselung angewendet auf eine komplette Rover-Klasse an:
 
 ```java
 public class Rover {
-    // PRIVATE FIELDS - Hidden from outside
+    // PRIVATE ATTRIBUTE - Von außen verborgen
     private String roverId;
     private int energyLevel;
     private String location;
     private String operationalStatus;
 
-    // PUBLIC CONSTRUCTOR - Create rover with initial state
+    // ÖFFENTLICHER KONSTRUKTOR - Erstelle Rover mit Anfangszustand
     public Rover(String id, int energy, String loc, String status) {
-        // Validation in constructor too!
+        // Validierung auch im Konstruktor!
         this.roverId = (id != null && !id.isEmpty()) ? id : "UNKNOWN";
-        this.setEnergyLevel(energy);  // Use setter for validation
+        this.setEnergyLevel(energy);  // Verwende Setter zur Validierung
         this.setLocation(loc);
         this.operationalStatus = status;
     }
 
-    // PUBLIC GETTERS - Read-only access
+    // ÖFFENTLICHE GETTER - Nur-Lese-Zugriff
     public String getRoverId() { return roverId; }
     public int getEnergyLevel() { return energyLevel; }
     public String getLocation() { return location; }
     public String getOperationalStatus() { return operationalStatus; }
 
-    // PUBLIC SETTERS - Controlled write access with validation
+    // ÖFFENTLICHE SETTER - Kontrollierter Schreibzugriff mit Validierung
     public void setEnergyLevel(int energy) {
         if (energy < 0) {
             System.out.println("ERROR: Energy cannot be negative.");
@@ -553,112 +553,112 @@ public class Rover {
         this.location = loc;
     }
 
-    // PUBLIC BEHAVIOR METHODS - What the rover can do
+    // ÖFFENTLICHE VERHALTENSMETHODEN - Was der Rover tun kann
     public void move(String destination) {
         if (energyLevel < 15) {
             System.out.println("ERROR: Insufficient energy for move.");
             return;
         }
-        setLocation(destination);  // Use setter for validation
+        setLocation(destination);  // Verwende Setter zur Validierung
         energyLevel -= 15;
         System.out.println("Moved to " + destination);
     }
 
     public void recharge(int amount) {
         int newEnergy = energyLevel + amount;
-        setEnergyLevel(newEnergy);  // Use setter for capping
+        setEnergyLevel(newEnergy);  // Verwende Setter zum Deckeln
         System.out.println("Recharged. Energy: " + energyLevel + "%");
     }
 
-    // PRIVATE HELPER METHOD - Internal only, not part of public interface
+    // PRIVATE HILFSMETHODE - Nur intern, nicht teil der öffentlichen Schnittstelle
     private boolean isLowEnergy() {
         return energyLevel < 20;
     }
 }
 ```
 
-**Key Observations**:
-- All fields are `private`
-- Public methods provide controlled access
-- Validation happens in setters
-- Private helper methods (`isLowEnergy()`) are hidden
+**Wichtigste Beobachtungen**:
+- Alle Attribute sind `private`
+- Öffentliche Methoden bieten kontrollierten Zugriff
+- Validierung erfolgt in Settern
+- Private Hilfsmethoden (`isLowEnergy()`) sind verborgen
 
 
 [ASCII Diagram Description: Encapsulation showing private fields in inner protected box with public methods in outer interface layer, demonstrating controlled access through methods.]
 
 ```
   +-------------------------------------------------------------------+
-  |                  Rover Class (Encapsulation)                      |
+  |                  Rover-Klasse (Kapselung)                         |
   |                                                                   |
   |  +-----------------------------------------------------------+   |
-  |  |  PRIVATE (Hidden Internal State)                          |   |
+  |  |  PRIVATE (Verborgener interner Zustand)                   |   |
   |  |  - roverId: String                                        |   |
   |  |  - energyLevel: int                                       |   |
   |  |  - location: String                                       |   |
   |  |  - operationalStatus: String                              |   |
   |  +-----------------------------------------------------------+   |
   |                           |                                       |
-  |                  (controlled access)                              |
+  |                  (kontrollierter Zugriff)                         |
   |                           |                                       |
   |  +-----------------------------------------------------------+   |
-  |  |  PUBLIC (Interface - External Access)                     |   |
+  |  |  PUBLIC (Schnittstelle - Externer Zugriff)                |   |
   |  |  + getRoverId(): String                                   |   |
   |  |  + getEnergyLevel(): int                                  |   |
-  |  |  + setEnergyLevel(int): void  <-- Validation here         |   |
+  |  |  + setEnergyLevel(int): void  <-- Validierung hier        |   |
   |  |  + move(String): void                                     |   |
   |  |  + recharge(int): void                                    |   |
   |  +-----------------------------------------------------------+   |
   +-------------------------------------------------------------------+
 
-  Outside world can ONLY access public methods.
-  Private fields are protected from invalid changes.
+  Die Außenwelt kann NUR auf öffentliche Methoden zugreifen.
+  Private Attribute sind vor ungültigen Änderungen geschützt.
 ```
 
-**Caption:** Encapsulation creates a protective barrier around data. External code cannot directly access private fields, ensuring all modifications go through validated setter methods.
+**Beschriftung:** Kapselung schafft eine Schutzbarriere um Daten. Externer Code kann nicht direkt auf private Attribute zugreifen, was sicherstellt, dass alle Änderungen durch validierte Setter-Methoden erfolgen.
 
 
-### Testing Encapsulation in BlueJ
+### Testen der Kapselung in BlueJ
 
-**Try This**:
-1. Create a `Rover` object on the object bench
-2. Right-click → **Inspect**: You can *view* private fields (BlueJ's inspection feature)
-3. Try to modify a private field directly: **You can't!**
-4. Invoke `setEnergyLevel(-50)`: Watch it reject invalid value
-5. Invoke `setEnergyLevel(150)`: Watch it cap at 100
+**Versuche Folgendes**:
+1. Erstelle ein `Rover`-Objekt auf der Objektbank
+2. Rechtsklick → **Prüfen**: Du kannst *private Attribute anschauen* (BlueJs Inspektionsfunktion)
+3. Versuche, ein privates Attribut direkt zu ändern: **Du kannst nicht!**
+4. Rufe `setEnergyLevel(-50)` auf: Sieh zu, wie es ungültige Werte ablehnt
+5. Rufe `setEnergyLevel(150)` auf: Sieh zu, wie es auf 100 gedeckelt wird
 
-**Compiler Test**: Try writing this code:
+**Compiler-Test**: Versuche, diesen Code zu schreiben:
 ```java
 Rover spirit = new Rover("Spirit", 100, "Base", "ACTIVE");
 spirit.energyLevel = 200;  // COMPILER ERROR: energyLevel is private!
 ```
 
-The compiler enforces encapsulation—you **must** use public methods.
+Der Compiler erzwingt Kapselung – du **musst** öffentliche Methoden verwenden.
 
-### Common Pitfalls
+### Häufige Fehler
 
-**Pitfall 1: Public Fields**
+**Fehler 1: Öffentliche Attribute**
 ```java
-// BAD: Public field - no encapsulation
+// SCHLECHT: Öffentliches Attribut - keine Kapselung
 public class Rover {
-    public int energyLevel;  // Anyone can set this to anything!
+    public int energyLevel;  // Jeder kann dies auf irgendetwas setzen!
 }
 
-// GOOD: Private field with public getter/setter
+// GUT: Privates Attribut mit öffentlichem Getter/Setter
 public class Rover {
     private int energyLevel;
     public int getEnergyLevel() { return energyLevel; }
-    public void setEnergyLevel(int energy) { /* validation */ }
+    public void setEnergyLevel(int energy) { /* Validierung */ }
 }
 ```
 
-**Pitfall 2: Forgetting Validation in Setters**
+**Fehler 2: Validierung in Settern vergessen**
 ```java
-// BAD: Setter with no validation - defeats the purpose!
+// SCHLECHT: Setter ohne Validierung - verfehlt den Zweck!
 public void setEnergyLevel(int energy) {
-    this.energyLevel = energy;  // Could be negative, over 100, etc.
+    this.energyLevel = energy;  // Könnte negativ, über 100, etc. sein.
 }
 
-// GOOD: Setter with proper validation
+// GUT: Setter mit ordnungsgemäßer Validierung
 public void setEnergyLevel(int energy) {
     if (energy < 0 || energy > 100) {
         System.out.println("ERROR: Invalid energy.");
@@ -668,65 +668,65 @@ public void setEnergyLevel(int energy) {
 }
 ```
 
-**Pitfall 3: Exposing Mutable Objects**
+**Fehler 3: Mutable Objekte offenlegen**
 ```java
-// BAD: Returning reference to mutable internal array
+// SCHLECHT: Zurückgabe von Referenz zu mutable internem Array
 public class MissionControl {
     private Rover[] fleet;
 
     public Rover[] getFleet() {
-        return fleet;  // External code can modify this array!
+        return fleet;  // Externer Code kann dieses Array ändern!
     }
 }
 
-// GOOD: Return a copy, or provide read-only access methods
+// GUT: Gebe eine Kopie zurück, oder stelle Nur-Lese-Zugriffsmethoden bereit
 public Rover getRoverAt(int index) {
     if (index < 0 || index >= fleetSize) return null;
-    return fleet[index];  // Return individual element
+    return fleet[index];  // Gebe einzelnes Element zurück
 }
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Inheritance
+## Vererbung
 
-### The Principle
+### Das Prinzip
 
-**Inheritance** allows you to create new classes (subclasses) that **inherit** fields and methods from existing classes (superclasses/base classes). It models an **IS-A relationship**: "A Rover IS-A MissionEquipment".
+**Vererbung** ermöglicht es dir, neue Klassen (Subklassen) zu erstellen, die Attribute und Methoden von bestehenden Klassen (Superklassen/Basisklassen) **erben**. Es modelliert eine **IS-A-Beziehung**: "Ein Rover IS-A MissionEquipment".
 
-**Real-World Analogy**: All vehicles (cars, trucks, motorcycles) share common features: engine, wheels, fuel tank. But each type adds specialized features. Cars have passenger seats, trucks have cargo beds, motorcycles have two wheels. Vehicle is the **base class**, Car/Truck/Motorcycle are **subclasses**.
+**Real-World-Analogie**: Alle Fahrzeuge (Autos, Lastkraftwagen, Motorräder) teilen gemeinsame Merkmale: Motor, Räder, Kraftstofftank. Aber jeder Typ fügt spezialisierte Merkmale hinzu. Autos haben Sitze, Lastkraftwagen haben Ladeflächen, Motorräder haben zwei Räder. Vehicle ist die **Basisklasse**, Auto/Lastkraftwagen/Motorrad sind **Subklassen**.
 
-### Why Inheritance?
+### Warum Vererbung?
 
-**Problem Without Inheritance**:
+**Problem ohne Vererbung**:
 ```java
 public class Rover {
     private String id;
     private int energyLevel;
     private String status;
-    // Rover-specific code...
+    // Rover-spezifischer Code...
 }
 
 public class Drill {
-    private String id;            // Duplicate!
-    private int energyLevel;      // Duplicate!
-    private String status;        // Duplicate!
-    // Drill-specific code...
+    private String id;            // Duplizierung!
+    private int energyLevel;      // Duplizierung!
+    private String status;        // Duplizierung!
+    // Drill-spezifischer Code...
 }
 
 public class SolarPanel {
-    private String id;            // Duplicate!
-    private int energyLevel;      // Duplicate!
-    private String status;        // Duplicate!
-    // SolarPanel-specific code...
+    private String id;            // Duplizierung!
+    private int energyLevel;      // Duplizierung!
+    private String status;        // Duplizierung!
+    // SolarPanel-spezifischer Code...
 }
 ```
 
-**Every class duplicates the same common fields and methods!**
+**Jede Klasse dupliziert die gleichen gemeinsamen Attribute und Methoden!**
 
-**Solution With Inheritance**:
+**Lösung mit Vererbung**:
 ```java
-// BASE CLASS - Common features for ALL equipment
+// BASISKLASSE - Gemeinsame Merkmale für ALLE Ausrüstungen
 public class MissionEquipment {
     protected String equipmentID;
     protected int energyLevel;
@@ -739,46 +739,46 @@ public class MissionEquipment {
     }
 
     public int getEnergy() { return energyLevel; }
-    // Other common methods...
+    // Andere gemeinsame Methoden...
 }
 
-// SUBCLASS - Inherits common features, adds specialized ones
+// SUBKLASSE - Erbt gemeinsame Merkmale, fügt spezialisierte hinzu
 public class Rover extends MissionEquipment {
-    private String terrainType;  // Rover-specific
-    private int speedKph;        // Rover-specific
+    private String terrainType;  // Rover-spezifisch
+    private int speedKph;        // Rover-spezifisch
 
     public Rover(String id, int energy, String status, String terrain, int speed) {
-        super(id, energy, status);  // Initialize base class fields
+        super(id, energy, status);  // Initialisiere Basisklassenattribute
         this.terrainType = terrain;
         this.speedKph = speed;
     }
 
     public void move(String destination) {
-        // Rover-specific behavior
+        // Rover-spezifisches Verhalten
     }
 }
 
-// Another subclass
+// Noch eine Subklasse
 public class Drill extends MissionEquipment {
-    private int drillDepth;      // Drill-specific
-    private int sampleCapacity;  // Drill-specific
+    private int drillDepth;      // Drill-spezifisch
+    private int sampleCapacity;  // Drill-spezifisch
 
     public Drill(String id, int energy, String status, int depth, int capacity) {
-        super(id, energy, status);  // Initialize base class fields
+        super(id, energy, status);  // Initialisiere Basisklassenattribute
         this.drillDepth = depth;
         this.sampleCapacity = capacity;
     }
 
     public void drill(int depth) {
-        // Drill-specific behavior
+        // Drill-spezifisches Verhalten
     }
 }
 ```
 
-**Benefits**:
-- **Code Reuse**: Common code written once in base class
-- **Logical Organization**: Hierarchy mirrors real-world relationships
-- **Easy Maintenance**: Change base class, all subclasses inherit the change
+**Vorteile**:
+- **Code-Wiederverwendung**: Gemeinsamer Code ist einmal in der Basisklasse geschrieben
+- **Logische Organisation**: Hierarchie spiegelt reale Beziehungen wider
+- **Einfache Wartung**: Ändere Basisklasse, alle Subklassen erben die Änderung
 
 
 [ASCII Diagram Description: Inheritance hierarchy showing MissionEquipment base class at top with three subclasses below connected by extends arrows, demonstrating IS-A relationships.]
@@ -786,7 +786,7 @@ public class Drill extends MissionEquipment {
 ```
                    +------------------------+
                    |  MissionEquipment      |
-                   |  (Base Class)          |
+                   |  (Basisklasse)         |
                    |------------------------|
                    | # equipmentID: String  |
                    | # energyLevel: int     |
@@ -801,7 +801,7 @@ public class Drill extends MissionEquipment {
               |             |             |
      +--------+------+  +---+-------+  +--+-------------+
      |   Rover       |  |   Drill   |  |  SolarPanel    |
-     | (Subclass)    |  |(Subclass) |  |  (Subclass)    |
+     | (Subklasse)   |  |(Subklasse)|  |  (Subklasse)   |
      |---------------|  |-----------|  |----------------|
      |+ terrainType  |  |+ drillDepth|  |+ surfaceArea   |
      |+ speedKph     |  |+ capacity  |  |+ efficiency    |
@@ -810,129 +810,129 @@ public class Drill extends MissionEquipment {
      |+ scan()       |  |+ extract() |  |+ adjust()      |
      +---------------+  +-----------+  +----------------+
 
-  IS-A Relationships:
+  IS-A-Beziehungen:
   - Rover IS-A MissionEquipment
   - Drill IS-A MissionEquipment
   - SolarPanel IS-A MissionEquipment
 ```
 
-**Caption:** Inheritance creates a hierarchy where subclasses inherit all non-private members from the base class and add their own specialized features. The upward arrow indicates the "extends" relationship.
+**Beschriftung:** Vererbung schafft eine Hierarchie, in der Subklassen alle nicht-privaten Mitglieder von der Basisklasse erben und ihre eigenen spezialisierten Funktionen hinzufügen. Der Pfeil nach oben zeigt die "extends"-Beziehung an.
 
 
-### Inheritance Syntax
+### Vererbungssyntax
 
-**Base Class (Superclass)**:
+**Basisklasse (Superklasse)**:
 ```java
 public class MissionEquipment {
-    // Common fields and methods
+    // Gemeinsame Attribute und Methoden
 }
 ```
 
-**Subclass (Derived Class)**:
+**Subklasse (Abgeleitete Klasse)**:
 ```java
 public class Rover extends MissionEquipment {
-    // Rover-specific fields and methods
+    // Rover-spezifische Attribute und Methoden
 }
 ```
 
-**The `extends` Keyword**: Establishes the inheritance relationship. `Rover extends MissionEquipment` means:
+**Das `extends`-Schlüsselwort**: Etabliert die Vererbungsbeziehung. `Rover extends MissionEquipment` bedeutet:
 - Rover **IS-A** MissionEquipment
-- Rover **inherits** all non-private fields and methods from MissionEquipment
-- Rover can **add** new fields and methods
-- Rover can **override** methods to provide specialized behavior
+- Rover **erbt** alle nicht-privaten Attribute und Methoden von MissionEquipment
+- Rover kann **neue** Attribute und Methoden **hinzufügen**
+- Rover kann Methoden **überschreiben**, um spezialisiertes Verhalten zu bieten
 
-### The `super` Keyword
+### Das `super`-Schlüsselwort
 
-`super` refers to the **superclass** (base class). It's used in two main contexts:
+`super` bezieht sich auf die **Superklasse** (Basisklasse). Es wird in zwei Hauptkontexten verwendet:
 
-**1. Constructor Chaining**:
+**1. Konstruktor-Verkettung**:
 ```java
 public class Rover extends MissionEquipment {
     private String terrainType;
 
     public Rover(String id, int energy, String status, String terrain) {
-        // MUST call super() FIRST to initialize base class fields
+        // MUSS super() ZUERST aufrufen, um Basisklassenattribute zu initialisieren
         super(id, energy, status);
 
-        // Then initialize subclass-specific fields
+        // Initialisiere dann subklassenspezifische Attribute
         this.terrainType = terrain;
     }
 }
 ```
 
-**RULE**: If the base class has a constructor with parameters, subclass constructors **must** call `super(...)` as the **first statement**.
+**REGEL**: Wenn die Basisklasse einen Konstruktor mit Parametern hat, müssen Subklassen-Konstruktoren `super(...)` als **erste Anweisung** aufrufen.
 
 
 [ASCII Diagram Description: Step-by-step flow showing constructor chaining from Rover subclass to MissionEquipment base class using super(), demonstrating initialization order.]
 
 ```
-  Creating: Rover r = new Rover("R1", 85, "ACTIVE", "ROCKY", 15, "GPS");
+  Erstelle: Rover r = new Rover("R1", 85, "ACTIVE", "ROCKY", 15, "GPS");
 
-  Step 1: Rover constructor called
+  Schritt 1: Rover-Konstruktor aufgerufen
       |
       | public Rover(String id, int energy, String status,
       |              String terrain, int speed, String navSys)
       v
-  Step 2: super(id, energy, status) called
+  Schritt 2: super(id, energy, status) aufgerufen
       |
-      | Execution jumps to MissionEquipment constructor
+      | Ausführung springt zu MissionEquipment-Konstruktor
       v
   +-----------------------------------------------------------+
-  |  MissionEquipment Constructor                             |
+  |  MissionEquipment-Konstruktor                             |
   |  public MissionEquipment(String id, int energy,           |
   |                          String status)                   |
   |                                                           |
-  |  Initializes:                                             |
+  |  Initialisiert:                                            |
   |  - this.equipmentID = "R1"                                |
   |  - this.energyLevel = 85                                  |
   |  - this.operationalStatus = "ACTIVE"                      |
   +-----------------------------------------------------------+
       |
-      | Returns control to Rover constructor
+      | Gibt Kontrolle an Rover-Konstruktor zurück
       v
-  Step 3: Continue Rover constructor
+  Schritt 3: Fahre Rover-Konstruktor fort
       |
-      | Now initialize Rover-specific fields:
+      | Initialisiere jetzt Rover-spezifische Attribute:
       | - this.terrainType = "ROCKY"
       | - this.speedKph = 15
       | - this.navigationSystem = "GPS"
       v
-  Step 4: Rover object fully constructed
+  Schritt 4: Rover-Objekt vollständig konstruiert
       |
-      | All fields initialized (base + subclass)
+      | Alle Attribute initialisiert (Basis + Subklasse)
       v
-  [Object r is ready to use]
+  [Objekt r ist einsatzbereit]
 ```
 
-**Caption:** Constructor chaining ensures base class fields are initialized before subclass fields. The super() call must be the first statement in the subclass constructor.
+**Beschriftung:** Konstruktor-Verkettung stellt sicher, dass Basisklassenattribute vor Subklassen-Attributen initialisiert werden. Der super()-Aufruf muss die erste Anweisung im Subklassen-Konstruktor sein.
 
 
-**2. Calling Overridden Base Class Methods**:
+**2. Aufrufen von überschriebenen Basis-Klassenmethoden**:
 ```java
 public class Rover extends MissionEquipment {
     @Override
     public void displayStatus() {
-        super.displayStatus();  // Call base class version first
-        // Then add Rover-specific information
+        super.displayStatus();  // Rufe erst die Basisklassenversion auf
+        // Füge dann Rover-spezifische Informationen hinzu
         System.out.println("  Terrain: " + terrainType);
     }
 }
 ```
 
-### Inherited Members
+### Geerbte Mitglieder
 
-**What Gets Inherited?**
-- **Public fields/methods**: Inherited and accessible
-- **Protected fields/methods**: Inherited and accessible (used for inheritance)
-- **Private fields/methods**: NOT accessible (but still exist in memory)
+**Was wird geerbt?**
+- **Öffentliche Attribute/Methoden**: Geerbt und zugänglich
+- **Geschützte Attribute/Methoden**: Geerbt und zugänglich (für Vererbung verwendet)
+- **Private Attribute/Methoden**: NICHT zugänglich (existieren aber noch im Speicher)
 
 ```java
 public class MissionEquipment {
-    private String equipmentID;       // NOT accessible to subclasses directly
-    protected int energyLevel;        // Accessible to subclasses
-    public String operationalStatus;  // Accessible to subclasses
+    private String equipmentID;       // NICHT direkt für Subklassen zugänglich
+    protected int energyLevel;        // Für Subklassen zugänglich
+    public String operationalStatus;  // Für Subklassen zugänglich
 
-    public String getEquipmentID() {  // Inherited, accessible
+    public String getEquipmentID() {  // Geerbt, zugänglich
         return equipmentID;
     }
 }
@@ -942,16 +942,16 @@ public class Rover extends MissionEquipment {
         // System.out.println(equipmentID);  // ERROR: equipmentID is private
         System.out.println(energyLevel);      // ✓ OK: protected
         System.out.println(operationalStatus); // ✓ OK: public
-        System.out.println(getEquipmentID()); // ✓ OK: inherited public method
+        System.out.println(getEquipmentID()); // ✓ OK: geerbte öffentliche Methode
     }
 }
 ```
 
-**Best Practice**: Use `protected` for fields that subclasses need to access, but keep them hidden from external classes.
+**Best Practice**: Verwende `protected` für Attribute, auf die Subklassen zugreifen müssen, halte sie aber vor externen Klassen verborgen.
 
-### Method Overriding
+### Methodenüberschreibung
 
-**Overriding** means providing a **specialized implementation** of a method that's already defined in the base class.
+**Überschreiben** bedeutet, eine **spezialisierte Implementierung** einer Methode bereitzustellen, die bereits in der Basisklasse definiert ist.
 
 ```java
 public class MissionEquipment {
@@ -964,11 +964,11 @@ public class MissionEquipment {
 public class Rover extends MissionEquipment {
     private String terrainType;
 
-    // OVERRIDE: Specialized version for Rover
-    @Override  // Annotation (good practice!)
+    // ÜBERSCHREIBUNG: Spezialisierte Version für Rover
+    @Override  // Annotation (gute Praxis!)
     public void displayStatus() {
-        super.displayStatus();  // Call base version first
-        // Add Rover-specific info
+        super.displayStatus();  // Rufe erst die Basisversion auf
+        // Füge Rover-spezifische Informationen hinzu
         System.out.println("Terrain: " + terrainType);
         System.out.println("Speed: " + speedKph + " kph");
     }
@@ -979,7 +979,7 @@ public class Rover extends MissionEquipment {
 [ASCII Diagram Description: Method overriding showing base class method and subclass override with @Override annotation, highlighting how subclass provides specialized implementation.]
 
 ```
-  SUPERCLASS METHOD                    SUBCLASS OVERRIDE
+  BASISKLASSE-METHODE                  SUBKLASSE-ÜBERSCHREIBUNG
 
   +---------------------------+        +---------------------------+
   | MissionEquipment          |        | Rover                     |
@@ -992,38 +992,38 @@ public class Rover extends MissionEquipment {
   |                           |        |   println("Speed: ")      |
   +---------------------------+        | }                         |
                                        +---------------------------+
-       Base Implementation                 Specialized Implementation
-            (generic)                         (adds Rover details)
+    Basis-Implementierung              Spezialisierte Implementierung
+         (generisch)                      (fügt Rover-Details hinzu)
 
-  Flow when rover.displayStatus() is called:
-  1. Enters Rover.displayStatus()
-  2. Calls super.displayStatus() --> MissionEquipment version executes
-  3. Returns to Rover.displayStatus()
-  4. Executes Rover-specific println statements
+  Fluss wenn rover.displayStatus() aufgerufen wird:
+  1. Betritt Rover.displayStatus()
+  2. Ruft super.displayStatus() auf --> MissionEquipment-Version wird ausgeführt
+  3. Kehrt zu Rover.displayStatus() zurück
+  4. Führt Rover-spezifische println-Anweisungen aus
 ```
 
-**Caption:** Method overriding allows subclasses to provide specialized behavior while optionally calling the base class implementation using super. The @Override annotation helps catch errors at compile time.
+**Beschriftung:** Methodenüberschreibung ermöglicht es Subklassen, spezialisiertes Verhalten bereitzustellen, während sie optional die Basisklassenimplementierung mit super aufrufen. Die @Override-Annotation hilft, Fehler zur Kompilierungszeit zu erfassen.
 
 
-**The `@Override` Annotation**:
-- **Not required**, but **highly recommended**
-- Tells the compiler: "I'm intentionally overriding a base class method"
-- If method signature doesn't match base class, compiler gives an error
-- Prevents accidental bugs (typos, wrong parameters)
+**Die `@Override`-Annotation**:
+- **Nicht erforderlich**, aber **sehr empfohlen**
+- Sagt dem Compiler: "Ich überschreibe absichtlich eine Basisklassenmethode"
+- Wenn die Methodensignatur nicht mit der Basisklasse übereinstimmt, gibt der Compiler einen Fehler aus
+- Verhindert versehentliche Fehler (Tippfehler, falsche Parameter)
 
-**Rules for Overriding**:
-1. Method signature must match exactly (same name, parameters)
-2. Return type must be the same (or a subclass, "covariant returns")
-3. Access level can't be more restrictive (can't make public method private)
+**Regeln für Überschreibung**:
+1. Methodensignatur muss genau übereinstimmen (gleicher Name, Parameter)
+2. Der Rückgabetyp muss gleich sein (oder eine Subklasse, "kovariante Rückgaben")
+3. Die Zugriffsstufe kann nicht restriktiver sein (kann öffentliche Methode nicht privat machen)
 
-**Common Pattern**: Call `super.methodName()` first, then add specialized behavior.
+**Häufiges Muster**: Rufe `super.methodName()` zuerst auf, füge dann spezialisiertes Verhalten hinzu.
 
-### Class Hierarchy Example
+### Beispiel für Klassenhierarchie
 
-Let's build a complete MissionEquipment hierarchy:
+Bauen wir eine komplette MissionEquipment-Hierarchie:
 
 ```java
-// BASE CLASS
+// BASISKLASSE
 public class MissionEquipment {
     protected String equipmentID;
     protected int energyLevel;
@@ -1264,19 +1264,19 @@ public void displayStatus() { ... }  // ✓ Same access level
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Polymorphism
+## Polymorphie
 
-### The Principle
+### Das Prinzip
 
-**Polymorphism** means "many forms." In OOP, it means you can treat objects of different types **uniformly** through a **common interface** (base class or interface), and each object responds with its **own specialized behavior** at **runtime**.
+**Polymorphie** bedeutet "viele Formen". In der OOP bedeutet es, dass du Objekte verschiedener Typen **einheitlich** über eine **gemeinsame Schnittstelle** (Basisklasse oder Schnittstelle) behandeln kannst, und jedes Objekt reagiert mit seinem **eigenen spezialisierten Verhalten** zur **Laufzeit**.
 
-**Real-World Analogy**: You press the "start" button on different vehicles—car, motorcycle, truck. Each vehicle starts differently (turn key, push button, etc.), but you use the same "start" command for all. The vehicle type determines what actually happens at runtime.
+**Real-World-Analogie**: Du drückst den "Start"-Knopf auf verschiedenen Fahrzeugen – Auto, Motorrad, Lastkraftwagen. Jedes Fahrzeug startet unterschiedlich (Schlüssel drehen, Knopf drücken, usw.), aber du verwendest für alle den gleichen "Start"-Befehl. Der Fahrzeugtyp bestimmt, was tatsächlich zur Laufzeit passiert.
 
-### Why Polymorphism?
+### Warum Polymorphie?
 
-**Problem**: You need to manage a diverse collection of equipment (Rovers, Drills, SolarPanels). How do you write code that works with all types without knowing specific types?
+**Problem**: Du musst eine vielfältige Sammlung von Ausrüstungen (Rover, Bohrer, Solarpanels) verwalten. Wie schreibst du Code, der mit allen Typen funktioniert, ohne die spezifischen Typen zu kennen?
 
-**Without Polymorphism** (ugly solution):
+**Ohne Polymorphie** (hässliche Lösung):
 ```java
 public class MissionControl {
     private Rover[] rovers;
@@ -1284,7 +1284,7 @@ public class MissionControl {
     private SolarPanel[] panels;
 
     public void statusReportAll() {
-        // Separate loops for each type - repetitive!
+        // Separate Schleifen für jeden Typ - wiederholend!
         for (int i = 0; i < rovers.length; i++) {
             rovers[i].displayStatus();
         }
@@ -1298,41 +1298,41 @@ public class MissionControl {
 }
 ```
 
-**With Polymorphism** (elegant solution):
+**Mit Polymorphie** (elegante Lösung):
 ```java
 public class MissionControl {
-    private MissionEquipment[] fleet;  // ONE array for ALL types!
+    private MissionEquipment[] fleet;  // EIN Array für ALLE Typen!
 
     public void statusReportAll() {
-        // ONE loop works for all types!
+        // EINE Schleife funktioniert für alle Typen!
         for (int i = 0; i < fleet.length; i++) {
-            fleet[i].displayStatus();  // Runtime determines which version to call
+            fleet[i].displayStatus();  // Laufzeit bestimmt, welche Version aufgerufen wird
         }
     }
 }
 ```
 
-**Key Benefits**:
-- **Uniform Interface**: Treat diverse types the same way
-- **Extensibility**: Add new equipment types without changing MissionControl
-- **Simplicity**: Write code once, works for all subclasses
+**Hauptvorteile**:
+- **Einheitliche Schnittstelle**: Behandle vielfältige Typen auf die gleiche Weise
+- **Erweiterbarkeit**: Füge neue Ausrüstungstypen hinzu, ohne MissionControl zu ändern
+- **Einfachheit**: Schreibe Code einmal, funktioniert für alle Subklassen
 
-### Polymorphic References
+### Polymorphe Referenzen
 
-**Core Concept**: A **base class reference** can point to a **subclass object**.
+**Kernkonzept**: Eine **Basisklassen-Referenz** kann auf ein **Subklassen-Objekt** zeigen.
 
 ```java
-// Base class reference → Subclass object
+// Basisklassen-Referenz → Subklassen-Objekt
 MissionEquipment equipment = new Rover("ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS");
 ```
 
-**What this means**:
-- Variable type: `MissionEquipment` (base class)
-- Actual object: `Rover` (subclass)
-- Compiler knows: "This is a MissionEquipment"
-- Runtime knows: "This is actually a Rover"
+**Was das bedeutet**:
+- Variablentyp: `MissionEquipment` (Basisklasse)
+- Tatsächliches Objekt: `Rover` (Subklasse)
+- Compiler weiß: "Das ist ein MissionEquipment"
+- Laufzeit weiß: "Das ist eigentlich ein Rover"
 
-**Polymorphic Array**:
+**Polymorphes Array**:
 ```java
 MissionEquipment[] fleet = new MissionEquipment[10];
 fleet[0] = new Rover("ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS");
@@ -1340,23 +1340,23 @@ fleet[1] = new Drill("DRL-001", 80, "ACTIVE", 50, 10);
 fleet[2] = new SolarPanel("SOL-001", 100, "ACTIVE", 25.0, 92.0);
 fleet[3] = new Rover("ROV-002", 90, "ACTIVE", "Sandy", 18, "GPS");
 
-// Array holds diverse types, all treated as MissionEquipment
+// Array enthält vielfältige Typen, alle behandelt als MissionEquipment
 ```
 
-### Runtime Method Resolution (Dynamic Dispatch)
+### Runtime-Methodenauflösung (Dynamischer Dispatch)
 
-When you call an **overridden method** on a polymorphic reference, Java determines **at runtime** which version of the method to execute, based on the **actual object type**.
+Wenn du eine **überschriebene Methode** auf einer polymorphen Referenz aufrufen, bestimmt Java **zur Laufzeit**, welche Version der Methode ausgeführt werden soll, basierend auf dem **tatsächlichen Objekttyp**.
 
 ```java
 MissionEquipment equipment = new Rover(...);
-equipment.displayStatus();  // Calls Rover's displayStatus() at runtime!
+equipment.displayStatus();  // Ruft Rovers displayStatus() zur Laufzeit auf!
 ```
 
-**Process**:
-1. **Compile time**: Compiler checks that `MissionEquipment` has a `displayStatus()` method ✓
-2. **Runtime**: Java looks at the actual object type (`Rover`) and calls `Rover.displayStatus()`
+**Prozess**:
+1. **Kompilierungszeit**: Compiler überprüft, dass `MissionEquipment` eine `displayStatus()`-Methode hat ✓
+2. **Laufzeit**: Java schaut sich den tatsächlichen Objekttyp (`Rover`) an und ruft `Rover.displayStatus()` auf
 
-**Another Example**:
+**Weiteres Beispiel**:
 ```java
 MissionEquipment[] fleet = new MissionEquipment[3];
 fleet[0] = new Rover(...);
@@ -1364,16 +1364,16 @@ fleet[1] = new Drill(...);
 fleet[2] = new SolarPanel(...);
 
 for (int i = 0; i < 3; i++) {
-    fleet[i].displayStatus();  // Polymorphic call!
+    fleet[i].displayStatus();  // Polymorphe Aufruf!
 }
 
-// Output:
-// Rover's displayStatus() executes (shows terrain, speed, navigation)
-// Drill's displayStatus() executes (shows drill depth, capacity)
-// SolarPanel's displayStatus() executes (shows surface area, efficiency)
+// Ausgabe:
+// Rovers displayStatus() wird ausgeführt (zeigt Terrain, Geschwindigkeit, Navigation)
+// Drills displayStatus() wird ausgeführt (zeigt Bohrtiefe, Kapazität)
+// SolarPanels displayStatus() wird ausgeführt (zeigt Oberflächenfläche, Effizienz)
 ```
 
-**Key Point**: Same method call (`displayStatus()`), different behavior depending on actual object type. This is **polymorphism** in action!
+**Wichtiger Punkt**: Gleicher Methodenaufruf (`displayStatus()`), unterschiedliches Verhalten je nach tatsächlichem Objekttyp. Das ist **Polymorphie** in Aktion!
 
 
 [ASCII Diagram Description: Polymorphic array showing MissionEquipment base class array holding different subclass objects, demonstrating runtime method dispatch to appropriate subclass methods.]
@@ -1420,25 +1420,25 @@ for (int i = 0; i < 3; i++) {
 **Caption:** Polymorphism allows a base class array to hold different subclass objects. At runtime, Java determines which subclass method to call based on the actual object type, not the reference type. This enables writing code once that works for all current and future subclasses.
 
 
-### Abstract Classes and Methods
+### Abstrakte Klassen und Methoden
 
-An **abstract class** is a class that **cannot be instantiated directly**. It serves as a **blueprint** for subclasses.
+Eine **abstrakte Klasse** ist eine Klasse, die **nicht direkt instanziiert werden kann**. Sie dient als **Entwurf** für Subklassen.
 
-An **abstract method** is a method declared **without implementation**. Subclasses **must** provide the implementation.
+Eine **abstrakte Methode** ist eine Methode, die **ohne Implementierung** deklariert ist. Subklassen **müssen** die Implementierung bereitstellen.
 
-**Why Abstract Classes?**:
-- **Enforce contracts**: Force all subclasses to implement certain methods
-- **Prevent instantiation**: Some classes are too generic to instantiate (e.g., "MissionEquipment" without specifying type)
-- **Polymorphism**: Provide common type for polymorphic collections
+**Warum abstrakte Klassen?**:
+- **Verträge erzwingen**: Zwinge alle Subklassen, bestimmte Methoden zu implementieren
+- **Instanziierung verhindern**: Einige Klassen sind zu generisch, um instanziiert zu werden (z.B. "MissionEquipment" ohne Typspezifikation)
+- **Polymorphie**: Biete einen gemeinsamen Typ für polymorphe Sammlungen
 
 **Syntax**:
 ```java
-// ABSTRACT BASE CLASS
+// ABSTRAKTE BASISKLASSE
 public abstract class MissionEquipment {
     protected String equipmentID;
     protected int energyLevel;
 
-    // Concrete methods (have implementation)
+    // Konkrete Methoden (haben Implementierung)
     public MissionEquipment(String id, int energy) {
         this.equipmentID = id;
         this.energyLevel = energy;
@@ -1448,7 +1448,7 @@ public abstract class MissionEquipment {
         return energyLevel;
     }
 
-    // ABSTRACT METHOD (no implementation!)
+    // ABSTRAKTE METHODE (keine Implementierung!)
     public abstract void performMaintenanceCheck();
 }
 ```
@@ -1747,84 +1747,84 @@ if (equipment instanceof Rover) {
 
 ## Integration
 
-### Bringing It All Together
+### Alles zusammenbringen
 
-You've learned the four core OOP concepts individually. Now let's see how they work **together** in a cohesive system.
+Du hast die vier grundlegenden OOP-Konzepte einzeln erlernt. Schauen wir uns jetzt an, wie sie **zusammen** in einem kohärenten System funktionieren.
 
-**The Four Pillars in One System**:
+**Die vier Säulen in einem System**:
 
-1. **Classes & Objects**: Define blueprints (classes) and create instances (objects)
-2. **Encapsulation**: Hide internal details, provide controlled access
-3. **Inheritance**: Create specialized subclasses that inherit common features
-4. **Polymorphism**: Manage diverse types uniformly through common interface
+1. **Klassen & Objekte**: Definiere Entwürfe (Klassen) und erstelle Instanzen (Objekte)
+2. **Kapselung**: Verberge interne Details, biete kontrollierten Zugriff
+3. **Vererbung**: Erstelle spezialisierte Subklassen, die gemeinsame Merkmale erben
+4. **Polymorphie**: Verwalte vielfältige Typen einheitlich über eine gemeinsame Schnittstelle
 
-### Design Process
+### Design-Prozess
 
-When designing an OOP system, follow this process:
+Wenn du ein OOP-System entwirfst, folge diesem Prozess:
 
-**Step 1: Identify Objects**
-- What **entities** exist in your domain?
-- Mars mission: Rovers, Drills, SolarPanels, LifeSupportUnits, NavigationModules...
+**Schritt 1: Identifiziere Objekte**
+- Welche **Entitäten** existieren in deiner Domäne?
+- Mars-Mission: Rover, Bohrer, Solarpanels, Lebenserhaltungseinheiten, Navigationsmodule...
 
-**Step 2: Identify Common Features**
-- What do these entities **share**?
-- All equipment: ID, energy level, operational status
+**Schritt 2: Identifiziere gemeinsame Merkmale**
+- Was **teilen** diese Entitäten?
+- Alle Ausrüstungen: ID, Energieniveau, Betriebszustand
 
-**Step 3: Design Class Hierarchy**
-- Create **base class** for common features
-- Create **subclasses** for specialized features
+**Schritt 3: Entwerfe Klassenhierarchie**
+- Erstelle **Basisklasse** für gemeinsame Merkmale
+- Erstelle **Subklassen** für spezialisierte Merkmale
 ```
-        MissionEquipment (base)
+        MissionEquipment (Basis)
             /       |       \
-         Rover    Drill  SolarPanel
+         Rover   Drill  SolarPanel
 ```
 
-**Step 4: Apply Encapsulation**
-- Make fields **private** or **protected**
-- Provide **public methods** for controlled access
-- **Validate** inputs in setters
+**Schritt 4: Wende Kapselung an**
+- Mache Attribute **private** oder **protected**
+- Biete **öffentliche Methoden** für kontrollierten Zugriff
+- **Validiere** Eingaben in Settern
 
-**Step 5: Design Polymorphic Interface**
-- What methods should **all** subclasses have?
-- Make them **abstract** if each subclass needs specialized behavior
-- Example: `performMaintenanceCheck()` - every equipment type, but different implementation
+**Schritt 5: Entwerfe polymorphe Schnittstelle**
+- Welche Methoden sollten **alle** Subklassen haben?
+- Mache sie **abstrakt**, wenn jede Subklasse spezialisiertes Verhalten braucht
+- Beispiel: `performMaintenanceCheck()` - jeder Ausrüstungstyp, aber unterschiedliche Implementierung
 
-**Step 6: Create Controller/Manager**
-- Build a class that manages collections of objects **polymorphically**
-- Example: `MissionControl` manages `MissionEquipment[]` array
+**Schritt 6: Erstelle Controller/Manager**
+- Baue eine Klasse, die Sammlungen von Objekten **polymorphisch** verwaltet
+- Beispiel: `MissionControl` verwaltet `MissionEquipment[]`-Array
 
-### Complete System Example
+### Beispiel für ein komplettes System
 
-Let's walk through a complete system design:
+Schauen wir uns ein komplettes System-Design an:
 
-**Domain**: Life Support System for Mars habitat
+**Domäne**: Lebenserhaltungssystem für Mars-Habitat
 
-**Step 1: Identify Objects**
+**Schritt 1: Identifiziere Objekte**
 - OxygenGenerator
 - WaterRecycler
 - TemperatureRegulator
 
-**Step 2: Common Features**
-- All have: unitID, powerLevel, operationalStatus, alertLevel
-- All need: emergency protocol handling
+**Schritt 2: Gemeinsame Merkmale**
+- Alle haben: unitID, powerLevel, operationalStatus, alertLevel
+- Alle benötigen: Notfall-Protokoll-Handhabung
 
-**Step 3: Design Hierarchy**
+**Schritt 3: Entwerfe Hierarchie**
 ```
-      LifeSupportUnit (abstract base class)
+      LifeSupportUnit (abstrakte Basisklasse)
           /       |           \
   OxygenGen  WaterRecycler  TempRegulator
 ```
 
-**Step 4: Apply Encapsulation**
+**Schritt 4: Wende Kapselung an**
 ```java
 public abstract class LifeSupportUnit {
-    // PRIVATE/PROTECTED fields
+    // PRIVATE/PROTECTED Attribute
     protected String unitID;
     protected int powerLevel;
     protected String operationalStatus;
     protected int alertLevel;
 
-    // PUBLIC constructor with validation
+    // ÖFFENTLICHER Konstruktor mit Validierung
     public LifeSupportUnit(String id, int power, String status) {
         this.unitID = (id != null) ? id : "UNKNOWN";
         this.powerLevel = (power < 0) ? 0 : (power > 100) ? 100 : power;
@@ -1832,7 +1832,7 @@ public abstract class LifeSupportUnit {
         this.alertLevel = 0;
     }
 
-    // PUBLIC methods for controlled access
+    // ÖFFENTLICHE Methoden für kontrollierten Zugriff
     public int getPower() { return powerLevel; }
     public void setPower(int power) {
         this.powerLevel = (power < 0) ? 0 : (power > 100) ? 100 : power;
@@ -1955,247 +1955,247 @@ When building an OOP system, verify:
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Testing Strategy
+## Teststrategie
 
-### Manual Testing in BlueJ
+### Manuelles Testen in BlueJ
 
-Since we're not using JUnit yet (that's Lesson 10!), you'll perform **structured manual testing** using BlueJ's object bench and test methods.
+Da wir noch nicht JUnit verwenden (das ist Lektion 10!), wirst du **strukturiertes manuelles Testen** mit BlueJs Objektbank und Test-Methoden durchführen.
 
-### Testing Classes and Encapsulation
+### Testen von Klassen und Kapselung
 
-**Test Objective**: Verify object creation, field initialization, encapsulation
+**Test-Ziel**: Objekterstellung, Attributinitialisierung, Kapselung überprüfen
 
-**BlueJ Workflow**:
-1. **Compile the class**
-2. **Create object**: Right-click class → `new Rover(...)`
-3. **Invoke methods**: Right-click object → test getters, setters, behavior methods
-4. **Inspect state**: Right-click object → "Inspect" → view field values
-5. **Verify encapsulation**: Try to access private fields directly (should fail)
+**BlueJ-Workflow**:
+1. **Kompiliere die Klasse**
+2. **Erstelle Objekt**: Rechtsklick auf Klasse → `new Rover(...)`
+3. **Rufe Methoden auf**: Rechtsklick auf Objekt → teste Getter, Setter, Verhaltensmethoden
+4. **Überprüfe Zustand**: Rechtsklick auf Objekt → "Prüfen" → zeige Attributwerte
+5. **Verifiziere Kapselung**: Versuche, private Attribute direkt zuzugreifen (sollte fehlschlagen)
 
-**Test Cases for Exercise 1 (Rover)**:
+**Test-Fälle für Übung 1 (Rover)**:
 
-✓ **Normal Case**:
+✓ **Normaler Fall**:
 ```
-Create: Rover("Spirit", 100, "Base Camp", "ACTIVE")
-Test getters: getRoverId() → "Spirit", getEnergyLevel() → 100
-Invoke move("Zone Delta"): Energy should reduce to 85
-Invoke recharge(20): Energy should increase to 100 (capped)
-```
-
-✓ **Edge Case - Zero Energy**:
-```
-Create: Rover("LowPower", 0, "Remote", "STANDBY")
-Invoke move("Nearby"): Should show error, not move
+Erstelle: Rover("Spirit", 100, "Base Camp", "ACTIVE")
+Teste Getter: getRoverId() → "Spirit", getEnergyLevel() → 100
+Rufe move("Zone Delta") auf: Energie sollte auf 85 reduziert werden
+Rufe recharge(20) auf: Energie sollte auf 100 erhöht werden (gedeckelt)
 ```
 
-✓ **Edge Case - Invalid Setter Values**:
+✓ **Grenzfall - Null-Energie**:
 ```
-Create: Rover("Test", 50, "Site", "ACTIVE")
-Invoke setEnergyLevel(-50): Should reject, energy unchanged
-Invoke setEnergyLevel(150): Should cap at 100
-Invoke setLocation(null): Should reject, location unchanged
+Erstelle: Rover("LowPower", 0, "Remote", "STANDBY")
+Rufe move("Nearby") auf: Sollte Fehler zeigen, nicht bewegen
 ```
 
-✓ **Encapsulation Test**:
+✓ **Grenzfall - Ungültige Setter-Werte**:
+```
+Erstelle: Rover("Test", 50, "Site", "ACTIVE")
+Rufe setEnergyLevel(-50) auf: Sollte ablehnen, Energie unverändert
+Rufe setEnergyLevel(150) auf: Sollte auf 100 gedeckelt sein
+Rufe setLocation(null) auf: Sollte ablehnen, Location unverändert
+```
+
+✓ **Kapselungs-Test**:
 ```java
-// Try writing code:
+// Versuche zu schreiben:
 Rover spirit = new Rover("Spirit", 100, "Base", "ACTIVE");
-spirit.energyLevel = 200;  // Compiler error: energyLevel is private!
+spirit.energyLevel = 200;  // Compiler-Fehler: energyLevel ist private!
 ```
 
-### Testing Inheritance
+### Testen von Vererbung
 
-**Test Objective**: Verify subclasses inherit base class members, constructor chaining works
+**Test-Ziel**: Verifiziere, dass Subklassen Basisklassen-Mitglieder erben, Konstruktor-Verkettung funktioniert
 
-**Test Cases for Exercise 2**:
+**Test-Fälle für Übung 2**:
 
-✓ **Inheritance Verification**:
+✓ **Vererbungs-Überprüfung**:
 ```
-Create: Rover("ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS")
-Invoke inherited method: getEnergy() → 100 (inherited from MissionEquipment)
-Invoke inherited method: setEnergy(75) → energy changes to 75
-Invoke specialized method: move("Camp") → Rover-specific behavior
-```
-
-✓ **Constructor Chaining**:
-```
-Create: Drill("DRL-001", 80, "ACTIVE", 50, 7, 10)
-Inspect: Check that base class fields (equipmentID, energyLevel) are initialized
-Inspect: Check that subclass fields (drillDepth, sampleCapacity) are initialized
+Erstelle: Rover("ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS")
+Rufe geerbte Methode auf: getEnergy() → 100 (geerbt von MissionEquipment)
+Rufe geerbte Methode auf: setEnergy(75) → Energie wechselt zu 75
+Rufe spezialisierte Methode auf: move("Camp") → Rover-spezifisches Verhalten
 ```
 
-✓ **Method Overriding**:
+✓ **Konstruktor-Verkettung**:
 ```
-Create: Rover(...), Drill(...), SolarPanel(...)
-Invoke displayStatus() on each
-Verify: Each shows base class info + specialized info
-```
-
-### Testing Polymorphism
-
-**Test Objective**: Verify polymorphic arrays, runtime method dispatch, abstract methods
-
-**Test Cases for Exercise 3**:
-
-✓ **Polymorphic Array**:
-```
-Create: MissionControl(10)
-Add: Rover("ROV-001", ...), Drill("DRL-001", ...), SolarPanel("SOL-001", ...)
-Invoke: displayFleetSummary() → Should show all 3 equipment units
+Erstelle: Drill("DRL-001", 80, "ACTIVE", 50, 7, 10)
+Prüfe: Überprüfe, dass Basisklassen-Attribute (equipmentID, energyLevel) initialisiert sind
+Prüfe: Überprüfe, dass Subklassen-Attribute (drillDepth, sampleCapacity) initialisiert sind
 ```
 
-✓ **Runtime Method Dispatch**:
+✓ **Methodenüberschreibung**:
 ```
-Invoke: statusReportAll()
-Verify: Rover shows terrain/speed, Drill shows depth/capacity, SolarPanel shows area/efficiency
-Result: Same method call (displayStatus), different behavior per type!
-```
-
-✓ **Abstract Method Polymorphism**:
-```
-Invoke: maintenanceCheckAll()
-Verify: Rover checks navigation, Drill checks bit, SolarPanel checks alignment
-Result: Each subclass's performMaintenanceCheck() implementation executes
+Erstelle: Rover(...), Drill(...), SolarPanel(...)
+Rufe displayStatus() auf jedem auf
+Verifiziere: Jede zeigt Basisklassen-Info + spezialisierte Info
 ```
 
-✓ **Abstract Class Restriction**:
+### Testen von Polymorphie
+
+**Test-Ziel**: Verifiziere polymorphe Arrays, Runtime-Methodenauflösung, abstrakte Methoden
+
+**Test-Fälle für Übung 3**:
+
+✓ **Polymorphes Array**:
+```
+Erstelle: MissionControl(10)
+Füge hinzu: Rover("ROV-001", ...), Drill("DRL-001", ...), SolarPanel("SOL-001", ...)
+Rufe auf: displayFleetSummary() → Sollte alle 3 Ausrüstungseinheiten zeigen
+```
+
+✓ **Runtime-Methodenauflösung**:
+```
+Rufe auf: statusReportAll()
+Verifiziere: Rover zeigt Terrain/Geschwindigkeit, Drill zeigt Tiefe/Kapazität, SolarPanel zeigt Fläche/Effizienz
+Ergebnis: Gleicher Methodenaufruf (displayStatus), unterschiedliches Verhalten pro Typ!
+```
+
+✓ **Abstrakte Methoden-Polymorphie**:
+```
+Rufe auf: maintenanceCheckAll()
+Verifiziere: Rover überprüft Navigation, Drill überprüft Bit, SolarPanel überprüft Ausrichtung
+Ergebnis: Jede Subklassen-implementierung von performMaintenanceCheck() wird ausgeführt
+```
+
+✓ **Abstrakte Klassen-Beschränkung**:
 ```java
-// Try writing code:
+// Versuche zu schreiben:
 MissionEquipment generic = new MissionEquipment("GEN", 100, "ACTIVE");
-// Compiler error: MissionEquipment is abstract, cannot be instantiated!
+// Compiler-Fehler: MissionEquipment ist abstrakt, kann nicht instanziiert werden!
 ```
 
-### Test Documentation
+### Test-Dokumentation
 
-**Document your tests** in comments or a simple text file:
+**Dokumentiere deine Tests** in Kommentaren oder einer einfachen Textdatei:
 
 ```java
 /**
- * TEST RESULTS - Exercise 1: Rover Class
+ * TEST-ERGEBNISSE - Übung 1: Rover-Klasse
  * ======================================
  *
- * TEST 1: Normal Operation
- * - Created Rover("Spirit", 100, "Base", "ACTIVE")
- * - move("Zone Delta"): Energy reduced to 85 ✓
- * - recharge(20): Energy increased to 100 ✓
- * - PASS
+ * TEST 1: Normale Betriebsweise
+ * - Erstelle Rover("Spirit", 100, "Base", "ACTIVE")
+ * - move("Zone Delta"): Energie reduziert auf 85 ✓
+ * - recharge(20): Energie erhöht auf 100 ✓
+ * - BESTANDEN
  *
- * TEST 2: Edge Case - Zero Energy
- * - Created Rover("LowPower", 0, "Remote", "STANDBY")
- * - move("Nearby"): Error message displayed, no move ✓
- * - PASS
+ * TEST 2: Grenzfall - Null-Energie
+ * - Erstelle Rover("LowPower", 0, "Remote", "STANDBY")
+ * - move("Nearby"): Fehlermeldung angezeigt, keine Bewegung ✓
+ * - BESTANDEN
  *
- * TEST 3: Invalid Setter Values
- * - setEnergyLevel(-50): Rejected, energy unchanged ✓
- * - setEnergyLevel(150): Capped at 100 ✓
- * - setLocation(null): Rejected, location unchanged ✓
- * - PASS
+ * TEST 3: Ungültige Setter-Werte
+ * - setEnergyLevel(-50): Abgelehnt, Energie unverändert ✓
+ * - setEnergyLevel(150): Gedeckelt auf 100 ✓
+ * - setLocation(null): Abgelehnt, Location unverändert ✓
+ * - BESTANDEN
  *
- * TEST 4: Encapsulation
- * - Attempted direct field access: Compiler error ✓
- * - PASS
+ * TEST 4: Kapselung
+ * - Versuchter direkter Attributzugriff: Compiler-Fehler ✓
+ * - BESTANDEN
  *
- * ALL TESTS PASSED ✓
+ * ALLE TESTS BESTANDEN ✓
  */
 ```
 
-### Preview: JUnit (Lesson 10)
+### Vorschau: JUnit (Lektion 10)
 
-Right now, you're testing **manually**—creating objects, invoking methods, checking output visually. In Lesson 10, you'll learn **JUnit**, which automates this process:
+Jetzt testest du **manuell** – erstellst Objekte, rufst Methoden auf, überprüfst die Ausgabe visuell. In Lektion 10 lernst du **JUnit**, das diesen Prozess automatisiert:
 
-**Manual (Now)**:
+**Manuell (Jetzt)**:
 ```java
 Rover spirit = new Rover("Spirit", 100, "Base", "ACTIVE");
 spirit.move("Zone Delta");
-System.out.println(spirit.getEnergyLevel());  // Visually check: should be 85
+System.out.println(spirit.getEnergyLevel());  // Visuell überprüfen: sollte 85 sein
 ```
 
-**Automated (Lesson 10)**:
+**Automatisiert (Lektion 10)**:
 ```java
 @Test
 public void testMove() {
     Rover spirit = new Rover("Spirit", 100, "Base", "ACTIVE");
     spirit.move("Zone Delta");
-    assertEquals(85, spirit.getEnergyLevel());  // Automatic verification!
+    assertEquals(85, spirit.getEnergyLevel());  // Automatische Verifizierung!
 }
 ```
 
-**Benefits of JUnit** (coming soon!):
-- **Automated**: Run hundreds of tests in seconds
-- **Repeatable**: Tests always run the same way
-- **Regression Detection**: If you break something later, tests catch it
-- **Documentation**: Tests serve as examples of how code should work
+**Vorteile von JUnit** (kommt bald!):
+- **Automatisiert**: Hunderte von Tests in Sekunden ausführen
+- **Wiederholbar**: Tests laufen immer gleich ab
+- **Regressions-Erkennung**: Wenn du später etwas brichst, erfassen Tests es
+- **Dokumentation**: Tests dienen als Beispiele, wie Code funktionieren sollte
 
 ---
 
-## Common Pitfalls
+## Häufige Fehler
 
-### Pitfall 1: NullPointerException from Uninitialized Objects
+### Fehler 1: NullPointerException aus nicht initialisierten Objekten
 
 **Problem**:
 ```java
-Rover spirit;  // Declared but not initialized!
+Rover spirit;  // Deklariert aber nicht initialisiert!
 spirit.move("Camp");  // NullPointerException!
 ```
 
-**Why**: `spirit` is declared but contains `null` (no object created yet).
+**Warum**: `spirit` wird deklariert, enthält aber `null` (kein Objekt erstellt).
 
-**Solution**:
+**Lösung**:
 ```java
-Rover spirit = new Rover("Spirit", 100, "Base", "ACTIVE");  // ✓ Create object
-spirit.move("Camp");  // ✓ Now works
+Rover spirit = new Rover("Spirit", 100, "Base", "ACTIVE");  // ✓ Objekt erstellen
+spirit.move("Camp");  // ✓ Funktioniert jetzt
 ```
 
-**Debugging Tip**: If you see `NullPointerException`, check that you used `new` to create the object.
+**Debug-Tipp**: Wenn du `NullPointerException` siehst, überprüfe, dass du `new` zum Erstellen des Objekts verwendet hast.
 
 ---
 
-### Pitfall 2: Forgetting `super()` in Subclass Constructors
+### Fehler 2: `super()` in Subklassen-Konstruktoren vergessen
 
 **Problem**:
 ```java
 public class Rover extends MissionEquipment {
     public Rover(String id, int energy, String status, String terrain) {
-        // ERROR: No super() call!
+        // FEHLER: Kein super()-Aufruf!
         this.terrainType = terrain;
     }
 }
 ```
 
-**Why**: Base class fields (equipmentID, energyLevel, status) are never initialized.
+**Warum**: Basisklassen-Attribute (equipmentID, energyLevel, status) werden nie initialisiert.
 
-**Solution**:
+**Lösung**:
 ```java
 public Rover(String id, int energy, String status, String terrain) {
-    super(id, energy, status);  // ✓ Initialize base class first
+    super(id, energy, status);  // ✓ Initialisiere Basisklasse zuerst
     this.terrainType = terrain;
 }
 ```
 
-**Rule**: If base class has a constructor with parameters, **always call `super(...)` first**.
+**Regel**: Wenn die Basisklasse einen Konstruktor mit Parametern hat, rufe **immer `super(...)` zuerst auf**.
 
 ---
 
-### Pitfall 3: Attempting to Instantiate Abstract Classes
+### Fehler 3: Versuch, abstrakte Klassen zu instanziieren
 
 **Problem**:
 ```java
 MissionEquipment generic = new MissionEquipment("GEN", 100, "ACTIVE");
-// Compiler error: MissionEquipment is abstract; cannot be instantiated
+// Compiler-Fehler: MissionEquipment ist abstrakt; kann nicht instanziiert werden
 ```
 
-**Why**: Abstract classes are incomplete—they may have abstract methods with no implementation.
+**Warum**: Abstrakte Klassen sind unvollständig – sie können abstrakte Methoden ohne Implementierung haben.
 
-**Solution**:
+**Lösung**:
 ```java
-MissionEquipment rover = new Rover("ROV-001", 100, "ACTIVE", ...);  // ✓ Instantiate subclass
+MissionEquipment rover = new Rover("ROV-001", 100, "ACTIVE", ...);  // ✓ Instanziiere Subklasse
 ```
 
-**Understanding**: Abstract classes are **blueprints**, not instantiable entities. You must instantiate concrete subclasses.
+**Verständnis**: Abstrakte Klassen sind **Entwürfe**, keine instanziierbaren Entitäten. Du musst konkrete Subklassen instanziieren.
 
 ---
 
-### Pitfall 4: Incorrect Method Signatures (Not Actually Overriding)
+### Fehler 4: Falsche Methodensignaturen (Überschreibt nicht wirklich)
 
 **Problem**:
 ```java
@@ -2204,44 +2204,44 @@ public class MissionEquipment {
 }
 
 public class Rover extends MissionEquipment {
-    // WRONG: Different signature (added parameter) - NOT an override!
+    // FALSCH: Unterschiedliche Signatur (Parameter hinzugefügt) - NICHT an Überschreibung!
     public void displayStatus(String message) { ... }
 }
 ```
 
-**Why**: Method signatures don't match (parameter list differs), so this is **not** an override—it's a **new method**.
+**Warum**: Methodensignaturen stimmen nicht überein (Parameterliste unterscheidet sich), also ist dies **nicht** eine Überschreibung – es ist eine **neue Methode**.
 
-**Solution**:
+**Lösung**:
 ```java
-@Override  // Compiler will catch signature mismatch!
-public void displayStatus() {  // ✓ Exact match
+@Override  // Compiler erfasst Signatur-Nichtübereinstimmung!
+public void displayStatus() {  // ✓ Exakte Übereinstimmung
     super.displayStatus();
     System.out.println("  Terrain: " + terrainType);
 }
 ```
 
-**Prevention**: Always use `@Override` annotation. Compiler will error if method doesn't actually override.
+**Prävention**: Verwende immer `@Override`-Annotation. Der Compiler wird einen Fehler ausgeben, wenn die Methode nicht wirklich überschrieben wird.
 
 ---
 
-### Pitfall 5: Confusing Class Names with Object Names
+### Fehler 5: Klassennamen mit Objektnamen verwechseln
 
 **Problem**:
 ```java
-Rover.move("Camp");  // ERROR: Can't call instance method on class name!
+Rover.move("Camp");  // FEHLER: Kann nicht instance-Methode auf Klassennamen aufrufen!
 ```
 
-**Why**: `Rover` is the **class** (blueprint), not an **object**. Instance methods must be called on objects.
+**Warum**: `Rover` ist die **Klasse** (Entwurf), nicht ein **Objekt**. Instance-Methoden müssen auf Objekten aufgerufen werden.
 
-**Solution**:
+**Lösung**:
 ```java
-Rover spirit = new Rover(...);  // Create object
-spirit.move("Camp");  // ✓ Call method on object
+Rover spirit = new Rover(...);  // Objekt erstellen
+spirit.move("Camp");  // ✓ Methode auf Objekt aufrufen
 ```
 
 ---
 
-### Pitfall 6: Access Modifier Issues
+### Fehler 6: Zugriffmodifizierer-Probleme
 
 **Problem**:
 ```java
@@ -2251,27 +2251,27 @@ public class MissionEquipment {
 
 public class Rover extends MissionEquipment {
     public void showID() {
-        System.out.println(equipmentID);  // ERROR: equipmentID is private!
+        System.out.println(equipmentID);  // FEHLER: equipmentID ist private!
     }
 }
 ```
 
-**Why**: Private fields are **not accessible** to subclasses.
+**Warum**: Private Attribute sind **nicht für Subklassen zugänglich**.
 
-**Solution**:
+**Lösung**:
 ```java
-// Option 1: Make field protected
-protected String equipmentID;  // ✓ Accessible to subclasses
+// Option 1: Mache Attribut protected
+protected String equipmentID;  // ✓ Für Subklassen zugänglich
 
-// Option 2: Use public getter
+// Option 2: Verwende öffentlichen Getter
 public String getEquipmentID() { return equipmentID; }
-// In subclass:
-System.out.println(getEquipmentID());  // ✓ Use getter
+// In Subklasse:
+System.out.println(getEquipmentID());  // ✓ Verwende Getter
 ```
 
 ---
 
-### Pitfall 7: Array Index Out of Bounds in Fleet Management
+### Fehler 7: Array-Index außerhalb der Grenzen in der Flottenverwaltung
 
 **Problem**:
 ```java
@@ -2280,19 +2280,19 @@ public class MissionControl {
     private int fleetSize = 0;
 
     public void displayAll() {
-        for (int i = 0; i < fleet.length; i++) {  // WRONG: Uses array length!
-            fleet[i].displayStatus();  // Crash when i >= fleetSize!
+        for (int i = 0; i < fleet.length; i++) {  // FALSCH: Verwendet Array-Länge!
+            fleet[i].displayStatus();  // Absturz wenn i >= fleetSize!
         }
     }
 }
 ```
 
-**Why**: Array has capacity 10, but only `fleetSize` elements are actually added. Accessing beyond `fleetSize` gives `null`.
+**Warum**: Array hat Kapazität 10, aber nur `fleetSize`-Elemente sind tatsächlich hinzugefügt. Zugriff über `fleetSize` gibt `null`.
 
-**Solution**:
+**Lösung**:
 ```java
 public void displayAll() {
-    for (int i = 0; i < fleetSize; i++) {  // ✓ Use actual size, not capacity
+    for (int i = 0; i < fleetSize; i++) {  // ✓ Verwende tatsächliche Größe, nicht Kapazität
         fleet[i].displayStatus();
     }
 }
@@ -2300,7 +2300,7 @@ public void displayAll() {
 
 ---
 
-### Pitfall 8: Making Overridden Methods More Restrictive
+### Fehler 8: Überschriebene Methoden restriktiver machen
 
 **Problem**:
 ```java
@@ -2310,339 +2310,339 @@ public class MissionEquipment {
 
 public class Rover extends MissionEquipment {
     @Override
-    private void displayStatus() { ... }  // ERROR: Can't make more restrictive!
+    private void displayStatus() { ... }  // FEHLER: Kann nicht restriktiver machen!
 }
 ```
 
-**Why**: Subclass methods can't be **less accessible** than base class methods (breaks Liskov Substitution Principle).
+**Warum**: Subklassen-Methoden können **nicht weniger zugänglich** sein als Basisklassen-Methoden (verstößt gegen Liskov Substitution Principle).
 
-**Solution**:
+**Lösung**:
 ```java
 @Override
-public void displayStatus() { ... }  // ✓ Keep same or less restrictive
+public void displayStatus() { ... }  // ✓ Behalte gleich oder weniger restriktiv
 ```
 
-**Rule**: Access level can stay same or become **less** restrictive (e.g., protected → public), never **more** restrictive.
+**Regel**: Zugriffsstufe kann gleich bleiben oder **weniger** restriktiv werden (z.B. protected → public), niemals **mehr** restriktiv.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Forward References
+## Verweise auf Lektion 10
 
-### What's Next: Lesson 10
+### Was kommt als Nächstes: Lektion 10
 
-You've mastered the fundamentals of Object-Oriented Programming! In **Lesson 10: Data Structures & Design Patterns**, you'll build on this foundation:
+Du hast die Grundlagen der Objektorientierten Programmierung gemeistert! In **Lektion 10: Datenstrukturen & Design-Muster** wirst du auf diesem Fundament aufbauen:
 
-**Interfaces** (extends polymorphism):
-- **Multiple contracts**: A class can implement multiple interfaces (unlike single inheritance)
-- **Flexible design**: "Flyable" interface for anything that flies (Drone, Bird, Helicopter)
-- **Polymorphism 2.0**: Even unrelated classes can share common interface
+**Schnittstellen** (erweitert Polymorphie):
+- **Mehrere Verträge**: Eine Klasse kann mehrere Schnittstellen implementieren (anders als einzelne Vererbung)
+- **Flexibles Design**: "Flyable"-Schnittstelle für alles, das fliegt (Drohne, Vogel, Hubschrauber)
+- **Polymorphie 2.0**: Auch unverwandte Klassen können eine gemeinsame Schnittstelle teilen
 
-**Collections API** (bye-bye manual arrays!):
-- **ArrayList**: Dynamic arrays that grow automatically
-- **HashMap**: Key-value storage (O(1) lookup!)
-- **LinkedList, TreeSet, PriorityQueue**: Specialized data structures
-- **Iterators**: Elegant loops over collections
+**Collections API** (auf Wiedersehen manuelle Arrays!):
+- **ArrayList**: Dynamische Arrays, die automatisch wachsen
+- **HashMap**: Schlüssel-Wert-Speicherung (O(1)-Suche!)
+- **LinkedList, TreeSet, PriorityQueue**: Spezialisierte Datenstrukturen
+- **Iteratoren**: Elegante Schleifen über Sammlungen
 
-**JUnit Testing** (automate what you're doing manually):
-- **@Test annotations**: Mark methods as tests
-- **Assertions**: `assertEquals(expected, actual)` - automatic verification
-- **Test suites**: Run hundreds of tests in seconds
-- **Mocking**: Isolate components for testing
+**JUnit Testing** (automatisiere, was du manuell machst):
+- **@Test-Annotationen**: Markiere Methoden als Tests
+- **Assertions**: `assertEquals(expected, actual)` - automatische Verifizierung
+- **Test-Suites**: Führe hunderte Tests in Sekunden aus
+- **Mocking**: Isoliere Komponenten zum Testen
 
-**Design Patterns** (proven solutions to common problems):
-- **Factory Pattern**: Centralize object creation
-- **Singleton Pattern**: Ensure only one instance exists
-- **Observer Pattern**: Event-driven programming
-- **Strategy Pattern**: Swap algorithms at runtime
+**Design-Muster** (bewährte Lösungen für häufige Probleme):
+- **Factory-Muster**: Zentralisiere Objekterstellung
+- **Singleton-Muster**: Stelle sicher, dass nur eine Instanz existiert
+- **Observer-Muster**: Ereignisgesteuerte Programmierung
+- **Strategy-Muster**: Wechsle Algorithmen zur Laufzeit
 
-**Why These Matter**:
-- **Interfaces**: Make your designs more flexible
-- **Collections**: Replace error-prone manual array management
-- **JUnit**: Catch bugs before they reach production
-- **Design Patterns**: Learn industry-standard solutions
+**Warum diese Dinge wichtig sind**:
+- **Schnittstellen**: Machen deine Designs flexibler
+- **Sammlungen**: Ersetze fehleranfällige manuelle Array-Verwaltung
+- **JUnit**: Erfasse Fehler, bevor sie in die Produktion gehen
+- **Design-Muster**: Lerne branchenstandardisierte Lösungen
 
-### From Here to Industry
+### Von hier zur Industrie
 
-The OOP concepts you learned today are **universal**:
+Die OOP-Konzepte, die du heute gelernt hast, sind **universell**:
 
-**Game Development**:
-- GameObject base class → Player, Enemy, Powerup subclasses
-- Polymorphic rendering: `for (GameObject obj : gameObjects) { obj.render(); }`
+**Spielentwicklung**:
+- GameObject-Basisklasse → Player, Enemy, Powerup-Subklassen
+- Polymorphe Visualisierung: `for (GameObject obj : gameObjects) { obj.render(); }`
 
-**Web Development**:
-- User base class → Admin, Customer, Guest subclasses
-- Polymorphic authentication: `if (user.hasPermission("edit")) { ... }`
+**Web-Entwicklung**:
+- User-Basisklasse → Admin, Customer, Guest-Subklassen
+- Polymorphe Authentifizierung: `if (user.hasPermission("edit")) { ... }`
 
 **Data Science**:
-- DataSource base class → CSV, JSON, Database subclasses
-- Polymorphic loading: `for (DataSource source : sources) { source.load(); }`
+- DataSource-Basisklasse → CSV, JSON, Database-Subklassen
+- Polymorphes Laden: `for (DataSource source : sources) { source.load(); }`
 
 **Mobile Apps**:
-- Widget base class → Button, TextField, ImageView subclasses
-- Polymorphic event handling: `widget.handleTouch(event)`
+- Widget-Basisklasse → Button, TextField, ImageView-Subklassen
+- Polymorphe Ereignisbehandlung: `widget.handleTouch(event)`
 
-**Every major language supports OOP**:
+**Alle großen Programmiersprachen unterstützen OOP**:
 - Java, C++, Python, C#, JavaScript, Swift, Kotlin, Ruby, PHP...
-- Learn it once, apply it everywhere!
+- Lerne es einmal, wende es überall an!
 
 ---
 
-## Glossary
+## Glossar
 
-### Core Concepts
+### Grundkonzepte
 
-**Class**
-- A **blueprint** or **template** that defines the structure (fields) and behavior (methods) for objects.
-- Example: `Rover` class defines what all rover objects have and can do.
+**Klasse**
+- Ein **Entwurf** oder eine **Vorlage**, die die Struktur (Attribute) und das Verhalten (Methoden) für Objekte definiert.
+- Beispiel: Die `Rover`-Klasse definiert, was alle Rover-Objekte haben und tun können.
 
-**Object**
-- A **specific instance** created from a class.
-- Example: `spirit` and `opportunity` are two separate rover objects.
+**Objekt**
+- Eine **spezifische Instanz**, die aus einer Klasse erstellt wird.
+- Beispiel: `spirit` und `opportunity` sind zwei separate Rover-Objekte.
 
-**Instantiation**
-- The process of **creating an object** from a class using the `new` keyword.
-- Example: `Rover spirit = new Rover(...);`
+**Instanziierung**
+- Der Prozess des **Erstellens eines Objekts** aus einer Klasse mit dem Schlüsselwort `new`.
+- Beispiel: `Rover spirit = new Rover(...);`
 
-**Encapsulation**
-- **Hiding internal details** and providing controlled access through public methods.
-- Achieved by making fields `private` and providing public getters/setters.
+**Kapselung**
+- **Interne Details verbergen** und kontrollierten Zugriff über öffentliche Methoden bieten.
+- Erreicht durch Festlegung von Attributen als `private` und Bereitstellung öffentlicher Getter/Setter.
 
-**Inheritance**
-- Creating **specialized classes** (subclasses) that inherit fields and methods from a **base class** (superclass).
-- Models an **IS-A** relationship.
-- Example: Rover **IS-A** MissionEquipment.
+**Vererbung**
+- Erstellung von **spezialisierten Klassen** (Subklassen), die Attribute und Methoden von einer **Basisklasse** (Superklasse) **erben**.
+- Modelliert eine **IS-A-Beziehung**.
+- Beispiel: Rover **IS-A** MissionEquipment.
 
-**Polymorphism**
-- Treating objects of different types **uniformly** through a common interface (base class or interface).
-- Method calls dispatch to the correct subclass implementation **at runtime**.
-- Example: `equipment.displayStatus()` calls different versions depending on actual object type.
+**Polymorphie**
+- Behandlung von Objekten verschiedener Typen **einheitlich** über eine gemeinsame Schnittstelle (Basisklasse oder Schnittstelle).
+- Methodenaufrufe werden zur **Laufzeit** an die korrekte Subklassen-Implementierung verteilt.
+- Beispiel: `equipment.displayStatus()` ruft unterschiedliche Versionen je nach tatsächlichem Objekttyp auf.
 
-**Abstraction**
-- Simplifying complex systems by modeling classes at an appropriate level of detail.
-- **Abstract classes** cannot be instantiated and may contain **abstract methods** without implementation.
+**Abstraktion**
+- Vereinfachung komplexer Systeme durch Modellierung von Klassen auf einer angemessenen Detailebene.
+- **Abstrakte Klassen** können nicht instanziiert werden und können **abstrakte Methoden** ohne Implementierung enthalten.
 
 ---
 
-### Class Structure Terms
+### Klassstruktur-Begriffe
 
-**Field (Instance Variable)**
-- A variable that stores data **for each object**.
-- Each object has its own copy.
-- Example: `private int energyLevel;`
+**Attribut (Instanzvariable)**
+- Eine Variable, die Daten **für jedes Objekt** speichert.
+- Jedes Objekt hat seine eigene Kopie.
+- Beispiel: `private int energyLevel;`
 
-**Method (Instance Method)**
-- A function defined inside a class that operates on object data.
-- Example: `public void move(String destination) { ... }`
+**Methode (Instanzmethode)**
+- Eine Funktion, die in einer Klasse definiert ist und mit Objektdaten arbeitet.
+- Beispiel: `public void move(String destination) { ... }`
 
-**Constructor**
-- A special method with the **same name as the class** and **no return type**.
-- Called automatically when creating a new object with `new`.
-- Initializes object fields.
-- Example: `public Rover(String id, int energy) { ... }`
+**Konstruktor**
+- Eine besondere Methode mit dem **gleichen Namen wie die Klasse** und **keinem Rückgabetyp**.
+- Wird automatisch aufgerufen, wenn ein neues Objekt mit `new` erstellt wird.
+- Initialisiert Objekt-Attribute.
+- Beispiel: `public Rover(String id, int energy) { ... }`
 
 **Getter**
-- A method that **returns** the value of a private field (read access).
-- Convention: `get` + FieldName (capitalized).
-- Example: `public int getEnergyLevel() { return energyLevel; }`
+- Eine Methode, die den Wert eines privaten Attributs **zurückgibt** (Lesezugriff).
+- Konvention: `get` + Attributname (großgeschrieben).
+- Beispiel: `public int getEnergyLevel() { return energyLevel; }`
 
 **Setter**
-- A method that **modifies** the value of a private field (write access), usually with validation.
-- Convention: `set` + FieldName (capitalized).
-- Example: `public void setEnergyLevel(int energy) { this.energyLevel = energy; }`
+- Eine Methode, die den Wert eines privaten Attributs **ändert** (Schreibzugriff), normalerweise mit Validierung.
+- Konvention: `set` + Attributname (großgeschrieben).
+- Beispiel: `public void setEnergyLevel(int energy) { this.energyLevel = energy; }`
 
 ---
 
-### Inheritance Terms
+### Vererbungs-Begriffe
 
-**Base Class (Superclass, Parent Class)**
-- The class being inherited **from**.
-- Contains common fields and methods.
-- Example: `MissionEquipment` is the base class.
+**Basisklasse (Superklasse, Oberklasse)**
+- Die Klasse, von der **geerbt wird**.
+- Enthält gemeinsame Attribute und Methoden.
+- Beispiel: `MissionEquipment` ist die Basisklasse.
 
-**Subclass (Derived Class, Child Class)**
-- The class that **inherits** from a base class.
-- Adds specialized fields and methods.
-- Example: `Rover extends MissionEquipment` - Rover is the subclass.
+**Subklasse (Abgeleitete Klasse, Unterklasse)**
+- Die Klasse, die von einer Basisklasse **erbt**.
+- Fügt spezialisierte Attribute und Methoden hinzu.
+- Beispiel: `Rover extends MissionEquipment` - Rover ist die Subklasse.
 
-**`extends` Keyword**
-- Establishes inheritance relationship.
+**`extends`-Schlüsselwort**
+- Etabliert die Vererbungsbeziehung.
 - Syntax: `public class Rover extends MissionEquipment { ... }`
 
-**`super` Keyword**
-- Refers to the **superclass** (base class).
-- Used to call superclass constructor: `super(id, energy, status);`
-- Used to call overridden superclass method: `super.displayStatus();`
+**`super`-Schlüsselwort**
+- Bezieht sich auf die **Superklasse** (Basisklasse).
+- Wird verwendet, um den Superklassen-Konstruktor aufzurufen: `super(id, energy, status);`
+- Wird verwendet, um eine überschriebene Superklassen-Methode aufzurufen: `super.displayStatus();`
 
-**Method Overriding**
-- Providing a **specialized implementation** of a method already defined in the base class.
-- Syntax: Use `@Override` annotation, match method signature exactly.
-- Example: Rover overrides `displayStatus()` to add terrain information.
+**Methodenüberschreibung**
+- Bereitstellung einer **spezialisierten Implementierung** einer in der Basisklasse bereits definierten Methode.
+- Syntax: Verwende `@Override`-Annotation, stimme die Methodensignatur genau ab.
+- Beispiel: Rover überschreibt `displayStatus()`, um Terrain-Informationen hinzuzufügen.
 
-**`@Override` Annotation**
-- Optional but recommended annotation before overridden methods.
-- Compiler checks that method actually overrides a base class method.
-- Prevents bugs from typos or incorrect signatures.
+**`@Override`-Annotation**
+- Optionale aber empfehlenswerte Annotation vor überschriebenen Methoden.
+- Der Compiler überprüft, dass die Methode tatsächlich eine Basisklassen-Methode überschreibt.
+- Verhindert Fehler durch Tippfehler oder falsche Signaturen.
 
-**`protected` Access Modifier**
-- Accessible within the same class, subclasses, and same package.
-- Use for fields that subclasses need to access.
+**`protected`-Zugriffmodifizierer**
+- Zugänglich in der gleichen Klasse, Subklassen und dem gleichen Paket.
+- Verwende für Attribute, auf die Subklassen zugreifen müssen.
 
-**Abstract Class**
-- A class declared with `abstract` keyword that **cannot be instantiated**.
-- May contain **abstract methods** (no implementation).
-- Serves as blueprint for subclasses.
-- Example: `public abstract class MissionEquipment { ... }`
+**Abstrakte Klasse**
+- Eine Klasse, die mit dem `abstract`-Schlüsselwort deklariert ist und **nicht instanziiert werden kann**.
+- Kann **abstrakte Methoden** (keine Implementierung) enthalten.
+- Dient als Entwurf für Subklassen.
+- Beispiel: `public abstract class MissionEquipment { ... }`
 
-**Abstract Method**
-- A method declared with `abstract` keyword and **no body** (no implementation).
-- Subclasses **must** implement abstract methods (or be abstract themselves).
-- Example: `public abstract void performMaintenanceCheck();`
+**Abstrakte Methode**
+- Eine Methode, die mit dem `abstract`-Schlüsselwort deklariert ist und **keinen Rumpf** (keine Implementierung) hat.
+- Subklassen **müssen** abstrakte Methoden implementieren (oder selbst abstrakt sein).
+- Beispiel: `public abstract void performMaintenanceCheck();`
 
-**Concrete Class**
-- A class that **can be instantiated** (not abstract).
-- Must implement all abstract methods from base classes.
+**Konkrete Klasse**
+- Eine Klasse, die **instanziiert werden kann** (nicht abstrakt).
+- Muss alle abstrakten Methoden aus Basisklassen implementieren.
 
 ---
 
-### Polymorphism Terms
+### Polymorphie-Begriffe
 
-**Polymorphic Reference**
-- A base class variable that holds a reference to a subclass object.
-- Example: `MissionEquipment equipment = new Rover(...);`
+**Polymorphe Referenz**
+- Eine Basisklassen-Variable, die eine Referenz zu einem Subklassen-Objekt hält.
+- Beispiel: `MissionEquipment equipment = new Rover(...);`
 
-**Polymorphic Array/Collection**
-- An array (or collection) of base class type that can hold objects of any subclass.
-- Example: `MissionEquipment[] fleet = new MissionEquipment[10];`
+**Polymorphes Array/Sammlung**
+- Ein Array (oder Sammlung) vom Basisklassen-Typ, das Objekte beliebiger Subklassen halten kann.
+- Beispiel: `MissionEquipment[] fleet = new MissionEquipment[10];`
 
-**Runtime Method Resolution (Dynamic Dispatch)**
-- The process by which Java determines **at runtime** which method implementation to execute based on the **actual object type**, not the reference type.
-- Example: `equipment.displayStatus()` calls `Rover.displayStatus()` if equipment is actually a Rover.
+**Runtime-Methodenauflösung (Dynamischer Dispatch)**
+- Der Prozess, durch den Java **zur Laufzeit** bestimmt, welche Methoden-Implementierung ausgeführt werden soll, basierend auf dem **tatsächlichen Objekttyp**, nicht dem Referenztyp.
+- Beispiel: `equipment.displayStatus()` ruft `Rover.displayStatus()` auf, wenn equipment tatsächlich ein Rover ist.
 
-**Compile-Time Type vs. Runtime Type**
-- **Compile-time type**: Type of the reference variable (what compiler sees).
-- **Runtime type**: Actual type of the object (what exists in memory).
-- Example: `MissionEquipment equipment = new Rover(...)` → compile-time: MissionEquipment, runtime: Rover.
+**Kompilierungs-Zeit-Typ vs. Runtime-Typ**
+- **Kompilierungs-Zeit-Typ**: Typ der Referenzvariablen (was der Compiler sieht).
+- **Runtime-Typ**: Tatsächlicher Typ des Objekts (was im Speicher existiert).
+- Beispiel: `MissionEquipment equipment = new Rover(...)` → Kompilierungszeit: MissionEquipment, Laufzeit: Rover.
 
-**`instanceof` Operator**
-- Checks whether an object is an instance of a specific class.
-- Returns `true` or `false`.
-- Example: `if (equipment instanceof Rover) { ... }`
+**`instanceof`-Operator**
+- Überprüft, ob ein Objekt eine Instanz einer bestimmten Klasse ist.
+- Gibt `true` oder `false` zurück.
+- Beispiel: `if (equipment instanceof Rover) { ... }`
 
-**Type Casting**
-- Converting a base class reference to a subclass reference.
+**Typumwandlung**
+- Umwandlung einer Basisklassen-Referenz zu einer Subklassen-Referenz.
 - Syntax: `Rover rover = (Rover) equipment;`
-- Dangerous if runtime type doesn't match—use `instanceof` to check first.
+- Gefährlich, wenn der Runtime-Typ nicht übereinstimmt – verwende `instanceof` zuerst zur Überprüfung.
 
 ---
 
-### Access Modifiers
+### Zugriffmodifizierer
 
 **`private`**
-- Accessible **only within the same class**.
-- Use for fields to enforce encapsulation.
+- Zugänglich **nur innerhalb der gleichen Klasse**.
+- Verwende für Attribute, um Kapselung durchzusetzen.
 
 **`public`**
-- Accessible **from anywhere**.
-- Use for methods that form the class's public interface.
+- Zugänglich **von überall**.
+- Verwende für Methoden, die die öffentliche Schnittstelle der Klasse bilden.
 
 **`protected`**
-- Accessible within the same class, subclasses, and same package.
-- Use for fields that subclasses need to access.
+- Zugänglich in der gleichen Klasse, Subklassen und dem gleichen Paket.
+- Verwende für Attribute, auf die Subklassen zugreifen müssen.
 
-**(default / package-private)**
-- No modifier specified.
-- Accessible only within the same package.
-- Rarely used explicitly.
-
----
-
-### Other Key Terms
-
-**`this` Keyword**
-- Refers to the **current object instance**.
-- Used to distinguish between field names and parameter names.
-- Example: `this.energyLevel = energyLevel;`
-
-**IS-A Relationship**
-- Inheritance relationship: subclass IS-A base class.
-- Example: Rover IS-A MissionEquipment.
-- Test: Can you say "A [Subclass] is a [Base Class]" and have it make sense?
-
-**HAS-A Relationship**
-- Composition relationship: class HAS-A field of another class type.
-- Example: Rover HAS-A Engine (field).
-- Different from inheritance—use composition, not inheritance.
-
-**BlueJ Object Bench**
-- Visual area in BlueJ where instantiated objects appear.
-- Allows interactive testing: create objects, invoke methods, inspect state.
-
-**Signature (Method Signature)**
-- Method's name + parameter types (not including return type).
-- Example: `move(String)` is the signature of `public void move(String destination)`.
-- For overriding, signatures must match exactly.
+**(default / Paket-privat)**
+- Kein Modifizierer angegeben.
+- Zugänglich nur innerhalb des gleichen Pakets.
+- Wird selten explizit verwendet.
 
 ---
 
-### UML Basics
+### Weitere wichtige Begriffe
+
+**`this`-Schlüsselwort**
+- Bezieht sich auf die **aktuelle Objektinstanz**.
+- Wird verwendet, um zwischen Attributnamen und Parameternamen zu unterscheiden.
+- Beispiel: `this.energyLevel = energyLevel;`
+
+**IS-A-Beziehung**
+- Vererbungsbeziehung: Subklasse IS-A Basisklasse.
+- Beispiel: Rover IS-A MissionEquipment.
+- Test: Kannst du sagen "A [Subklasse] ist ein [Basisklasse]" und es macht Sinn?
+
+**HAS-A-Beziehung**
+- Zusammensetzungsbeziehung: Klasse HAS-A Attribut eines anderen Klassentyps.
+- Beispiel: Rover HAS-A Engine (Attribut).
+- Unterschiedlich von Vererbung – verwende Zusammensetzung, nicht Vererbung.
+
+**BlueJ-Objektbank**
+- Visueller Bereich in BlueJ, in dem instanziierte Objekte erscheinen.
+- Ermöglicht interaktives Testen: erstelle Objekte, rufe Methoden auf, inspiziere Zustand.
+
+**Signatur (Methodensignatur)**
+- Name der Methode + Parametertypen (nicht einschließlich Rückgabetyp).
+- Beispiel: `move(String)` ist die Signatur von `public void move(String destination)`.
+- Zum Überschreiben müssen Signaturen genau übereinstimmen.
+
+---
+
+### UML-Grundlagen
 
 **UML (Unified Modeling Language)**
-- Standard notation for visualizing class structures and relationships.
-- Not required for this lesson, but useful for design documentation.
+- Standardnotation zur Visualisierung von Klassenstrukturen und -beziehungen.
+- Nicht erforderlich für diese Lektion, aber nützlich für Design-Dokumentation.
 
-**Class Diagram Box**:
+**Klassen-Diagramm-Feld**:
 ```
 +-------------------+
-| ClassName         |  ← Class name
+| ClassName         |  ← Klassenname
 +-------------------+
-| - field1: type    |  ← Fields (- means private)
-| # field2: type    |  ← Fields (# means protected)
+| - field1: type    |  ← Attribute (- bedeutet private)
+| # field2: type    |  ← Attribute (# bedeutet protected)
 +-------------------+
-| + method1(): ret  |  ← Methods (+ means public)
+| + method1(): ret  |  ← Methoden (+ bedeutet public)
 | + method2(): ret  |
 +-------------------+
 ```
 
-**Inheritance Arrow**:
+**Vererbungspfeil**:
 ```
    BaseClass
        ↑
        |
    Subclass
 ```
-Arrow points from subclass to base class (child to parent).
+Pfeil zeigt von Subklasse zu Basisklasse (Kind zu Eltern).
 
-**Relationship Types** (preview for Lesson 10):
-- **Solid line with hollow arrow**: Inheritance (IS-A)
-- **Dashed line with hollow arrow**: Interface implementation
-- **Solid line with solid diamond**: Composition (HAS-A, strong ownership)
-- **Solid line with hollow diamond**: Aggregation (HAS-A, weak ownership)
+**Beziehungstypen** (Vorschau für Lektion 10):
+- **Feste Linie mit hohlem Pfeil**: Vererbung (IS-A)
+- **Gestrichelte Linie mit hohlem Pfeil**: Schnittstellen-Implementierung
+- **Feste Linie mit ausgefüllter Raute**: Zusammensetzung (HAS-A, starkes Eigentum)
+- **Feste Linie mit hohler Raute**: Aggregation (HAS-A, schwaches Eigentum)
 
 ---
 
-## Summary
+## Zusammenfassung
 
-You've completed Lesson 9—congratulations! You now understand the four fundamental pillars of Object-Oriented Programming:
+Du hast Lektion 9 abgeschlossen – Herzlichen Glückwunsch! Du verstehst jetzt die vier grundlegenden Säulen der Objektorientierten Programmierung:
 
-1. **Classes & Objects**: Blueprints and instances
-2. **Encapsulation**: Hiding details, protecting data
-3. **Inheritance**: Specialized subclasses inheriting common features
-4. **Polymorphism**: Uniform interface for diverse types
+1. **Klassen & Objekte**: Entwürfe und Instanzen
+2. **Kapselung**: Details verbergen, Daten schützen
+3. **Vererbung**: Spezialisierte Subklassen, die gemeinsame Merkmale erben
+4. **Polymorphie**: Einheitliche Schnittstelle für vielfältige Typen
 
-**Key Takeaways**:
-- OOP models code as interacting objects (like real-world entities)
-- Encapsulation protects data integrity through controlled access
-- Inheritance eliminates code duplication and models IS-A relationships
-- Polymorphism enables extensible, maintainable systems
+**Wichtigste Erkenntnisse**:
+- OOP modelliert Code als interagierende Objekte (wie Entitäten in der realen Welt)
+- Kapselung schützt Datenintegrität durch kontrollierten Zugriff
+- Vererbung eliminiert Code-Duplikation und modelliert IS-A-Beziehungen
+- Polymorphie ermöglicht erweiterbare, wartbare Systeme
 
-**You're now ready for**:
-- Designing complex object-oriented systems
-- Building modular, maintainable codebases
-- Lesson 10: Data Structures, Interfaces, JUnit, and Design Patterns
+**Du bist jetzt bereit für**:
+- Das Entwerfen komplexer objektorientierter Systeme
+- Das Aufbau modularer, wartbarer Codebases
+- Lektion 10: Datenstrukturen, Schnittstellen, JUnit und Design-Muster
 
-**Keep Exploring**:
-- Design your own OOP systems for projects you're passionate about
-- Experiment with BlueJ's object bench and class diagrams
-- Think about real-world entities as potential classes
+**Weiter erforschen**:
+- Entwerfe deine eigenen OOP-Systeme für Projekte, die du leidenschaftlich verfolgst
+- Experimentiere mit BlueJs Objektbank und Klassendiagrammen
+- Denke über reale Entitäten als potenzielle Klassen nach
 
-**The Mars mission continues—you're now equipped to build intelligent, scalable systems!**
+**Die Mars-Mission geht weiter – du bist jetzt ausgestattet, um intelligente, skalierbare Systeme zu bauen!**

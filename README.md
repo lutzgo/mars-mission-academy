@@ -1,215 +1,215 @@
 # Mars Mission Programming Academy
 
-**Learn to code by exploring the Red Planet!**
+**Programmieren lernen durch die Erkundung des Roten Planeten!**
 
-Welcome to the Mars Mission Programming Academy, a hands-on programming curriculum designed to teach high school students the fundamentals of computer science through the exciting context of Mars exploration.
+Willkommen bei der Mars Mission Programming Academy, einem praxisorientierten Programmierkurs, der Gymnasiasten die Grundlagen der Informatik durch den spannenden Kontext der Marserkundung vermittelt.
 
-## About This Project
+## Über dieses Projekt
 
-The Mars Mission Programming Academy transforms abstract programming concepts into concrete, meaningful challenges. As a student engineer in this academy, you'll write code that processes real Mars rover sensor data, makes critical mission decisions, and keeps the crew safe on humanity's first interplanetary expedition.
+Die Mars Mission Programming Academy verwandelt abstrakte Programmierkonzepte in konkrete, bedeutungsvolle Herausforderungen. Als Studierender Ingenieur in dieser Akademie schreibst du Code, der echte Sensordaten von Mars-Rovern verarbeitet, kritische Missionsentscheidungen trifft und die Crew bei der ersten interplanetaren Expedition der Menschheit schützt.
 
-Each lesson builds your skills progressively while maintaining an engaging narrative that connects programming to real-world scientific applications.
+Jede Lektion baut deine Fähigkeiten progressiv auf und erhält dabei eine fesselnde Erzählung aufrecht, die Programmierung mit realen wissenschaftlichen Anwendungen verbindet.
 
-## Target Audience
+## Zielgruppe
 
-This curriculum is designed for:
-- **High school students** (ages 14-18)
-- **First-time programmers** with no prior coding experience
-- **Self-guided learners** who want hands-on challenges
-- **STEM enthusiasts** interested in space exploration and computer science
+Dieser Kurs ist konzipiert für:
+- **Gymnasiasten** (14-18 Jahre)
+- **Programmieranfänger** ohne Vorkenntnisse
+- **Selbstlernende**, die praxisorientierte Herausforderungen suchen
+- **MINT-Begeisterte**, die sich für Weltraumforschung und Informatik interessieren
 
-## Technology Stack
+## Technologie-Stack
 
-- **Programming Language:** Java 11+
-- **Development Environment:** BlueJ IDE 5.x+
-- **Version Control:** Git
-- **Documentation:** Markdown
+- **Programmiersprache:** Java 11+
+- **Entwicklungsumgebung:** BlueJ IDE 5.x+
+- **Versionsverwaltung:** Git
+- **Dokumentation:** Markdown
 
-## Getting Started
+## Erste Schritte
 
-### Prerequisites
+### Voraussetzungen
 
-Before starting the lessons, you'll need:
-1. **BlueJ IDE** installed on your computer (version 5.x or higher)
-2. **Java Development Kit (JDK)** version 11 or higher
-3. **Git** for cloning the repository (optional - you can also download as a ZIP)
-4. A **text editor** for viewing markdown files (or read them on GitHub)
+Vor Beginn der Lektionen benötigst du:
+1. **BlueJ IDE** auf deinem Computer installiert (Version 5.x oder höher)
+2. **Java Development Kit (JDK)** Version 11 oder höher
+3. **Git** zum Klonen des Repositorys (optional - du kannst es auch als ZIP herunterladen)
+4. Einen **Texteditor** zum Anzeigen von Markdown-Dateien (oder lese sie auf GitHub)
 
-### Setup Instructions
+### Setup-Anleitung
 
-#### Option 1: Clone with Git (Recommended)
+#### Option 1: Mit Git klonen (Empfohlen)
 ```bash
 git clone <repository-url>
 cd Algorithmen
 ```
 
-#### Option 2: Download ZIP
-1. Click the green "Code" button on GitHub
-2. Select "Download ZIP"
-3. Extract the ZIP file to a location on your computer
-4. Note the folder path for opening in BlueJ
+#### Option 2: ZIP herunterladen
+1. Klicke auf den grünen "Code"-Button auf GitHub
+2. Wähle "Download ZIP"
+3. Entpacke die ZIP-Datei an einem Ort auf deinem Computer
+4. Notiere dir den Ordnerpfad zum Öffnen in BlueJ
 
-### Opening a Lesson in BlueJ
+### Eine Lektion in BlueJ öffnen
 
-1. Launch BlueJ
-2. Click **Project** > **Open Project...**
-3. Navigate to the lesson folder (e.g., `lessons/lesson-01-variables-and-sensor-data/`)
-4. Click **Open**
-5. The lesson files will appear in BlueJ's class diagram
+1. Starte BlueJ
+2. Klicke auf **Project** > **Open Project...**
+3. Navigiere zum Lektionsordner (z.B. `lessons/lesson-01-variables-and-sensor-data/`)
+4. Klicke auf **Open**
+5. Die Lektionsdateien erscheinen in BlueJs Klassendiagramm
 
-For detailed setup instructions, see **[Getting Started Guide](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)**.
+Für detaillierte Setup-Anweisungen siehe **[Einstiegsanleitung](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)**.
 
-## Curriculum Overview
+## Kursübersicht
 
-### Lesson 1: Variables and Sensor Data
-**Status:** Available
-**Difficulty:** Beginner
-**Estimated Time:** 1-2 hours
+### Lektion 1: Variablen und Sensordaten
+**Status:** Verfügbar
+**Schwierigkeit:** Anfänger
+**Geschätzte Zeit:** 1-2 Stunden
 
-Learn the fundamentals of variables and data types by processing Mars rover sensor readings. Store temperature, atmospheric pressure, and CO₂ data using appropriate data types, then perform calculations and create formatted sensor reports.
+Lerne die Grundlagen von Variablen und Datentypen, indem du Sensorablesungen von Mars-Rovern verarbeitest. Speichere Temperatur, atmosphärischen Druck und CO₂-Daten mit geeigneten Datentypen, führe dann Berechnungen durch und erstelle formatierte Sensorberichte.
 
-**What You'll Learn:**
-- Variable declaration and initialization
-- Basic data types (`int`, `double`, `String`, `boolean`)
-- Simple arithmetic operations
-- String concatenation and output formatting
-- Data precision in scientific computing
+**Was du lernst:**
+- Variablendeklaration und -initialisierung
+- Grundlegende Datentypen (`int`, `double`, `String`, `boolean`)
+- Einfache arithmetische Operationen
+- String-Verkettung und Ausgabeformatierung
+- Datenpräzision in wissenschaftlichen Berechnungen
 
-**Start Here:** [Lesson 1 README](/home/lgo/Pictures/Algorithmen/lessons/lesson-01-variables-and-sensor-data/README.md)
+**Hier starten:** [Lektion 1 README](/home/lgo/Pictures/Algorithmen/lessons/lesson-01-variables-and-sensor-data/README.md)
 
-### Lesson 2: Conditionals and Decision Making
-**Status:** Coming Soon
-**Difficulty:** Beginner-Intermediate
+### Lektion 2: Bedingungen und Entscheidungsfindung
+**Status:** Bald verfügbar
+**Schwierigkeit:** Anfänger-Fortgeschrittene
 
-Make your Mars rover programs respond intelligently to sensor data using conditional statements.
+Bringe deine Mars-Rover-Programme dazu, intelligent auf Sensordaten zu reagieren, indem du bedingte Anweisungen verwendest.
 
-### Lesson 3: Loops and Repetition
-**Status:** Planned
-**Difficulty:** Intermediate
+### Lektion 3: Schleifen und Wiederholung
+**Status:** Geplant
+**Schwierigkeit:** Fortgeschrittene
 
-Process multiple sensor readings over time using loops and iteration.
+Verarbeite mehrere Sensorablesungen über die Zeit mithilfe von Schleifen und Iteration.
 
-### Future Lessons
-Additional lessons covering methods, arrays, object-oriented programming, and more advanced topics are in development.
+### Zukünftige Lektionen
+Weitere Lektionen zu Methoden, Arrays, objektorientierter Programmierung und fortgeschritteneren Themen befinden sich in Entwicklung.
 
-## Repository Structure
+## Repository-Struktur
 
 ```
 Algorithmen/
-├── lessons/                          # Lesson materials for students
+├── lessons/                          # Lektionsmaterialien für Studierende
 │   └── lesson-01-variables-and-sensor-data/
-│       ├── README.md                 # Lesson quick start guide
-│       ├── lesson01.md               # Complete lesson documentation
-│       ├── MarsRoverSensors.java     # Reference implementation
-│       ├── package.bluej             # BlueJ project file
-│       └── exercises/                # Practice exercises
+│       ├── README.md                 # Lektions-Schnellstartanleitung
+│       ├── lesson01.md               # Vollständige Lektionsdokumentation
+│       ├── MarsRoverSensors.java     # Referenzimplementierung
+│       ├── package.bluej             # BlueJ-Projektdatei
+│       └── exercises/                # Übungsaufgaben
 │           ├── Exercise01.java
 │           ├── Exercise02.java
 │           ├── Exercise03.java
 │           └── Exercise04_Extension.java
 │
-├── solutions/                        # Solution files (for self-checking)
+├── solutions/                        # Lösungsdateien (zur Selbstüberprüfung)
 │   └── lesson-01-variables-and-sensor-data/
 │       ├── MarsRoverSensors_Solution.java
 │       └── exercises/
 │
-├── docs/                            # Supporting documentation
-│   ├── getting-started.md           # Setup and installation guide
-│   └── troubleshooting.md           # Common issues and solutions
+├── docs/                            # Unterstützende Dokumentation
+│   ├── getting-started.md           # Setup- und Installationsanleitung
+│   └── troubleshooting.md           # Häufige Probleme und Lösungen
 │
-├── assets/                          # Course materials and resources
-│   └── Algorithmen.pdf              # Reference textbook
+├── assets/                          # Kursmaterialien und Ressourcen
+│   └── Algorithmen.pdf              # Referenzlehrbuch
 │
-└── agent-os/                        # Development specifications
-    └── specs/                       # Technical specifications for lessons
+└── agent-os/                        # Entwicklungsspezifikationen
+    └── specs/                       # Technische Spezifikationen für Lektionen
 ```
 
-## Learning Philosophy
+## Lernphilosophie
 
-The Mars Mission Programming Academy is built on these core principles:
+Die Mars Mission Programming Academy basiert auf diesen Kernprinzipien:
 
-### 1. Context-Driven Learning
-Every programming concept is introduced through a meaningful real-world scenario. Instead of learning variables in isolation, you'll use them to solve actual problems that Mars mission engineers face.
+### 1. Kontextbasiertes Lernen
+Jedes Programmierkonzept wird durch ein bedeutungsvolles reales Szenario eingeführt. Anstatt Variablen isoliert zu lernen, wirst du sie verwenden, um tatsächliche Probleme zu lösen, mit denen Mars-Missionsingenieure konfrontiert sind.
 
-### 2. Progressive Difficulty
-Lessons build carefully on each other, introducing one new concept at a time. Early exercises provide heavy scaffolding, while later challenges encourage independent problem-solving.
+### 2. Progressive Schwierigkeit
+Die Lektionen bauen sorgfältig aufeinander auf und führen jeweils ein neues Konzept ein. Frühe Übungen bieten starke Unterstützung, während spätere Herausforderungen zur unabhängigen Problemlösung ermutigen.
 
-### 3. Hands-On Practice
-Reading about code isn't enough - you learn by doing. Each lesson includes multiple exercises that let you practice concepts immediately.
+### 3. Praktisches Üben
+Code nur zu lesen reicht nicht aus - du lernst durch Handeln. Jede Lektion enthält mehrere Übungen, die es dir ermöglichen, Konzepte sofort zu praktizieren.
 
-### 4. Self-Guided Exploration
-All materials are designed for independent study. Clear documentation, example code, and solution files enable you to learn at your own pace.
+### 4. Selbstgesteuerte Erkundung
+Alle Materialien sind für das Selbststudium konzipiert. Klare Dokumentation, Beispielcode und Lösungsdateien ermöglichen es dir, in deinem eigenen Tempo zu lernen.
 
-### 5. Scientific Authenticity
-Sensor values, calculations, and scenarios are based on real Mars mission data. You'll develop an appreciation for how programming supports actual scientific research.
+### 5. Wissenschaftliche Authentizität
+Sensorwerte, Berechnungen und Szenarien basieren auf echten Mars-Missionsdaten. Du entwickelst eine Wertschätzung dafür, wie Programmierung tatsächliche wissenschaftliche Forschung unterstützt.
 
-## How to Use This Curriculum
+## Wie du diesen Kurs verwendest
 
-### For Students
+### Für Studierende
 
-1. **Start with Lesson 1** - even if you have some programming experience, the Mars Mission context will make it engaging
-2. **Read the lesson documentation** before diving into code
-3. **Study the reference implementation** to see concepts in action
-4. **Complete exercises in order** - they're designed to build progressively
-5. **Try the extension challenges** if you want to push yourself further
-6. **Check solutions only after attempting exercises** - struggle is part of learning!
-7. **Answer reflection questions** to test your conceptual understanding
+1. **Beginne mit Lektion 1** - auch wenn du bereits etwas Programmiererfahrung hast, wird der Mars-Mission-Kontext es spannend machen
+2. **Lies die Lektionsdokumentation** vor dem Einstieg in den Code
+3. **Studiere die Referenzimplementierung**, um Konzepte in Aktion zu sehen
+4. **Bearbeite die Übungen der Reihe nach** - sie sind darauf ausgelegt, progressiv aufzubauen
+5. **Versuche die Erweiterungsaufgaben**, wenn du dich weiter herausfordern möchtest
+6. **Überprüfe Lösungen erst nach dem Versuch der Übungen** - das Ringen gehört zum Lernen!
+7. **Beantworte Reflexionsfragen**, um dein konzeptuelles Verständnis zu testen
 
-### For Educators
+### Für Lehrkräfte
 
-This curriculum can be used:
-- As a complete introductory programming course
-- As supplementary material for existing computer science classes
-- For coding clubs or after-school programs
-- For individual tutoring or homeschool education
+Dieser Kurs kann verwendet werden:
+- Als vollständiger einführender Programmierkurs
+- Als Ergänzungsmaterial für bestehende Informatikkurse
+- Für Programmier-AGs oder Nachmittagsprogramme
+- Für individuellen Unterricht oder Heimunterricht
 
-All materials are self-contained and documented for independent student use, but can also be adapted for classroom instruction.
+Alle Materialien sind eigenständig und für die unabhängige Nutzung durch Studierende dokumentiert, können aber auch für den Klassenunterricht angepasst werden.
 
-## Additional Resources
+## Zusätzliche Ressourcen
 
-- **Getting Started Guide:** [docs/getting-started.md](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)
-- **Troubleshooting Guide:** [docs/troubleshooting.md](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)
-- **Algorithmen.pdf:** Reference textbook included in `assets/` folder
-- **BlueJ Documentation:** [www.bluej.org/doc/documentation.html](https://www.bluej.org/doc/documentation.html)
-- **Java Tutorials:** [Oracle Java Tutorials](https://docs.oracle.com/javase/tutorial/)
+- **Einstiegsanleitung:** [docs/getting-started.md](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)
+- **Fehlerbehebungsanleitung:** [docs/troubleshooting.md](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)
+- **Algorithmen.pdf:** Referenzlehrbuch im `assets/`-Ordner enthalten
+- **BlueJ-Dokumentation:** [www.bluej.org/doc/documentation.html](https://www.bluej.org/doc/documentation.html)
+- **Java-Tutorials:** [Oracle Java Tutorials](https://docs.oracle.com/javase/tutorial/)
 
-## Support and Feedback
+## Support und Feedback
 
-Encountering issues? Have suggestions for improvements?
+Probleme aufgetreten? Verbesserungsvorschläge?
 
-1. Check the **[Troubleshooting Guide](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)** for common issues
-2. Review the **[Getting Started Guide](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)** for setup help
-3. Check lesson-specific README files for lesson-related questions
+1. Überprüfe die **[Fehlerbehebungsanleitung](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)** für häufige Probleme
+2. Lies die **[Einstiegsanleitung](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)** für Setup-Hilfe
+3. Überprüfe lektionsspezifische README-Dateien für lektionsbezogene Fragen
 
-## Project Status
+## Projektstatus
 
-**Current Version:** 1.0 (Lesson 1 Released)
-**Last Updated:** October 2025
+**Aktuelle Version:** 1.0 (Lektion 1 Veröffentlicht)
+**Zuletzt aktualisiert:** Oktober 2025
 
-### Completed
-- Lesson 1: Variables and Sensor Data
+### Abgeschlossen
+- Lektion 1: Variablen und Sensordaten
 
-### In Development
-- Lesson 2: Conditionals and Decision Making
-- Lesson 3: Loops and Repetition
+### In Entwicklung
+- Lektion 2: Bedingungen und Entscheidungsfindung
+- Lektion 3: Schleifen und Wiederholung
 
-### Planned
-- Additional lessons covering methods, arrays, object-oriented programming, and advanced topics
+### Geplant
+- Weitere Lektionen zu Methoden, Arrays, objektorientierter Programmierung und fortgeschrittenen Themen
 
-## License
+## Lizenz
 
-This educational project is designed to make programming accessible and engaging for high school students worldwide.
-
----
-
-## Quick Links
-
-- [Start with Lesson 1](/home/lgo/Pictures/Algorithmen/lessons/lesson-01-variables-and-sensor-data/README.md)
-- [Getting Started Guide](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)
-- [Troubleshooting](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)
-
-**Ready to begin your Mars mission? Start with Lesson 1!**
+Dieses Bildungsprojekt ist darauf ausgelegt, Programmierung für Gymnasiasten weltweit zugänglich und ansprechend zu machen.
 
 ---
 
-*Mars Mission Programming Academy - Teaching the next generation of programmers through space exploration*
+## Schnelllinks
+
+- [Mit Lektion 1 beginnen](/home/lgo/Pictures/Algorithmen/lessons/lesson-01-variables-and-sensor-data/README.md)
+- [Einstiegsanleitung](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)
+- [Fehlerbehebung](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)
+
+**Bereit, deine Mars-Mission zu beginnen? Starte mit Lektion 1!**
+
+---
+
+*Mars Mission Programming Academy - Die nächste Generation von Programmierern durch Weltraumforschung lehren*

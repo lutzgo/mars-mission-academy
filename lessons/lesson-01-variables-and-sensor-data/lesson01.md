@@ -1,89 +1,94 @@
-# Lesson 1: Variables and Sensor Data
+# Lektion 1: Variablen und Sensordaten
 
 ================================================================================
-     MARS MISSION PROGRAMMING ACADEMY - LESSON 01: VARIABLES
+     MARS-MISSION-PROGRAMMIERAKADEMIE - LEKTION 01: VARIABLEN
 ================================================================================
         [o==o]              SOL 1-30 (30 SOLS)
 ================================================================================
 
-## Overview
+## Überblick
 
-Welcome to your first lesson in the Mars Mission Programming Academy! In this hands-on lesson, you'll learn how to use variables to store and process critical sensor data from a Mars rover. By the end, you'll be able to declare variables, perform calculations, and create professional mission reports - all while exploring the harsh Martian environment through code.
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## Mission Context
-
-You are a Mars mission engineer responsible for monitoring vital environmental data from the rover. The survival of the crew depends on your ability to track temperature, atmospheric pressure, and CO₂ levels accurately. Every sensor reading you process helps scientists make critical decisions about crew safety and mission operations on the Red Planet.
+Willkommen zu deiner ersten Lektion in der Mars-Mission-Programmierakademie! In dieser praxisorientierten Lektion lernst du, wie man Variablen verwendet, um kritische Sensordaten von einem Mars-Rover zu speichern und zu verarbeiten. Am Ende wirst du in der Lage sein, Variablen zu deklarieren, Berechnungen durchzuführen und professionelle Missionsberichte zu erstellen - alles während du die raue Mars-Umgebung durch Code erkundest.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## How to Complete This Lesson
+## Missionskontext
 
-Follow this progression to get the most out of Lesson 1:
-
-### Step 1: Read the Concepts
-Start by reading the "Understanding Variables and Data Types" section below to learn the foundational concepts.
-
-### Step 2: Study the Reference Code
-Review the complete `MarsRoverSensors_REFERENCE_ONLY.java` example to see all concepts in action. This is a teaching example - study it, but don't edit it!
-
-### Step 3: Complete Exercises in Order
-Work through the exercises sequentially. Each builds on the previous one:
-
-**Exercise 1: Basic Variable Declaration** (Low difficulty)
-- File: `Exercise01.java`
-- Focus: Declaring variables with correct data types
-- Time: 10-15 minutes
-
-**Exercise 2: Simple Calculations** (Medium difficulty)
-- File: `Exercise02.java`
-- Focus: Arithmetic operations and calculations
-- Time: 15-20 minutes
-- Prerequisite: Complete Exercise 1 first
-
-**Exercise 3: Output Formatting** (Medium-High difficulty)
-- File: `Exercise03.java`
-- Focus: String concatenation and professional formatting
-- Time: 20-25 minutes
-- Prerequisite: Complete Exercises 1-2 first
-
-**Exercise 4: Extension Challenge** (High difficulty - Optional)
-- File: `Exercise04_Extension.java`
-- Focus: Creative application of all concepts
-- Time: 30-60 minutes
-- Prerequisite: Complete Exercises 1-3 first
-
-### Step 4: Check Your Work
-After completing each exercise:
-1. Run your code and compare output with expected results
-2. If correct, move to the next exercise
-3. If stuck, review the reference implementation for patterns
-4. Only check solution files after attempting the exercise yourself
-
-### Step 5: Answer Reflection Questions
-Test your conceptual understanding with the reflection questions at the end of this document.
+Du bist ein Mars-Missionsingenieur, der für die Überwachung wichtiger Umweltdaten vom Rover verantwortlich ist. Das Überleben der Besatzung hängt von deiner Fähigkeit ab, Temperatur, Atmosphärendruck und CO₂-Werte genau zu verfolgen. Jede Sensormessung, die du verarbeitest, hilft Wissenschaftlern, kritische Entscheidungen über die Sicherheit der Besatzung und Missionsoperationen auf dem Roten Planeten zu treffen.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Reference to Algorithmen.pdf
+## Wie du diese Lektion abschließt
 
-> **Reference:** This lesson corresponds to Sections 2.1-2.3 in Algorithmen.pdf, covering variables and basic data types. Use the PDF as a supplementary resource to reinforce the concepts presented here.
+Folge diesem Ablauf, um das Beste aus Lektion 1 herauszuholen:
+
+### Schritt 1: Lies die Konzepte
+
+Beginne damit, den Abschnitt "Variablen und Datentypen verstehen" unten zu lesen, um die grundlegenden Konzepte zu lernen.
+
+### Schritt 2: Studiere den Referenzcode
+
+Überprüfe das vollständige Beispiel `MarsRoverSensors_REFERENCE_ONLY.java`, um alle Konzepte in Aktion zu sehen. Dies ist ein Lehrbeispiel - studiere es, aber bearbeite es nicht!
+
+### Schritt 3: Absolviere die Übungen der Reihe nach
+
+Arbeite die Übungen sequenziell durch. Jede baut auf der vorherigen auf:
+
+**Übung 1: Grundlegende Variablendeklaration** (Niedrige Schwierigkeit)
+- Datei: `Exercise01.java`
+- Fokus: Deklaration von Variablen mit korrekten Datentypen
+- Zeit: 10-15 Minuten
+
+**Übung 2: Einfache Berechnungen** (Mittlere Schwierigkeit)
+- Datei: `Exercise02.java`
+- Fokus: Arithmetische Operationen und Berechnungen
+- Zeit: 15-20 Minuten
+- Voraussetzung: Schließe zuerst Übung 1 ab
+
+**Übung 3: Ausgabeformatierung** (Mittlere bis hohe Schwierigkeit)
+- Datei: `Exercise03.java`
+- Fokus: String-Konkatenation und professionelle Formatierung
+- Zeit: 20-25 Minuten
+- Voraussetzung: Schließe zuerst Übungen 1-2 ab
+
+**Übung 4: Erweiterungsherausforderung** (Hohe Schwierigkeit - Optional)
+- Datei: `Exercise04_Extension.java`
+- Fokus: Kreative Anwendung aller Konzepte
+- Zeit: 30-60 Minuten
+- Voraussetzung: Schließe zuerst Übungen 1-3 ab
+
+### Schritt 4: Überprüfe deine Arbeit
+
+Nach dem Abschluss jeder Übung:
+1. Führe deinen Code aus und vergleiche die Ausgabe mit den erwarteten Ergebnissen
+2. Wenn korrekt, gehe zur nächsten Übung
+3. Wenn du feststeckst, überprüfe die Referenzimplementierung auf Muster
+4. Überprüfe Lösungsdateien erst, nachdem du die Übung selbst versucht hast
+
+### Schritt 5: Beantworte Reflexionsfragen
+
+Teste dein konzeptionelles Verständnis mit den Reflexionsfragen am Ende dieses Dokuments.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Understanding Variables and Data Types
+## Verweis auf Algorithmen.pdf
 
-### What Are Variables?
+> **Verweis:** Diese Lektion entspricht den Abschnitten 2.1-2.3 in Algorithmen.pdf und behandelt Variablen und grundlegende Datentypen. Verwende das PDF als ergänzende Ressource, um die hier präsentierten Konzepte zu vertiefen.
 
-**Variables** are named containers that store data in your program's memory. Think of them like labeled boxes where you can put different types of information. Just as you might label a box "Temperature" to store thermometer readings, you create a variable named `temperatureCelsius` to store temperature values in your code.
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+## Variablen und Datentypen verstehen
+
+### Was sind Variablen?
+
+**Variablen** sind benannte Container, die Daten im Speicher deines Programms speichern. Denke an sie wie beschriftete Boxen, in die du verschiedene Arten von Informationen legen kannst. Genau wie du eine Box mit "Temperatur" beschriften würdest, um Thermometermessungen zu speichern, erstellst du eine Variable namens `temperatureCelsius`, um Temperaturwerte in deinem Code zu speichern.
 
 
-[ASCII Diagram Description: Three variable storage boxes showing the three components of a variable - name, data type, and value - with Mars mission examples.]
+[ASCII-Diagramm-Beschreibung: Drei Variablen-Speicherboxen zeigen die drei Komponenten einer Variable - Name, Datentyp und Wert - mit Mars-Missions-Beispielen.]
 
-Variable Name    Data Type        Value
+Variablenname    Datentyp         Wert
 +-------------+  +-----------+  +------------+
-| temperature |  |   double  |  |   -42.5    |
+| temperature |  |   double  |  |   -42,5    |
 +-------------+  +-----------+  +------------+
 
 +-------------+  +-----------+  +------------+
@@ -94,641 +99,643 @@ Variable Name    Data Type        Value
 |  missionID  |  |  String   |  | "MARS-01"  |
 +-------------+  +-----------+  +------------+
 
-**Caption:** Each variable has three components: a descriptive name, a data type that determines what kind of data it can store, and the actual value it contains.
+**Beschriftung:** Jede Variable hat drei Komponenten: einen beschreibenden Namen, einen Datentyp, der bestimmt, welche Art von Daten sie speichern kann, und den tatsächlichen Wert, den sie enthält.
 
 
-### Why Different Data Types?
+### Warum unterschiedliche Datentypen?
 
-Java requires you to specify what **type** of data each variable will hold. This serves three important purposes:
+Java erfordert, dass du angibst, welchen **Typ** von Daten jede Variable enthalten wird. Dies dient drei wichtigen Zwecken:
 
-1. **Precision** - Different types store data with different levels of accuracy
-2. **Efficiency** - Java can optimize memory usage when it knows the data type
-3. **Meaning** - The data type communicates the intent and usage of the variable
+1. **Präzision** - Verschiedene Typen speichern Daten mit unterschiedlichen Genauigkeitsgraden
+2. **Effizienz** - Java kann die Speichernutzung optimieren, wenn es den Datentyp kennt
+3. **Bedeutung** - Der Datentyp kommuniziert die Absicht und Verwendung der Variable
 
-### Data Types Overview
+### Datentypen-Überblick
 
-Here are the data types you'll use in this lesson, with Mars mission examples:
+Hier sind die Datentypen, die du in dieser Lektion verwenden wirst, mit Mars-Missions-Beispielen:
 
-| Data Type | Purpose | Example Values | Mars Mission Use Case |
+| Datentyp | Zweck | Beispielwerte | Mars-Missions-Anwendungsfall |
 |-----------|---------|----------------|----------------------|
-| `int` | Whole numbers (no decimals) | `42`, `-15`, `0` | Mission day (Sol number), sensor count |
-| `double` | Decimal numbers (high precision) | `-45.3`, `650.0`, `95.2` | Temperature (°C), pressure (Pa), CO₂ percentage |
-| `String` | Text data | `"ROVER-TEMP-01"`, `"Mars"` | Sensor ID, location labels |
-| `boolean` | True/false values | `true`, `false` | Sensor operational status (working/offline) |
+| `int` | Ganzzahlen (keine Dezimalstellen) | `42`, `-15`, `0` | Missionstag (Sol-Nummer), Sensorzahl |
+| `double` | Dezimalzahlen (hohe Präzision) | `-45,3`, `650,0`, `95,2` | Temperatur (°C), Druck (Pa), CO₂-Prozentsatz |
+| `String` | Textdaten | `"ROVER-TEMP-01"`, `"Mars"` | Sensor-ID, Standortbezeichnungen |
+| `boolean` | Wahr/Falsch-Werte | `true`, `false` | Sensor-Betriebsstatus (funktionierend/offline) |
 
 
-[ASCII Diagram Description: Data type comparison table showing type name, range, example values, and Mars mission use cases for int, double, boolean, and String types.]
+[ASCII-Diagramm-Beschreibung: Datentyp-Vergleichstabelle zeigt Typname, Bereich, Beispielwerte und Mars-Missions-Anwendungsfälle für int, double, boolean und String-Typen.]
 
 +----------+----------------------+------------------+--------------------+
-| Type     | Range                | Examples         | Mars Mission Use   |
+| Typ      | Bereich              | Beispiele        | Mars-Missions-     |
+|          |                      |                  | Verwendung         |
 +----------+----------------------+------------------+--------------------+
-| int      | -2.1B to 2.1B        | 42, -15, 0       | Sol numbers,       |
-|          | (whole numbers)      |                  | sensor counts      |
+| int      | -2,1B bis 2,1B       | 42, -15, 0       | Sol-Nummern,       |
+|          | (Ganzzahlen)         |                  | Sensorzahlen       |
 +----------+----------------------+------------------+--------------------+
-| double   | ±4.9E-324 to         | -45.3, 650.0,    | Temperature,       |
-|          | ±1.8E+308            | 95.2             | pressure, CO2      |
-|          | (decimals)           |                  |                    |
+| double   | ±4,9E-324 bis        | -45,3; 650,0;    | Temperatur,        |
+|          | ±1,8E+308            | 95,2             | Druck, CO2         |
+|          | (Dezimalzahlen)      |                  |                    |
 +----------+----------------------+------------------+--------------------+
-| boolean  | true or false        | true, false      | Sensor status,     |
-|          | (only 2 values)      |                  | system checks      |
+| boolean  | true oder false      | true, false      | Sensorstatus,      |
+|          | (nur 2 Werte)        |                  | Systemprüfungen    |
 +----------+----------------------+------------------+--------------------+
-| String   | Text sequences       | "ROVER-TEMP-01", | Sensor IDs,        |
-|          | (any length)         | "Mars"           | location labels    |
+| String   | Textsequenzen        | "ROVER-TEMP-01", | Sensor-IDs,        |
+|          | (beliebige Länge)    | "Mars"           | Standortbezeich-   |
+|          |                      |                  | nungen             |
 +----------+----------------------+------------------+--------------------+
 
-**Caption:** Each data type serves a specific purpose. Use int for counts and whole numbers, double for precise measurements, boolean for yes/no values, and String for text.
+**Beschriftung:** Jeder Datentyp dient einem bestimmten Zweck. Verwende int für Zählungen und Ganzzahlen, double für präzise Messungen, boolean für Ja/Nein-Werte und String für Text.
 
 
-### Assignment Operation Flow
+### Zuweisungsoperations-Ablauf
 
 
-[ASCII Diagram Description: Visual flow diagram showing how the assignment operator stores a value into a variable, demonstrating the right-to-left flow of assignment.]
+[ASCII-Diagramm-Beschreibung: Visuelles Flussdiagramm, das zeigt, wie der Zuweisungsoperator einen Wert in einer Variable speichert, und den Rechts-nach-Links-Ablauf der Zuweisung demonstriert.]
 
-Assignment: temperature = -42.5;
+Zuweisung: temperature = -42,5;
 
-      -42.5  ----------------->  [temperature]
-     (value)      (=)           (variable box)
+      -42,5  ----------------->  [temperature]
+     (Wert)      (=)           (Variablenbox)
 
-Step 1: Evaluate right side          -42.5
-Step 2: Assignment operator    =     (stores value)
-Step 3: Store in variable            temperature now contains -42.5
+Schritt 1: Werte rechte Seite aus       -42,5
+Schritt 2: Zuweisungsoperator    =     (speichert Wert)
+Schritt 3: Speichere in Variable        temperature enthält jetzt -42,5
 
-**Caption:** The assignment operator (=) takes the value on the right side and stores it in the variable on the left. Think of it as "temperature gets the value -42.5" not "temperature equals -42.5".
-
-
-### String Concatenation
+**Beschriftung:** Der Zuweisungsoperator (=) nimmt den Wert auf der rechten Seite und speichert ihn in der Variable auf der linken Seite. Denke daran als "temperature bekommt den Wert -42,5", nicht "temperature ist gleich -42,5".
 
 
-[ASCII Diagram Description: Diagram showing how the + operator joins strings together, with multiple examples demonstrating string concatenation.]
+### String-Konkatenation
 
-String Concatenation: Joining strings with the + operator
 
-Example 1:  "Mars " + "Mission"  -->  "Mars Mission"
+[ASCII-Diagramm-Beschreibung: Diagramm zeigt, wie der +-Operator Strings zusammenfügt, mit mehreren Beispielen, die String-Konkatenation demonstrieren.]
+
+String-Konkatenation: Strings mit dem +-Operator verbinden
+
+Beispiel 1:  "Mars " + "Mission"  -->  "Mars Mission"
              -------   --------        --------------
-            (string1)  (string2)       (combined)
+            (string1)  (string2)       (kombiniert)
 
-Example 2:  "Sol " + 42  -->  "Sol 42"
+Beispiel 2:  "Sol " + 42  -->  "Sol 42"
              -----   --        ------
-           (string) (int)     (result)
+           (string) (int)     (Ergebnis)
                      ^
                      |
-           (int automatically converted to string)
+           (int automatisch in String konvertiert)
 
-Example 3:  "Temp: " + -42.5 + " C"  -->  "Temp: -42.5 C"
+Beispiel 3:  "Temp: " + -42,5 + " C"  -->  "Temp: -42,5 C"
              --------   -----   ----       ---------------
-            (string1) (double) (string2)   (full result)
+            (string1) (double) (string2)   (volles Ergebnis)
 
-**Caption:** The + operator joins strings and automatically converts numbers to strings. This is essential for creating readable output messages.
+**Beschriftung:** Der +-Operator verbindet Strings und konvertiert Zahlen automatisch in Strings. Dies ist wichtig für die Erstellung lesbarer Ausgabemeldungen.
 
 
-### Realistic Mars Sensor Value Ranges
+### Realistische Mars-Sensor-Wertebereiche
 
-When working with Mars sensor data, use these scientifically accurate ranges:
+Wenn du mit Mars-Sensordaten arbeitest, verwende diese wissenschaftlich genauen Bereiche:
 
-| Sensor Type | Data Type | Realistic Range | Unit |
+| Sensortyp | Datentyp | Realistischer Bereich | Einheit |
 |-------------|-----------|-----------------|------|
-| Temperature | `double` | -60 to 20 | °C |
-| Atmospheric Pressure | `double` | 600 to 700 | Pa (Pascals) |
-| CO₂ Level | `double` | 95 to 96 | % |
-| Mission Day (Sol) | `int` | 1 to 100+ | sol |
-| Sensor ID | `String` | e.g., "ROVER-TEMP-01" | - |
-| Sensor Status | `boolean` | true (operational) / false (offline) | - |
+| Temperatur | `double` | -60 bis 20 | °C |
+| Atmosphärendruck | `double` | 600 bis 700 | Pa (Pascal) |
+| CO₂-Gehalt | `double` | 95 bis 96 | % |
+| Missionstag (Sol) | `int` | 1 bis 100+ | sol |
+| Sensor-ID | `String` | z.B. "ROVER-TEMP-01" | - |
+| Sensorstatus | `boolean` | true (funktionierend) / false (offline) | - |
 
-**For context:** Mars atmospheric pressure is about 0.6% of Earth's pressure (~101,000 Pa at sea level). The thin atmosphere is mostly CO₂, making Mars a challenging environment for human exploration!
+**Zum Kontext:** Der Mars-Atmosphärendruck beträgt etwa 0,6% des Erddrucks (~101.000 Pa auf Meereshöhe). Die dünne Atmosphäre besteht hauptsächlich aus CO₂, was den Mars zu einer herausfordernden Umgebung für menschliche Erkundung macht!
 
-### Variable Naming Conventions
+### Benennungskonventionen für Variablen
 
-Follow these naming rules to write clear, professional code:
+Befolge diese Benennungsregeln, um klaren, professionellen Code zu schreiben:
 
-- **Use camelCase** - First word lowercase, capitalize each subsequent word: `temperatureCelsius`, `pressurePascals`, `co2Level`
-- **Be descriptive** - Use meaningful names that explain what the variable stores
-- **Include units when helpful** - `temperatureCelsius` is clearer than just `temp`
-- **Avoid abbreviations** - Except for standard ones like `co2` (carbon dioxide)
+- **Verwende camelCase** - Erstes Wort kleingeschrieben, großgeschriebenes Anfangszeichen für jedes nachfolgende Wort: `temperatureCelsius`, `pressurePascals`, `co2Level`
+- **Sei beschreibend** - Verwende aussagekräftige Namen, die erklären, was die Variable speichert
+- **Füge Einheiten hinzu, wenn hilfreich** - `temperatureCelsius` ist klarer als nur `temp`
+- **Vermeide Abkürzungen** - Außer für Standardabkürzungen wie `co2` (Kohlendioxid)
 
-**Good variable names:**
+**Gute Variablennamen:**
 ```java
 int missionDay = 42;
 double temperatureCelsius = -45.3;
 String sensorId = "ROVER-TEMP-01";
 ```
 
-**Poor variable names (avoid these):**
+**Schlechte Variablennamen (vermeide diese):**
 ```java
-int d = 42;              // What does 'd' mean?
-double t = -45.3;        // Too vague
-String s = "ROVER-TEMP-01"; // Not descriptive
+int d = 42;              // Was bedeutet 'd'?
+double t = -45.3;        // Zu vage
+String s = "ROVER-TEMP-01"; // Nicht beschreibend
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Complete Code Example: Mars Rover Sensors (Reference Only)
+## Vollständiges Codebeispiel: Mars-Rover-Sensoren (nur Referenz)
 
-**Note:** This complete reference implementation is saved as `MarsRoverSensors_REFERENCE_ONLY.java`. Study this example to understand the concepts, but complete your exercises in the separate Exercise files!
+**Hinweis:** Diese vollständige Referenzimplementierung ist als `MarsRoverSensors_REFERENCE_ONLY.java` gespeichert. Studiere dieses Beispiel, um die Konzepte zu verstehen, aber vervollständige deine Übungen in den separaten Übungsdateien!
 
-Here's a complete program demonstrating all the concepts in this lesson. Study how each data type is used and why:
+Hier ist ein vollständiges Programm, das alle Konzepte in dieser Lektion demonstriert. Studiere, wie jeder Datentyp verwendet wird und warum:
 
 ```java
 /**
- * Mars Rover Sensors - REFERENCE IMPLEMENTATION
- * Lesson 1: Variables and Sensor Data
+ * Mars-Rover-Sensoren - REFERENZIMPLEMENTIERUNG
+ * Lektion 1: Variablen und Sensordaten
  *
- * NOTE: This is a teaching example. Study this code to learn concepts,
- * then complete the exercise files (Exercise01-04.java) to practice!
+ * HINWEIS: Dies ist ein Lehrbeispiel. Studiere diesen Code, um Konzepte zu lernen,
+ * und vervollständige dann die Übungsdateien (Exercise01-04.java) zum Üben!
  *
- * This program demonstrates how to declare and use variables to store
- * sensor readings from a Mars rover. As a mission engineer, you'll learn
- * to track temperature, pressure, and atmospheric composition data that
- * keeps the crew safe on the Red Planet.
+ * Dieses Programm demonstriert, wie man Variablen deklariert und verwendet, um
+ * Sensormessungen von einem Mars-Rover zu speichern. Als Missionsingenieur lernst du,
+ * Temperatur-, Druck- und Atmosphärenzusammensetzungsdaten zu verfolgen, die
+ * die Besatzung auf dem Roten Planeten sicher halten.
  *
- * Learning Objectives:
- * - Declare and initialize variables
- * - Use different data types appropriately
- * - Perform basic arithmetic operations
- * - Format output for readability
+ * Lernziele:
+ * - Variablen deklarieren und initialisieren
+ * - Verschiedene Datentypen angemessen verwenden
+ * - Grundlegende arithmetische Operationen durchführen
+ * - Ausgabe für Lesbarkeit formatieren
  *
- * @author Mars Mission Programming Academy
+ * @author Mars-Mission-Programmierakademie
  * @version 1.0
  */
 public class MarsRoverSensors_REFERENCE_ONLY {
 
     /**
-     * Main method - Entry point for the Mars sensor monitoring program.
-     * Demonstrates variable declaration, initialization, and formatted output.
+     * Main-Methode - Einstiegspunkt für das Mars-Sensor-Überwachungsprogramm.
+     * Demonstriert Variablendeklaration, Initialisierung und formatierte Ausgabe.
      *
-     * @param args Command line arguments (not used)
+     * @param args Kommandozeilenargumente (nicht verwendet)
      */
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION METADATA
+        // ABSCHNITT 1: MISSIONS-METADATEN
         // ===================================================================
-        // The mission day (Sol) tells us which day of the mission we're on.
-        // Mars days are called "Sols" and are slightly longer than Earth days.
-        // We use 'int' because mission days are whole numbers (no decimals).
+        // Der Missionstag (Sol) sagt uns, an welchem Tag der Mission wir sind.
+        // Mars-Tage werden "Sols" genannt und sind etwas länger als Erdtage.
+        // Wir verwenden 'int', weil Missionstage Ganzzahlen sind (keine Dezimalstellen).
         int missionDay = 42;
 
-        // Each sensor on the rover has a unique identifier (ID) for tracking.
-        // We use 'String' to store text data like names and labels.
+        // Jeder Sensor auf dem Rover hat eine eindeutige Kennung (ID) zur Verfolgung.
+        // Wir verwenden 'String', um Textdaten wie Namen und Bezeichnungen zu speichern.
         String sensorId = "ROVER-TEMP-01";
 
 
         // ===================================================================
-        // SECTION 2: ENVIRONMENTAL SENSOR READINGS
+        // ABSCHNITT 2: UMWELT-SENSORMESSUNGEN
         // ===================================================================
-        // Mars surface temperature varies dramatically between day and night.
-        // Temperature can range from -60°C to 20°C depending on location and time.
-        // We use 'double' for precise decimal measurements.
+        // Die Mars-Oberflächentemperatur variiert dramatisch zwischen Tag und Nacht.
+        // Die Temperatur kann zwischen -60°C und 20°C liegen, abhängig von Standort und Zeit.
+        // Wir verwenden 'double' für präzise Dezimalmessungen.
         double temperatureCelsius = -45.3;
 
-        // Mars atmosphere is very thin - about 0.6% of Earth's pressure.
-        // Atmospheric pressure on Mars ranges from 600 to 700 Pascals (Pa).
-        // Compare this to Earth's ~101,000 Pa at sea level!
+        // Die Mars-Atmosphäre ist sehr dünn - etwa 0,6% des Erddrucks.
+        // Der Atmosphärendruck auf dem Mars liegt zwischen 600 und 700 Pascal (Pa).
+        // Vergleiche dies mit etwa 101.000 Pa der Erde auf Meereshöhe!
         double pressurePascals = 650.0;
 
-        // Mars atmosphere is mostly carbon dioxide (CO₂).
-        // CO₂ makes up about 95-96% of the Martian atmosphere.
-        // We use 'double' for percentage values that need decimal precision.
+        // Die Mars-Atmosphäre besteht hauptsächlich aus Kohlendioxid (CO₂).
+        // CO₂ macht etwa 95-96% der Mars-Atmosphäre aus.
+        // Wir verwenden 'double' für Prozentwerte, die Dezimalpräzision benötigen.
         double co2LevelPercent = 95.2;
 
 
         // ===================================================================
-        // SECTION 3: SENSOR OPERATIONAL STATUS
+        // ABSCHNITT 3: SENSOR-BETRIEBSSTATUS
         // ===================================================================
-        // We track whether each sensor is working correctly.
-        // A 'boolean' can only be true or false - perfect for yes/no status.
-        // true = sensor is operational, false = sensor is offline
+        // Wir verfolgen, ob jeder Sensor korrekt funktioniert.
+        // Ein 'boolean' kann nur true oder false sein - perfekt für Ja/Nein-Status.
+        // true = Sensor ist funktionsfähig, false = Sensor ist offline
         boolean sensorOperational = true;
 
 
         // ===================================================================
-        // SECTION 4: TEMPERATURE CALCULATIONS
+        // ABSCHNITT 4: TEMPERATURBERECHNUNGEN
         // ===================================================================
-        // Mars temperature changes throughout the day.
-        // Let's calculate the average temperature from morning and afternoon readings.
+        // Die Mars-Temperatur ändert sich im Laufe des Tages.
+        // Lass uns die Durchschnittstemperatur aus Morgen- und Nachmittagsmessungen berechnen.
 
-        // Morning temperature reading (just after sunrise)
+        // Morgentemperaturmessung (kurz nach Sonnenaufgang)
         double morningTemp = -48.5;
 
-        // Afternoon temperature reading (warmest part of the day)
+        // Nachmittagstemperaturmessung (wärmster Teil des Tages)
         double afternoonTemp = -42.1;
 
-        // Calculate the average (mean) temperature for the day
-        // IMPORTANT: We divide by 2.0 (not 2) to keep decimal precision!
-        // Using 2.0 ensures the result is a double, not an integer.
+        // Berechne die durchschnittliche (mittlere) Temperatur für den Tag
+        // WICHTIG: Wir teilen durch 2.0 (nicht 2), um Dezimalpräzision zu behalten!
+        // Die Verwendung von 2.0 stellt sicher, dass das Ergebnis ein double ist, kein Integer.
         double avgTemperature = (morningTemp + afternoonTemp) / 2.0;
 
 
         // ===================================================================
-        // SECTION 5: MISSION STATUS REPORT OUTPUT
+        // ABSCHNITT 5: MISSIONS-STATUSBERICHT-AUSGABE
         // ===================================================================
-        // Display a comprehensive sensor report in mission control format.
-        // This combines all our variables into one readable status line.
+        // Zeige einen umfassenden Sensorbericht im Missionskontrollformat an.
+        // Dies kombiniert alle unsere Variablen in einer lesbaren Statuszeile.
 
-        System.out.println("[SOL " + missionDay + "] SENSOR REPORT: " +
-                           "Temperature " + temperatureCelsius + " C | " +
-                           "Pressure " + pressurePascals + " Pa | " +
+        System.out.println("[SOL " + missionDay + "] SENSORBERICHT: " +
+                           "Temperatur " + temperatureCelsius + " C | " +
+                           "Druck " + pressurePascals + " Pa | " +
                            "CO₂ " + co2LevelPercent + "% | " +
-                           "Status: " + (sensorOperational ? "OPERATIONAL" : "OFFLINE"));
+                           "Status: " + (sensorOperational ? "FUNKTIONSFÄHIG" : "OFFLINE"));
 
-        // The ternary operator (? :) above works like this:
-        // If sensorOperational is true, print "OPERATIONAL"
-        // If sensorOperational is false, print "OFFLINE"
+        // Der ternäre Operator (? :) oben funktioniert so:
+        // Wenn sensorOperational true ist, gib "FUNKTIONSFÄHIG" aus
+        // Wenn sensorOperational false ist, gib "OFFLINE" aus
 
-        // Display the calculated daily average temperature
-        System.out.println("Daily Average Temperature: " + avgTemperature + " C");
+        // Zeige die berechnete tägliche Durchschnittstemperatur an
+        System.out.println("Tägliche Durchschnittstemperatur: " + avgTemperature + " C");
     }
 }
 ```
 
-### Code Explanation
+### Code-Erklärung
 
-Let's break down the key concepts demonstrated in this code:
+Lass uns die Schlüsselkonzepte aufschlüsseln, die in diesem Code demonstriert werden:
 
-#### Variable Declaration and Initialization
+#### Variablendeklaration und Initialisierung
 
 ```java
 int missionDay = 42;
 ```
-- **`int`** - The data type (whole numbers)
-- **`missionDay`** - The variable name (using camelCase)
-- **`=`** - The assignment operator
-- **`42`** - The initial value
-- **`;`** - Statement terminator (required!)
+- **`int`** - Der Datentyp (Ganzzahlen)
+- **`missionDay`** - Der Variablenname (mit camelCase)
+- **`=`** - Der Zuweisungsoperator
+- **`42`** - Der Anfangswert
+- **`;`** - Anweisungsabschluss (erforderlich!)
 
-#### Data Type Selection
+#### Datentypauswahl
 
-- **`int missionDay = 42;`** - Use `int` for whole numbers like day counts
-- **`double temperatureCelsius = -45.3;`** - Use `double` for precise measurements with decimals
-- **`String sensorId = "ROVER-TEMP-01";`** - Use `String` for text (note the quotes!)
-- **`boolean sensorOperational = true;`** - Use `boolean` for yes/no, true/false values
+- **`int missionDay = 42;`** - Verwende `int` für Ganzzahlen wie Tageszählungen
+- **`double temperatureCelsius = -45.3;`** - Verwende `double` für präzise Messungen mit Dezimalstellen
+- **`String sensorId = "ROVER-TEMP-01";`** - Verwende `String` für Text (beachte die Anführungszeichen!)
+- **`boolean sensorOperational = true;`** - Verwende `boolean` für Ja/Nein-, Wahr/Falsch-Werte
 
-#### Arithmetic Operations
+#### Arithmetische Operationen
 
 ```java
 double avgTemperature = (morningTemp + afternoonTemp) / 2.0;
 ```
-- Parentheses ensure addition happens before division
-- **Use `2.0` instead of `2`** to maintain decimal precision
-- Result is stored in a new `double` variable
+- Klammern stellen sicher, dass Addition vor Division erfolgt
+- **Verwende `2.0` anstelle von `2`**, um Dezimalpräzision zu erhalten
+- Das Ergebnis wird in einer neuen `double`-Variable gespeichert
 
-#### String Concatenation
-
-```java
-System.out.println("Temperature " + temperatureCelsius + " C");
-```
-- The `+` operator combines (concatenates) strings and variables
-- Variables are automatically converted to text when combined with strings
-- Results in: `Temperature -45.3 C`
-
-#### The Ternary Operator
+#### String-Konkatenation
 
 ```java
-(sensorOperational ? "OPERATIONAL" : "OFFLINE")
+System.out.println("Temperatur " + temperatureCelsius + " C");
 ```
-- Format: `(condition ? valueIfTrue : valueIfFalse)`
-- If `sensorOperational` is `true`, use "OPERATIONAL"
-- If `sensorOperational` is `false`, use "OFFLINE"
-- A compact way to choose between two values based on a boolean
+- Der `+`-Operator kombiniert (konkateniert) Strings und Variablen
+- Variablen werden automatisch in Text konvertiert, wenn sie mit Strings kombiniert werden
+- Ergebnis: `Temperatur -45,3 C`
 
-### Expected Output
+#### Der ternäre Operator
 
-When you run this program, you should see:
+```java
+(sensorOperational ? "FUNKTIONSFÄHIG" : "OFFLINE")
+```
+- Format: `(Bedingung ? WertWennWahr : WertWennFalsch)`
+- Wenn `sensorOperational` `true` ist, verwende "FUNKTIONSFÄHIG"
+- Wenn `sensorOperational` `false` ist, verwende "OFFLINE"
+- Eine kompakte Möglichkeit, zwischen zwei Werten basierend auf einem boolean zu wählen
+
+### Erwartete Ausgabe
+
+Wenn du dieses Programm ausführst, solltest du sehen:
 
 ```
-[SOL 42] SENSOR REPORT: Temperature -45.3 C | Pressure 650.0 Pa | CO₂ 95.2% | Status: OPERATIONAL
-Daily Average Temperature: -45.3 C
+[SOL 42] SENSORBERICHT: Temperatur -45,3 C | Druck 650,0 Pa | CO₂ 95,2% | Status: FUNKTIONSFÄHIG
+Tägliche Durchschnittstemperatur: -45,3 C
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Guided Exercises
+## Geführte Übungen
 
-Now it's your turn! Complete these exercises to practice what you've learned. Each exercise builds on the previous one, gradually increasing in difficulty.
+Jetzt bist du dran! Vervollständige diese Übungen, um das Gelernte zu üben. Jede Übung baut auf der vorherigen auf und steigert sich allmählich in der Schwierigkeit.
 
-### Exercise 1: Basic Variable Declaration
+### Übung 1: Grundlegende Variablendeklaration
 
-**Difficulty:** Low
-**Focus:** Variable declaration syntax, choosing appropriate data types
-**File:** `Exercise01.java`
+**Schwierigkeit:** Niedrig
+**Fokus:** Variablendeklarationssyntax, Auswahl geeigneter Datentypen
+**Datei:** `Exercise01.java`
 
-**Task:** Complete the variable declarations to store Mars sensor data. This exercise provides heavy scaffolding with TODO markers showing exactly where to add your code.
+**Aufgabe:** Vervollständige die Variablendeklarationen, um Mars-Sensordaten zu speichern. Diese Übung bietet umfangreiche Unterstützung mit TODO-Markierungen, die genau zeigen, wo du deinen Code hinzufügen sollst.
 
-**What you'll practice:**
-- Declaring `int`, `double`, and `String` variables
-- Initializing variables with specific values
-- Using proper syntax (data type, name, assignment, semicolon)
+**Was du üben wirst:**
+- Deklaration von `int`-, `double`- und `String`-Variablen
+- Initialisierung von Variablen mit spezifischen Werten
+- Verwendung der richtigen Syntax (Datentyp, Name, Zuweisung, Semikolon)
 
-**TODO markers to complete:**
-1. Declare `int missionDay` and set it to `15`
-2. Declare `String sensorId` and set it to `"TEMP-ALPHA"`
-3. Declare `double temperature` and set it to `-52.7`
-4. Declare `double pressure` and set it to `620.5`
-5. Declare `double co2Level` and set it to `96.1`
+**Zu vervollständigende TODO-Markierungen:**
+1. Deklariere `int missionDay` und setze es auf `15`
+2. Deklariere `String sensorId` und setze es auf `"TEMP-ALPHA"`
+3. Deklariere `double temperature` und setze es auf `-52.7`
+4. Deklariere `double pressure` und setze es auf `620.5`
+5. Deklariere `double co2Level` und setze es auf `96.1`
 
-**Expected Output:**
+**Erwartete Ausgabe:**
 ```
 Mission Day: 15
 Sensor ID: TEMP-ALPHA
-Temperature: -52.7 C
-Pressure: 620.5 Pa
-CO2 Level: 96.1%
+Temperature: -52,7 C
+Pressure: 620,5 Pa
+CO2 Level: 96,1%
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Exercise 2: Simple Calculations
+### Übung 2: Einfache Berechnungen
 
-**Difficulty:** Medium
-**Focus:** Arithmetic operations, calculating averages and ranges
-**File:** `Exercise02.java`
+**Schwierigkeit:** Mittel
+**Fokus:** Arithmetische Operationen, Berechnung von Durchschnitten und Bereichen
+**Datei:** `Exercise02.java`
 
-**Task:** Process multiple temperature readings by calculating the average temperature and temperature range. This exercise provides the structure but requires you to write the calculation formulas.
+**Aufgabe:** Verarbeite mehrere Temperaturmessungen durch Berechnung der Durchschnittstemperatur und des Temperaturbereichs. Diese Übung bietet die Struktur, erfordert aber, dass du die Berechnungsformeln schreibst.
 
-**What you'll practice:**
-- Adding multiple variables together
-- Dividing to calculate averages (remember to use `3.0`, not `3`!)
-- Subtracting to find ranges (max - min)
-- Understanding decimal precision in calculations
+**Was du üben wirst:**
+- Addition mehrerer Variablen
+- Division zur Berechnung von Durchschnitten (denk daran, `3.0` zu verwenden, nicht `3`!)
+- Subtraktion zur Ermittlung von Bereichen (max - min)
+- Verständnis von Dezimalpräzision in Berechnungen
 
-**TODO markers to complete:**
-1. Calculate the average of three temperature readings: `morningTemp`, `noonTemp`, `eveningTemp`
-2. Calculate the temperature range (difference between warmest and coldest)
+**Zu vervollständigende TODO-Markierungen:**
+1. Berechne den Durchschnitt von drei Temperaturmessungen: `morningTemp`, `noonTemp`, `eveningTemp`
+2. Berechne den Temperaturbereich (Differenz zwischen wärmster und kältester)
 
-**Hints:**
-- Average formula: `(value1 + value2 + value3) / 3.0`
-- Range formula: `maxValue - minValue`
-- Look at the temperature values to identify which is warmest (noon) and coldest (morning)
+**Hinweise:**
+- Durchschnittsformel: `(wert1 + wert2 + wert3) / 3.0`
+- Bereichsformel: `maxWert - minWert`
+- Schau dir die Temperaturwerte an, um zu identifizieren, welche die wärmste (Mittag) und kälteste (Morgen) ist
 
-**Expected Output:**
+**Erwartete Ausgabe:**
 ```
-[SOL 22] TEMPERATURE ANALYSIS
-Morning Temperature: -58.4 C
-Noon Temperature: -35.2 C
-Evening Temperature: -47.9 C
+[SOL 22] TEMPERATURANALYSE
+Morgentemperatur: -58,4 C
+Mittagstemperatur: -35,2 C
+Abendtemperatur: -47,9 C
 ---
-Average Temperature: -47.166666666666664 C
-Temperature Range: 23.200000000000003 C
+Durchschnittstemperatur: -47,166666666666664 C
+Temperaturbereich: 23,200000000000003 C
 ```
 
-**Note:** The long decimal places are normal! Computers handle floating-point arithmetic this way.
+**Hinweis:** Die langen Dezimalstellen sind normal! Computer handhaben Gleitkommaarithmetik auf diese Weise.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Exercise 3: Output Formatting
+### Übung 3: Ausgabeformatierung
 
-**Difficulty:** Medium-High
-**Focus:** String concatenation, professional report formatting
-**File:** `Exercise03.java`
+**Schwierigkeit:** Mittel-Hoch
+**Fokus:** String-Konkatenation, professionelle Berichtsformatierung
+**Datei:** `Exercise03.java`
 
-**Task:** Format sensor readings into a mission-style status report that matches the exact format used by mission control. Pay careful attention to spacing, symbols, and labels.
+**Aufgabe:** Formatiere Sensormessungen in einen missionsartigen Statusbericht, der genau dem Format entspricht, das von der Missionskontrolle verwendet wird. Achte sorgfältig auf Abstände, Symbole und Bezeichnungen.
 
-**What you'll practice:**
-- String concatenation using the `+` operator
-- Combining multiple variables into formatted output
-- Attention to detail (spacing around pipes, brackets, labels)
-- Using the ternary operator for status display
+**Was du üben wirst:**
+- String-Konkatenation mit dem `+`-Operator
+- Kombination mehrerer Variablen in formatierter Ausgabe
+- Liebe zum Detail (Abstände um Pipes, Klammern, Bezeichnungen)
+- Verwendung des ternären Operators für Statusanzeige
 
-**TODO markers to complete:**
-1. Create a comprehensive sensor report in this format:
-   `[SOL 38] SENSOR REPORT: Temperature -43.7 C | Pressure 665.0 Pa | CO2 95.8% | Status: OPERATIONAL`
-2. Create a sensor ID line in this format:
+**Zu vervollständigende TODO-Markierungen:**
+1. Erstelle einen umfassenden Sensorbericht in diesem Format:
+   `[SOL 38] SENSORBERICHT: Temperatur -43,7 C | Druck 665,0 Pa | CO2 95,8% | Status: FUNKTIONSFÄHIG`
+2. Erstelle eine Sensor-ID-Zeile in diesem Format:
    `Sensor ID: ROVER-ENV-01`
 
-**Formatting Requirements:**
-- Sol number in brackets: `[SOL 38]`
-- Pipe separators with spaces: ` | ` (space-pipe-space)
-- Each field: `Label Value Unit`
-- Status uses ternary operator: `(sensorOperational ? "OPERATIONAL" : "OFFLINE")`
+**Formatierungsanforderungen:**
+- Sol-Nummer in Klammern: `[SOL 38]`
+- Pipe-Trennzeichen mit Leerzeichen: ` | ` (Leerzeichen-Pipe-Leerzeichen)
+- Jedes Feld: `Bezeichnung Wert Einheit`
+- Status verwendet ternären Operator: `(sensorOperational ? "FUNKTIONSFÄHIG" : "OFFLINE")`
 
-**Expected Output:**
+**Erwartete Ausgabe:**
 ```
-[SOL 38] SENSOR REPORT: Temperature -43.7 C | Pressure 665.0 Pa | CO2 95.8% | Status: OPERATIONAL
+[SOL 38] SENSORBERICHT: Temperatur -43,7 C | Druck 665,0 Pa | CO2 95,8% | Status: FUNKTIONSFÄHIG
 Sensor ID: ROVER-ENV-01
 ```
 
-**Important:** Your output must match **exactly**! Check spacing, capitalization, and symbols carefully.
+**Wichtig:** Deine Ausgabe muss **genau** übereinstimmen! Überprüfe Abstände, Großschreibung und Symbole sorgfältig.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Exercise 4: Extension Challenge (Optional)
+### Übung 4: Erweiterungsherausforderung (Optional)
 
-**Difficulty:** High
-**Focus:** Independent application of concepts, creativity
-**File:** `Exercise04_Extension.java`
+**Schwierigkeit:** Hoch
+**Fokus:** Unabhängige Anwendung von Konzepten, Kreativität
+**Datei:** `Exercise04_Extension.java`
 
-**Task:** This is an open-ended challenge with minimal guidance. Expand the rover's sensor monitoring system by adding new capabilities. Choose 2-3 challenges or attempt all of them!
+**Aufgabe:** Dies ist eine offene Herausforderung mit minimaler Anleitung. Erweitere das Sensor-Überwachungssystem des Rovers durch Hinzufügen neuer Funktionen. Wähle 2-3 Herausforderungen oder versuche alle!
 
-**Challenge Options:**
-1. **Add 3+ new sensor types** - Consider: radiation levels, humidity, wind speed, UV index, dust concentration, solar power, seismic activity
-2. **Implement multi-day reporting** - Store and display data for 2-3 different sols
-3. **Add complex calculations** - Daily trends, differences between days, multi-day averages
-4. **Create elaborate reports** - Multiple sections, headers, separator lines
-5. **Track multiple sensor statuses** - Use boolean flags for different sensors
-6. **Calculate derived metrics** - Habitability scores, correlations between sensors
+**Herausforderungsoptionen:**
+1. **Füge 3+ neue Sensortypen hinzu** - Erwäge: Strahlungswerte, Luftfeuchtigkeit, Windgeschwindigkeit, UV-Index, Staubkonzentration, Solarenergie, seismische Aktivität
+2. **Implementiere Mehrtages-Berichterstattung** - Speichere und zeige Daten für 2-3 verschiedene Sols an
+3. **Füge komplexe Berechnungen hinzu** - Tägliche Trends, Unterschiede zwischen Tagen, Mehrtages-Durchschnitte
+4. **Erstelle aufwendige Berichte** - Mehrere Abschnitte, Überschriften, Trennlinien
+5. **Verfolge mehrere Sensorstatus** - Verwende boolean-Flags für verschiedene Sensoren
+6. **Berechne abgeleitete Metriken** - Bewohnbarkeitswerte, Korrelationen zwischen Sensoren
 
-**New Sensor Type Suggestions:**
+**Vorschläge für neue Sensortypen:**
 
-| Sensor Type | Data Type | Realistic Range | Unit |
+| Sensortyp | Datentyp | Realistischer Bereich | Einheit |
 |-------------|-----------|-----------------|------|
-| Radiation Level | `double` | 0.0 to 0.3 | mSv/day |
-| Humidity | `double` | 0.0 to 0.1 | % |
-| Wind Speed | `double` | 0 to 30 | m/s |
-| UV Index | `double` | 1.0 to 9.0 | index |
-| Dust Concentration | `double` | 0.0 to 100.0 | μg/m³ |
-| Solar Power | `double` | 0.0 to 100.0 | % battery |
-| Seismic Activity | `double` | 0.0 to 5.0 | magnitude |
+| Strahlungswert | `double` | 0,0 bis 0,3 | mSv/Tag |
+| Luftfeuchtigkeit | `double` | 0,0 bis 0,1 | % |
+| Windgeschwindigkeit | `double` | 0 bis 30 | m/s |
+| UV-Index | `double` | 1,0 bis 9,0 | Index |
+| Staubkonzentration | `double` | 0,0 bis 100,0 | μg/m³ |
+| Solarenergie | `double` | 0,0 bis 100,0 | % Batterie |
+| Seismische Aktivität | `double` | 0,0 bis 5,0 | Magnitude |
 
-**Guidelines:**
-- Stay within lesson scope (no arrays, loops, or conditionals yet)
-- Use only the data types covered: `int`, `double`, `String`, `boolean`
-- Be creative but maintain scientific realism
-- Format your output professionally
+**Richtlinien:**
+- Bleibe im Lektionsumfang (noch keine Arrays, Schleifen oder Bedingungen)
+- Verwende nur die behandelten Datentypen: `int`, `double`, `String`, `boolean`
+- Sei kreativ, aber behalte wissenschaftlichen Realismus bei
+- Formatiere deine Ausgabe professionell
 
-**Stretch Goals for Advanced Students:**
-- Create a "data quality report" showing operational sensors
-- Calculate percentage changes between days
-- Build comprehensive multi-sol mission summaries
-- Add sensor calibration data (offset values, accuracy ratings)
-- Create different report formats (summary vs. detailed)
+**Erweiterte Ziele für fortgeschrittene Schüler:**
+- Erstelle einen "Datenqualitätsbericht", der funktionsfähige Sensoren zeigt
+- Berechne prozentuale Änderungen zwischen Tagen
+- Erstelle umfassende Mehrfach-Sol-Missionszusammenfassungen
+- Füge Sensor-Kalibrierungsdaten hinzu (Offset-Werte, Genauigkeitsbewertungen)
+- Erstelle verschiedene Berichtsformate (Zusammenfassung vs. detailliert)
 
-**Example Output (your creativity may vary):**
+**Beispielausgabe (deine Kreativität kann variieren):**
 ```
 ================================================
-[SOL 10] COMPREHENSIVE ENVIRONMENTAL REPORT
+[SOL 10] UMFASSENDER UMWELTBERICHT
 ================================================
-Temperature: -45.3 C | Pressure: 650 Pa | CO2: 95.2%
-Radiation: 0.15 mSv/day | UV Index: 4.5
-Wind Speed: 12.3 m/s | Humidity: 0.03%
-Solar Power: 78.5% | All Sensors: OPERATIONAL
+Temperatur: -45,3 C | Druck: 650 Pa | CO2: 95,2%
+Strahlung: 0,15 mSv/Tag | UV-Index: 4,5
+Windgeschwindigkeit: 12,3 m/s | Luftfeuchtigkeit: 0,03%
+Solarenergie: 78,5% | Alle Sensoren: FUNKTIONSFÄHIG
 ================================================
-[SOL 11] COMPREHENSIVE ENVIRONMENTAL REPORT
+[SOL 11] UMFASSENDER UMWELTBERICHT
 ================================================
-Temperature: -43.1 C | Pressure: 655 Pa | CO2: 95.3%
-Radiation: 0.14 mSv/day | UV Index: 4.8
-Wind Speed: 8.7 m/s | Humidity: 0.04%
-Solar Power: 82.1% | All Sensors: OPERATIONAL
+Temperatur: -43,1 C | Druck: 655 Pa | CO2: 95,3%
+Strahlung: 0,14 mSv/Tag | UV-Index: 4,8
+Windgeschwindigkeit: 8,7 m/s | Luftfeuchtigkeit: 0,04%
+Solarenergie: 82,1% | Alle Sensoren: FUNKTIONSFÄHIG
 ================================================
-MULTI-DAY ANALYSIS:
-Temperature Change: +2.2 C (warming trend)
-Average Solar Power: 80.3%
+MEHRTAGES-ANALYSE:
+Temperaturänderung: +2,2 C (Erwärmungstrend)
+Durchschnittliche Solarenergie: 80,3%
 ================================================
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Reflection Questions
+## Reflexionsfragen
 
-Take time to think deeply about these conceptual questions. They'll help solidify your understanding of why variables and data types matter in programming.
+Nimm dir Zeit, um über diese konzeptionellen Fragen gründlich nachzudenken. Sie helfen dir, dein Verständnis dafür zu vertiefen, warum Variablen und Datentypen in der Programmierung wichtig sind.
 
-### Question 1: Choosing Data Types
+### Frage 1: Datentypen auswählen
 
-**Challenge:** When would you use `int` versus `double`? Provide specific Mars mission examples for each.
+**Herausforderung:** Wann würdest du `int` versus `double` verwenden? Gib spezifische Mars-Missions-Beispiele für jeden.
 
-Think about:
-- What kind of values can each type store?
-- When does decimal precision matter for the mission?
-- What sensor readings should use `int`? What about `double`?
-- **Experiment:** What happens if you store the mission day as a `double` instead of `int`? Try it!
+Denke nach über:
+- Welche Art von Werten kann jeder Typ speichern?
+- Wann ist Dezimalpräzision für die Mission wichtig?
+- Welche Sensormessungen sollten `int` verwenden? Was ist mit `double`?
+- **Experimentiere:** Was passiert, wenn du den Missionstag als `double` anstelle von `int` speicherst? Probiere es aus!
 
-*Hint: Consider which measurements need exactness vs. which need precision.*
+*Hinweis: Überlege, welche Messungen Exaktheit benötigen vs. welche Präzision benötigen.*
 
-### Question 2: Precision in Scientific Computing
+### Frage 2: Präzision im wissenschaftlichen Rechnen
 
-**Thought Experiment:** Imagine you're monitoring life support systems on a Mars habitat. Temperature readings show 20.1°C (comfortable) vs. 20°C (stored as int).
+**Gedankenexperiment:** Stelle dir vor, du überwachst Lebenserhaltungssysteme in einem Mars-Habitat. Temperaturmessungen zeigen 20,1°C (komfortabel) vs. 20°C (als int gespeichert).
 
-Why is data type precision critically important in scientific computing and space missions?
+Warum ist Datentypenpräzision im wissenschaftlichen Rechnen und bei Weltraummissionen kritisch wichtig?
 
-Consider:
-- What could happen if temperature readings lost decimal precision?
-- How might imprecise pressure measurements affect crew safety decisions?
-- **Real scenario:** The Mars rover Curiosity measures temperature to 0.1°C accuracy. If we stored readings as `int`, what would we lose?
-- The difference between 650 Pa and 650.7 Pa might determine if equipment functions correctly.
+Überlege:
+- Was könnte passieren, wenn Temperaturmessungen Dezimalpräzision verlieren?
+- Wie könnten ungenaue Druckmessungen Entscheidungen zur Besatzungssicherheit beeinflussen?
+- **Reales Szenario:** Der Mars-Rover Curiosity misst Temperatur mit 0,1°C Genauigkeit. Wenn wir Messungen als `int` speichern würden, was würden wir verlieren?
+- Der Unterschied zwischen 650 Pa und 650,7 Pa könnte bestimmen, ob Ausrüstung korrekt funktioniert.
 
-*"In space, there's no margin for error. Every decimal place matters."*
+*"Im Weltraum gibt es keine Fehlertoleranz. Jede Dezimalstelle zählt."*
 
-### Question 3: Integer Division Mystery
+### Frage 3: Integer-Divisions-Rätsel
 
-**Hands-On Experiment:** Let's discover what Java does with decimals and integers!
+**Hands-on-Experiment:** Lass uns herausfinden, was Java mit Dezimalzahlen und Integern macht!
 
-Try these experiments in BlueJ:
+Probiere diese Experimente in BlueJ aus:
 
-**Experiment A: Storing Decimals in Integers**
+**Experiment A: Dezimalzahlen in Integern speichern**
 ```java
-int temperature = 45.7;  // What happens here?
+int temperature = 45.7;  // Was passiert hier?
 System.out.println(temperature);
 ```
-What value prints? Where did the `.7` go?
+Welcher Wert wird ausgegeben? Wohin ist die `.7` gegangen?
 
-**Experiment B: Integer Division**
+**Experiment B: Integer-Division**
 ```java
-double result1 = 5 / 2;     // Uses integer division
-double result2 = 5 / 2.0;   // Uses decimal division
+double result1 = 5 / 2;     // Verwendet Integer-Division
+double result2 = 5 / 2.0;   // Verwendet Dezimal-Division
 System.out.println("Result 1: " + result1);
 System.out.println("Result 2: " + result2);
 ```
-Why are these results different? Why does adding `.0` change everything?
+Warum sind diese Ergebnisse unterschiedlich? Warum ändert das Hinzufügen von `.0` alles?
 
-**Experiment C: Mars Temperature Average**
+**Experiment C: Mars-Temperatur-Durchschnitt**
 ```java
 double temp1 = -45.5;
 double temp2 = -42.3;
-double avgWrong = (temp1 + temp2) / 2;    // What's wrong with this?
-double avgRight = (temp1 + temp2) / 2.0;  // What's different?
+double avgWrong = (temp1 + temp2) / 2;    // Was ist hier falsch?
+double avgRight = (temp1 + temp2) / 2.0;  // Was ist anders?
 ```
 
-**Challenge Question:** What implications does this have for calculating sensor averages in your Mars mission programs?
+**Herausforderungsfrage:** Welche Auswirkungen hat dies auf die Berechnung von Sensor-Durchschnittswerten in deinen Mars-Missions-Programmen?
 
-*Tip: Always use `.0` when dividing to get decimal precision!*
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## Optional Extensions and Further Exploration
-
-Congratulations on completing the core lesson! If you're hungry for more challenges, here are ways to extend your learning:
-
-### Creative Challenges
-
-1. **Multi-Sensor Array Simulation**
-   Create a monitoring system for 5-10 different sensors, each with unique IDs and readings. Display them in a organized report format.
-
-2. **Historical Data Tracking**
-   Store sensor readings for 3-5 different sols and calculate trends (warming/cooling, pressure changes, etc.).
-
-3. **Derived Metrics**
-   Calculate compound metrics like:
-   - Habitability score (based on temperature, pressure, radiation)
-   - Daily energy budget (solar power minus power consumption)
-   - Weather comfort index (combining multiple environmental factors)
-
-4. **Enhanced Report Formats**
-   Create different report styles:
-   - Summary report (brief, one-line status)
-   - Detailed report (all sensors with labels and units)
-   - Alert report (highlighting unusual readings)
-   - Historical comparison report (today vs. yesterday)
-
-5. **Sensor Calibration System**
-   Add calibration offsets and accuracy ratings for each sensor. Apply offsets to raw readings to get calibrated values.
-
-### Exploration Questions
-
-- How do real Mars rovers like Curiosity and Perseverance process sensor data?
-- What programming languages are used in actual space missions?
-- How do scientists validate sensor readings from Mars?
-- What happens when sensors malfunction or provide conflicting data?
-- How is sensor data transmitted from Mars to Earth?
-
-### Preparation for Next Lesson
-
-In **Lesson 2: Conditionals and Decision Making**, you'll learn how to make your programs respond differently based on sensor values. For example:
-- Display warnings when temperature drops below safe thresholds
-- Activate backup systems when pressure is too low
-- Categorize CO₂ levels as safe, warning, or critical
-- Make decisions based on multiple sensor readings
-
-**Preview Question:** How might you use sensor data to automatically decide if it's safe for astronauts to go outside?
+*Tipp: Verwende immer `.0` beim Teilen, um Dezimalpräzision zu erhalten!*
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Summary: What You've Learned
+## Optionale Erweiterungen und weitere Erkundung
 
-By completing this lesson, you now can:
+Herzlichen Glückwunsch zum Abschluss der Kernlektion! Wenn du nach weiteren Herausforderungen hungrig bist, hier sind Möglichkeiten, dein Lernen zu erweitern:
 
-- **Declare and initialize variables** using proper Java syntax
-- **Choose appropriate data types** (`int`, `double`, `String`, `boolean`) based on the data you need to store
-- **Perform arithmetic operations** on numeric variables (addition, subtraction, multiplication, division)
-- **Format output strings** using concatenation to create professional reports
-- **Understand decimal precision** and why to use `2.0` instead of `2` in division
-- **Apply programming concepts** to real-world scientific scenarios
+### Kreative Herausforderungen
 
-These foundational skills are essential for all programming. Every application - from weather forecasting to video games to space exploration - relies on variables to store and manipulate data.
+1. **Mehrsensor-Array-Simulation**
+   Erstelle ein Überwachungssystem für 5-10 verschiedene Sensoren, jeder mit eindeutigen IDs und Messungen. Zeige sie in einem organisierten Berichtsformat an.
+
+2. **Historische Datenverfolgung**
+   Speichere Sensormessungen für 3-5 verschiedene Sols und berechne Trends (Erwärmung/Abkühlung, Druckänderungen usw.).
+
+3. **Abgeleitete Metriken**
+   Berechne zusammengesetzte Metriken wie:
+   - Bewohnbarkeitswert (basierend auf Temperatur, Druck, Strahlung)
+   - Tägliches Energiebudget (Solarenergie minus Energieverbrauch)
+   - Wetter-Komfort-Index (Kombination mehrerer Umweltfaktoren)
+
+4. **Erweiterte Berichtsformate**
+   Erstelle verschiedene Berichtsstile:
+   - Zusammenfassungsbericht (kurz, einzeilige Statusangabe)
+   - Detaillierter Bericht (alle Sensoren mit Bezeichnungen und Einheiten)
+   - Alarmbericht (Hervorhebung ungewöhnlicher Messungen)
+   - Historischer Vergleichsbericht (heute vs. gestern)
+
+5. **Sensor-Kalibrierungssystem**
+   Füge Kalibrierungs-Offsets und Genauigkeitsbewertungen für jeden Sensor hinzu. Wende Offsets auf Rohmessungen an, um kalibrierte Werte zu erhalten.
+
+### Erkundungsfragen
+
+- Wie verarbeiten echte Mars-Rover wie Curiosity und Perseverance Sensordaten?
+- Welche Programmiersprachen werden in tatsächlichen Weltraummissionen verwendet?
+- Wie validieren Wissenschaftler Sensormessungen vom Mars?
+- Was passiert, wenn Sensoren ausfallen oder widersprüchliche Daten liefern?
+- Wie werden Sensordaten vom Mars zur Erde übertragen?
+
+### Vorbereitung auf die nächste Lektion
+
+In **Lektion 2: Bedingungen und Entscheidungsfindung** lernst du, wie du deine Programme dazu bringst, unterschiedlich auf Sensorwerte zu reagieren. Zum Beispiel:
+- Warnungen anzeigen, wenn die Temperatur unter sichere Schwellenwerte fällt
+- Backup-Systeme aktivieren, wenn der Druck zu niedrig ist
+- CO₂-Werte als sicher, Warnung oder kritisch kategorisieren
+- Entscheidungen basierend auf mehreren Sensormessungen treffen
+
+**Vorschaufrage:** Wie könntest du Sensordaten verwenden, um automatisch zu entscheiden, ob es für Astronauten sicher ist, nach draußen zu gehen?
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Getting Help
+## Zusammenfassung: Was du gelernt hast
 
-**If you're stuck:**
-1. **Read error messages carefully** - They tell you exactly what's wrong
-2. **Check the expected output** - Compare your output to what's shown
-3. **Review the code example** - Look at how MarsRoverSensors_REFERENCE_ONLY.java does it
-4. **Experiment and observe** - Try different values and see what happens
-5. **Consult Algorithmen.pdf** - Sections 2.1-2.3 provide additional explanations
-6. **Check the troubleshooting guide** - See `/docs/troubleshooting.md` for common issues
+Durch den Abschluss dieser Lektion kannst du jetzt:
 
-**Common issues:**
-- **"Cannot find symbol" error** - You forgot to declare the variable or misspelled it
-- **"Missing semicolon" error** - Every statement must end with `;`
-- **"Type mismatch" error** - You're trying to store the wrong type of data (e.g., text in an `int`)
-- **Wrong output values** - Double-check your formulas and ensure you're using `.0` for decimal division
+- **Variablen deklarieren und initialisieren** mit korrekter Java-Syntax
+- **Geeignete Datentypen auswählen** (`int`, `double`, `String`, `boolean`) basierend auf den Daten, die du speichern musst
+- **Arithmetische Operationen durchführen** auf numerischen Variablen (Addition, Subtraktion, Multiplikation, Division)
+- **Ausgabestrings formatieren** mit Konkatenation, um professionelle Berichte zu erstellen
+- **Dezimalpräzision verstehen** und warum man `2.0` anstelle von `2` bei der Division verwendet
+- **Programmierkonzepte auf reale wissenschaftliche Szenarien anwenden**
+
+Diese grundlegenden Fähigkeiten sind für alle Programmierung essenziell. Jede Anwendung - von Wettervorhersage über Videospiele bis zur Weltraumerkundung - verlässt sich auf Variablen, um Daten zu speichern und zu manipulieren.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-**Next Lesson:** [Lesson 2: Conditionals and Decision Making](../lesson-02-conditionals/)
+## Hilfe bekommen
 
-**Mission Status:** Lesson 1 Complete - You're ready for the next challenge!
+**Wenn du feststeckst:**
+1. **Lies Fehlermeldungen sorgfältig** - Sie sagen dir genau, was falsch ist
+2. **Überprüfe die erwartete Ausgabe** - Vergleiche deine Ausgabe mit dem, was gezeigt wird
+3. **Überprüfe das Codebeispiel** - Schau dir an, wie MarsRoverSensors_REFERENCE_ONLY.java es macht
+4. **Experimentiere und beobachte** - Probiere verschiedene Werte aus und schau, was passiert
+5. **Konsultiere Algorithmen.pdf** - Abschnitte 2.1-2.3 bieten zusätzliche Erklärungen
+6. **Überprüfe den Fehlerbehebungsleitfaden** - Siehe `/docs/troubleshooting.md` für häufige Probleme
+
+**Häufige Probleme:**
+- **Fehler "Cannot find symbol"** - Du hast vergessen, die Variable zu deklarieren, oder sie falsch geschrieben
+- **Fehler "Missing semicolon"** - Jede Anweisung muss mit `;` enden
+- **Fehler "Type mismatch"** - Du versuchst, den falschen Datentyp zu speichern (z.B. Text in einem `int`)
+- **Falsche Ausgabewerte** - Überprüfe deine Formeln noch einmal und stelle sicher, dass du `.0` für Dezimal-Division verwendest
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+**Nächste Lektion:** [Lektion 2: Bedingungen und Entscheidungsfindung](../lesson-02-conditionals/)
+
+**Missionsstatus:** Lektion 1 abgeschlossen - Du bist bereit für die nächste Herausforderung!
 
 ================================================================================
-                      [o==o]  LESSON 1 COMPLETE
+                      [o==o]  LEKTION 1 ABGESCHLOSSEN
 ================================================================================
 
-*Mars Mission Programming Academy - Building the engineers of tomorrow's space exploration*
+*Mars-Mission-Programmierakademie - Wir bilden die Ingenieure der Weltraumerkundung von morgen aus*

@@ -1,351 +1,351 @@
-# Lesson 3: Loops and Iteration - Complete Guide
+# Lektion 3: Schleifen und Iteration - Vollständige Anleitung
 
 ================================================================================
-     MARS MISSION PROGRAMMING ACADEMY - LESSON 03: LOOPS & ITERATION
-                         PATH PLANNING & ITERATIVE OPERATIONS
+     MARS MISSION PROGRAMMING ACADEMY - LEKTION 03: SCHLEIFEN & ITERATION
+                         PFADPLANUNG & ITERATIVE OPERATIONEN
 ================================================================================
         [o-->]              SOL 90-130 (40 SOLS)
-                     Systematic Scanning | Repeated Exploration
+                     Systematisches Scannen | Wiederholte Erkundung
 ================================================================================
 
-## Overview
+## Übersicht
 
-Welcome to Lesson 3 of the Mars Mission Programming Academy! You've mastered storing data (Lesson 1) and making decisions (Lesson 2). Now you'll teach the rover to perform repetitive operations efficiently - a critical capability for autonomous Mars exploration.
+Willkommen zu Lektion 3 der Mars Mission Programming Academy! Du hast das Speichern von Daten (Lektion 1) und das Treffen von Entscheidungen (Lektion 2) gemeistert. Jetzt bringst du dem Rover bei, sich wiederholende Operationen effizient durchzuführen - eine kritische Fähigkeit für autonome Mars-Erkundung.
 
-**What You'll Build:**
-In this lesson, you'll implement systems that enable the rover to:
-- Execute countdown sequences for system initialization
-- Process sensor readings across multiple Martian days (Sols)
-- Analyze data patterns over extended time periods
-- Scan grid areas systematically for geological surveys
+**Was du bauen wirst:**
+In dieser Lektion implementierst du Systeme, die es dem Rover ermöglichen:
+- Countdown-Sequenzen für Systeminitialisierung auszuführen
+- Sensormessungen über mehrere Marstage (Sols) zu verarbeiten
+- Datenmuster über längere Zeiträume zu analysieren
+- Rasterbereiche systematisch für geologische Untersuchungen zu scannen
 
-**Core Concept:**
-Loops allow your program to repeat operations without copying code. Instead of writing 100 lines to check 100 sensor readings, you write one loop that iterates 100 times. This is how real Mars rovers handle long-term monitoring and systematic data collection.
+**Kernkonzept:**
+Schleifen ermöglichen es deinem Programm, Operationen zu wiederholen, ohne Code zu kopieren. Anstatt 100 Zeilen zu schreiben, um 100 Sensormessungen zu prüfen, schreibst du eine Schleife, die 100 Mal iteriert. So handhaben echte Mars-Rover Langzeitüberwachung und systematische Datenerfassung.
 
-**Learning Objectives:**
-By completing this lesson, you will master the fundamental iteration structures that power all repetitive computation, from processing sensor data to analyzing patterns across time.
+**Lernziele:**
+Durch das Abschließen dieser Lektion beherrschst du die grundlegenden Iterationsstrukturen, die alle sich wiederholenden Berechnungen ermöglichen, vom Verarbeiten von Sensordaten bis zum Analysieren von Mustern über die Zeit.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Mission Context
+## Missionskontext
 
-### Building on Lessons 1 and 2
+### Aufbauend auf Lektionen 1 und 2
 
-**Lesson 1 Recap:** You learned to **store** sensor data in variables:
+**Lektion 1 Rückblick:** Du hast gelernt, Sensordaten in Variablen zu **speichern**:
 ```java
-double temperature = -45.3;
+double temperature = -45,3;
 int battery = 65;
-double radiation = 0.18;
+double radiation = 0,18;
 ```
 
-**Lesson 2 Recap:** You learned to **make decisions** based on that data:
+**Lektion 2 Rückblick:** Du hast gelernt, **Entscheidungen** basierend auf diesen Daten zu treffen:
 ```java
 if (temperature < -60) {
-    System.out.println("Extreme cold warning");
+    System.out.println("Extreme Kältewarnung");
 }
 if (battery < 20 && !isCharging) {
-    System.out.println("Conserve power");
+    System.out.println("Strom sparen");
 }
 ```
 
-**Lesson 3 Challenge:** Now perform these operations **repeatedly** over time:
+**Lektion 3 Herausforderung:** Führe diese Operationen jetzt **wiederholt** über die Zeit aus:
 ```java
-// Process temperature readings for 10 Sols and calculate average
-double temperatureTotal = 0.0;
+// Verarbeite Temperaturmessungen für 10 Sols und berechne Durchschnitt
+double temperatureTotal = 0,0;
 for (int sol = 92; sol <= 101; sol++) {
-    double temperature = /* reading for this sol */;
+    double temperature = /* Messung für diesen Sol */;
     temperatureTotal += temperature;
 }
 double average = temperatureTotal / 10;
 
-// Analyze 20 Sols of data and count how many times conditions are true
+// Analysiere 20 Sols Daten und zähle, wie oft Bedingungen wahr sind
 int extremeColdCount = 0;
 for (int sol = 102; sol <= 121; sol++) {
-    double temperature = /* reading for this sol */;
+    double temperature = /* Messung für diesen Sol */;
     if (temperature < -60) {
         extremeColdCount++;
     }
 }
 ```
 
-**Programming is cumulative** - each lesson builds on previous concepts. Loops enable you to apply your variable and conditional skills across extended time periods, just like real Mars rovers.
+**Programmieren ist kumulativ** - jede Lektion baut auf vorherigen Konzepten auf. Schleifen ermöglichen es dir, deine Variablen- und Bedingungs-Fähigkeiten über längere Zeiträume anzuwenden, genau wie echte Mars-Rover.
 
-### Sol Numbering Continuity
+### Sol-Nummerierungs-Kontinuität
 
-The Mars mission timeline continues:
-- **Lesson 1:** Sol 1-50 (initial data collection systems)
-- **Lesson 2:** Sol 51-89 (decision-making capabilities)
-- **Lesson 3:** Sol 90-130 (iterative operations for extended monitoring)
+Der Mars-Missions-Zeitstrahl setzt sich fort:
+- **Lektion 1:** Sol 1-50 (anfängliche Datenerfassungssysteme)
+- **Lektion 2:** Sol 51-89 (Entscheidungsfähigkeiten)
+- **Lektion 3:** Sol 90-130 (iterative Operationen für erweiterte Überwachung)
 
-This continuity reinforces the narrative of building increasingly sophisticated autonomous rover systems over time.
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## How to Complete This Lesson
-
-### Recommended Learning Path
-
-1. **Read conceptual sections first** (30-40 minutes)
-   - Understanding Loops
-   - While Loops, For Loops, Do-While Loops, Nested Loops
-   - Accumulator Pattern and Common Pitfalls sections
-
-2. **Study the reference implementation** (20-25 minutes)
-   - Open `MarsRoverIterations_REFERENCE_ONLY.java`
-   - Read teaching comments carefully
-   - Run it in BlueJ to see loops in action
-   - Compare sections to exercise requirements
-
-3. **Complete exercises in sequence** (90-120 minutes)
-   - Exercise 1: while loops (15-20 min)
-   - Exercise 2: for loops and accumulator pattern (20-25 min)
-   - Exercise 3: loops + conditionals integration (25-30 min)
-   - Exercise 4: nested loops OPTIONAL (30-45 min)
-
-4. **Answer reflection questions** (15-20 minutes)
-   - Test your conceptual understanding
-   - Practice tracing loop execution
-   - Predict iteration counts
-
-**Total Time:** 2.5-3.5 hours for complete mastery
-
-### Learning Tips
-
-- **Don't skip the infinite loop warnings!** This is the #1 most common loop mistake.
-- **Practice predicting iteration counts** before running code - this builds intuition.
-- **Trace nested loop execution by hand** to understand execution order deeply.
-- **Connect to previous lessons** - recognize where you're using Lesson 1 variables and Lesson 2 conditionals.
+Diese Kontinuität verstärkt die Erzählung des Aufbaus zunehmend ausgeklügelter autonomer Rover-Systeme über die Zeit.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
---- Understanding Loops -----------------------------------------------------------
+## Wie man diese Lektion absolviert
 
-## Understanding Loops
+### Empfohlener Lernpfad
 
-### What Are Loops?
+1. **Lies zuerst die Konzeptabschnitte** (30-40 Minuten)
+   - Schleifen verstehen
+   - While-Schleifen, For-Schleifen, Do-While-Schleifen, Verschachtelte Schleifen
+   - Akkumulator-Muster und häufige Fallstricke
 
-**Definition:** A loop is a programming structure that repeats a block of code multiple times.
+2. **Studiere die Referenzimplementierung** (20-25 Minuten)
+   - Öffne `MarsRoverIterations_REFERENCE_ONLY.java`
+   - Lies die Lehrkommentare sorgfältig
+   - Führe es in BlueJ aus, um Schleifen in Aktion zu sehen
+   - Vergleiche Abschnitte mit Übungsanforderungen
 
-**Why Loops Matter:**
-Imagine you need to check temperature readings for 100 Sols. Without loops:
+3. **Vervollständige Übungen in Reihenfolge** (90-120 Minuten)
+   - Übung 1: while-Schleifen (15-20 Min)
+   - Übung 2: for-Schleifen und Akkumulator-Muster (20-25 Min)
+   - Übung 3: Schleifen + Bedingungs-Integration (25-30 Min)
+   - Übung 4: verschachtelte Schleifen OPTIONAL (30-45 Min)
+
+4. **Beantworte Reflexionsfragen** (15-20 Minuten)
+   - Teste dein konzeptionelles Verständnis
+   - Übe das Verfolgen der Schleifenausführung
+   - Sage Iterationsanzahlen vorher
+
+**Gesamtzeit:** 2,5-3,5 Stunden für vollständige Beherrschung
+
+### Lerntipps
+
+- **Überspringe nicht die Warnungen zu Endlosschleifen!** Das ist der häufigste Schleifenfehler.
+- **Übe das Vorhersagen von Iterationsanzahlen** bevor du Code ausführst - das baut Intuition auf.
+- **Verfolge die Ausführung verschachtelter Schleifen von Hand**, um die Ausführungsreihenfolge tief zu verstehen.
+- **Verbinde mit vorherigen Lektionen** - erkenne, wo du Lektion 1 Variablen und Lektion 2 Bedingungen verwendest.
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+--- Schleifen verstehen ----------------------------------------------------------
+
+## Schleifen verstehen
+
+### Was sind Schleifen?
+
+**Definition:** Eine Schleife ist eine Programmierstruktur, die einen Codeblock mehrmals wiederholt.
+
+**Warum Schleifen wichtig sind:**
+Stell dir vor, du musst Temperaturmessungen für 100 Sols prüfen. Ohne Schleifen:
 ```java
 // Sol 1
-double temp1 = -45.3;
+double temp1 = -45,3;
 System.out.println("[SOL 1] Temp: " + temp1);
 
 // Sol 2
-double temp2 = -46.7;
+double temp2 = -46,7;
 System.out.println("[SOL 2] Temp: " + temp2);
 
-// ... 98 more times! 😱
+// ... 98 weitere Male!
 ```
 
-With loops:
+Mit Schleifen:
 ```java
 for (int sol = 1; sol <= 100; sol++) {
-    double temperature = /* get reading for this sol */;
+    double temperature = /* hole Messung für diesen Sol */;
     System.out.println("[SOL " + sol + "] Temp: " + temperature);
 }
-// Just 4 lines handle all 100 Sols! ✨
+// Nur 4 Zeilen behandeln alle 100 Sols!
 ```
 
-**Real-World Connection:**
-The Mars rovers Curiosity and Perseverance use loops constantly:
-- Monitoring atmospheric conditions every hour
-- Scanning panoramic images pixel by pixel
-- Checking system health across all components
-- Processing scientific data from multiple instruments
+**Verbindung zur realen Welt:**
+Die Mars-Rover Curiosity und Perseverance verwenden ständig Schleifen:
+- Überwachung atmosphärischer Bedingungen jede Stunde
+- Scannen von Panoramabildern Pixel für Pixel
+- Überprüfung der Systemgesundheit über alle Komponenten
+- Verarbeitung wissenschaftlicher Daten von mehreren Instrumenten
 
-Without loops, these rovers would need thousands of lines of repetitive code. Loops make autonomous operation practical.
+Ohne Schleifen würden diese Rover Tausende von Zeilen sich wiederholenden Codes benötigen. Schleifen machen autonomen Betrieb praktikabel.
 
-### The Three Loop Types
+### Die drei Schleifentypen
 
-**1. while loops** - Condition-based repetition
+**1. while-Schleifen** - Bedingungsbasierte Wiederholung
 ```java
-while (condition) {
-    // Repeat while condition is true
+while (bedingung) {
+    // Wiederhole solange Bedingung wahr ist
 }
 ```
-Use when: Iteration count unknown, condition-based logic, countdowns
+Verwenden wenn: Iterationsanzahl unbekannt, bedingungsbasierte Logik, Countdowns
 
-**2. for loops** - Count-controlled repetition
+**2. for-Schleifen** - Zählgesteuerte Wiederholung
 ```java
-for (initialization; condition; increment) {
-    // Repeat for known range
+for (initialisierung; bedingung; inkrement) {
+    // Wiederhole für bekannten Bereich
 }
 ```
-Use when: Exact iteration count known, counting through ranges
+Verwenden wenn: Exakte Iterationsanzahl bekannt, Durchzählen von Bereichen
 
-**3. do-while loops** - Execute-then-check
+**3. do-while-Schleifen** - Ausführen-dann-prüfen
 ```java
 do {
-    // Execute at least once
-} while (condition);
+    // Führe mindestens einmal aus
+} while (bedingung);
 ```
-Use when: Loop body must execute at least once (less common)
+Verwenden wenn: Schleifenkörper muss mindestens einmal ausgeführt werden (weniger gebräuchlich)
 
-**We'll focus primarily on while and for loops**, with do-while introduced for awareness.
+**Wir konzentrieren uns hauptsächlich auf while- und for-Schleifen**, mit do-while als Einführung.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
---- While Loops -----------------------------------------------------------------
+--- While-Schleifen --------------------------------------------------------------
 
-## While Loops
+## While-Schleifen
 
-### Concept and Syntax
+### Konzept und Syntax
 
-**Think of a while loop as giving the rover repeated instructions:**
+**Denk an eine while-Schleife als wiederholte Anweisungen an den Rover:**
 
-"**While** the countdown is greater than 0, keep announcing the time remaining."
+"**Solange** der Countdown größer als 0 ist, verkünde weiter die verbleibende Zeit."
 
-The rover checks the condition **before each iteration**:
-- If TRUE: Execute the loop body again
-- If FALSE: Stop looping, continue with rest of program
+Der Rover prüft die Bedingung **vor jeder Iteration**:
+- Wenn WAHR: Führe den Schleifenkörper erneut aus
+- Wenn FALSCH: Stoppe Schleife, mache mit Rest des Programms weiter
 
 **Syntax:**
 ```java
-while (condition) {
-    // Code to repeat
-    // Must modify condition variable eventually!
+while (bedingung) {
+    // Zu wiederholender Code
+    // Muss Bedingungsvariable irgendwann ändern!
 }
 ```
 
 
-[ASCII Diagram Description: While loop flowchart showing condition-first structure with potential zero iterations if condition initially false.]
+[ASCII-Diagramm-Beschreibung: While-Schleife Flussdiagramm zeigt bedingungszuerst-Struktur mit möglichen Null-Iterationen wenn Bedingung anfänglich falsch.]
 
     +------------------+
-    | Check condition? |  <--------+
+    | Bedingung prüfen? |  <--------+
     +------------------+           |
              |                     |
         +----+----+                |
         |         |                |
-      true      false              |
+      wahr      falsch             |
         |         |                |
         v         v                |
-   +----------+  (exit)            |
-   | Execute  |                    |
-   | body     |                    |
+   +----------+  (beenden)         |
+   | Führe    |                    |
+   | Körper aus|                   |
    +----------+                    |
         |                          |
         +--------------------------+
-        (loop back to condition)
+        (zurück zur Bedingung)
 
-**Caption:** While loops check the condition BEFORE each iteration. If the condition is false initially, the body never executes. This differs from for loops which guarantee at least the initialization step.
+**Beschriftung:** While-Schleifen prüfen die Bedingung VOR jeder Iteration. Wenn die Bedingung anfänglich falsch ist, wird der Körper nie ausgeführt. Dies unterscheidet sich von for-Schleifen, die mindestens den Initialisierungsschritt garantieren.
 
 
-### Mars Mission Example: System Countdown
+### Mars-Missions-Beispiel: System-Countdown
 
 ```java
-System.out.println("[SOL 90] PRIMARY SYSTEMS COUNTDOWN:");
+System.out.println("[SOL 90] COUNTDOWN DER PRIMÄRSYSTEME:");
 
-int countdown = 10;  // Initialize loop control variable
+int countdown = 10;  // Initialisiere Schleifenkontrollvariable
 
-while (countdown > 0) {  // Check condition BEFORE each iteration
-    System.out.println("[SOL 90] T-minus " + countdown + " seconds...");
-    countdown--;  // CRITICAL: Modify control variable to avoid infinite loop
+while (countdown > 0) {  // Prüfe Bedingung VOR jeder Iteration
+    System.out.println("[SOL 90] T-minus " + countdown + " Sekunden...");
+    countdown--;  // KRITISCH: Ändere Kontrollvariable um Endlosschleife zu vermeiden
 }
 
-System.out.println("[SOL 90] LAUNCH COMPLETE");
+System.out.println("[SOL 90] START ABGESCHLOSSEN");
 ```
 
-**Output:**
+**Ausgabe:**
 ```
-[SOL 90] PRIMARY SYSTEMS COUNTDOWN:
-[SOL 90] T-minus 10 seconds...
-[SOL 90] T-minus 9 seconds...
-[SOL 90] T-minus 8 seconds...
-[SOL 90] T-minus 7 seconds...
-[SOL 90] T-minus 6 seconds...
-[SOL 90] T-minus 5 seconds...
-[SOL 90] T-minus 4 seconds...
-[SOL 90] T-minus 3 seconds...
-[SOL 90] T-minus 2 seconds...
-[SOL 90] T-minus 1 seconds...
-[SOL 90] LAUNCH COMPLETE
+[SOL 90] COUNTDOWN DER PRIMÄRSYSTEME:
+[SOL 90] T-minus 10 Sekunden...
+[SOL 90] T-minus 9 Sekunden...
+[SOL 90] T-minus 8 Sekunden...
+[SOL 90] T-minus 7 Sekunden...
+[SOL 90] T-minus 6 Sekunden...
+[SOL 90] T-minus 5 Sekunden...
+[SOL 90] T-minus 4 Sekunden...
+[SOL 90] T-minus 3 Sekunden...
+[SOL 90] T-minus 2 Sekunden...
+[SOL 90] T-minus 1 Sekunden...
+[SOL 90] START ABGESCHLOSSEN
 ```
 
-**Execution Trace:**
-1. `countdown = 10`, check `10 > 0` → TRUE, execute body
-2. Print "T-minus 10...", decrement to 9
-3. Check `9 > 0` → TRUE, execute body
-4. Print "T-minus 9...", decrement to 8
-5. ...continues...
-10. `countdown = 1`, check `1 > 0` → TRUE, execute body
-11. Print "T-minus 1...", decrement to 0
-12. Check `0 > 0` → FALSE, exit loop
+**Ausführungsablauf:**
+1. `countdown = 10`, prüfe `10 > 0` → WAHR, führe Körper aus
+2. Gib "T-minus 10..." aus, dekrementiere auf 9
+3. Prüfe `9 > 0` → WAHR, führe Körper aus
+4. Gib "T-minus 9..." aus, dekrementiere auf 8
+5. ...setzt sich fort...
+10. `countdown = 1`, prüfe `1 > 0` → WAHR, führe Körper aus
+11. Gib "T-minus 1..." aus, dekrementiere auf 0
+12. Prüfe `0 > 0` → FALSCH, verlasse Schleife
 
-**Loop executed 10 times total.**
+**Schleife wurde insgesamt 10 Mal ausgeführt.**
 
-### When to Use While Loops
+### Wann while-Schleifen verwenden
 
-✅ **Good use cases:**
-- Countdown sequences (starting value → 0)
-- Condition-based iteration (repeat until success)
-- Unknown iteration count (wait until temperature stabilizes)
-- Input validation loops (repeat until valid input - future lesson)
+✅ **Gute Anwendungsfälle:**
+- Countdown-Sequenzen (Startwert → 0)
+- Bedingungsbasierte Iteration (wiederhole bis Erfolg)
+- Unbekannte Iterationsanzahl (warte bis Temperatur sich stabilisiert)
+- Eingabevalidierungs-Schleifen (wiederhole bis gültige Eingabe - spätere Lektion)
 
-❌ **Avoid while loops when:**
-- You know exact iteration count (use for loop instead)
-- You're counting through a specific range (for loop is clearer)
+❌ **Vermeide while-Schleifen wenn:**
+- Du exakte Iterationsanzahl kennst (verwende stattdessen for-Schleife)
+- Du durch einen bestimmten Bereich zählst (for-Schleife ist klarer)
 
-### Key Points
+### Wichtige Punkte
 
-1. **Condition checked BEFORE each iteration** - Loop might not execute at all if initially false
-2. **Must modify loop control variable** - Otherwise infinite loop!
-3. **Natural for countdowns** - Start high, decrement, stop at threshold
-4. **Flexible termination** - Can have complex conditions (`while (temp > -60 && attempts < 10)`)
+1. **Bedingung wird VOR jeder Iteration geprüft** - Schleife wird möglicherweise gar nicht ausgeführt wenn anfänglich falsch
+2. **Muss Schleifenkontrollvariable ändern** - Sonst Endlosschleife!
+3. **Natürlich für Countdowns** - Starte hoch, dekrementiere, stoppe bei Schwellwert
+4. **Flexible Beendigung** - Kann komplexe Bedingungen haben (`while (temp > -60 && attempts < 10)`)
 
-**Connection to Exercise 1:** You'll implement while loops for rover system initialization countdowns.
+**Verbindung zu Übung 1:** Du wirst while-Schleifen für Rover-System-Initialisierungs-Countdowns implementieren.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
---- For Loops -------------------------------------------------------------------
+--- For-Schleifen ----------------------------------------------------------------
 
-## For Loops
+## For-Schleifen
 
-### Concept and Syntax
+### Konzept und Syntax
 
-**Think of a for loop as counting through a sequence:**
+**Denk an eine for-Schleife als Durchzählen einer Sequenz:**
 
-"**For** each Sol from 92 to 101, process that Sol's sensor reading."
+"**Für** jeden Sol von 92 bis 101, verarbeite die Sensormessung dieses Sols."
 
-A for loop has **three parts** that work together:
+Eine for-Schleife hat **drei Teile**, die zusammenarbeiten:
 
 **Syntax:**
 ```java
-for (initialization; condition; increment) {
-    // Code to repeat
+for (initialisierung; bedingung; inkrement) {
+    // Zu wiederholender Code
 }
 ```
 
-**Three Parts:**
-1. **Initialization** - Declare and set starting value (`int sol = 92`)
-2. **Condition** - Continue while this is true (`sol <= 101`)
-3. **Increment** - How to move to next iteration (`sol++`)
+**Drei Teile:**
+1. **Initialisierung** - Deklariere und setze Startwert (`int sol = 92`)
+2. **Bedingung** - Fahre fort solange dies wahr ist (`sol <= 101`)
+3. **Inkrement** - Wie zur nächsten Iteration bewegen (`sol++`)
 
 
-[ASCII Diagram Description: For loop flow diagram showing initialization, condition check, body execution, increment, and loop-back with exit path.]
+[ASCII-Diagramm-Beschreibung: For-Schleife Flussdiagramm zeigt Initialisierung, Bedingungsprüfung, Körperausführung, Inkrement und Rücksprung mit Ausgangsweg.]
 
     +----------------------+
-    | 1. Initialization    |
+    | 1. Initialisierung   |
     |    int i = 0         |
     +----------+-----------+
                |
                v
     +----------------------+
-    | 2. Condition Check   |  <-----------+
+    | 2. Bedingungsprüfung |  <-----------+
     |    i < 10 ?          |              |
     +----------+-----------+              |
                |                          |
         +------+------+                   |
         |             |                   |
-      true          false                 |
+      wahr          falsch                |
         |             |                   |
         v             v                   |
-   +----------+    (exit loop)            |
-   | 3. Body  |                           |
-   | Execute  |                           |
-   | code     |                           |
+   +----------+    (Schleife              |
+   | 3. Körper|     beenden)              |
+   | Führe    |                           |
+   | Code aus |                           |
    +----------+                           |
         |                                 |
         v                                 |
@@ -354,728 +354,689 @@ for (initialization; condition; increment) {
    +----------+                           |
         |                                 |
         +---------------------------------+
-        (loop back to condition)
+        (zurück zur Bedingung)
 
-**Caption:** For loops repeat: check condition → execute body → increment → loop back. This pattern processes each value in the range exactly once.
+**Beschriftung:** For-Schleifen wiederholen: prüfe Bedingung → führe Körper aus → inkrementiere → springe zurück. Dieses Muster verarbeitet jeden Wert im Bereich genau einmal.
 
 
-### Mars Mission Example: Multi-Sol Temperature Processing
+### Mars-Missions-Beispiel: Multi-Sol Temperaturverarbeitung
 
 ```java
-System.out.println("[SOL 92] MULTI-SOL TEMPERATURE ANALYSIS");
+System.out.println("[SOL 92] MULTI-SOL TEMPERATURANALYSE");
 
-double temperatureTotal = 0.0;  // Accumulator initialized BEFORE loop
+double temperatureTotal = 0,0;  // Akkumulator initialisiert VOR Schleife
 int readingsCount = 0;
 
-// Three parts work together:
-//   1. int sol = 92    → Start at Sol 92
-//   2. sol <= 101      → Continue through Sol 101 (inclusive)
-//   3. sol++           → Increment by 1 each time
+// Drei Teile arbeiten zusammen:
+//   1. int sol = 92    → Starte bei Sol 92
+//   2. sol <= 101      → Fahre fort bis Sol 101 (inklusiv)
+//   3. sol++           → Inkrementiere um 1 jedes Mal
 for (int sol = 92; sol <= 101; sol++) {
-    double temperature = -45.0 + (sol % 5);  // Simulate reading
+    double temperature = -45,0 + (sol % 5);  // Simuliere Messung
 
-    System.out.println("[SOL " + sol + "] Processing reading " +
+    System.out.println("[SOL " + sol + "] Verarbeite Messung " +
                       (readingsCount + 1) + ": " + temperature + " °C");
 
-    temperatureTotal += temperature;  // Accumulate
+    temperatureTotal += temperature;  // Akkumuliere
     readingsCount++;
 }
 
-// Calculate average AFTER loop completes
+// Berechne Durchschnitt NACH Schleifenabschluss
 double averageTemperature = temperatureTotal / readingsCount;
-System.out.println("Average temperature: " + averageTemperature + " °C");
+System.out.println("Durchschnittstemperatur: " + averageTemperature + " °C");
 ```
 
-**Execution Trace:**
-1. Initialize: `sol = 92`
-2. Check `92 <= 101` → TRUE, execute body (process Sol 92)
-3. Increment: `sol++` makes `sol = 93`
-4. Check `93 <= 101` → TRUE, execute body (process Sol 93)
-5. Increment: `sol++` makes `sol = 94`
-6. ...continues...
-10. Check `101 <= 101` → TRUE, execute body (process Sol 101)
-11. Increment: `sol++` makes `sol = 102`
-12. Check `102 <= 101` → FALSE, exit loop
+**Ausführungsablauf:**
+1. Initialisiere: `sol = 92`
+2. Prüfe `92 <= 101` → WAHR, führe Körper aus (verarbeite Sol 92)
+3. Inkrementiere: `sol++` macht `sol = 93`
+4. Prüfe `93 <= 101` → WAHR, führe Körper aus (verarbeite Sol 93)
+5. Inkrementiere: `sol++` macht `sol = 94`
+6. ...setzt sich fort...
+10. Prüfe `101 <= 101` → WAHR, führe Körper aus (verarbeite Sol 101)
+11. Inkrementiere: `sol++` macht `sol = 102`
+12. Prüfe `102 <= 101` → FALSCH, verlasse Schleife
 
-**Loop executed 10 times total (Sol 92 through 101 inclusive).**
+**Schleife wurde insgesamt 10 Mal ausgeführt (Sol 92 bis 101 inklusiv).**
 
-### The Three Parts in Detail
+### Die drei Teile im Detail
 
-**Part 1: Initialization** - `int sol = 92`
-- Declares loop counter variable
-- Sets starting value
-- Executes only once at the beginning
-- Variable scope: only exists inside loop (unless declared outside)
+**Teil 1: Initialisierung** - `int sol = 92`
+- Deklariert Schleifenzählervariable
+- Setzt Startwert
+- Wird nur einmal am Anfang ausgeführt
+- Variablenbereich: existiert nur innerhalb der Schleife (es sei denn außerhalb deklariert)
 
-**Part 2: Condition** - `sol <= 101`
-- Checked BEFORE each iteration (including first)
-- If TRUE: execute loop body
-- If FALSE: exit loop
-- Be careful with `<` vs `<=` (off-by-one errors!)
+**Teil 2: Bedingung** - `sol <= 101`
+- Wird VOR jeder Iteration geprüft (einschließlich erster)
+- Wenn WAHR: führe Schleifenkörper aus
+- Wenn FALSCH: verlasse Schleife
+- Sei vorsichtig mit `<` vs `<=` (Off-by-One-Fehler!)
 
-**Part 3: Increment** - `sol++`
-- Executes AFTER each loop body
-- Moves to next iteration value
-- Usually `++` (increment) or `--` (decrement)
-- Can be more complex: `sol += 2` (count by 2s)
+**Teil 3: Inkrement** - `sol++`
+- Wird NACH jedem Schleifenkörper ausgeführt
+- Bewegt zur nächsten Iterationswert
+- Normalerweise `++` (inkrementieren) oder `--` (dekrementieren)
+- Kann komplexer sein: `sol += 2` (zähle in 2er-Schritten)
 
-### When to Use For Loops
+### Wann for-Schleifen verwenden
 
-✅ **Good use cases:**
-- Counting through a range (Sol 92 to 101)
-- Known number of iterations (process 10 readings)
-- Array traversal (future lesson)
-- Systematic scanning (grid rows/columns)
+✅ **Gute Anwendungsfälle:**
+- Durchzählen eines Bereichs (Sol 92 bis 101)
+- Bekannte Anzahl von Iterationen (verarbeite 10 Messungen)
+- Array-Durchlauf (spätere Lektion)
+- Systematisches Scannen (Rasterzeilen/-spalten)
 
-❌ **Avoid for loops when:**
-- Condition is complex and not count-based
-- Iteration count is unknown
-- While loop would be more natural
+❌ **Vermeide for-Schleifen wenn:**
+- Bedingung komplex und nicht zählbasiert ist
+- Iterationsanzahl unbekannt ist
+- While-Schleife natürlicher wäre
 
-### Common For Loop Patterns
+### Häufige For-Schleife Muster
 
-**Pattern 1: Count up**
+**Muster 1: Hochzählen**
 ```java
-for (int i = 0; i < 10; i++) {  // 0,1,2,3,4,5,6,7,8,9 (10 iterations)
+for (int i = 0; i < 10; i++) {  // 0,1,2,3,4,5,6,7,8,9 (10 Iterationen)
 }
 ```
 
-**Pattern 2: Count up inclusive**
+**Muster 2: Hochzählen inklusiv**
 ```java
-for (int i = 1; i <= 10; i++) {  // 1,2,3,4,5,6,7,8,9,10 (10 iterations)
+for (int i = 1; i <= 10; i++) {  // 1,2,3,4,5,6,7,8,9,10 (10 Iterationen)
 }
 ```
 
-**Pattern 3: Count down**
+**Muster 3: Runterzählen**
 ```java
-for (int i = 10; i > 0; i--) {  // 10,9,8,7,6,5,4,3,2,1 (10 iterations)
+for (int i = 10; i > 0; i--) {  // 10,9,8,7,6,5,4,3,2,1 (10 Iterationen)
 }
 ```
 
-**Pattern 4: Count by 2s**
+**Muster 4: Zählen in 2er-Schritten**
 ```java
-for (int i = 0; i < 10; i += 2) {  // 0,2,4,6,8 (5 iterations)
+for (int i = 0; i < 10; i += 2) {  // 0,2,4,6,8 (5 Iterationen)
 }
 ```
 
-### Key Points
+### Wichtige Punkte
 
-1. **All three parts work together** - Initialization sets start, condition controls continuation, increment moves forward
-2. **Compact syntax** - Everything needed for counting is in one line
-3. **Natural for known ranges** - "Process Sol 92 through 101" maps directly to for loop
-4. **Counter variable scope** - Variable declared in initialization only exists inside loop
+1. **Alle drei Teile arbeiten zusammen** - Initialisierung setzt Start, Bedingung kontrolliert Fortsetzung, Inkrement bewegt vorwärts
+2. **Kompakte Syntax** - Alles Notwendige fürs Zählen ist in einer Zeile
+3. **Natürlich für bekannte Bereiche** - "Verarbeite Sol 92 bis 101" wird direkt auf for-Schleife abgebildet
+4. **Zählervariablenbereich** - In Initialisierung deklarierte Variable existiert nur innerhalb der Schleife
 
-**Connection to Exercises 2 & 3:** You'll use for loops to process multi-Sol data and integrate with conditionals.
+**Verbindung zu Übungen 2 & 3:** Du wirst for-Schleifen verwenden, um Multi-Sol-Daten zu verarbeiten und mit Bedingungen zu integrieren.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
---- Do-While Loops --------------------------------------------------------------
+--- Do-While-Schleifen -----------------------------------------------------------
 
-## Do-While Loops
+## Do-While-Schleifen
 
-### Syntax Introduction
+### Syntax-Einführung
 
-**do-while loops** are similar to while loops, but check the condition **AFTER** each iteration instead of before.
+**do-while-Schleifen** sind ähnlich wie while-Schleifen, prüfen aber die Bedingung **NACH** jeder Iteration statt vorher.
 
 **Syntax:**
 ```java
 do {
-    // Code executes at least once
-} while (condition);
+    // Code wird mindestens einmal ausgeführt
+} while (bedingung);
 ```
 
-**Key Difference:**
-- **while loop:** Check condition FIRST → might not execute at all
-- **do-while loop:** Execute FIRST → then check condition → guaranteed at least one execution
+**Hauptunterschied:**
+- **while-Schleife:** Prüfe Bedingung ZUERST → wird möglicherweise gar nicht ausgeführt
+- **do-while-Schleife:** Führe ZUERST aus → dann prüfe Bedingung → garantiert mindestens eine Ausführung
 
-### Mars Mission Example: Communication Retry
+### Mars-Missions-Beispiel: Kommunikationswiederholung
 
 ```java
-System.out.println("[SOL 103] Attempting communication link");
+System.out.println("[SOL 103] Versuche Kommunikationsverbindung");
 
 int attempt = 1;
 
 do {
-    System.out.println("[SOL 103] Attempt " + attempt + " to establish link");
+    System.out.println("[SOL 103] Versuch " + attempt + " Verbindung herzustellen");
     attempt++;
 } while (attempt <= 3);
 
-System.out.println("[SOL 103] Communication link established");
+System.out.println("[SOL 103] Kommunikationsverbindung hergestellt");
 ```
 
-**Output:**
+**Ausgabe:**
 ```
-[SOL 103] Attempting communication link
-[SOL 103] Attempt 1 to establish link
-[SOL 103] Attempt 2 to establish link
-[SOL 103] Attempt 3 to establish link
-[SOL 103] Communication link established
+[SOL 103] Versuche Kommunikationsverbindung
+[SOL 103] Versuch 1 Verbindung herzustellen
+[SOL 103] Versuch 2 Verbindung herzustellen
+[SOL 103] Versuch 3 Verbindung herzustellen
+[SOL 103] Kommunikationsverbindung hergestellt
 ```
 
-**Why this works:** Even if `attempt <= 3` were initially false, the loop body would still execute once. This is useful for operations that must happen at least once (display menu, validate input, retry connection).
+**Warum dies funktioniert:** Selbst wenn `attempt <= 3` anfänglich falsch wäre, würde der Schleifenkörper trotzdem einmal ausgeführt. Dies ist nützlich für Operationen, die mindestens einmal passieren müssen (Menü anzeigen, Eingabe validieren, Verbindung wiederholen).
 
-### When You Might Use Do-While
+### Wann du do-while verwenden könntest
 
-✅ **Use cases:**
-- Menu systems (show menu at least once)
-- Input validation (prompt at least once, then re-prompt if invalid)
-- Retry logic (try operation, then retry if failed)
-- Any "do first, check after" scenario
+✅ **Anwendungsfälle:**
+- Menüsysteme (zeige Menü mindestens einmal)
+- Eingabevalidierung (frage mindestens einmal, dann erneut bei ungültig)
+- Wiederholungslogik (versuche Operation, dann wiederhole bei Fehler)
+- Jedes "tue zuerst, prüfe nachher" Szenario
 
-### Important Note
+### Wichtiger Hinweis
 
-**In this lesson's exercises, you will NOT implement do-while loops.** We introduce the syntax so you recognize it when you see it, but you'll focus on while and for loops. Do-while is less common in practice and we don't want to overwhelm you with too many loop types at once.
+**In den Übungen dieser Lektion wirst du KEINE do-while-Schleifen implementieren.** Wir führen die Syntax ein, damit du sie erkennst wenn du sie siehst, aber du wirst dich auf while- und for-Schleifen konzentrieren. Do-while ist in der Praxis weniger gebräuchlich und wir wollen dich nicht mit zu vielen Schleifentypen auf einmal überfordern.
 
-**Goal:** Understand the syntax and concept, know when it might be useful, but don't worry about implementing it yet.
+**Ziel:** Verstehe die Syntax und das Konzept, wisse wann es nützlich sein könnte, aber sorge dich noch nicht darum es zu implementieren.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
---- Nested Loops ----------------------------------------------------------------
+--- Verschachtelte Schleifen -----------------------------------------------------
 
-## Nested Loops
+## Verschachtelte Schleifen
 
-### Concept and Execution Order
+### Konzept und Ausführungsreihenfolge
 
-**Nested loops** occur when you place one loop inside another. This enables multi-dimensional operations like scanning a grid (rows and columns) or collecting multiple sensor readings per Sol across multiple Sols.
+**Verschachtelte Schleifen** treten auf, wenn du eine Schleife in eine andere platzierst. Dies ermöglicht mehrdimensionale Operationen wie das Scannen eines Rasters (Zeilen und Spalten) oder das Sammeln mehrerer Sensormessungen pro Sol über mehrere Sols.
 
-**Key Concept:** For **EACH** iteration of the outer loop, the inner loop completes **ALL** of its iterations.
+**Kernkonzept:** Für **JEDE** Iteration der äußeren Schleife, vervollständigt die innere Schleife **ALLE** ihrer Iterationen.
 
 
-[ASCII Diagram Description: Nested loops visualization showing outer loop controlling inner loop with iteration counts and execution flow.]
+[ASCII-Diagramm-Beschreibung: Verschachtelte Schleifen Visualisierung zeigt äußere Schleife, die innere Schleife steuert mit Iterationsanzahlen und Ausführungsfluss.]
 
-  OUTER LOOP (3 iterations)    INNER LOOP (4 iterations per outer)
+  ÄUSSERE SCHLEIFE (3 Iterationen)  INNERE SCHLEIFE (4 Iterationen pro äußere)
   +--------------------+
   | row = 1            |       +------------------------+
   |                    |------>| col = 1, 2, 3, 4       |
-  | (inner completes)  |       | 4 iterations total     |
+  | (innere endet)     |       | 4 Iterationen gesamt   |
   +----------+---------+       +------------------------+
              |
              v
   +--------------------+
   | row = 2            |       +------------------------+
   |                    |------>| col = 1, 2, 3, 4       |
-  | (inner completes)  |       | 4 iterations total     |
+  | (innere endet)     |       | 4 Iterationen gesamt   |
   +----------+---------+       +------------------------+
              |
              v
   +--------------------+
   | row = 3            |       +------------------------+
   |                    |------>| col = 1, 2, 3, 4       |
-  | (inner completes)  |       | 4 iterations total     |
+  | (innere endet)     |       | 4 Iterationen gesamt   |
   +--------------------+       +------------------------+
 
-  Total iterations: 3 rows x 4 columns = 12 executions
+  Gesamt Iterationen: 3 Zeilen × 4 Spalten = 12 Ausführungen
 
-  Execution sequence:
+  Ausführungssequenz:
   [1,1] [1,2] [1,3] [1,4] [2,1] [2,2] [2,3] [2,4] [3,1] [3,2] [3,3] [3,4]
-   +---- row 1 ----+ +---- row 2 ----+ +---- row 3 ----+
+   +---- Zeile 1 ---+ +---- Zeile 2 ---+ +---- Zeile 3 ---+
 
-**Caption:** Nested loops multiply iterations. For each outer iteration, the inner loop runs completely. This pattern enables grid scanning and multi-dimensional data processing.
+**Beschriftung:** Verschachtelte Schleifen multiplizieren Iterationen. Für jede äußere Iteration läuft die innere Schleife vollständig. Dieses Muster ermöglicht Rasterscannen und mehrdimensionale Datenverarbeitung.
 
 
-### Basic Example: Grid Scanning
+### Grundbeispiel: Rasterscannen
 
 ```java
-System.out.println("[SOL 122] Grid scan: 3 rows x 4 columns");
+System.out.println("[SOL 122] Rasterscan: 3 Zeilen × 4 Spalten");
 
-// Outer loop: iterate through rows
+// Äußere Schleife: iteriere durch Zeilen
 for (int row = 1; row <= 3; row++) {
 
-    // Inner loop: iterate through columns
+    // Innere Schleife: iteriere durch Spalten
     for (int col = 1; col <= 4; col++) {
-        System.out.println("Scanning position [" + row + "," + col + "]");
+        System.out.println("Scanne Position [" + row + "," + col + "]");
     }
 }
 ```
 
-**Output:**
+**Ausgabe:**
 ```
-[SOL 122] Grid scan: 3 rows x 4 columns
-Scanning position [1,1]
-Scanning position [1,2]
-Scanning position [1,3]
-Scanning position [1,4]
-Scanning position [2,1]
-Scanning position [2,2]
-Scanning position [2,3]
-Scanning position [2,4]
-Scanning position [3,1]
-Scanning position [3,2]
-Scanning position [3,3]
-Scanning position [3,4]
-```
-
-### Execution Trace (Step by Step)
-
-1. Outer loop: `row = 1`
-2. Inner loop starts: `col = 1` → Print [1,1]
-3. Inner loop: `col = 2` → Print [1,2]
-4. Inner loop: `col = 3` → Print [1,3]
-5. Inner loop: `col = 4` → Print [1,4]
-6. Inner loop completes for row 1
-7. Outer loop: `row = 2`
-8. Inner loop restarts: `col = 1` → Print [2,1]
-9. Inner loop: `col = 2` → Print [2,2]
-10. Inner loop: `col = 3` → Print [2,3]
-11. Inner loop: `col = 4` → Print [2,4]
-12. Inner loop completes for row 2
-13. Outer loop: `row = 3`
-14. Inner loop restarts: `col = 1` → Print [3,1]
-15. Inner loop: `col = 2` → Print [3,2]
-16. Inner loop: `col = 3` → Print [3,3]
-17. Inner loop: `col = 4` → Print [3,4]
-18. Inner loop completes for row 3
-19. Outer loop completes
-
-**Total iterations of innermost code: 3 rows × 4 columns = 12 times**
-
-### Calculating Total Iterations
-
-**Formula:**
-```
-Total iterations = (outer loop iterations) × (inner loop iterations)
+[SOL 122] Rasterscan: 3 Zeilen × 4 Spalten
+Scanne Position [1,1]
+Scanne Position [1,2]
+Scanne Position [1,3]
+Scanne Position [1,4]
+Scanne Position [2,1]
+Scanne Position [2,2]
+Scanne Position [2,3]
+Scanne Position [2,4]
+Scanne Position [3,1]
+Scanne Position [3,2]
+Scanne Position [3,3]
+Scanne Position [3,4]
 ```
 
-**Examples:**
-- 4 rows × 5 columns = 20 grid positions
-- 7 Sols × 3 sensors = 21 total readings
-- 10 days × 24 hours = 240 hourly checks
+### Ausführungsablauf (Schritt für Schritt)
 
-### Mars Mission Example: Multi-Day Multi-Sensor Collection
+1. Äußere Schleife: `row = 1`
+2. Innere Schleife startet: `col = 1` → Gib [1,1] aus
+3. Innere Schleife: `col = 2` → Gib [1,2] aus
+4. Innere Schleife: `col = 3` → Gib [1,3] aus
+5. Innere Schleife: `col = 4` → Gib [1,4] aus
+6. Innere Schleife endet für Zeile 1
+7. Äußere Schleife: `row = 2`
+8. Innere Schleife startet neu: `col = 1` → Gib [2,1] aus
+9. Innere Schleife: `col = 2` → Gib [2,2] aus
+10. Innere Schleife: `col = 3` → Gib [2,3] aus
+11. Innere Schleife: `col = 4` → Gib [2,4] aus
+12. Innere Schleife endet für Zeile 2
+13. Äußere Schleife: `row = 3`
+14. Innere Schleife startet neu: `col = 1` → Gib [3,1] aus
+15. Innere Schleife: `col = 2` → Gib [3,2] aus
+16. Innere Schleife: `col = 3` → Gib [3,3] aus
+17. Innere Schleife: `col = 4` → Gib [3,4] aus
+18. Innere Schleife endet für Zeile 3
+19. Äußere Schleife endet
+
+**Gesamtiterationen des innersten Codes: 3 Zeilen × 4 Spalten = 12 Mal**
+
+### Berechnung der Gesamtiterationen
+
+**Formel:**
+```
+Gesamtiterationen = (äußere Schleifeniterationen) × (innere Schleifeniterationen)
+```
+
+**Beispiele:**
+- 4 Zeilen × 5 Spalten = 20 Rasterpositionen
+- 7 Sols × 3 Sensoren = 21 Gesamtmessungen
+- 10 Tage × 24 Stunden = 240 stündliche Prüfungen
+
+### Mars-Missions-Beispiel: Mehrtägige Multi-Sensor-Erfassung
 
 ```java
-System.out.println("[SOL 123] Multi-day sensor collection");
+System.out.println("[SOL 123] Mehrtägige Sensorerfassung");
 
 int totalReadings = 0;
 
-// Outer loop: iterate through Sols
+// Äußere Schleife: iteriere durch Sols
 for (int sol = 123; sol <= 125; sol++) {
-    System.out.println("[SOL " + sol + "] Daily collection:");
+    System.out.println("[SOL " + sol + "] Tägliche Erfassung:");
 
-    // Inner loop: collect from 3 sensors each Sol
+    // Innere Schleife: erfasse von 3 Sensoren jeden Sol
     for (int sensor = 1; sensor <= 3; sensor++) {
-        double reading = 25.0 + (sol * sensor % 10);
+        double reading = 25,0 + (sol * sensor % 10);
         System.out.println("  Sensor " + sensor + ": " + reading);
         totalReadings++;
     }
 }
 
-System.out.println("Total readings: " + totalReadings);
-// Expected: 3 Sols × 3 sensors = 9 readings
+System.out.println("Gesamtmessungen: " + totalReadings);
+// Erwartet: 3 Sols × 3 Sensoren = 9 Messungen
 ```
 
-### Critical Rules for Nested Loops
+### Kritische Regeln für verschachtelte Schleifen
 
-1. **Use different variable names** for outer and inner loops
-   - ✅ Good: `row` and `col`, `sol` and `sensor`, `day` and `hour`
-   - ❌ Bad: `i` and `i` (scope conflict!), `x` and `x`
+1. **Verwende unterschiedliche Variablennamen** für äußere und innere Schleifen
+   - ✅ Gut: `row` und `col`, `sol` und `sensor`, `day` und `hour`
+   - ❌ Schlecht: `i` und `i` (Bereichskonflikt!), `x` und `x`
 
-2. **Inner loop completes fully** for each outer iteration
-   - Don't think of them executing in parallel
-   - Outer moves once → Inner completes all → Outer moves again → Inner completes all
+2. **Innere Schleife endet vollständig** für jede äußere Iteration
+   - Denke nicht, dass sie parallel ausgeführt werden
+   - Äußere bewegt einmal → Innere endet komplett → Äußere bewegt wieder → Innere endet komplett
 
-3. **Total iterations multiply**
-   - Not added: 3 + 4 = 7
-   - Multiplied: 3 × 4 = 12
+3. **Gesamtiterationen multiplizieren**
+   - Nicht addiert: 3 + 4 = 7
+   - Multipliziert: 3 × 4 = 12
 
-4. **Indentation matters** for readability
-   - Indent inner loop body inside outer loop
-   - Makes execution order visually clear
+4. **Einrückung ist wichtig** für Lesbarkeit
+   - Rücke inneren Schleifenkörper innerhalb äußerer Schleife ein
+   - Macht Ausführungsreihenfolge visuell klar
 
-### When to Use Nested Loops
+### Wann verschachtelte Schleifen verwenden
 
-✅ **Good use cases:**
-- Grid scanning (rows and columns)
-- Multi-day multi-sensor data collection
-- Processing 2D structures (future arrays lesson)
-- Systematic multi-dimensional operations
+✅ **Gute Anwendungsfälle:**
+- Rasterscannen (Zeilen und Spalten)
+- Mehrtägige Multi-Sensor-Datenerfassung
+- Verarbeitung 2D-Strukturen (spätere Arrays-Lektion)
+- Systematische mehrdimensionale Operationen
 
-❌ **Avoid nested loops when:**
-- Single-dimensional iteration suffices
-- Loops aren't actually related (just run them separately)
-- Complexity becomes hard to trace (limit to 2-3 levels maximum)
+❌ **Vermeide verschachtelte Schleifen wenn:**
+- Eindimensionale Iteration ausreicht
+- Schleifen nicht wirklich verwandt sind (führe sie einfach separat aus)
+- Komplexität schwer nachzuvollziehen wird (beschränke auf maximal 2-3 Ebenen)
 
-**Connection to Exercise 4:** You'll implement nested loops for geological grid scanning and multi-day data collection.
+**Verbindung zu Übung 4:** Du wirst verschachtelte Schleifen für geologisches Rasterscannen und mehrtägige Datenerfassung implementieren.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
---- Loop Components -------------------------------------------------------------
+--- Schleifenkomponenten ---------------------------------------------------------
 
-## Loop Components
+## Schleifenkomponenten
 
-### Detailed Breakdown
+### Detaillierte Aufschlüsselung
 
-Every loop has these essential components, though their syntax varies by loop type.
+Jede Schleife hat diese wesentlichen Komponenten, obwohl ihre Syntax je nach Schleifentyp variiert.
 
-### Initialization
+### Initialisierung
 
-**Purpose:** Set starting values for loop control variables
+**Zweck:** Setze Startwerte für Schleifenkontrollvariablen
 
-**while loop:**
+**while-Schleife:**
 ```java
-int countdown = 10;  // Initialization happens BEFORE loop
+int countdown = 10;  // Initialisierung passiert VOR Schleife
 while (countdown > 0) {
     // ...
 }
 ```
 
-**for loop:**
+**for-Schleife:**
 ```java
 for (int sol = 92; sol <= 101; sol++) {
-    //   ↑ Initialization is first part
+    //   ↑ Initialisierung ist erster Teil
 }
 ```
 
-**Key points:**
-- Must happen before (while) or in (for) the loop
-- Sets up the loop counter or control variable
-- Determines where iteration starts
+**Wichtige Punkte:**
+- Muss vor (while) oder in (for) der Schleife passieren
+- Setzt den Schleifenzähler oder die Kontrollvariable auf
+- Bestimmt wo Iteration startet
 
-### Condition
+### Bedingung
 
-**Purpose:** Determine whether to continue looping
+**Zweck:** Bestimme ob Schleife fortgesetzt werden soll
 
-**while loop:**
+**while-Schleife:**
 ```java
 while (countdown > 0) {
-    //    ↑ Condition
+    //    ↑ Bedingung
 }
 ```
 
-**for loop:**
+**for-Schleife:**
 ```java
 for (int sol = 92; sol <= 101; sol++) {
-    //                ↑ Condition is second part
+    //                ↑ Bedingung ist zweiter Teil
 }
 ```
 
-**Key points:**
-- Checked BEFORE each iteration (including first)
-- Must eventually become false (or infinite loop)
-- Boolean expression (evaluates to true or false)
-- Watch for < vs <= (off-by-one errors)
+**Wichtige Punkte:**
+- Wird VOR jeder Iteration geprüft (einschließlich erster)
+- Muss irgendwann falsch werden (oder Endlosschleife)
+- Boolescher Ausdruck (wird zu wahr oder falsch ausgewertet)
+- Achte auf < vs <= (Off-by-One-Fehler)
 
-### Increment/Decrement
+### Inkrement/Dekrement
 
-**Purpose:** Move to the next iteration value
+**Zweck:** Bewege zum nächsten Iterationswert
 
-**while loop:**
+**while-Schleife:**
 ```java
 while (countdown > 0) {
     System.out.println(countdown);
-    countdown--;  // Increment/decrement inside body
+    countdown--;  // Inkrement/Dekrement innerhalb Körper
 }
 ```
 
-**for loop:**
+**for-Schleife:**
 ```java
 for (int sol = 92; sol <= 101; sol++) {
-    //                           ↑ Increment is third part
+    //                           ↑ Inkrement ist dritter Teil
 }
 ```
 
-**Common patterns:**
-- `counter++` - Increment by 1
-- `counter--` - Decrement by 1
-- `counter += 2` - Increment by 2
-- `counter *= 2` - Double each time
+**Häufige Muster:**
+- `counter++` - Inkrementiere um 1
+- `counter--` - Dekrementiere um 1
+- `counter += 2` - Inkrementiere um 2
+- `counter *= 2` - Verdopple jedes Mal
 
-**Key points:**
-- Moves loop toward termination condition
-- Must be included or loop runs forever
-- Executes AFTER loop body (for loops)
-- Can be more complex than simple +1
+**Wichtige Punkte:**
+- Bewegt Schleife zur Abbruchbedingung
+- Muss enthalten sein oder Schleife läuft ewig
+- Wird NACH Schleifenkörper ausgeführt (for-Schleifen)
+- Kann komplexer sein als einfaches +1
 
-### Loop Body
+### Schleifenkörper
 
-**Purpose:** Code that executes each iteration
+**Zweck:** Code der jede Iteration ausgeführt wird
 
 ```java
 for (int sol = 92; sol <= 101; sol++) {
-    // This is the loop body
-    // Everything inside the { } braces
-    // Executes once per iteration
+    // Dies ist der Schleifenkörper
+    // Alles innerhalb der { } Klammern
+    // Wird einmal pro Iteration ausgeführt
     double temperature = getReading(sol);
     System.out.println("[SOL " + sol + "] Temp: " + temperature);
 }
 ```
 
-**Key points:**
-- Contains the repeated operations
-- Can contain any code (calculations, conditionals, even more loops)
-- Has access to loop counter variable
-- Modifications to counter inside body can cause issues (let the loop handle it)
+**Wichtige Punkte:**
+- Enthält die wiederholten Operationen
+- Kann beliebigen Code enthalten (Berechnungen, Bedingungen, sogar mehr Schleifen)
+- Hat Zugriff auf Schleifenzählervariable
+- Änderungen am Zähler innerhalb des Körpers können Probleme verursachen (lass die Schleife damit umgehen)
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
---- Accumulator Pattern --------------------------------------------------------
+--- Akkumulator-Muster ----------------------------------------------------------
 
-## Accumulator Pattern
+## Akkumulator-Muster
 
-### Concept: Gathering Data Over Time
+### Konzept: Daten über Zeit sammeln
 
-The **accumulator pattern** is one of the most important concepts in iterative programming. It enables you to gather (accumulate) values across multiple loop iterations and use them after the loop completes.
+Das **Akkumulator-Muster** ist eines der wichtigsten Konzepte in der iterativen Programmierung. Es ermöglicht dir, Werte über mehrere Schleifeniterationen zu sammeln (akkumulieren) und sie nach Schleifenabschluss zu verwenden.
 
-**Common uses:**
-- Calculating totals (sum of all temperatures)
-- Calculating averages (total temperature / number of readings)
-- Counting occurrences (how many times was temperature < -60?)
-- Finding min/max values (what was the coldest temperature?)
+**Häufige Verwendungen:**
+- Gesamtsummen berechnen (Summe aller Temperaturen)
+- Durchschnitte berechnen (Gesamttemperatur / Anzahl Messungen)
+- Vorkommen zählen (wie oft war Temperatur < -60?)
+- Min/Max-Werte finden (was war die kälteste Temperatur?)
 
 
-[ASCII Diagram Description: Accumulator pattern showing step-by-step value accumulation across loop iterations with running total.]
+[ASCII-Diagramm-Beschreibung: Akkumulator-Muster zeigt schrittweise Werteakkumulation über Schleifeniterationen mit laufender Summe.]
 
-  ACCUMULATOR PATTERN: Step-by-Step Value Changes
+  AKKUMULATOR-MUSTER: Schrittweise Wertänderungen
 
-  BEFORE LOOP:
+  VOR SCHLEIFE:
   +----------------------+
-  | total = 0.0          |  <-- Initialize to zero
+  | total = 0,0          |  <-- Initialisiere auf Null
   +----------------------+
 
   ITERATION 1:
   +----------------------+
-  | value = -45.0        |  <-- First reading
+  | value = -45,0        |  <-- Erste Messung
   | total += value       |
-  | total = -45.0        |  <-- Running total
+  | total = -45,0        |  <-- Laufende Summe
   +----------------------+
 
   ITERATION 2:
   +----------------------+
-  | value = -43.0        |  <-- Second reading
+  | value = -43,0        |  <-- Zweite Messung
   | total += value       |
-  | total = -88.0        |  <-- Running total
+  | total = -88,0        |  <-- Laufende Summe
   +----------------------+
 
   ITERATION 3:
   +----------------------+
-  | value = -47.0        |  <-- Third reading
+  | value = -47,0        |  <-- Dritte Messung
   | total += value       |
-  | total = -135.0       |  <-- Running total
+  | total = -135,0       |  <-- Laufende Summe
   +----------------------+
 
   ITERATION 4:
   +----------------------+
-  | value = -46.0        |  <-- Fourth reading
+  | value = -46,0        |  <-- Vierte Messung
   | total += value       |
-  | total = -181.0       |  <-- Running total
+  | total = -181,0       |  <-- Laufende Summe
   +----------------------+
 
-  ... (continue for remaining iterations)
+  ... (setze fort für verbleibende Iterationen)
 
-  AFTER LOOP:
+  NACH SCHLEIFE:
   +----------------------+
-  | average = total / n  |  <-- Calculate final result
+  | average = total / n  |  <-- Berechne Endergebnis
   +----------------------+
 
-**Caption:** The accumulator pattern builds values across iterations. Initialize before the loop, update inside the loop, and use the accumulated result after the loop completes.
+**Beschriftung:** Das Akkumulator-Muster baut Werte über Iterationen auf. Initialisiere vor der Schleife, aktualisiere innerhalb der Schleife und verwende das akkumulierte Ergebnis nach Schleifenabschluss.
 
 
-### The Three Steps
+### Die drei Schritte
 
-**Step 1: Initialize BEFORE the loop**
+**Schritt 1: Initialisiere VOR der Schleife**
 ```java
-double temperatureTotal = 0.0;  // Start with empty accumulation
-int readingsCount = 0;          // Start counting at 0
+double temperatureTotal = 0,0;  // Starte mit leerer Akkumulation
+int readingsCount = 0;          // Starte Zählung bei 0
 ```
 
-Why 0? Because you haven't accumulated anything yet!
+Warum 0? Weil du noch nichts akkumuliert hast!
 
-**Step 2: Update INSIDE the loop**
+**Schritt 2: Aktualisiere INNERHALB der Schleife**
 ```java
 for (int sol = 92; sol <= 101; sol++) {
-    double temperature = /* reading for this sol */;
+    double temperature = /* Messung für diesen Sol */;
 
-    temperatureTotal += temperature;  // Add to accumulator
-    readingsCount++;                   // Increment counter
+    temperatureTotal += temperature;  // Addiere zu Akkumulator
+    readingsCount++;                   // Inkrementiere Zähler
 }
 ```
 
-Each iteration adds to the running total.
+Jede Iteration addiert zur laufenden Summe.
 
-**Step 3: Use AFTER the loop**
+**Schritt 3: Verwende NACH der Schleife**
 ```java
 double averageTemperature = temperatureTotal / readingsCount;
-System.out.println("Average: " + averageTemperature + " °C");
+System.out.println("Durchschnitt: " + averageTemperature + " °C");
 ```
 
-Calculate final statistics from accumulated values.
+Berechne finale Statistiken aus akkumulierten Werten.
 
-### Complete Example: Temperature Analysis
+### Vollständiges Beispiel: Temperaturanalyse
 
 ```java
-System.out.println("[SOL 92] Analyzing 10 Sols of temperature data");
+System.out.println("[SOL 92] Analysiere 10 Sols Temperaturdaten");
 
-// STEP 1: Initialize accumulators BEFORE loop
-double temperatureTotal = 0.0;
+// SCHRITT 1: Initialisiere Akkumulatoren VOR Schleife
+double temperatureTotal = 0,0;
 int readingsCount = 0;
 
-// STEP 2: Update accumulators INSIDE loop
+// SCHRITT 2: Akkumuliere IN Schleife
 for (int sol = 92; sol <= 101; sol++) {
-    double temperature = -45.0 + (sol % 5);  // Simulate reading
+    double temperature = -45,0 + (sol % 5);  // Simuliere Messung
 
     System.out.println("[SOL " + sol + "] Temp: " + temperature + " °C");
 
-    temperatureTotal += temperature;  // Accumulate
-    readingsCount++;                   // Count
+    temperatureTotal += temperature;  // Akkumuliere
+    readingsCount++;                   // Zähle
 }
 
-// STEP 3: Use accumulators AFTER loop
+// SCHRITT 3: Verwende Akkumulatoren NACH Schleife
 double averageTemperature = temperatureTotal / readingsCount;
 
-System.out.println("\nSummary:");
-System.out.println("Readings processed: " + readingsCount);
-System.out.println("Total temperature: " + temperatureTotal + " °C");
-System.out.println("Average temperature: " + averageTemperature + " °C");
+System.out.println("\nZusammenfassung:");
+System.out.println("Verarbeitete Messungen: " + readingsCount);
+System.out.println("Gesamttemperatur: " + temperatureTotal + " °C");
+System.out.println("Durchschnittstemperatur: " + averageTemperature + " °C");
 ```
 
-### Multiple Accumulators Pattern
+### Mehrere Akkumulatoren-Muster
 
-You can use multiple accumulators to track different categories:
+Du kannst mehrere Akkumulatoren gleichzeitig verwenden, um verschiedene Kategorien zu verfolgen:
 
 ```java
-// STEP 1: Initialize all category counters
-int extremeColdCount = 0;
-int normalCount = 0;
-int warmCount = 0;
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8};
 
-// STEP 2: Update appropriate counter each iteration
-for (int sol = 102; sol <= 121; sol++) {
-    double temperature = /* reading */;
+double totalTemp = 0,0;
+int coldCount = 0;     // Zähle unter -42
+int moderateCount = 0; // Zähle zwischen -42 und -40
+int warmCount = 0;     // Zähle über -40
 
-    if (temperature < -60) {
-        extremeColdCount++;  // Count this category
-    } else if (temperature < -40) {
-        normalCount++;
+for (double temp : temperatures) {
+    totalTemp += temp;
+
+    if (temp < -42,0) {
+        coldCount++;
+    } else if (temp < -40,0) {
+        moderateCount++;
     } else {
         warmCount++;
     }
 }
 
-// STEP 3: Use all counters after loop
-System.out.println("Extreme cold days: " + extremeColdCount);
-System.out.println("Normal days: " + normalCount);
-System.out.println("Warm days: " + warmCount);
+double average = totalTemp / temperatures.length;
+System.out.println("Durchschnitt: " + average);
+System.out.println("Kalt: " + coldCount + ", Mittel: " + moderateCount + ", Warm: " + warmCount);
 ```
-
-### Common Accumulator Mistakes
-
-❌ **Mistake 1: Not initializing before loop**
-```java
-// double temperatureTotal; // Uninitialized!
-for (int sol = 92; sol <= 101; sol++) {
-    temperatureTotal += temperature;  // ERROR: What's initial value?
-}
-```
-✅ Fix: `double temperatureTotal = 0.0;`
-
-❌ **Mistake 2: Initializing inside loop**
-```java
-for (int sol = 92; sol <= 101; sol++) {
-    double temperatureTotal = 0.0;  // Resets every iteration!
-    temperatureTotal += temperature;
-}
-// Result: temperatureTotal only has last temperature, not total
-```
-✅ Fix: Move initialization before loop
-
-❌ **Mistake 3: Calculating average inside loop**
-```java
-for (int sol = 92; sol <= 101; sol++) {
-    temperatureTotal += temperature;
-    double average = temperatureTotal / readingsCount;  // Wrong every time!
-}
-```
-✅ Fix: Calculate average after loop completes
-
-❌ **Mistake 4: Integer division**
-```java
-int total = 100;
-int count = 10;
-double average = total / count;  // Result: 10.0 (integer division first!)
-```
-✅ Fix: `double average = total / (double)count;` or use `double total`
-
-**Connection to Exercises 2 & 3:** You'll implement single and multiple accumulator patterns for data analysis.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
---- Choosing Loop Types --------------------------------------------------------
+--- Schleifentypen wählen --------------------------------------------------------
 
-## Choosing Loop Types
+## Schleifentypen wählen
 
-### Decision Guide
+### Entscheidungsleitfaden
 
-**Use a for loop when:**
-- ✅ You know the exact number of iterations
-- ✅ You're counting through a range (1 to 10, Sol 92 to 101)
-- ✅ You need an iteration counter variable
-- ✅ The pattern is "do this N times" or "for each X from A to B"
+**Verwende eine for-Schleife wenn:**
+- ✅ Du die exakte Anzahl der Iterationen kennst
+- ✅ Du durch einen Bereich zählst (1 bis 10, Sol 92 bis 101)
+- ✅ Du eine Iterationszählervariable benötigst
+- ✅ Das Muster ist "tue dies N Mal" oder "für jedes X von A bis B"
 
-**Use a while loop when:**
-- ✅ Iteration count is unknown in advance
-- ✅ Looping is based on a condition (while temperature is unsafe)
-- ✅ Countdown patterns feel natural
-- ✅ The pattern is "keep doing this until condition becomes false"
+**Verwende eine while-Schleife wenn:**
+- ✅ Iterationsanzahl im Voraus unbekannt ist
+- ✅ Schleifen auf einer Bedingung basiert (während Temperatur unsicher ist)
+- ✅ Countdown-Muster natürlich wirken
+- ✅ Das Muster ist "mache dies weiter bis Bedingung falsch wird"
 
-### Comparison Table
+### Vergleichstabelle
 
 
-[ASCII Diagram Description: Comparison table showing characteristics of for loops, while loops, and do-while loops side by side.]
+[ASCII-Diagramm-Beschreibung: Vergleichstabelle zeigt Merkmale von for-Schleifen, while-Schleifen und do-while-Schleifen nebeneinander.]
 
   +-------------------+-------------------+-------------------+-------------------+
-  | ASPECT            | FOR LOOP          | WHILE LOOP        | DO-WHILE LOOP     |
+  | ASPEKT            | FOR-SCHLEIFE      | WHILE-SCHLEIFE    | DO-WHILE-SCHLEIFE |
   +-------------------+-------------------+-------------------+-------------------+
-  | Best for          | Known count       | Condition-based   | Execute-first     |
-  |                   | ranges            | repetition        | scenarios         |
+  | Am besten für     | Bekannte Anzahl   | Bedingungsbasierte| Ausführe-zuerst   |
+  |                   | Bereiche          | Wiederholung      | Szenarien         |
   +-------------------+-------------------+-------------------+-------------------+
-  | Syntax            | Compact 3-parts   | Explicit          | Execute-then-     |
-  |                   | in header         | condition only    | check             |
+  | Syntax            | Kompakte 3-Teile  | Explizite         | Ausführe-dann-    |
+  |                   | im Kopf           | Bedingung nur     | prüfe             |
   +-------------------+-------------------+-------------------+-------------------+
-  | Common use        | Counting ranges   | Countdowns        | Menu systems      |
-  |                   | Processing arrays | Condition checks  | Input validation  |
+  | Häufiger Einsatz  | Bereiche zählen   | Countdowns        | Menüsysteme       |
+  |                   | Arrays verarbeiten| Bedingungsprüfung | Eingabevalidierung|
   +-------------------+-------------------+-------------------+-------------------+
-  | Counter variable  | In loop header    | Before loop       | Before loop       |
+  | Zählervariable    | Im Schleifenkopf  | Vor Schleife      | Vor Schleife      |
   +-------------------+-------------------+-------------------+-------------------+
-  | Natural fit       | Process 10 items  | Count to zero     | Show menu once    |
-  |                   | Sol 92 to 101     | Wait for signal   | Retry operation   |
+  | Natürliche        | Verarbeite 10     | Zähle auf Null    | Zeige Menü einmal |
+  | Passform          | Elemente          | Warte auf Signal  | Wiederhole        |
+  |                   | Sol 92 bis 101    |                   | Operation         |
   +-------------------+-------------------+-------------------+-------------------+
-  | Guaranteed exec   | No (if condition  | No (if condition  | YES (executes at  |
-  |                   | false initially)  | false initially)  | least once)       |
+  | Garantierte Ausf. | Nein (wenn Bed.   | Nein (wenn Bed.   | JA (wird mind.    |
+  |                   | anfangs falsch)   | anfangs falsch)   | einmal ausgeführt)|
   +-------------------+-------------------+-------------------+-------------------+
-  | Example           | for(i=0;i<10;i++) | while(count > 0)  | do {...}          |
+  | Beispiel          | for(i=0;i<10;i++) | while(count > 0)  | do {...}          |
   |                   |                   |                   | while(again);     |
   +-------------------+-------------------+-------------------+-------------------+
 
-**Caption:** Choose the loop type that matches your iteration pattern. For loops excel at counting through known ranges, while loops naturally express condition-based repetition, and do-while guarantees at least one execution.
+**Beschriftung:** Wähle den Schleifentyp, der zu deinem Iterationsmuster passt. For-Schleifen eignen sich hervorragend für das Zählen durch bekannte Bereiche, while-Schleifen drücken natürlich bedingungsbasierte Wiederholung aus, und do-while garantiert mindestens eine Ausführung.
 
 
-### Can They Be Interchanged?
+### Können sie ausgetauscht werden?
 
-**Yes!** Any for loop can be rewritten as a while loop and vice versa. The choice is about clarity and natural fit.
+**Ja!** Jede for-Schleife kann als while-Schleife umgeschrieben werden und umgekehrt. Die Wahl geht um Klarheit und natürliche Passform.
 
-**Example: Same operation, different loop types**
+**Beispiel: Gleiche Operation, verschiedene Schleifentypen**
 
-**for loop version (more natural):**
+**for-Schleife Version (natürlicher):**
 ```java
 for (int sol = 92; sol <= 101; sol++) {
-    System.out.println("[SOL " + sol + "] Processing...");
+    System.out.println("[SOL " + sol + "] Verarbeite...");
 }
 ```
 
-**while loop version (works but less clear):**
+**while-Schleife Version (funktioniert aber weniger klar):**
 ```java
 int sol = 92;
 while (sol <= 101) {
-    System.out.println("[SOL " + sol + "] Processing...");
+    System.out.println("[SOL " + sol + "] Verarbeite...");
     sol++;
 }
 ```
 
-**Why for loop is better here:** You know you're processing Sol 92 through 101 - exact count known. The for loop makes this crystal clear in one line.
+**Warum for-Schleife hier besser ist:** Du weißt, dass du Sol 92 bis 101 verarbeitest - exakte Anzahl bekannt. Die for-Schleife macht dies kristallklar in einer Zeile.
 
-**Example: Countdown**
+**Beispiel: Countdown**
 
-**while loop version (more natural):**
+**while-Schleife Version (natürlicher):**
 ```java
 int countdown = 10;
 while (countdown > 0) {
@@ -1084,654 +1045,145 @@ while (countdown > 0) {
 }
 ```
 
-**for loop version (works but less clear):**
+**for-Schleife Version (funktioniert aber weniger klar):**
 ```java
 for (int countdown = 10; countdown > 0; countdown--) {
     System.out.println("T-minus " + countdown);
 }
 ```
 
-**Why while loop is better here:** Countdown is conceptually "keep going while countdown > 0", which maps directly to while loop structure.
+**Warum while-Schleife hier besser ist:** Countdown ist konzeptionell "mache weiter während countdown > 0", was direkt auf while-Schleife Struktur abgebildet wird.
 
-### Choosing Rules of Thumb
+### Auswahlregeln
 
-1. **If you're counting from A to B, use for loop**
-2. **If you're decrementing to 0, while loop is natural**
-3. **If iteration count is unknown, use while loop**
-4. **When in doubt, either works - choose what feels clearer**
+1. **Wenn du von A bis B zählst, verwende for-Schleife**
+2. **Wenn du auf 0 dekrementierst, ist while-Schleife natürlich**
+3. **Wenn Iterationsanzahl unbekannt ist, verwende while-Schleife**
+4. **Im Zweifel funktioniert beides - wähle was klarer wirkt**
 
-**Bottom line:** Both loop types are powerful. Choosing the right one makes your code more readable and maintainable.
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## Complete Code Example
-
-### Reference Implementation Walkthrough
-
-The file `MarsRoverIterations_REFERENCE_ONLY.java` demonstrates all loop concepts you'll practice in the exercises. Let's walk through its key sections.
-
-### Section 1: while Loops (Exercise 1 Preview)
-
-```java
-// Countdown from 10 to 1
-int countdown = 10;
-while (countdown > 0) {
-    System.out.println("[SOL 90] T-minus " + countdown + " seconds...");
-    countdown--;
-}
-```
-
-**Demonstrates:**
-- while loop syntax with countdown pattern
-- Loop control variable modification (countdown--)
-- Condition checking (countdown > 0)
-- Avoiding infinite loops (must decrement!)
-
-### Section 2: for Loops with Accumulators (Exercise 2 Preview)
-
-```java
-// Process 10 Sols of temperature data
-double temperatureTotal = 0.0;
-int readingsCount = 0;
-
-for (int sol = 92; sol <= 101; sol++) {
-    double temperature = -45.0 + (sol % 5);
-    temperatureTotal += temperature;
-    readingsCount++;
-}
-
-double averageTemperature = temperatureTotal / readingsCount;
-```
-
-**Demonstrates:**
-- for loop syntax with three parts
-- Accumulator pattern (initialize, update, use)
-- Calculating averages from accumulated data
-- Off-by-one awareness (sol <= 101 includes Sol 101)
-
-### Section 3: do-while Syntax (Awareness Only)
-
-```java
-// Communication retry - executes at least once
-int attempt = 1;
-do {
-    System.out.println("Attempt " + attempt);
-    attempt++;
-} while (attempt <= 3);
-```
-
-**Demonstrates:**
-- do-while syntax (check condition after execution)
-- Guaranteed at least one iteration
-- When this pattern is useful
-
-### Section 4: Loops + Conditionals (Exercise 3 Preview)
-
-```java
-// Analyze 20 Sols with conditional classification
-int extremeColdCount = 0;
-int normalOpsCount = 0;
-
-for (int sol = 105; sol <= 124; sol++) {
-    double temperature = /* simulated reading */;
-
-    if (temperature < -60) {
-        extremeColdCount++;
-    } else {
-        normalOpsCount++;
-    }
-}
-```
-
-**Demonstrates:**
-- Integration of for loops with if/else statements
-- Multiple accumulators for categorized counting
-- Combining Lesson 2 (conditionals) with Lesson 3 (loops)
-
-### Section 5: Nested Loops (Exercise 4 Preview)
-
-```java
-// Grid scanning: 4 rows × 5 columns
-int totalScans = 0;
-
-for (int row = 1; row <= 4; row++) {
-    for (int col = 1; col <= 5; col++) {
-        System.out.println("Scanning [" + row + "," + col + "]");
-        totalScans++;
-    }
-}
-// totalScans = 20 (4 × 5)
-```
-
-**Demonstrates:**
-- Nested loop structure
-- Execution order (inner completes for each outer iteration)
-- Calculating total iterations (outer × inner)
-- Different variable names for outer and inner
-
-### How to Study the Reference
-
-1. **Run it in BlueJ** - See all output
-2. **Read teaching comments** - Understand WHY, not just WHAT
-3. **Trace execution by hand** - Predict values before running
-4. **Compare to exercise requirements** - Find similar patterns
-5. **Experiment** - Change values and see what happens
-
-**The reference is your complete guide - use it often as you work through exercises!**
+**Fazit:** Beide Schleifentypen sind mächtig. Die richtige Wahl macht deinen Code lesbarer und wartbarer.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Guided Exercises
+## Häufige Fallstricke
 
-### Exercise 1: System Startup Countdown Sequence
+### Fallstrick 1: Endlosschleifen (Fehlendes/Falsches Inkrement)
 
-**File:** `Exercise01.java`
-**Difficulty:** Easy
-**Time:** 15-20 minutes
+**Das Problem:**
+Eine Endlosschleife läuft ewig, weil die Schleifenbedingung nie falsch wird. Dies passiert, wenn du vergisst die Schleifenkontrollvariable zu ändern, oder sie in die falsche Richtung änderst.
 
-**Learning Focus:**
-- while loop syntax and structure
-- Loop control variable initialization
-- Decrement operator and countdown patterns
-- Avoiding infinite loops (critical!)
-
-**Mission Scenario:**
-Implement rover system initialization countdown from 10 to 1, then component activation countdown from 5 to 1. Practice while loops with emphasis on proper termination.
-
-**Key Concepts:**
-- Initializing loop control variable before loop
-- Using `countdown--` to modify variable each iteration
-- Condition `countdown > 0` stops at appropriate point
-- What happens if you forget to decrement (infinite loop!)
-
-**You'll Complete:**
-- 8 TODO markers guiding you through two countdown sequences
-- Heavy scaffolding with detailed hints
-- Clear section structure provided
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-### Exercise 2: Multi-Sol Sensor Data Processing
-
-**File:** `Exercise02.java`
-**Difficulty:** Medium
-**Time:** 20-25 minutes
-
-**Learning Focus:**
-- for loop syntax (initialization; condition; increment)
-- Accumulator pattern for running totals
-- Calculating averages from accumulated data
-- Off-by-one error awareness (< vs <=)
-
-**Mission Scenario:**
-Process temperature readings from Sol 92 to Sol 101 (10 Sols), calculate running totals, and compute average temperature. This is real scientific data processing!
-
-**Key Concepts:**
-- for loop three parts working together
-- Initializing accumulators to 0 before loop
-- Updating accumulators inside loop body
-- Using accumulated values after loop completes
-- Why `sol <= 101` includes Sol 101 (10 Sols total)
-
-**You'll Complete:**
-- 9 TODO markers progressing through accumulator pattern
-- Moderate scaffolding (more student logic required)
-- Per-iteration output and summary statistics
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-### Exercise 3: Data Pattern Analysis with Conditional Logic
-
-**File:** `Exercise03.java`
-**Difficulty:** Medium-High
-**Time:** 25-30 minutes
-
-**Learning Focus:**
-- Integrating for loops with if/else conditionals
-- Multiple accumulators for different categories
-- Calculating percentages and statistics
-- Combining all three lessons' concepts
-
-**Mission Scenario:**
-Analyze 20 Sols (Sol 102-121) of sensor data to identify and count extreme cold events, low battery events, high radiation events, and normal operations. Generate comprehensive statistical report.
-
-**Key Concepts:**
-- for loops with conditional logic inside
-- Multiple category counters (one per event type)
-- All counters initialized to 0 before loop
-- Conditional logic determines which counter to increment
-- Calculating percentages: (count / total) * 100
-
-**Integration Note:**
-This exercise explicitly combines:
-- **Lesson 1:** Variables (temperature, battery, radiation)
-- **Lesson 2:** Conditionals (if/else-if chains, thresholds)
-- **Lesson 3:** Loops (for loop with accumulators)
-
-**You'll Complete:**
-- 12 TODO markers with light scaffolding
-- More independent problem-solving required
-- Multi-category analysis with percentages
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-### Exercise 4: Grid Scan and Multi-Dimensional Data Collection (Extension)
-
-**File:** `Exercise04_Extension.java`
-**Difficulty:** Challenging
-**Time:** 30-45 minutes
-**Status:** OPTIONAL - Recommended for deeper mastery
-
-**Learning Focus:**
-- Nested loop structure and execution order
-- Multi-dimensional operations (grid scanning)
-- Calculating total iterations (outer × inner)
-- Integration of all programming concepts
-
-**Mission Scenario:**
-Part A: Scan a 4×5 geological grid (20 positions total)
-Part B: Collect 3 sensor readings per Sol for 7 Sols (21 readings total)
-
-**Key Concepts:**
-- Nested for loops (outer and inner)
-- Inner loop completes fully for each outer iteration
-- Different variable names required (row and col, sol and sensor)
-- Total iterations = outer count × inner count
-- Combining nested loops with conditionals and accumulators
-
-**You'll Complete:**
-- 17 TODO markers with minimal scaffolding
-- Two nested loop challenges in one exercise
-- Most complex integration of all concepts
-
-**Why It's Optional:**
-This is challenging material. Completing Exercises 1-3 gives you solid loop foundation. Exercise 4 pushes you to master nested loops and see how all concepts integrate in real-world complexity.
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## Common Pitfalls
-
-This section covers all 6 common loop mistakes with examples, explanations, and prevention strategies.
-
-### Pitfall 1: Infinite Loops (Missing/Wrong Increment)
-
-**The Problem:**
-An infinite loop runs forever because the loop condition never becomes false. This happens when you forget to modify the loop control variable, or modify it in the wrong direction.
-
-**Example - WRONG:**
+**Beispiel - FALSCH:**
 ```java
 int countdown = 10;
 while (countdown > 0) {
     System.out.println("T-minus " + countdown);
-    // FORGOT countdown--! Loop never ends!
+    // VERGESSEN countdown--! Schleife endet nie!
 }
 ```
 
-**What Happens:**
-- Prints "T-minus 10" forever
-- Program never terminates
-- Must force-stop (Terminal → Terminate in BlueJ)
+**Was passiert:**
+- Gibt "T-minus 10" ewig aus
+- Programm endet nie
+- Muss zwangsweise gestoppt werden (Terminal → Beenden in BlueJ)
 
-**Example - Also WRONG:**
+**Beispiel - Auch FALSCH:**
 ```java
 int countdown = 10;
 while (countdown > 0) {
     System.out.println("T-minus " + countdown);
-    countdown++;  // WRONG DIRECTION! Makes it worse!
+    countdown++;  // FALSCHE RICHTUNG! Macht es schlimmer!
 }
 ```
 
-**What Happens:**
-- countdown increases (11, 12, 13...)
-- Condition countdown > 0 stays true forever
-- Never terminates
+**Was passiert:**
+- countdown erhöht sich (11, 12, 13...)
+- Bedingung countdown > 0 bleibt ewig wahr
+- Endet nie
 
-**Correct Version:**
+**Korrekte Version:**
 ```java
 int countdown = 10;
 while (countdown > 0) {
     System.out.println("T-minus " + countdown);
-    countdown--;  // Moves toward termination!
+    countdown--;  // Bewegt sich zur Beendigung!
 }
 ```
 
-**Prevention Strategies:**
-1. **Always modify loop control variable** inside loop body
-2. **Modify in correct direction** - decrease for countdown, increase for count-up
-3. **Ask yourself:** "Will this variable eventually make the condition false?"
-4. **Test with small numbers** - Loop 3 times first, not 100
+**Präventionsstrategien:**
+1. **Ändere immer** Schleifenkontrollvariable innerhalb Schleifenkörper
+2. **Ändere in korrekte Richtung** - verringere für Countdown, erhöhe für Hochzählen
+3. **Frage dich:** "Wird diese Variable irgendwann die Bedingung falsch machen?"
+4. **Teste mit kleinen Zahlen** - Schleife 3 Mal zuerst, nicht 100
 
-**How to Stop Infinite Loops:**
-- In BlueJ: Click "Terminate" button in Terminal window
-- Or close the Terminal window
-- Your code needs fixing before running again!
+**So stoppst du Endlosschleifen:**
+- In BlueJ: Klicke "Beenden"-Button im Terminalfenster
+- Oder schließe das Terminalfenster
+- Dein Code braucht Reparatur vor erneutem Ausführen!
 
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+### Fallstrick 2: Off-by-One-Fehler (< vs <=)
 
-### Pitfall 2: Off-By-One Errors (< vs <=)
+**Das Problem:**
+Schleife läuft ein Mal zu oft oder zu wenig wegen falscher Grenzbedingung. Meist Verwechslung zwischen < und <=.
 
-**The Problem:**
-Loop runs one too many or one too few times because of incorrect boundary condition. Usually involves confusion between < and <=.
+**Beispiel - Sol 92 bis 101 verarbeiten:**
 
-**Example - Processing Sol 92 to 101:**
-
-**WRONG (too few iterations):**
+**FALSCH (zu wenige Iterationen):**
 ```java
 for (int sol = 92; sol < 101; sol++) {
-    // Processes Sol 92-100 (9 Sols)
-    // Missing Sol 101!
+    // Verarbeitet Sol 92-100 (9 Sols)
+    // Fehlt Sol 101!
 }
 ```
 
-**CORRECT (intended behavior):**
+**KORREKT (beabsichtigtes Verhalten):**
 ```java
 for (int sol = 92; sol <= 101; sol++) {
-    // Processes Sol 92-101 (10 Sols)
-    // Includes Sol 101!
+    // Verarbeitet Sol 92-101 (10 Sols)
+    // Enthält Sol 101!
 }
 ```
 
-**The Question to Ask:**
-**"Should the ending value be INCLUDED?"**
-- If YES: Use `<=` (or `>=` for countdown)
-- If NO: Use `<` (or `>` for countdown)
+**Die zu stellende Frage:**
+**"Soll der Endwert ENTHALTEN sein?"**
+- Wenn JA: Verwende `<=` (oder `>=` für Countdown)
+- Wenn NEIN: Verwende `<` (oder `>` für Countdown)
 
-**Example - Counting 0 to 9:**
-
-**Using < (10 iterations):**
-```java
-for (int i = 0; i < 10; i++) {
-    // i takes values: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
-    // Executes 10 times
-}
-```
-
-**Using <= (11 iterations!):**
-```java
-for (int i = 0; i <= 10; i++) {
-    // i takes values: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
-    // Executes 11 times (off-by-one error if you meant 10!)
-}
-```
-
-**Prevention Strategies:**
-1. **Always ask:** "Should ending value be included?"
-2. **Count iterations by hand** for small examples
-3. **Trace execution** with specific values (sol = 100, 101, 102...)
-4. **Test with small numbers** - Process 3 Sols first to verify
-
-**Common Patterns:**
-- `for (int i = 0; i < length; i++)` - Standard 0-based indexing, length is exclusive
-- `for (int i = 1; i <= count; i++)` - 1-based counting, count is inclusive
-- `for (int sol = 92; sol <= 101; sol++)` - Process specific range inclusively
+**Prävention:**
+1. **Frage immer:** "Soll Endwert enthalten sein?"
+2. **Zähle Iterationen von Hand** für kleine Beispiele
+3. **Verfolge Ausführung** mit spezifischen Werten (sol = 100, 101, 102...)
+4. **Teste mit kleinen Zahlen** - Verarbeite zuerst 3 Sols zur Verifizierung
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Pitfall 3: Loop Counter Scope Issues
+## Integration mit vorherigen Lektionen
 
-**The Problem:**
-Variables declared inside a for loop only exist inside that loop. Trying to use them after the loop ends causes compilation errors.
+### Integration mit Lektion 1: Variablen
 
-**Example - WRONG:**
+**Wie Schleifen auf Variablen aufbauen:**
+
+**Lektion 1 Grundlage:**
+Du hast gelernt Sensordaten in Variablen zu **speichern**:
 ```java
-for (int sol = 92; sol <= 101; sol++) {
-    System.out.println("[SOL " + sol + "] Processing...");
-}
-
-// Try to use sol after loop
-System.out.println("Final sol was: " + sol);  // ERROR: Cannot find symbol 'sol'
-```
-
-**Why This Fails:**
-- `sol` is declared in the for loop initialization
-- Variable scope: only exists inside the loop body
-- After loop ends, `sol` no longer exists
-
-**Solution 1: Declare before loop**
-```java
-int sol;  // Declare outside loop
-for (sol = 92; sol <= 101; sol++) {
-    System.out.println("[SOL " + sol + "] Processing...");
-}
-
-// Now sol exists here and has value 102 (one past last iteration)
-System.out.println("Final sol was: " + (sol - 1));
-```
-
-**Solution 2: Use a different variable**
-```java
-for (int sol = 92; sol <= 101; sol++) {
-    System.out.println("[SOL " + sol + "] Processing...");
-}
-
-int lastSol = 101;  // Store the ending value if needed
-System.out.println("Final sol was: " + lastSol);
-```
-
-**When Scope Matters:**
-- ✅ **No problem:** Variable only needed inside loop (most common case)
-- ⚠️ **Need to plan:** Variable needed after loop ends
-
-**Prevention Strategies:**
-1. **Usually don't need loop variable after loop** - accumulators store results
-2. **If you do need it:** Declare before loop
-3. **Understand scope rules:** Variables exist only in their { } block
-4. **Test compilation** - If you get "cannot find symbol", check scope
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-### Pitfall 4: When to Use while vs for (Wrong Choice)
-
-**The Problem:**
-Using the wrong loop type doesn't break code, but makes it less clear and harder to understand.
-
-**Example - Counting with while loop:**
-
-**Less Clear (works but awkward):**
-```java
-int sol = 92;
-while (sol <= 101) {
-    System.out.println("[SOL " + sol + "] Processing...");
-    sol++;
-}
-```
-
-**More Clear (natural fit):**
-```java
-for (int sol = 92; sol <= 101; sol++) {
-    System.out.println("[SOL " + sol + "] Processing...");
-}
-```
-
-**Why for loop is better here:**
-- You know exact range (Sol 92 to 101)
-- Initialization, condition, increment all visible in one line
-- Natural fit for "process each Sol from A to B"
-
-**Example - Countdown with for loop:**
-
-**Less Clear (works but awkward):**
-```java
-for (int countdown = 10; countdown > 0; countdown--) {
-    System.out.println("T-minus " + countdown);
-}
-```
-
-**More Clear (natural fit):**
-```java
-int countdown = 10;
-while (countdown > 0) {
-    System.out.println("T-minus " + countdown);
-    countdown--;
-}
-```
-
-**Why while loop is better here:**
-- Conceptually "while countdown > 0, keep going"
-- Countdown pattern feels natural with while
-- Matches how you'd describe it in words
-
-**Prevention Strategies:**
-1. **Known iteration count?** → Use for loop
-2. **Condition-based or countdown?** → Use while loop
-3. **Read your code aloud** - Does it sound natural?
-4. **Either works, choose clarity** - There's no "wrong" choice, just clearer vs less clear
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-### Pitfall 5: Accidental Modification of Loop Control Variable
-
-**The Problem:**
-Modifying the loop counter inside the loop body in addition to the automatic increment can cause unexpected behavior.
-
-**Example - WRONG:**
-```java
-for (int sol = 92; sol <= 101; sol++) {  // sol++ happens automatically
-    System.out.println("[SOL " + sol + "] Processing...");
-
-    if (sol == 95) {
-        sol++;  // WRONG: Don't modify loop variable manually!
-    }
-}
-```
-
-**What Happens:**
-- Iteration reaches sol = 95
-- Manual `sol++` changes it to 96
-- Automatic for loop `sol++` changes it to 97
-- Skips Sol 96!
-- Output: 92, 93, 94, 95, 97, 98, 99, 100, 101
-
-**Why This Is Confusing:**
-- for loop is supposed to handle incrementing
-- Manual modification fights with automatic increment
-- Hard to predict behavior
-- Makes code fragile and bug-prone
-
-**Correct Approach:**
-```java
-for (int sol = 92; sol <= 101; sol++) {
-    System.out.println("[SOL " + sol + "] Processing...");
-
-    // Use conditional logic, don't modify sol
-    if (sol == 95) {
-        System.out.println("  Special handling for Sol 95");
-    }
-}
-```
-
-**Prevention Strategies:**
-1. **Let the for loop handle incrementing** - That's its job!
-2. **Don't modify loop counter inside body** - Use it, but don't change it
-3. **If you need special iteration:** Use while loop with manual control
-4. **Use different variables** for calculations inside loop
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-### Pitfall 6: Failing to Reset Accumulators
-
-**The Problem:**
-If you reuse accumulator variables in multiple loops without resetting them, accumulated values carry over incorrectly.
-
-**Example - WRONG:**
-```java
-double temperatureTotal = 0.0;
-
-// First analysis: Sol 92-101
-for (int sol = 92; sol <= 101; sol++) {
-    double temp = /* reading */;
-    temperatureTotal += temp;
-}
-double average1 = temperatureTotal / 10;
-
-// Second analysis: Sol 102-111
-// FORGOT TO RESET temperatureTotal!
-for (int sol = 102; sol <= 111; sol++) {
-    double temp = /* reading */;
-    temperatureTotal += temp;  // Adds to previous total!
-}
-double average2 = temperatureTotal / 10;  // WRONG: includes first loop's data
-```
-
-**What Happens:**
-- `temperatureTotal` after first loop: sum of 10 temperatures
-- Second loop adds to existing total instead of starting fresh
-- `average2` is incorrectly calculated from 20 temperatures, not 10
-
-**Correct Version:**
-```java
-double temperatureTotal = 0.0;
-
-// First analysis: Sol 92-101
-for (int sol = 92; sol <= 101; sol++) {
-    double temp = /* reading */;
-    temperatureTotal += temp;
-}
-double average1 = temperatureTotal / 10;
-
-// Reset accumulator before reuse!
-temperatureTotal = 0.0;
-
-// Second analysis: Sol 102-111
-for (int sol = 102; sol <= 111; sol++) {
-    double temp = /* reading */;
-    temperatureTotal += temp;
-}
-double average2 = temperatureTotal / 10;  // Correct now
-```
-
-**Prevention Strategies:**
-1. **Initialize accumulators to 0** before each loop that uses them
-2. **Or use separate variables** for separate analyses
-3. **Think: "Am I starting a new accumulation or continuing previous?"**
-4. **Test calculations** - Do the numbers make sense?
-
-**Pattern:**
-```java
-// Pattern: Initialize, use, reset, use again
-double total = 0.0;
-
-// First use
-for (...) { total += value; }
-double result1 = total / count;
-
-total = 0.0;  // Reset
-
-// Second use
-for (...) { total += value; }
-double result2 = total / count;
-```
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## Integration with Previous Lessons
-
-### Integration with Lesson 1: Variables
-
-**How Loops Build on Variables:**
-
-**Lesson 1 Foundation:**
-You learned to **store** sensor data in variables:
-```java
-double temperature = -45.3;
+double temperature = -45,3;
 int battery = 65;
-double radiation = 0.18;
-System.out.println("Temperature: " + temperature + " °C");
+double radiation = 0,18;
+System.out.println("Temperatur: " + temperature + " °C");
 ```
 
-**Lesson 3 Extension:**
-You use those same variable types **repeatedly** in loops:
+**Lektion 3 Erweiterung:**
+Du verwendest dieselben Variablentypen **wiederholt** in Schleifen:
 ```java
-// Process multiple temperature readings
+// Verarbeite mehrere Temperaturmessungen
 for (int sol = 92; sol <= 101; sol++) {
-    double temperature = -45.0 + (sol % 5);  // Same type as Lesson 1
-    System.out.println("[SOL " + sol + "] Temperature: " + temperature + " °C");
+    double temperature = -45,0 + (sol % 5);  // Gleicher Typ wie Lektion 1
+    System.out.println("[SOL " + sol + "] Temperatur: " + temperature + " °C");
 }
 
-// Accumulate battery levels
-int lowBatteryCount = 0;  // Counter variable
+// Akkumuliere Batterieniveaus
+int lowBatteryCount = 0;  // Zählervariable
 for (int sol = 102; sol <= 121; sol++) {
-    int battery = 30 + (sol % 40);  // Same type as Lesson 1
+    int battery = 30 + (sol % 40);  // Gleicher Typ wie Lektion 1
     if (battery < 20) {
         lowBatteryCount++;
     }
@@ -1739,368 +1191,163 @@ for (int sol = 102; sol <= 121; sol++) {
 ```
 
 **Progression:**
-- **Lesson 1:** Store ONE temperature value
-- **Lesson 3:** Process MANY temperature values over time
-- **Lesson 1:** Display ONE sensor reading
-- **Lesson 3:** Calculate STATISTICS from multiple readings (totals, averages, percentages)
+- **Lektion 1:** Speichere EINEN Temperaturwert
+- **Lektion 3:** Verarbeite VIELE Temperaturwerte über Zeit
+- **Lektion 1:** Zeige EINE Sensormessung an
+- **Lektion 3:** Berechne STATISTIKEN aus mehreren Messungen (Summen, Durchschnitte, Prozentsätze)
 
-**Variable Skills Reused:**
-- Declaring variables (int, double, String)
-- Initializing variables (especially accumulators to 0)
-- Performing calculations (+, -, *, /)
-- Displaying values with System.out.println
+**Wiederverwendete Variablenfähigkeiten:**
+- Variablen deklarieren (int, double, String)
+- Variablen initialisieren (besonders Akkumulatoren auf 0)
+- Berechnungen durchführen (+, -, *, /)
+- Werte mit System.out.println anzeigen
 
-**New Variable Concepts:**
-- **Accumulators:** Variables that gather values over iterations
-- **Counters:** Track number of iterations or occurrences
-- **Loop control variables:** Special variables that control iteration (sol, countdown, row, col)
+**Neue Variablenkonzepte:**
+- **Akkumulatoren:** Variablen die Werte über Iterationen sammeln
+- **Zähler:** Verfolgen Anzahl Iterationen oder Vorkommen
+- **Schleifenkontrollvariablen:** Spezielle Variablen die Iteration steuern (sol, countdown, row, col)
 
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+### Integration mit Lektion 2: Bedingungen
 
-### Integration with Lesson 2: Conditionals
+**Wie Schleifen auf Bedingungen aufbauen:**
 
-**How Loops Build on Conditionals:**
-
-**Lesson 2 Foundation:**
-You learned to **make decisions** based on sensor data:
+**Lektion 2 Grundlage:**
+Du hast gelernt **Entscheidungen** basierend auf Sensordaten zu treffen:
 ```java
-double temperature = -63.5;
+double temperature = -63,5;
 
 if (temperature < -60) {
-    System.out.println("Extreme cold warning");
+    System.out.println("Extreme Kältewarnung");
 } else if (temperature < -40) {
-    System.out.println("Normal operations");
+    System.out.println("Normalbetrieb");
 } else {
-    System.out.println("Warm conditions");
+    System.out.println("Warme Bedingungen");
 }
 ```
 
-**Lesson 3 Extension:**
-You apply those same conditionals **inside loops** to make repeated decisions:
+**Lektion 3 Erweiterung:**
+Du wendest dieselben Bedingungen **innerhalb von Schleifen** an, um wiederholte Entscheidungen zu treffen:
 ```java
-// Count how many times each condition is true
+// Zähle wie oft jede Bedingung wahr ist
 int extremeColdCount = 0;
 int normalCount = 0;
 int warmCount = 0;
 
 for (int sol = 102; sol <= 121; sol++) {
-    double temperature = /* reading for this sol */;
+    double temperature = /* Messung für diesen Sol */;
 
-    // Same conditional logic from Lesson 2, now repeated 20 times!
+    // Gleiche bedingte Logik aus Lektion 2, jetzt 20 Mal wiederholt!
     if (temperature < -60) {
-        System.out.println("[SOL " + sol + "] Extreme cold warning");
+        System.out.println("[SOL " + sol + "] Extreme Kältewarnung");
         extremeColdCount++;
     } else if (temperature < -40) {
-        System.out.println("[SOL " + sol + "] Normal operations");
+        System.out.println("[SOL " + sol + "] Normalbetrieb");
         normalCount++;
     } else {
-        System.out.println("[SOL " + sol + "] Warm conditions");
+        System.out.println("[SOL " + sol + "] Warme Bedingungen");
         warmCount++;
     }
 }
 
-// Summary statistics from accumulated counts
-System.out.println("Extreme cold days: " + extremeColdCount + " out of 20");
-System.out.println("Normal days: " + normalCount + " out of 20");
-System.out.println("Warm days: " + warmCount + " out of 20");
+// Zusammenfassende Statistiken aus akkumulierten Zählungen
+System.out.println("Extreme Kältetage: " + extremeColdCount + " von 20");
+System.out.println("Normale Tage: " + normalCount + " von 20");
+System.out.println("Warme Tage: " + warmCount + " von 20");
 ```
 
 **Progression:**
-- **Lesson 2:** Make ONE decision about ONE sensor reading
-- **Lesson 3:** Make REPEATED decisions about MANY readings and COUNT results
+- **Lektion 2:** Treffe EINE Entscheidung über EINE Sensormessung
+- **Lektion 3:** Treffe WIEDERHOLTE Entscheidungen über VIELE Messungen und ZÄHLE Ergebnisse
 
-**Conditional Skills Reused:**
-- Comparison operators (<, >, ==, !=, <=, >=)
-- Boolean operators (&&, ||, !)
-- if/else-if/else chains
-- Threshold checking
+**Wiederverwendete Bedingungs-Fähigkeiten:**
+- Vergleichsoperatoren (<, >, ==, !=, <=, >=)
+- Boolesche Operatoren (&&, ||, !)
+- if/else-if/else Ketten
+- Schwellwertprüfung
 
-**New Conditional Concepts:**
-- **Conditional counting:** Track how many times each condition is true
-- **Pattern analysis:** Identify trends across multiple data points
-- **Classification:** Categorize each iteration based on conditions
-
-**Example Combining Both:**
-```java
-// Lesson 1: Variables for sensor data
-// Lesson 2: Conditionals for decision logic
-// Lesson 3: Loops for repeated application
-
-for (int sol = 102; sol <= 121; sol++) {
-    // Lesson 1: Declare variables
-    double temperature = /* reading */;
-    int battery = /* reading */;
-    double radiation = /* reading */;
-
-    // Lesson 2: Conditional logic with boolean operators
-    if (temperature < -60 || battery < 20 || radiation >= 0.3) {
-        System.out.println("[SOL " + sol + "] WARNING: Unsafe conditions");
-        unsafeCount++;  // Lesson 3: Accumulate counts
-    } else {
-        System.out.println("[SOL " + sol + "] Normal operations");
-        safeCount++;
-    }
-}
-```
+**Neue Bedingungs-Konzepte:**
+- **Bedingtes Zählen:** Verfolge wie oft jede Bedingung wahr ist
+- **Musteranalyse:** Identifiziere Trends über mehrere Datenpunkte
+- **Klassifizierung:** Kategorisiere jede Iteration basierend auf Bedingungen
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Cumulative Learning in Exercise 3
+## Zusammenfassung
 
-**Exercise 3 explicitly integrates all three lessons:**
+### Was du gelernt hast
 
-**From Lesson 1 (Variables):**
-- `double temperature` - Store temperature readings
-- `int battery` - Store battery levels
-- `double radiation` - Store radiation measurements
-- `int extremeColdCount, lowBatteryCount, etc.` - Counter variables
+Glückwunsch! Du hast die grundlegenden Iterationsstrukturen gemeistert, die sich wiederholende Operationen in der Programmierung ermöglichen.
 
-**From Lesson 2 (Conditionals):**
-- `if (temperature < -60)` - Threshold checking
-- `else if (battery < 20)` - Multiple condition chain
-- `else if (radiation >= 0.3)` - Comparison operators
-- Classification logic - Categorize each Sol's conditions
+**Behandelte Schleifentypen:**
+- ✅ **while-Schleifen** - Bedingungsbasierte Iteration für Countdowns und unbekannte Iterationsanzahlen
+- ✅ **for-Schleifen** - Zählgesteuerte Iteration für bekannte Bereiche und systematische Verarbeitung
+- ✅ **do-while-Schleifen** - Syntax-Bewusstsein für ausführe-zuerst-prüfe-nachher Muster
+- ✅ **Verschachtelte Schleifen** - Mehrdimensionale Operationen für Raster und komplexe Datenstrukturen
 
-**From Lesson 3 (Loops):**
-- `for (int sol = 102; sol <= 121; sol++)` - Iterate through 20 Sols
-- Initialize all counters before loop
-- Update appropriate counter inside loop based on conditions
-- Calculate percentages after loop completes
+**Gemeisterte Schlüsselmuster:**
+- ✅ **Akkumulator-Muster** - Initialisiere vor Schleife, aktualisiere in Schleife, verwende nach Schleife
+- ✅ **Zähler-Muster** - Verfolge Anzahl Iterationen oder Vorkommen
+- ✅ **Mehrere Akkumulatoren** - Kategorisiere und zähle verschiedene Ereignistypen
+- ✅ **Schleifenintegration** - Kombiniere Schleifen mit Variablen (L1) und Bedingungen (L2)
 
-**This is algorithmic composition** - combining fundamental building blocks to solve complex real-world problems!
+**Entwickelte kritische Fähigkeiten:**
+- ✅ Wähle geeignete Schleifentypen für verschiedene Szenarien
+- ✅ Erkenne und verhindere Endlosschleifen
+- ✅ Behebe Off-by-One-Fehler
+- ✅ Verstehe Schleifenvariablen-Bereich
+- ✅ Verfolge und sage Iterationsanzahlen vorher
+- ✅ Verstehe verschachtelte Schleifen-Ausführungsreihenfolge
 
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+**Häufige Fallstricke die du jetzt vermeiden kannst:**
+1. Endlosschleifen (fehlendes/falsches Inkrement)
+2. Off-by-One-Fehler (< vs <=)
+3. Schleifenzähler-Bereichsprobleme
+4. Falsche Schleifentyp-Wahl
+5. Versehentliche Schleifenvariablen-Änderung
+6. Akkumulatoren nicht zurücksetzen
 
-## Reflection Questions
+### Die drei fundamentalen Strukturen
 
-These questions test conceptual understanding beyond just syntax. Take time to think through each one.
+Du verstehst jetzt die **drei fundamentalen Programmierstrukturen**, die ALLE Programmierung ermöglichen:
 
-### Understanding While Loops
+1. **Sequentielle Ausführung** - Code läuft Zeile für Zeile (alle Lektionen)
+2. **Selektion** - if/else-Anweisungen treffen Entscheidungen (Lektion 2)
+3. **Iteration** - Schleifen wiederholen Operationen (Lektion 3)
 
-1. **Tracing execution:** Given this code, how many times does "Processing" print?
-   ```java
-   int counter = 5;
-   while (counter > 0) {
-       System.out.println("Processing");
-       counter--;
-   }
-   ```
-   **Answer:** 5 times (counter: 5, 4, 3, 2, 1)
+Mit diesen drei Strukturen kannst du JEDES Berechnungsproblem lösen! Das ist die Grundlage der Programmierung.
 
-2. **Infinite loop prevention:** What's wrong with this code?
-   ```java
-   int countdown = 10;
-   while (countdown > 0) {
-       System.out.println(countdown);
-   }
-   ```
-   **Answer:** Missing `countdown--`, loop never terminates
+### Auswirkung auf die reale Welt
 
-3. **Condition evaluation:** If `temperature = -45`, will this loop execute?
-   ```java
-   while (temperature < -50) {
-       System.out.println("Cold");
-   }
-   ```
-   **Answer:** No, condition is false initially (-45 is NOT less than -50)
+Die Schleifen, die du gelernt hast, treiben echte Mars-Rover-Operationen an:
+- **Curiosity Rover** verwendet Schleifen um atmosphärische Messungen jede Stunde zu verarbeiten
+- **Perseverance Rover** verwendet verschachtelte Schleifen um Panoramabilder Pixel für Pixel zu scannen
+- **Ingenuity Helicopter** verwendet Schleifen um Telemetrie während des Flugs zu überwachen
+- Alle autonomen Systeme verwenden Schleifen zur kontinuierlichen Überwachung und Datenerfassung
 
-### Understanding For Loops
+Du programmierst mit denselben Konzepten, die in echter Weltraumforschung verwendet werden!
 
-4. **Counting iterations:** How many times does this loop execute?
-   ```java
-   for (int i = 0; i < 10; i++) {
-       System.out.println(i);
-   }
-   ```
-   **Answer:** 10 times (i: 0,1,2,3,4,5,6,7,8,9)
+### Was kommt als Nächstes
 
-5. **Off-by-one awareness:** How many Sols does this process?
-   ```java
-   for (int sol = 92; sol < 101; sol++) {
-       // Process Sol
-   }
-   ```
-   **Answer:** 9 Sols (92,93,94,95,96,97,98,99,100) - Sol 101 NOT included
+**Lektion 4 Vorschau: Arrays und Sammlungen**
 
-6. **Three parts understanding:** In `for (int i = 5; i <= 15; i += 2)`, what values does i take?
-   **Answer:** 5, 7, 9, 11, 13, 15 (starts at 5, stops at 15, increments by 2)
+Jetzt da du Operationen mit Schleifen wiederholen kannst, wird Lektion 4 dir beibringen mehrere Werte in Arrays zu speichern:
+- Speichere 100 Temperaturmessungen in einer Array-Variable
+- Verwende Schleifen um Array-Elemente effizient zu verarbeiten
+- Erweiterte for-each-Schleifen für einfachere Array-Iteration
+- Mehrdimensionale Arrays für Rasterdaten
 
-### Understanding Accumulators
-
-7. **Accumulator pattern:** Why must you initialize `total = 0.0` BEFORE the loop?
-   **Answer:** Start with empty accumulation; if initialized inside loop, resets every iteration
-
-8. **Average calculation:** Given `total = 100.0` and `count = 10`, why does `int avg = total / count` give wrong result?
-   **Answer:** Integer division (100/10 integer division happens first), should use `double avg = total / count` or `total / (double)count`
-
-9. **Multiple accumulators:** You're counting extreme cold days and normal days. Do you need one variable or two?
-   **Answer:** Two variables (one counter for each category)
-
-### Understanding Nested Loops
-
-10. **Execution order:** For 3 rows × 4 columns, trace the first 6 iterations of this nested loop:
-    ```java
-    for (int row = 1; row <= 3; row++) {
-        for (int col = 1; col <= 4; col++) {
-            System.out.println("[" + row + "," + col + "]");
-        }
-    }
-    ```
-    **Answer:** [1,1], [1,2], [1,3], [1,4], [2,1], [2,2]
-
-11. **Total iterations:** How many total times does the innermost code execute?
-    **Answer:** 3 × 4 = 12 times
-
-12. **Variable names:** Why can't you use `int i` for both outer and inner loops?
-    **Answer:** Scope conflict - both would have same name in same context, causing compilation error
-
-### Integration Questions
-
-13. **Lesson 1 connection:** How do loops use the variables you learned in Lesson 1?
-    **Answer:** Same variable types (int, double) used for sensor readings and accumulators; loops process multiple readings of same type over time
-
-14. **Lesson 2 connection:** How do conditionals work inside loops?
-    **Answer:** Conditional logic (if/else) applied to each loop iteration; enables counting how many times conditions are true; allows classification and pattern analysis
-
-15. **Cumulative skill:** Exercise 3 combines all three lessons. Describe how each lesson contributes.
-    **Answer:** L1 provides variables to store sensor data, L2 provides conditional logic to classify data, L3 provides loops to repeat the classification process over 20 Sols
-
-### Problem Solving
-
-16. **Choosing loop types:** You need to process exactly 15 sensor readings. Which loop type and why?
-    **Answer:** for loop, because iteration count is known (15); clearer than while loop for this case
-
-17. **Countdown scenario:** Implement countdown from 5 to 1. Which loop type feels more natural and why?
-    **Answer:** while loop feels more natural; "while countdown > 0" maps directly to the concept
-
-18. **Debugging:** Your loop prints 11 times when you expected 10. What's likely wrong?
-    **Answer:** Off-by-one error; probably using <= when should use <, or vice versa
+Schleifen (Lektion 3) sind essentiell für Arrays (Lektion 4), weil du Schleifen verwenden wirst um durch Array-Elemente zu iterieren!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Summary
+**Glückwunsch zum Abschluss von Lektion 3!**
 
-### What You've Learned
+Du hast mächtige Programmierfähigkeiten erlangt. Schleifen ermöglichen es dir Programme zu schreiben, die große Datenmengen effizient verarbeiten, Systeme kontinuierlich überwachen und sich wiederholende Aufgaben automatisch handhaben. Diese Fähigkeiten bilden das Rückgrat aller realen Programmierung.
 
-Congratulations! You've mastered the fundamental iteration structures that enable repetitive operations in programming.
-
-**Loop Types Covered:**
-- ✅ **while loops** - Condition-based iteration for countdowns and unknown iteration counts
-- ✅ **for loops** - Count-controlled iteration for known ranges and systematic processing
-- ✅ **do-while loops** - Syntax awareness for execute-first-check-after patterns
-- ✅ **Nested loops** - Multi-dimensional operations for grids and complex data structures
-
-**Key Patterns Mastered:**
-- ✅ **Accumulator pattern** - Initialize before loop, update inside loop, use after loop
-- ✅ **Counter pattern** - Track number of iterations or occurrences
-- ✅ **Multiple accumulators** - Categorize and count different event types
-- ✅ **Loop integration** - Combine loops with variables (L1) and conditionals (L2)
-
-**Critical Skills Developed:**
-- ✅ Choosing appropriate loop types for different scenarios
-- ✅ Recognizing and preventing infinite loops
-- ✅ Debugging off-by-one errors
-- ✅ Understanding loop variable scope
-- ✅ Tracing and predicting iteration counts
-- ✅ Understanding nested loop execution order
-
-**Common Pitfalls You Can Now Avoid:**
-1. Infinite loops (missing/wrong increment)
-2. Off-by-one errors (< vs <=)
-3. Loop counter scope issues
-4. Wrong loop type choice
-5. Accidental loop variable modification
-6. Not resetting accumulators
-
-### The Three Fundamental Structures
-
-You now understand the **three fundamental programming structures** that enable ALL programming:
-
-1. **Sequential Execution** - Code runs line by line (all lessons)
-2. **Selection** - if/else statements make choices (Lesson 2)
-3. **Iteration** - Loops repeat operations (Lesson 3)
-
-With these three structures, you can solve ANY computational problem! This is the foundation of programming.
-
-### Real-World Impact
-
-The loops you've learned power real Mars rover operations:
-- **Curiosity rover** uses loops to process atmospheric measurements every hour
-- **Perseverance rover** uses nested loops to scan panoramic images pixel by pixel
-- **Ingenuity helicopter** uses loops to monitor telemetry during flight
-- All autonomous systems use loops for continuous monitoring and data collection
-
-You're programming with the same concepts used in actual space exploration!
-
-### What's Next
-
-**Lesson 4 Preview: Arrays and Collections**
-
-Now that you can repeat operations with loops, Lesson 4 will teach you to store multiple values in arrays:
-- Store 100 temperature readings in one array variable
-- Use loops to process array elements efficiently
-- Enhanced for-each loops for simpler array iteration
-- Multi-dimensional arrays for grid data
-
-Loops (Lesson 3) are essential for arrays (Lesson 4) because you'll use loops to iterate through array elements!
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## Getting Help
-
-### Debugging Loop Issues
-
-**Problem:** Infinite loop
-- **Check:** Did you modify loop control variable? (`counter--` or `counter++`)
-- **Fix:** Add increment/decrement inside loop body
-- **Stop:** Click "Terminate" in BlueJ Terminal window
-
-**Problem:** Wrong number of iterations
-- **Check:** Loop condition - Is boundary inclusive or exclusive?
-- **Fix:** Change `<` to `<=` or vice versa based on requirements
-- **Verify:** Trace execution by hand with small numbers
-
-**Problem:** Variable not found after loop
-- **Check:** Where did you declare the variable?
-- **Fix:** Declare before loop if needed after loop ends
-- **Understand:** Variables in for loop initialization only exist inside loop
-
-**Problem:** Wrong accumulator results
-- **Check:** Did you initialize to 0 before loop?
-- **Fix:** Move initialization outside/before loop
-- **Verify:** Trace accumulation step by step
-
-**Problem:** Nested loop confusion
-- **Check:** Are inner and outer variables different names?
-- **Fix:** Use descriptive names (row/col, not i/j)
-- **Calculate:** Total iterations = outer × inner
-
-### Resources at Your Disposal
-
-1. **Reference implementation** - `MarsRoverIterations_REFERENCE_ONLY.java` has complete working examples
-2. **This comprehensive guide** - lesson03.md explains all concepts in detail
-3. **Exercise expected output** - Compare your output to expected output
-4. **Reflection questions** - Test your conceptual understanding
-5. **Solution files** - In `solutions/` directory (try exercises first!)
-
-### Study Strategies
-
-- **Trace by hand** - Write out variable values for each iteration
-- **Start small** - Test with 3 iterations before trying 100
-- **Experiment** - Change values and see what happens
-- **Compare** - Look at reference implementation for similar patterns
-- **Ask "why"** - Don't just copy, understand WHY it works
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-**Congratulations on completing Lesson 3!**
-
-You've gained powerful programming capabilities. Loops enable you to write programs that process large amounts of data efficiently, monitor systems continuously, and handle repetitive tasks automatically. These skills form the backbone of all real-world programming.
-
-Keep building - you're making excellent progress on your Mars mission!
+Baue weiter - du machst ausgezeichnete Fortschritte auf deiner Mars-Mission!
 
    [o-->]     [o-->]     [o-->]
-  Systematic exploration through repeated paths
+  Systematische Erkundung durch wiederholte Pfade
 
-*Mars Mission Programming Academy - Lesson 3: Loops and Iteration*
-*Building Autonomous Iterative Systems*
+*Mars Mission Programming Academy - Lektion 3: Schleifen und Iteration*
+*Autonome Iterative Systeme Aufbauen*

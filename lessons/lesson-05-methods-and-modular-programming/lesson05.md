@@ -1,298 +1,298 @@
-# Lesson 5: Methods and Modular Programming
+# Lektion 5: Methoden und modulare Programmierung
 
 ================================================================================
-   MARS MISSION PROGRAMMING ACADEMY - LESSON 05: METHODS & MODULAR PROGRAMMING
+   MARS MISSION PROGRAMMING ACADEMY - LEKTION 05: METHODEN & MODULARE PROGRAMMIERUNG
 ================================================================================
         [o==o]              SOL 172-212 (41 SOLS)
 ================================================================================
 
 ## Mars Mission Programming Academy
 
-**Sol Range:** 172-212 (41 Sols)
-**Prerequisite Lessons:** 1 (Variables), 2 (Conditionals), 3 (Loops), 4 (Arrays)
-**Estimated Time:** 4-6 hours
+**Sol-Bereich:** 172-212 (41 Sols)
+**Voraussetzung-Lektionen:** 1 (Variablen), 2 (Bedingungen), 3 (Schleifen), 4 (Arrays)
+**Geschätzter Zeitaufwand:** 4-6 Stunden
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\ 
 
 
-## Table of Contents
+## Inhaltsverzeichnis
 
-1. [Lesson Overview and Objectives](#1-lesson-overview-and-objectives)
-2. [What Are Methods?](#2-what-are-methods)
-3. [Method Signatures](#3-method-signatures-anatomy-of-a-method)
-4. [Void Methods Without Parameters](#4-void-methods-without-parameters)
-5. [Void Methods With Parameters](#5-void-methods-with-parameters)
-6. [Methods with Return Values (No Parameters)](#6-methods-with-return-values-no-parameters)
-7. [Methods with Parameters and Return Values](#7-methods-with-parameters-and-return-values)
-8. [Local Variables and Scope](#8-local-variables-and-scope)
-9. [Parameter Passing (Pass-by-Value)](#9-parameter-passing-pass-by-value)
-10. [Return vs Print (When to Use Each)](#10-return-vs-print-when-to-use-each)
-11. [Method Composition (Methods Calling Methods)](#11-method-composition-methods-calling-methods)
-12. [Helper Methods and Modular Design](#12-helper-methods-and-modular-design)
-13. [Integration with Previous Lessons](#13-integration-with-previous-lessons)
-14. [7 Common Method Pitfalls](#14-7-common-method-pitfalls)
-15. [Exercise Descriptions](#15-exercise-descriptions)
-16. [Reflection Questions](#16-reflection-questions)
-17. [Additional Challenges](#17-additional-challenges)
-18. [Sol Numbering Reference](#18-sol-numbering-reference)
-19. [Glossary of Method Terms](#19-glossary-of-method-terms)
-20. [Preview of Lesson 6](#20-preview-of-lesson-6)
-
----
-
-## 1. Lesson Overview and Objectives
-
-Welcome to Lesson 5! Up to now, you've written code sequentially in the `main()` method. Now you'll learn to break complex problems into **methods** - named, reusable blocks of code that make programs more organized, maintainable, and professional.
-
-### Why Methods Matter
-
-Imagine you're planning the Mars mission. Instead of one person doing everything, you organize the team into specialists:
-- **Communications specialist** handles all transmissions
-- **Navigation specialist** calculates routes
-- **Life support specialist** monitors oxygen, temperature, etc.
-
-Methods work the same way - each method is a specialist that handles one clear job!
-
-### Learning Objectives
-
-By the end of this lesson, you will be able to:
-
-1. **Define and call void methods without parameters** - Encapsulate repeated actions
-2. **Define and call void methods with parameters** - Customize behavior with inputs
-3. **Define and call methods that return values (no parameters)** - Calculate and return results
-4. **Define and call methods with both parameters and return values** - Process inputs, return outputs
-5. **Understand method signatures** - Return type, name, parameter list
-6. **Use local variables within methods** - Scope and lifetime
-7. **Understand parameter passing** - Pass-by-value for primitives
-8. **Distinguish between printing and returning values** - "Calculate = return, Display = print"
-9. **Break down complex problems** into multiple coordinated methods
-10. **Implement helper methods** that support larger coordinator methods
-11. **Integrate methods with arrays** - Process collections with methods
-12. **Avoid common method pitfalls** - 7 pitfalls explicitly addressed
-13. **Test methods interactively** using BlueJ's object bench
-14. **Explain modular design benefits** - Reusability, clarity, testability, maintainability
-
-### Lesson Structure
-
-**Four-Step Method Progression:**
-1. Void methods without parameters (Exercise 1)
-2. Void methods with parameters (Exercise 1)
-3. Methods with return values, no parameters (Exercise 2)
-4. Methods with parameters and return values (Exercise 2)
-
-**Integration and Mastery:**
-- Exercise 3: Method composition and integration
-- Exercise 4: Student-designed modular solution (all lessons 1-5)
+1. [Lektionsübersicht und Ziele](#1-lektionsübersicht-und-ziele)
+2. [Was sind Methoden?](#2-was-sind-methoden)
+3. [Methodensignaturen](#3-methodensignaturen-aufbau-einer-methode)
+4. [Void-Methoden ohne Parameter](#4-void-methoden-ohne-parameter)
+5. [Void-Methoden mit Parametern](#5-void-methoden-mit-parametern)
+6. [Methoden mit Rückgabewerten (keine Parameter)](#6-methoden-mit-rückgabewerten-keine-parameter)
+7. [Methoden mit Parametern und Rückgabewerten](#7-methoden-mit-parametern-und-rückgabewerten)
+8. [Lokale Variablen und Gültigkeitsbereich](#8-lokale-variablen-und-gültigkeitsbereich)
+9. [Parameterübergabe (Übergabe nach Wert)](#9-parameterübergabe-übergabe-nach-wert)
+10. [Rückgabe vs. Ausgabe (Wann man jede nutzt)](#10-rückgabe-vs-ausgabe-wann-man-jede-nutzt)
+11. [Methodenkomposition (Methoden aufrufen Methoden)](#11-methodenkomposition-methoden-aufrufen-methoden)
+12. [Hilfsmethoden und modulares Design](#12-hilfsmethoden-und-modulares-design)
+13. [Integration mit vorherigen Lektionen](#13-integration-mit-vorherigen-lektionen)
+14. [7 häufige Methoden-Fallstricke](#14-7-häufige-methoden-fallstricke)
+15. [Aufgabenbeschreibungen](#15-aufgabenbeschreibungen)
+16. [Reflexionsfragen](#16-reflexionsfragen)
+17. [Zusätzliche Herausforderungen](#17-zusätzliche-herausforderungen)
+18. [Sol-Nummerierungsreferenz](#18-sol-nummerierungsreferenz)
+19. [Glossar der Methoden-Begriffe](#19-glossar-der-methoden-begriffe)
+20. [Vorschau auf Lektion 6](#20-vorschau-auf-lektion-6)
 
 ---
 
-## 2. What Are Methods?
+## 1. Lektionsübersicht und Ziele
+
+Willkommen zur Lektion 5! Bis jetzt hast du Code sequenziell in der `main()`-Methode geschrieben. Jetzt lernst du, komplexe Probleme in **Methoden** zu unterteilen - benannte, wiederverwendbare Codeblöcke, die Programme organisierter, wartbar und professionell machen.
+
+### Warum Methoden wichtig sind
+
+Stell dir vor, du planst die Mars-Mission. Anstatt dass eine Person alles macht, organisierst du das Team in Spezialisten:
+- **Kommunikationsspezialist** kümmert sich um alle Übertragungen
+- **Navigationsspezialist** berechnet Routen
+- **Lebenserhaltungsspezialist** überwacht Sauerstoff, Temperatur usw.
+
+Methoden funktionieren genauso - jede Methode ist ein Spezialist, der eine klare Aufgabe erfüllt!
+
+### Lernziele
+
+Am Ende dieser Lektion kannst du:
+
+1. **Void-Methoden ohne Parameter definieren und aufrufen** - Wiederholte Aktionen kapseln
+2. **Void-Methoden mit Parametern definieren und aufrufen** - Verhalten mit Eingaben anpassen
+3. **Methoden mit Rückgabewerten definieren und aufrufen (keine Parameter)** - Ergebnisse berechnen und zurückgeben
+4. **Methoden mit Parametern und Rückgabewerten definieren und aufrufen** - Eingaben verarbeiten, Ausgaben zurückgeben
+5. **Methodensignaturen verstehen** - Rückgabetyp, Name, Parameterliste
+6. **Lokale Variablen in Methoden nutzen** - Gültigkeitsbereich und Lebensdauer
+7. **Parameterübergabe verstehen** - Übergabe nach Wert für primitive Typen
+8. **Zwischen Ausgabe und Rückgabe unterscheiden** - "Berechnung = Rückgabe, Anzeige = Ausgabe"
+9. **Komplexe Probleme aufteilen** in mehrere koordinierte Methoden
+10. **Hilfsmethoden implementieren**, die größere Koordinatormethoden unterstützen
+11. **Methoden mit Arrays integrieren** - Sammlungen mit Methoden verarbeiten
+12. **Häufige Methoden-Fallstricke vermeiden** - 7 Fallstricke explizit behandelt
+13. **Methoden interaktiv testen** mit BlueJs Objektbank
+14. **Vorteile modularen Designs erklären** - Wiederverwendbarkeit, Klarheit, Testbarkeit, Wartbarkeit
+
+### Lektionsstruktur
+
+**Vierstufiger Methoden-Fortschritt:**
+1. Void-Methoden ohne Parameter (Aufgabe 1)
+2. Void-Methoden mit Parametern (Aufgabe 1)
+3. Methoden mit Rückgabewerten, keine Parameter (Aufgabe 2)
+4. Methoden mit Parametern und Rückgabewerten (Aufgabe 2)
+
+**Integration und Beherrschung:**
+- Aufgabe 3: Methodenkomposition und Integration
+- Aufgabe 4: Schüler-entworfene modulare Lösung (alle Lektionen 1-5)
+
+---
+
+## 2. Was sind Methoden?
 
 ### Definition
 
-A **method** is a named block of code that performs a specific task. Methods are the building blocks of modular programming.
+Eine **Methode** ist ein benannter Codeblock, der eine bestimmte Aufgabe ausführt. Methoden sind die Bausteine der modularen Programmierung.
 
-### Purpose
+### Zweck
 
-Methods allow you to:
-- **Organize** actions into logical units
-- **Reuse** code instead of repeating it
-- **Test** individual components independently
-- **Maintain** code more easily (change once, affect everywhere)
+Methoden ermöglichen es dir:
+- **Aktionen** in logische Einheiten zu **organisieren**
+- Code **wiederzuverwenden** statt ihn zu wiederholen
+- **Einzelne Komponenten unabhängig zu testen**
+- Code **leichter zu warten** (ändere einmal, wirkt überall)
 
-### Real-World Analogy: Mission Procedures
+### Realwelt-Analogie: Missionsverfahren
 
-Think of methods like **procedures** in the Mars mission handbook:
+Denke an Methoden wie **Verfahren** im Mars-Missionshandbuch:
 
-**Without methods (procedures):**
+**Ohne Methoden (Verfahren):**
 ```
-Mission Day 172:
-1. Check oxygen tank pressure valve
-2. Record oxygen level
-3. Compare oxygen to minimum safe level 19.5%
-4. Compare oxygen to maximum safe level 23.5%
-5. If between limits, mark safe; otherwise, trigger alert
+Missionstag 172:
+1. Sauerstofftank-Druckventil überprüfen
+2. Sauerstoffstand aufzeichnen
+3. Sauerstoff mit Mindestsicherheitsniveau 19,5% vergleichen
+4. Sauerstoff mit Maximalsicherheitsniveau 23,5% vergleichen
+5. Falls zwischen Grenzwerten, als sicher kennzeichnen; sonst Alarm auslösen
 
-Mission Day 173:
-1. Check oxygen tank pressure valve (repeated!)
-2. Record oxygen level (repeated!)
-3. Compare oxygen to minimum safe level 19.5% (repeated!)
-4. Compare oxygen to maximum safe level 23.5% (repeated!)
-5. If between limits, mark safe; otherwise, trigger alert (repeated!)
-```
-
-**With methods (procedures):**
-```
-Procedure: checkOxygenLevel(oxygenPercent)
-1. Compare oxygen to minimum safe level 19.5%
-2. Compare oxygen to maximum safe level 23.5%
-3. Return true if safe, false otherwise
-
-Mission Day 172:
-- Call checkOxygenLevel(21.2)
-
-Mission Day 173:
-- Call checkOxygenLevel(20.8)
+Missionstag 173:
+1. Sauerstofftank-Druckventil überprüfen (wiederholt!)
+2. Sauerstoffstand aufzeichnen (wiederholt!)
+3. Sauerstoff mit Mindestsicherheitsniveau 19,5% vergleichen (wiederholt!)
+4. Sauerstoff mit Maximalsicherheitsniveau 23,5% vergleichen (wiederholt!)
+5. Falls zwischen Grenzwerten, als sicher kennzeichnen; sonst Alarm auslösen (wiederholt!)
 ```
 
-Much more organized! Define once, use many times.
+**Mit Methoden (Verfahren):**
+```
+Verfahren: checkOxygenLevel(oxygenPercent)
+1. Sauerstoff mit Mindestsicherheitsniveau 19,5% vergleichen
+2. Sauerstoff mit Maximalsicherheitsniveau 23,5% vergleichen
+3. true zurückgeben falls sicher, sonst false
 
-### Benefits of Methods
+Missionstag 172:
+- checkOxygenLevel(21,2) aufrufen
 
-**1. Reusability**
-Write once, use many times. Instead of copying code, call the method.
+Missionstag 173:
+- checkOxygenLevel(20,8) aufrufen
+```
 
-**2. Clarity**
-Methods with good names are self-documenting. `checkOxygenLevel()` is clearer than inline conditional logic.
+Viel besser organisiert! Definiere einmal, nutze mehrmals.
 
-**3. Testability**
-Test methods individually. If oxygen checks fail, test `checkOxygenLevel()` in isolation.
+### Vorteile von Methoden
 
-**4. Maintainability**
-Change code in ONE place. If safety threshold changes, update ONE method, not multiple copies.
+**1. Wiederverwendbarkeit**
+Schreibe einmal, nutze mehrmals. Statt Code zu kopieren, rufe die Methode auf.
 
-**5. Organization**
-Break complex programs into manageable pieces. Easier to understand and reason about.
+**2. Klarheit**
+Methoden mit guten Namen sind selbstdokumentierend. `checkOxygenLevel()` ist klarer als inline Conditional-Logik.
+
+**3. Testbarkeit**
+Teste Methoden einzeln. Falls Sauerstoffchecks fehlschlagen, teste `checkOxygenLevel()` isoliert.
+
+**4. Wartbarkeit**
+Ändere Code an EINER Stelle. Falls Sicherheitsschwelle sich ändert, aktualisiere EINE Methode, nicht mehrere Kopien.
+
+**5. Organisation**
+Teile komplexe Programme in verwaltbare Teile auf. Leichter zu verstehen und logisch zu erfassen.
 
 ---
 
-## 3. Method Signatures (Anatomy of a Method)
+## 3. Methodensignaturen (Aufbau einer Methode)
 
-### Components of a Method Signature
+### Komponenten einer Methodensignatur
 
-Every method has four parts:
+Jede Methode hat vier Teile:
 
 ```java
 [1]      [2]            [3]         [4]
 public   double   calculateSpeed   (double distance, double time)   {
-    // Method body
+    // Methodenrumpf
     return distance / time;
 }
 ```
 
-**[1] Access Modifier:** `public` (for now, all methods are public)
-**[2] Return Type:** `double` (type of value returned, or `void` for no return)
-**[3] Method Name:** `calculateSpeed` (descriptive, camelCase, starts with verb)
-**[4] Parameter List:** `(double distance, double time)` (inputs to the method)
+**[1] Zugriffsspezifizierer:** `public` (im Moment sind alle Methoden public)
+**[2] Rückgabetyp:** `double` (Typ des zurückgegebenen Wertes, oder `void` für keine Rückgabe)
+**[3] Methodenname:** `calculateSpeed` (beschreibend, camelCase, beginnt mit Verb)
+**[4] Parameterliste:** `(double distance, double time)` (Eingaben zur Methode)
 
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-[ASCII Diagram Description: Method signature anatomy diagram breaking down each component of a method declaration with labels for access modifier, return type, method name, and parameters.]
+[ASCII-Diagramm-Beschreibung: Methodensignatur-Anatomie-Diagramm, das jede Komponente einer Methodendeklaration mit Beschriftungen für Zugriffsspezifizierer, Rückgabetyp, Methodenname und Parameter aufschlüsselt.]
 
-Method Signature Anatomy:
+Methodensignatur-Anatomie:
 
 public  static  double  calculateDistance  (int x1, int y1, int x2, int y2)
   |       |       |            |                      |
   |       |       |            |                      |
   v       v       v            v                      v
 [1]     [2]     [3]          [4]                    [5]
-Access  Static  Return    Method Name            Parameters
-Modifier Keyword Type
+Zugriffs-Static  Rückgabe- Methodenname          Parameter
+spezifizierer  Schlüssel  typ
 
-[1] Access Modifier: public (accessible from anywhere)
-[2] Static Keyword: static (belongs to class, not instance)
-[3] Return Type: double (returns a decimal number)
-[4] Method Name: calculateDistance (descriptive, verb-based, camelCase)
-[5] Parameters: (int x1, int y1, int x2, int y2) - four int inputs
+[1] Zugriffsspezifizierer: public (von überall zugänglich)
+[2] Static-Schlüsselwort: static (gehört zur Klasse, nicht zur Instanz)
+[3] Rückgabetyp: double (gibt eine Dezimalzahl zurück)
+[4] Methodenname: calculateDistance (beschreibend, verb-basiert, camelCase)
+[5] Parameter: (int x1, int y1, int x2, int y2) - vier int Eingaben
 
-**Caption:** Every method signature has these components. The return type tells what the method gives back, the name describes what it does, and parameters specify what inputs it needs.
+**Beschriftung:** Jede Methodensignatur hat diese Komponenten. Der Rückgabetyp sagt, was die Methode zurückgibt, der Name beschreibt, was sie tut, und Parameter geben an, welche Eingaben sie benötigt.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Detailed Breakdown
+### Detaillierte Aufschlüsselung
 
-#### Return Type
+#### Rückgabetyp
 
-The **return type** specifies what type of value the method returns:
+Der **Rückgabetyp** spezifiziert, welchen Typ von Wert die Methode zurückgibt:
 
-- `void` - Returns nothing (performs action, doesn't calculate)
-- `int` - Returns an integer
-- `double` - Returns a decimal number
-- `boolean` - Returns true or false
-- `String` - Returns text
-- Any other type
+- `void` - Gibt nichts zurück (führt Aktion aus, berechnet nichts)
+- `int` - Gibt eine Ganzzahl zurück
+- `double` - Gibt eine Dezimalzahl zurück
+- `boolean` - Gibt true oder false zurück
+- `String` - Gibt Text zurück
+- Jeder andere Typ
 
-**Rule:** If return type is NOT `void`, method MUST include `return` statement.
+**Regel:** Wenn der Rückgabetyp NICHT `void` ist, MUSS die Methode eine `return`-Anweisung enthalten.
 
-#### Method Name
+#### Methodenname
 
-Method names follow these conventions:
+Methodennamen folgen diesen Konventionen:
 
-- **camelCase** - Start lowercase, capitalize each subsequent word
-- **Descriptive** - Clearly indicates what method does
-- **Verb-based** - Methods perform actions or calculations
+- **camelCase** - Mit Kleinbuchstabe beginnen, jeden weiteren Wort kapitalisieren
+- **Beschreibend** - Zeigt klar, was die Methode tut
+- **Verb-basiert** - Methoden führen Aktionen oder Berechnungen aus
 
-**Good Examples:**
+**Gute Beispiele:**
 - `calculateDistance`
 - `displayStatus`
 - `checkOxygenLevel`
 - `findMaximum`
 - `isTemperatureSafe`
 
-**Poor Examples:**
-- `calc` (too vague)
-- `method1` (not descriptive)
-- `ProcessData` (should start lowercase)
+**Schlechte Beispiele:**
+- `calc` (zu vage)
+- `method1` (nicht beschreibend)
+- `ProcessData` (sollte mit Kleinbuchstabe beginnen)
 
-#### Parameter List
+#### Parameterliste
 
-Parameters are inputs to the method:
+Parameter sind Eingaben zur Methode:
 
 ```java
 public void displaySensorReading(String sensorName, double value, String unit)
 ```
 
-- Each parameter has a **type** and a **name**
-- Multiple parameters separated by commas
-- Parameters work like variables inside the method
-- Empty parentheses `()` mean no parameters
+- Jeder Parameter hat einen **Typ** und einen **Namen**
+- Mehrere Parameter durch Kommas getrennt
+- Parameter funktionieren wie Variablen innerhalb der Methode
+- Leere Klammern `()` bedeuten keine Parameter
 
-#### Method Body
+#### Methodenrumpf
 
-The code between braces `{ }`:
+Der Code zwischen Klammern `{ }`:
 
 ```java
 {
-    // Local variables
+    // Lokale Variablen
     double speed = distance / time;
 
-    // Logic
+    // Logik
     if (speed > 100) {
-        System.out.println("Fast!");
+        System.out.println("Schnell!");
     }
 
-    // Return statement (if not void)
+    // Return-Anweisung (wenn nicht void)
     return speed;
 }
 ```
 
 ---
 
-## 4. Void Methods Without Parameters
+## 4. Void-Methoden ohne Parameter
 
-### When to Use
+### Wann du das nutzen solltest
 
-Use **void methods without parameters** when you want to:
-- Encapsulate a repeated action
-- Organize code into logical units
-- Perform a specific task that doesn't need inputs or outputs
+Nutze **Void-Methoden ohne Parameter**, wenn du willst:
+- Eine wiederholte Aktion kapseln
+- Code in logische Einheiten organisieren
+- Eine bestimmte Aufgabe ausführen, die keine Eingaben oder Ausgaben braucht
 
 ### Syntax
 
 ```java
 public void methodName() {
-    // Code to execute
+    // Auszuführender Code
 }
 ```
 
-### Example: Display Mission Banner
+### Beispiel: Missionsbannerausgabe
 
 ```java
 /**
- * Display the mission banner
- * No parameters needed - banner is always the same
- * No return value - just performs an action
+ * Zeige das Missionsbanner an
+ * Keine Parameter nötig - Banner ist immer gleich
+ * Kein Rückgabewert - führt nur eine Aktion aus
  */
 public void displayMissionBanner() {
     System.out.println("╔════════════════════════════════╗");
@@ -301,289 +301,289 @@ public void displayMissionBanner() {
 }
 ```
 
-### Calling the Method
+### Aufrufen der Methode
 
 ```java
 public static void main(String[] args) {
     Exercise01 mission = new Exercise01();
 
-    // Call the method
+    // Methode aufrufen
     mission.displayMissionBanner();
 
-    // Can call it multiple times
+    // Kann mehrmals aufgerufen werden
     mission.displayMissionBanner();
 }
 ```
 
-### Why This Design?
+### Warum dieses Design?
 
-**Q: Why not just put the println statements in main()?**
+**F: Warum nicht einfach die println-Anweisungen in main() einfügen?**
 
-**A:** Several reasons:
-1. **Reusability** - Can call it multiple times without copying code
-2. **Maintenance** - To change the banner, modify ONE method
-3. **Organization** - Separates "display banner" from other logic
-4. **Clarity** - `displayMissionBanner()` is clearer than three println statements
+**A:** Mehrere Gründe:
+1. **Wiederverwendbarkeit** - Kann mehrmals aufgerufen werden, ohne Code zu kopieren
+2. **Wartung** - Um das Banner zu ändern, ändere eine Methode
+3. **Organisation** - Trennt "Banner anzeigen" von anderer Logik
+4. **Klarheit** - `displayMissionBanner()` ist klarer als drei println-Anweisungen
 
-### Practice Example
+### Übungsbeispiel
 
 ```java
 /**
- * Display a separator line for formatting
+ * Zeige eine Trennlinie zur Formatierung an
  */
 public void displaySeparator() {
     System.out.println("================================================");
 }
 
-// Usage:
+// Verwendung:
 mission.displaySeparator();
 ```
 
-Simple, but powerful! Used frequently, defined once.
+Einfach, aber mächtig! Häufig nutzt, einmal definiert.
 
 ---
 
-## 5. Void Methods With Parameters
+## 5. Void-Methoden mit Parametern
 
-### When to Use
+### Wann du das nutzen solltest
 
-Use **void methods with parameters** when you want to:
-- Perform an action that varies based on inputs
-- Customize behavior without creating multiple similar methods
-- Make methods flexible and reusable
+Nutze **Void-Methoden mit Parametern**, wenn du willst:
+- Eine Aktion ausführen, die je nach Eingaben variiert
+- Verhalten anpassen, ohne mehrere ähnliche Methoden zu erstellen
+- Methoden flexibel und wiederverwendbar machen
 
 ### Syntax
 
 ```java
 public void methodName(type1 param1, type2 param2) {
-    // Use param1 and param2 in code
+    // Nutze param1 und param2 im Code
 }
 ```
 
-### Example: Display Sol Status
+### Beispiel: Sol-Status anzeigen
 
 ```java
 /**
- * Display Sol-specific status message
- * Parameters allow customization for each Sol
+ * Zeige Sol-spezifische Statusmeldung an
+ * Parameter ermöglichen Anpassung für jeden Sol
  *
- * @param solNumber The Sol (Martian day) number
- * @param status The status message to display
+ * @param solNumber Die Sol (Marsianischer Tag) Nummer
+ * @param status Die anzuzeigende Statusmeldung
  */
 public void displaySolStatus(int solNumber, String status) {
     System.out.println("[SOL " + solNumber + "] STATUS: " + status);
 }
 ```
 
-### Calling With Arguments
+### Aufrufen mit Argumenten
 
 ```java
-// Call with different arguments each time
+// Mit verschiedenen Argumenten aufrufen
 mission.displaySolStatus(172, "COMMUNICATIONS ONLINE");
 mission.displaySolStatus(173, "ALL SYSTEMS NOMINAL");
 mission.displaySolStatus(174, "DATA TRANSMISSION IN PROGRESS");
 ```
 
-**Output:**
+**Ausgabe:**
 ```
 [SOL 172] STATUS: COMMUNICATIONS ONLINE
 [SOL 173] STATUS: ALL SYSTEMS NOMINAL
 [SOL 174] STATUS: DATA TRANSMISSION IN PROGRESS
 ```
 
-### Multiple Parameters
+### Mehrere Parameter
 
-Methods can have multiple parameters of different types:
+Methoden können mehrere Parameter verschiedener Typen haben:
 
 ```java
 /**
- * Display sensor alert with name, value, and unit
+ * Zeige Sensoralarm mit Name, Wert und Einheit an
  *
- * @param sensorName Name of sensor (e.g., "Temperature")
- * @param value The numeric reading
- * @param unit The unit of measurement (e.g., "°C")
+ * @param sensorName Name des Sensors (z.B. "Temperatur")
+ * @param value Der numerische Messwert
+ * @param unit Die Messeinheit (z.B. "°C")
  */
 public void displaySensorAlert(String sensorName, double value, String unit) {
     System.out.println("[ALERT] " + sensorName + ": " + value + " " + unit);
 }
 
-// Calling:
+// Aufrufen:
 mission.displaySensorAlert("Temperature", -42.5, "°C");
 mission.displaySensorAlert("Battery", 87.5, "%");
 mission.displaySensorAlert("Radiation", 0.23, "mSv/h");
 ```
 
-**Output:**
+**Ausgabe:**
 ```
-[ALERT] Temperature: -42.5 °C
-[ALERT] Battery: 87.5 %
-[ALERT] Radiation: 0.23 mSv/h
+[ALERT] Temperature: -42,5 °C
+[ALERT] Battery: 87,5 %
+[ALERT] Radiation: 0,23 mSv/h
 ```
 
-### Why Use Parameters?
+### Warum Parameter nutzen?
 
-**Without parameters (BAD):**
+**Ohne Parameter (SCHLECHT):**
 ```java
 public void displayTemperatureAlert() {
-    System.out.println("[ALERT] Temperature: -42.5 °C");
+    System.out.println("[ALERT] Temperatur: -42,5 °C");
 }
 
 public void displayBatteryAlert() {
-    System.out.println("[ALERT] Battery: 87.5 %");
+    System.out.println("[ALERT] Akku: 87,5 %");
 }
 
 public void displayRadiationAlert() {
-    System.out.println("[ALERT] Radiation: 0.23 mSv/h");
+    System.out.println("[ALERT] Strahlung: 0,23 mSv/h");
 }
 ```
 
-Lots of repetitive code!
+Viel repetitiver Code!
 
-**With parameters (GOOD):**
+**Mit Parametern (GUT):**
 ```java
 public void displaySensorAlert(String sensorName, double value, String unit) {
     System.out.println("[ALERT] " + sensorName + ": " + value + " " + unit);
 }
 ```
 
-ONE method handles ALL sensor types!
+EINE Methode bearbeitet ALLE Sensortypen!
 
-### Parameters vs. Arguments
+### Parameter vs. Argumente
 
-**Important distinction:**
+**Wichtige Unterscheidung:**
 
-- **Parameters** - Variables in method definition
-- **Arguments** - Actual values passed when calling
+- **Parameter** - Variablen in der Methodendefinition
+- **Argumente** - Echte Werte, die beim Aufrufen übergeben werden
 
 ```java
-// "solNumber" and "status" are PARAMETERS
+// "solNumber" und "status" sind PARAMETER
 public void displaySolStatus(int solNumber, String status) {
     System.out.println("[SOL " + solNumber + "] STATUS: " + status);
 }
 
-// 172 and "ONLINE" are ARGUMENTS
+// 172 und "ONLINE" sind ARGUMENTE
 displaySolStatus(172, "ONLINE");
 ```
 
 ---
 
-## 6. Methods with Return Values (No Parameters)
+## 6. Methoden mit Rückgabewerten (keine Parameter)
 
-### When to Use
+### Wann du das nutzen solltest
 
-Use **methods with return values** when you want to:
-- Calculate a result and make it available to the caller
-- Retrieve data without needing input
-- Separate calculation from display
-- Make results reusable
+Nutze **Methoden mit Rückgabewerten**, wenn du willst:
+- Ein Ergebnis berechnen und dem Aufrufer verfügbar machen
+- Daten abrufen, ohne Eingaben zu benötigen
+- Berechnung von Anzeige trennen
+- Ergebnisse wiederverwendbar machen
 
 ### Syntax
 
 ```java
 public returnType methodName() {
-    // Calculate result
+    // Ergebnis berechnen
     return value;
 }
 ```
 
-### Example: Get Current Sol
+### Beispiel: Aktuellen Sol abrufen
 
 ```java
 /**
- * Get the current mission Sol number
- * No parameters needed - returns fixed value
+ * Hole die aktuelle Mission-Sol-Nummer
+ * Keine Parameter nötig - gibt festen Wert zurück
  *
- * @return The current Sol number
+ * @return Die aktuelle Sol-Nummer
  */
 public int getCurrentSol() {
     return 172;
 }
 ```
 
-### Calling and Using Return Value
+### Aufrufen und Rückgabewert nutzen
 
 ```java
-// Store return value in variable
+// Rückgabewert in Variable speichern
 int sol = mission.getCurrentSol();
-System.out.println("Current Sol: " + sol);
+System.out.println("Aktueller Sol: " + sol);
 
-// Or use directly
+// Oder direkt nutzen
 System.out.println("Sol: " + mission.getCurrentSol());
 ```
 
-### Example: Get Average Temperature
+### Beispiel: Durchschnittstemperatur abrufen
 
 ```java
 /**
- * Calculate and return average temperature
+ * Berechne und gebe Durchschnittstemperatur zurück
  *
- * @return Average temperature in Celsius
+ * @return Durchschnittstemperatur in Celsius
  */
 public double getAverageTemperature() {
-    // In real scenario, might calculate from sensor array
+    // In echtem Szenario könnte aus Sensor-Array berechnet werden
     return -41.5;
 }
 
-// Using it:
+// Verwendung:
 double temp = mission.getAverageTemperature();
 if (temp < -40.0) {
-    System.out.println("Very cold!");
+    System.out.println("Sehr kalt!");
 }
 ```
 
-### Why Return Instead of Print?
+### Warum Rückgabe statt Ausgabe?
 
-**Returning is more flexible:**
+**Rückgabe ist flexibler:**
 
 ```java
-// Return value (FLEXIBLE):
+// Rückgabewert (FLEXIBEL):
 public double getAverageTemperature() {
     return -41.5;
 }
 
-// Can be used in many ways:
+// Kann auf viele Arten genutzt werden:
 double temp = getAverageTemperature();
 
-// Display it
-System.out.println("Temperature: " + temp);
+// Anzeigen
+System.out.println("Temperatur: " + temp);
 
-// Use in calculations
+// In Berechnungen nutzen
 double tempFahrenheit = temp * 9/5 + 32;
 
-// Use in conditionals
+// In Bedingungen nutzen
 if (temp < -40) { ... }
 
-// Store for later
+// Für später speichern
 double[] temperatures = new double[10];
 temperatures[0] = temp;
 ```
 
-**Printing is limited:**
+**Ausgabe ist begrenzt:**
 
 ```java
-// Print value (LIMITED):
+// Wert ausgeben (BEGRENZT):
 public void getAverageTemperature() {
     System.out.println(-41.5);
 }
 
-// Can only display - can't use result elsewhere!
-getAverageTemperature();  // Prints, but can't capture the value
+// Kann nur anzeigen - kann Ergebnis nirgends sonst nutzen!
+getAverageTemperature();  // Gibt aus, aber kann Wert nicht erfassen
 ```
 
-**Rule:** If a method calculates something, it should **return** the value, not print it.
+**Regel:** Wenn eine Methode etwas berechnet, sollte sie den Wert **zurückgeben**, nicht ausgeben.
 
-### Return Statement Required
+### Return-Anweisung erforderlich
 
-**Important:** If method has a return type (not void), it MUST have a return statement.
+**Wichtig:** Wenn eine Methode einen Rückgabetyp hat (nicht void), MUSS sie eine return-Anweisung haben.
 
 ```java
-// WRONG - compiler error:
+// FALSCH - Compiler-Fehler:
 public double calculateSpeed(double distance, double time) {
     double speed = distance / time;
-    // Missing return!
+    // return fehlt!
 }
 
-// CORRECT:
+// RICHTIG:
 public double calculateSpeed(double distance, double time) {
     double speed = distance / time;
     return speed;
@@ -592,156 +592,156 @@ public double calculateSpeed(double distance, double time) {
 
 ---
 
-## 7. Methods with Parameters and Return Values
+## 7. Methoden mit Parametern und Rückgabewerten
 
-### When to Use
+### Wann du das nutzen solltest
 
-This is the **most versatile** method type. Use when you want to:
-- Process input values
-- Calculate a result
-- Return the computed result to the caller
+Dies ist der **vielseitigste** Methodentyp. Nutze ihn, wenn du willst:
+- Eingabewerte verarbeiten
+- Ein Ergebnis berechnen
+- Das berechnete Ergebnis dem Aufrufer zurückgeben
 
 ### Syntax
 
 ```java
 public returnType methodName(type1 param1, type2 param2) {
-    // Process parameters
-    // Calculate result
+    // Parameter verarbeiten
+    // Ergebnis berechnen
     return result;
 }
 ```
 
-### Example: Calculate Distance
+### Beispiel: Entfernung berechnen
 
 ```java
 /**
- * Calculate distance traveled based on odometer readings
+ * Berechne Reisedistanz basierend auf Odometer-Messwerten
  *
- * @param startOdometer Starting odometer reading in meters
- * @param endOdometer Ending odometer reading in meters
- * @return Distance traveled in meters
+ * @param startOdometer Anfangs-Odometer-Messwert in Metern
+ * @param endOdometer End-Odometer-Messwert in Metern
+ * @return Zurückgelegte Entfernung in Metern
  */
 public double calculateDistance(double startOdometer, double endOdometer) {
     return endOdometer - startOdometer;
 }
 
-// Usage:
+// Verwendung:
 double distance = mission.calculateDistance(123456.78, 123856.45);
-System.out.println("Distance: " + distance + " meters");
+System.out.println("Entfernung: " + distance + " Meter");
 ```
 
-### Example: Calculate Speed
+### Beispiel: Geschwindigkeit berechnen
 
 ```java
 /**
- * Calculate average speed
+ * Berechne Durchschnittsgeschwindigkeit
  *
- * @param distance Distance traveled in meters
- * @param timeHours Time elapsed in hours
- * @return Average speed in meters per hour
+ * @param distance Zurückgelegte Entfernung in Metern
+ * @param timeHours Verflossene Zeit in Stunden
+ * @return Durchschnittsgeschwindigkeit in Metern pro Stunde
  */
 public double calculateSpeed(double distance, double timeHours) {
     return distance / timeHours;
 }
 
-// Usage:
+// Verwendung:
 double distance = calculateDistance(123456.78, 123856.45);
 double speed = calculateSpeed(distance, 5.5);
-System.out.println("Speed: " + speed + " m/h");
+System.out.println("Geschwindigkeit: " + speed + " m/h");
 ```
 
-### Example: Check Temperature Safety
+### Beispiel: Temperatursicherheit überprüfen
 
 ```java
 /**
- * Check if temperature is within safe range
+ * Überprüfe, ob Temperatur im sicheren Bereich liegt
  *
- * @param tempCelsius Temperature in Celsius
- * @return true if safe, false otherwise
+ * @param tempCelsius Temperatur in Celsius
+ * @return true falls sicher, sonst false
  */
 public boolean isTemperatureSafe(double tempCelsius) {
     return (tempCelsius >= -50.0 && tempCelsius <= 0.0);
 }
 
-// Usage:
+// Verwendung:
 double temp = -42.5;
 boolean safe = isTemperatureSafe(temp);
 
 if (safe) {
-    System.out.println("Temperature is safe");
+    System.out.println("Temperatur ist sicher");
 } else {
-    System.out.println("Temperature out of range!");
+    System.out.println("Temperatur außerhalb des Bereichs!");
 }
 ```
 
-### Why This Design Is Powerful
+### Warum dieses Design mächtig ist
 
-**Flexibility through composition:**
+**Flexibilität durch Komposition:**
 
 ```java
-// Combine methods to solve complex problems:
-double start = getStartingOdometer();        // Method 1
-double end = getEndingOdometer();            // Method 2
-double distance = calculateDistance(start, end);  // Method 3
-double speed = calculateSpeed(distance, 5.5);     // Method 4
-double km = convertMetersToKilometers(distance);  // Method 5
+// Kombiniere Methoden zur Lösung komplexer Probleme:
+double start = getStartingOdometer();        // Methode 1
+double end = getEndingOdometer();            // Methode 2
+double distance = calculateDistance(start, end);  // Methode 3
+double speed = calculateSpeed(distance, 5.5);     // Methode 4
+double km = convertMetersToKilometers(distance);  // Methode 5
 
-// Each method:
-// - Has one clear job
-// - Can be tested independently
-// - Can be reused in different contexts
-// - Returns a value for further use
+// Jede Methode:
+// - Hat eine klare Aufgabe
+// - Kann unabhängig getestet werden
+// - Kann in verschiedenen Kontexten wiederverwendet werden
+// - Gibt einen Wert zur weiteren Verwendung zurück
 ```
 
-This is **method composition** - building complex functionality from simple, reusable methods!
+Das ist **Methodenkomposition** - Aufbau komplexer Funktionalität aus einfachen, wiederverwendbaren Methoden!
 
 ---
 
-## 8. Local Variables and Scope
+## 8. Lokale Variablen und Gültigkeitsbereich
 
-### What Are Local Variables?
+### Was sind lokale Variablen?
 
-**Local variables** are variables declared inside a method. They:
-- Only exist while the method is executing
-- Are not accessible outside the method
-- Are independent in each method
+**Lokale Variablen** sind Variablen, die innerhalb einer Methode deklariert werden. Sie:
+- Existieren nur während die Methode ausgeführt wird
+- Sind außerhalb der Methode nicht zugänglich
+- Sind in jeder Methode unabhängig
 
-### Scope Definition
+### Gültigkeitsbereich-Definition
 
-**Scope** is the region of code where a variable can be accessed.
+**Gültigkeitsbereich** ist der Bereich des Codes, in dem auf eine Variable zugegriffen werden kann.
 
-### Visual Example: Scope Boundaries
+### Visuelles Beispiel: Gültigkeitsbereich-Grenzen
 
 ```java
 public void methodA() {
-    int x = 10;  // x is LOCAL to methodA
-    System.out.println(x);  // OK - x is in scope
+    int x = 10;  // x ist LOCAL zu methodA
+    System.out.println(x);  // OK - x ist im Gültigkeitsbereich
 }
 
 public void methodB() {
-    System.out.println(x);  // ERROR - x not in scope!
-    // x only exists inside methodA
+    System.out.println(x);  // FEHLER - x nicht im Gültigkeitsbereich!
+    // x existiert nur innerhalb von methodA
 }
 ```
 
-### Scope Visualization
+### Gültigkeitsbereich-Visualisierung
 
 ```
 ┌─────────────────────────────────────┐
-│ Class: Exercise02                   │
+│ Klasse: Exercise02                  │
 │                                     │
 │  ┌──────────────────────────────┐  │
-│  │ Method: methodA()            │  │
+│  │ Methode: methodA()           │  │
 │  │                              │  │
-│  │  int x = 10;  ← Scope of x  │  │
+│  │  int x = 10;  ← Gültigkeitsbereich von x  │  │
 │  │  System.out.println(x);      │  │
 │  │                              │  │
 │  └──────────────────────────────┘  │
 │                                     │
 │  ┌──────────────────────────────┐  │
-│  │ Method: methodB()            │  │
+│  │ Methode: methodB()           │  │
 │  │                              │  │
-│  │  // x is NOT in scope here   │  │
+│  │  // x ist NICHT hier sichtbar│  │
 │  │                              │  │
 │  └──────────────────────────────┘  │
 │                                     │
@@ -751,234 +751,235 @@ public void methodB() {
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-[ASCII Diagram Description: Scope visualization showing variables visible in method scope versus class scope, using boxes to indicate scope boundaries and marking variables as accessible or inaccessible.]
+[ASCII-Diagramm-Beschreibung: Gültigkeitsbereich-Visualisierung zeigt Variablen sichtbar in Methoden-Gültigkeitsbereich versus Klassen-Gültigkeitsbereich, nutzt Kästen um Gültigkeitsbereich-Grenzen zu zeigen und markiert Variablen als zugänglich oder unzugänglich.]
 
-Scope Visualization:
+Gültigkeitsbereich-Visualisierung:
 
 +---------------------------------------------------------------+
-| Class: MissionControl                                         |
+| Klasse: MissionControl                                        |
 |                                                               |
 |  +---------------------------+  +--------------------------+  |
-|  | Method: calculateSpeed()  |  | Method: displayReport()  |  |
+|  | Methode: calculateSpeed() |  | Methode: displayReport() |  |
 |  |                           |  |                          |  |
-|  | double distance = 100.0;  |  | // distance NOT visible  |  |
-|  | double time = 5.0;        |  | // time NOT visible      |  |
-|  | double speed = dist/time; |  | // speed NOT visible     |  |
+|  | double distance = 100.0;  |  | // distance NICHT sichtbar|
+|  | double time = 5.0;        |  | // time NICHT sichtbar   |  |
+|  | double speed = dist/time; |  | // speed NICHT sichtbar  |  |
 |  |                           |  |                          |  |
-|  | [LOCAL SCOPE]             |  | [DIFFERENT SCOPE]        |  |
-|  | Variables exist HERE only |  | Cannot access other      |  |
-|  |                           |  | method's variables       |  |
+|  | [LOKALER BEREICH]         |  | [ANDERER BEREICH]        |  |
+|  | Variablen existieren NUR  |  | Kann nicht auf andere    |  |
+|  | HIER                      |  | Methoden-Variablen       |  |
+|  |                           |  | zugreifen                |  |
 |  +---------------------------+  +--------------------------+  |
 |                                                               |
 +---------------------------------------------------------------+
 
-**Caption:** Variables declared inside a method (local variables) only exist within that method's scope. Other methods cannot see or access them. Use parameters to pass data IN and return values to pass data OUT.
+**Beschriftung:** Variablen, die innerhalb einer Methode deklariert werden (lokale Variablen) existieren nur innerhalb des Gültigkeitsbereichs dieser Methode. Andere Methoden können sie nicht sehen oder darauf zugreifen. Nutze Parameter um Daten HINEIN zu übergeben und Rückgabewerte um Daten HINAUS zu übergeben.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Parameters Are Also Local
+### Parameter sind auch lokal
 
-Parameters are local variables too:
+Parameter sind auch lokale Variablen:
 
 ```java
 public double calculateSpeed(double distance, double time) {
-    // distance and time are LOCAL to this method
-    // They don't exist outside this method
-    double speed = distance / time;  // speed is also local
+    // distance und time sind LOCAL zu dieser Methode
+    // Sie existieren nicht außerhalb dieser Methode
+    double speed = distance / time;  // speed ist auch lokal
     return speed;
 }
 
 public void displayResults() {
-    System.out.println(distance);  // ERROR - distance not in scope
-    System.out.println(speed);     // ERROR - speed not in scope
+    System.out.println(distance);  // FEHLER - distance nicht im Bereich
+    System.out.println(speed);     // FEHLER - speed nicht im Bereich
 }
 ```
 
-### How to Share Data Between Methods
+### Wie man Daten zwischen Methoden teilt
 
-**Option 1: Parameters**
+**Option 1: Parameter**
 ```java
 public void methodA() {
     double result = 42.0;
-    methodB(result);  // Pass via parameter
+    methodB(result);  // Über Parameter übergeben
 }
 
 public void methodB(double value) {
-    System.out.println(value);  // value is now a parameter, in scope
+    System.out.println(value);  // value ist jetzt Parameter, im Bereich
 }
 ```
 
-**Option 2: Return Values**
+**Option 2: Rückgabewerte**
 ```java
 public double methodA() {
     double result = 42.0;
-    return result;  // Return the value
+    return result;  // Gebe den Wert zurück
 }
 
 public void methodB() {
-    double value = methodA();  // Capture return value
+    double value = methodA();  // Erfasse Rückgabewert
     System.out.println(value);
 }
 ```
 
-### Variable Lifetime
+### Variable Lebensdauer
 
-Local variables exist only during method execution:
+Lokale Variablen existieren nur während Methodenausführung:
 
 ```java
 public void processData() {
-    int count = 0;  // Created when method called
+    int count = 0;  // Erstellt, wenn Methode aufgerufen wird
 
     for (int i = 0; i < 10; i++) {
         count++;
     }
 
     System.out.println(count);
-    // count destroyed when method returns
+    // count zerstört wenn Methode zurückkehrt
 }
 ```
 
-Each time you call the method, variables are created fresh!
+Jedes Mal wenn du die Methode aufrufst, werden Variablen neu erstellt!
 
 ---
 
-## 9. Parameter Passing (Pass-by-Value)
+## 9. Parameterübergabe (Übergabe nach Wert)
 
-### What Is Pass-by-Value?
+### Was ist Übergabe nach Wert?
 
-In Java, **parameters are copies** of the original values. Changes to parameters inside a method do NOT affect the original variables.
+In Java sind **Parameter Kopien** der Originalwerte. Änderungen an Parametern innerhalb einer Methode beeinflussen NICHT die Originalvariablen.
 
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-[ASCII Diagram Description: Parameter passing visualization showing the distinction between arguments and parameters, demonstrating value copying for primitive types with before/during/after states.]
+[ASCII-Diagramm-Beschreibung: Parameterübergabe-Visualisierung zeigt die Unterscheidung zwischen Argumenten und Parametern, demonstriert Wertkopie für primitive Typen mit Vor-/Während-/Nach-Zuständen.]
 
-Parameter Passing (Pass-by-Value) for Primitives:
+Parameterübergabe (Übergabe nach Wert) für primitive Typen:
 
-BEFORE METHOD CALL:
+VOR METHODENAUFRUF:
 +-----------------+
-| Calling Method  |
-| int x = 5;      |    Actual Parameter (argument)
+| Aufrufer        |
+| int x = 5;      |    Tatsächlicher Parameter (Argument)
 +-----------------+
 
-METHOD CALL: doubleValue(x)
+METHODENAUFRUF: doubleValue(x)
         |
-        | Value COPIED
+        | Wert KOPIERT
         v
 
-DURING METHOD EXECUTION:
+WÄHREND METHODENAUSFÜHRUNG:
 +-----------------+          +--------------------+
-| Calling Method  |          | doubleValue Method |
-| int x = 5;      |   -->    | int number = 5;    |  Formal Parameter
-| (UNCHANGED)     |          | number = number*2; |  (receives copy)
+| Aufrufer        |          | doubleValue Methode|
+| int x = 5;      |   -->    | int number = 5;    |  Formaler Parameter
+| (UNVERÄNDERT)   |          | number = number*2; |  (erhält Kopie)
 +-----------------+          | number = 10;       |
                              +--------------------+
-    Original                      Local Copy
+    Original                      Lokale Kopie
 
-AFTER METHOD RETURNS:
+NACH METHODENRÜCKKEHR:
 +-----------------+
-| Calling Method  |
-| int x = 5;      |    Original UNCHANGED!
-+-----------------+    (Copy was modified, not original)
+| Aufrufer        |
+| int x = 5;      |    Original UNVERÄNDERT!
++-----------------+    (Kopie war modifiziert, nicht Original)
 
-**Caption:** Java passes primitive parameters by value, meaning methods receive a COPY of the original value. Changes to the parameter inside the method do NOT affect the original variable. To modify a value, return the new value and assign it back.
+**Beschriftung:** Java übergibt primitive Parameter nach Wert, das bedeutet Methoden erhalten eine KOPIE des Originalwertes. Änderungen am Parameter innerhalb der Methode beeinflussen NICHT die Originalvariable. Um einen Wert zu modifizieren, gebe den neuen Wert zurück und weise ihn zurück.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Visual Example
+### Visuelles Beispiel
 
 ```java
 public void doubleValue(int number) {
-    number = number * 2;  // Changes LOCAL copy only
-    System.out.println("Inside method: " + number);
+    number = number * 2;  // Ändert nur LOKALE Kopie
+    System.out.println("In Methode: " + number);
 }
 
-// Calling code:
+// Aufrufender Code:
 int x = 5;
 doubleValue(x);
-System.out.println("After method: " + x);
+System.out.println("Nach Methode: " + x);
 ```
 
-**Output:**
+**Ausgabe:**
 ```
-Inside method: 10
-After method: 5      ← Original x unchanged!
+In Methode: 10
+Nach Methode: 5      ← Original x unverändert!
 ```
 
-### What Happened?
+### Was ist passiert?
 
 ```
-Before call:
+Vor Aufruf:
 ┌─────────────┐
-│ x = 5       │  (Original variable)
+│ x = 5       │  (Originalvariable)
 └─────────────┘
 
-Method call: doubleValue(x)
+Methodenaufruf: doubleValue(x)
 
-During method execution:
+Während Methodenausführung:
 ┌─────────────┐          ┌─────────────┐
-│ x = 5       │          │ number = 5  │  (Copy created)
+│ x = 5       │          │ number = 5  │  (Kopie erstellt)
 └─────────────┘          └─────────────┘
-  Original                  Parameter (local copy)
+  Original                  Parameter (lokale Kopie)
 
-Inside method: number = number * 2
+In Methode: number = number * 2
 
 ┌─────────────┐          ┌─────────────┐
-│ x = 5       │          │ number = 10 │  (Copy modified)
+│ x = 5       │          │ number = 10 │  (Kopie modifiziert)
 └─────────────┘          └─────────────┘
-  Original unchanged       Local copy changed
+  Original unverändert     Lokale Kopie geändert
 
-After method returns:
+Nach Methodenrückkehr:
 ┌─────────────┐
-│ x = 5       │  (Original still 5)
+│ x = 5       │  (Original noch 5)
 └─────────────┘
-  Local copy destroyed
+  Lokale Kopie zerstört
 ```
 
-### How to Get Modified Value Back
+### Wie man den modifizierten Wert zurückbekommt
 
-**Use return values:**
+**Nutze Rückgabewerte:**
 
 ```java
 public int doubleValue(int number) {
     number = number * 2;
-    return number;  // Return modified value
+    return number;  // Gebe modifizierten Wert zurück
 }
 
-// Calling code:
+// Aufrufender Code:
 int x = 5;
-x = doubleValue(x);  // Assign return value back to x
-System.out.println("After method: " + x);  // Now 10!
+x = doubleValue(x);  // Weise Rückgabewert zurück zu x
+System.out.println("Nach Methode: " + x);  // Jetzt 10!
 ```
 
-### Why Pass-by-Value Is Good
+### Warum Übergabe nach Wert gut ist
 
-**Prevents accidental modifications:**
+**Verhindert versehentliche Änderungen:**
 ```java
 public void processData(int count) {
-    count = 0;  // Modifies local copy only
-    // Original count unchanged - safe!
+    count = 0;  // Modifiziert nur lokale Kopie
+    // Original count unverändert - sicher!
 }
 ```
 
-If changing parameters affected originals, debugging would be a nightmare!
+Wenn Parameteränderungen Originale beeinflussen würden, wäre Debugging ein Albtraum!
 
-### Important Note: Objects Behave Differently
+### Wichtiger Hinweis: Objekte verhalten sich anders
 
-Pass-by-value applies to **primitives** (int, double, boolean, etc.). Objects and arrays behave differently - we'll cover that in Lesson 9 (Object-Oriented Programming).
+Übergabe nach Wert gilt für **primitive Typen** (int, double, boolean, usw.). Objekte und Arrays verhalten sich anders - wir behandeln das in Lektion 9 (Objektorientierte Programmierung).
 
-For now, remember: **Primitive parameters are copies.**
+Für jetzt merke dir: **Primitive Parameter sind Kopien.**
 
 ---
 
-## 10. Return vs Print (When to Use Each)
+## 10. Rückgabe vs. Ausgabe (Wann man jede nutzt)
 
-### The Golden Rule
+### Die goldene Regel
 
-**"Calculate = return, Display = print"**
+**"Berechnung = Rückgabe, Anzeige = Ausgabe"**
 
-- Methods that **calculate** should **return** values
-- Methods that **display** should **print** values
+- Methoden, die **berechnen**, sollten Werte **zurückgeben**
+- Methoden, die **anzeigen**, sollten Werte **ausgeben**
 
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
@@ -1022,75 +1023,75 @@ STEP 4: Caller uses the returned value
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Why This Matters
+### Warum das wichtig ist
 
-**Returning values is flexible:**
+**Rückgabewerte sind flexibel:**
 
 ```java
 public double calculateSpeed(double distance, double time) {
-    return distance / time;  // Return for flexibility
+    return distance / time;  // Rückgabe für Flexibilität
 }
 
-// Caller can:
-// 1. Display it
-System.out.println("Speed: " + calculateSpeed(100, 5));
+// Aufrufer kann:
+// 1. Anzeigen
+System.out.println("Geschwindigkeit: " + calculateSpeed(100, 5));
 
-// 2. Store it
+// 2. Speichern
 double speed = calculateSpeed(100, 5);
 
-// 3. Use in calculations
+// 3. In Berechnungen nutzen
 double doubleSpeed = calculateSpeed(100, 5) * 2;
 
-// 4. Use in conditionals
+// 4. In Bedingungen nutzen
 if (calculateSpeed(100, 5) > 20) { ... }
 ```
 
-**Printing values is limited:**
+**Ausgabewerte sind begrenzt:**
 
 ```java
 public void calculateSpeed(double distance, double time) {
-    System.out.println(distance / time);  // Just prints
+    System.out.println(distance / time);  // Gibt nur aus
 }
 
-// Caller can only:
-calculateSpeed(100, 5);  // Prints, but can't capture value!
+// Aufrufer kann nur:
+calculateSpeed(100, 5);  // Gibt aus, kann Wert nicht erfassen!
 
-// Can't store it
-double speed = calculateSpeed(100, 5);  // ERROR - void method
+// Kann nicht speichern
+double speed = calculateSpeed(100, 5);  // FEHLER - void Methode
 
-// Can't use in calculations
-double doubleSpeed = calculateSpeed(100, 5) * 2;  // ERROR
+// Kann nicht in Berechnungen nutzen
+double doubleSpeed = calculateSpeed(100, 5) * 2;  // FEHLER
 
-// Can't use in conditionals
-if (calculateSpeed(100, 5) > 20) { ... }  // ERROR
+// Kann nicht in Bedingungen nutzen
+if (calculateSpeed(100, 5) > 20) { ... }  // FEHLER
 ```
 
-### Separation of Concerns
+### Trennung von Belangen
 
-**Good design separates calculation from presentation:**
+**Gutes Design trennt Berechnung von Präsentation:**
 
 ```java
-// CALCULATION method - returns value
+// BERECHNUNG Methode - gibt Wert zurück
 public double calculateSpeed(double distance, double time) {
     return distance / time;
 }
 
-// DISPLAY method - prints formatted output
+// ANZEIGE Methode - gibt formatierte Ausgabe aus
 public void displaySpeed(double speed) {
-    System.out.println("Speed: " + String.format("%.2f", speed) + " m/h");
+    System.out.println("Geschwindigkeit: " + String.format("%.2f", speed) + " m/h");
 }
 
-// Using both:
-double speed = calculateSpeed(100, 5);  // Calculate
-displaySpeed(speed);                    // Display
+// Beide nutzen:
+double speed = calculateSpeed(100, 5);  // Berechne
+displaySpeed(speed);                    // Zeige an
 
-// Or combine:
+// Oder kombiniere:
 displaySpeed(calculateSpeed(100, 5));
 ```
 
-### Common Mistake: Printing Instead of Returning
+### Häufiger Fehler: Ausgabe statt Rückgabe
 
-**Wrong:**
+**Falsch:**
 ```java
 public double calculateAverage(double[] data) {
     double sum = 0;
@@ -1098,51 +1099,51 @@ public double calculateAverage(double[] data) {
         sum += value;
     }
     double avg = sum / data.length;
-    System.out.println(avg);  // WRONG - should return!
-    // Missing return statement
+    System.out.println(avg);  // FALSCH - sollte zurückgeben!
+    // return-Anweisung fehlt
 }
 ```
 
-**Correct:**
+**Richtig:**
 ```java
 public double calculateAverage(double[] data) {
     double sum = 0;
     for (double value : data) {
         sum += value;
     }
-    return sum / data.length;  // Return for flexibility
+    return sum / data.length;  // Rückgabe für Flexibilität
 }
 
-// Caller decides how to use result:
+// Aufrufer entscheidet wie Ergebnis genutzt wird:
 double avg = calculateAverage(temperatures);
-System.out.println("Average: " + avg);  // Now we print it
+System.out.println("Durchschnitt: " + avg);  // Jetzt geben wir aus
 ```
 
-### When to Use Void (Print)
+### Wann man Void nutzt (Ausgabe)
 
-Use **void** methods when the primary purpose is **display or action**:
+Nutze **void** Methoden, wenn der Hauptzweck **Anzeige oder Aktion** ist:
 
 ```java
-// Display methods - void is appropriate
+// Anzeige-Methoden - void ist angemessen
 public void displayMissionBanner() {
     System.out.println("=== MARS MISSION ===");
 }
 
 public void displaySystemStatus(String system, boolean safe) {
     if (safe) {
-        System.out.println("[" + system + "] SAFE");
+        System.out.println("[" + system + "] SICHER");
     } else {
-        System.out.println("[" + system + "] UNSAFE");
+        System.out.println("[" + system + "] UNSICHER");
     }
 }
 ```
 
-### When to Return Values
+### Wann man Rückgabewerte nutzt
 
-Use **return values** when the method **calculates or retrieves** something:
+Nutze **Rückgabewerte**, wenn die Methode etwas **berechnet oder abruft**:
 
 ```java
-// Calculation methods - return value
+// Berechnungs-Methoden - geben Wert zurück
 public double calculateDistance(double start, double end) {
     return end - start;
 }
@@ -1160,25 +1161,25 @@ public boolean isSystemSafe(double value, double min, double max) {
 }
 ```
 
-### Decision Tree
+### Entscheidungsbaum
 
 ```
-Is the method calculating/retrieving a value?
-├─ YES → Return the value (not void)
-│         Example: calculateSpeed, findMaximum, isTemperatureSafe
+Berechnet oder ruft die Methode einen Wert ab?
+├─ JA → Gebe den Wert zurück (nicht void)
+│       Beispiel: calculateSpeed, findMaximum, isTemperatureSafe
 │
-└─ NO → Is it primarily displaying/performing an action?
-          └─ YES → Use void (don't return)
-                    Example: displayStatus, printReport
+└─ NEIN → Ist es hauptsächlich Anzeige oder Aktion?
+          └─ JA → Nutze void (nicht zurückgeben)
+                  Beispiel: displayStatus, printReport
 ```
 
 ---
 
-## 11. Method Composition (Methods Calling Methods)
+## 11. Methodenkomposition (Methoden aufrufen Methoden)
 
-### What Is Method Composition?
+### Was ist Methodenkomposition?
 
-**Method composition** is when methods call other methods to accomplish complex tasks. This is the heart of modular programming!
+**Methodenkomposition** ist wenn Methoden andere Methoden aufrufen, um komplexe Aufgaben zu erfüllen. Das ist das Herzstück der modularen Programmierung!
 
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
@@ -1237,121 +1238,121 @@ EXECUTION TIMELINE (top to bottom):
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Simple Example
+### Einfaches Beispiel
 
 ```java
 public void generateMissionReport() {
-    displayMissionBanner();    // Call method 1
-    displaySeparator();        // Call method 2
-    displaySystemStatus();     // Call method 3
-    displaySeparator();        // Call method 4
+    displayMissionBanner();    // Rufe Methode 1 auf
+    displaySeparator();        // Rufe Methode 2 auf
+    displaySystemStatus();     // Rufe Methode 3 auf
+    displaySeparator();        // Rufe Methode 4 auf
 }
 ```
 
-One method coordinates others!
+Eine Methode koordiniert andere!
 
-### Integration Example
+### Integrations-Beispiel
 
 ```java
 public void generateDistanceReport() {
-    // Step 1: Get data (calling methods)
+    // Schritt 1: Daten abrufen (Methoden aufrufen)
     double start = getStartingOdometer();
     double end = getEndingOdometer();
 
-    // Step 2: Calculate (calling methods with parameters)
+    // Schritt 2: Berechnen (Methoden mit Parametern aufrufen)
     double distance = calculateDistance(start, end);
     double speed = calculateSpeed(distance, 5.5);
     double km = convertMetersToKilometers(distance);
 
-    // Step 3: Display results
-    System.out.println("Distance: " + distance + " m");
-    System.out.println("Distance: " + km + " km");
-    System.out.println("Speed: " + speed + " m/h");
+    // Schritt 3: Ergebnisse anzeigen
+    System.out.println("Entfernung: " + distance + " m");
+    System.out.println("Entfernung: " + km + " km");
+    System.out.println("Geschwindigkeit: " + speed + " m/h");
 }
 ```
 
-### Benefits of Composition
+### Vorteile der Komposition
 
-**1. Breaks Complex Tasks Into Manageable Pieces**
+**1. Teilt komplexe Aufgaben in verwaltbare Stücke auf**
 
-Instead of one 100-line method, have 10 methods of 10 lines each. Much easier to understand!
+Anstatt einer 100-Zeilen-Methode, 10 Methoden mit je 10 Zeilen. Viel leichter zu verstehen!
 
-**2. Reusability**
+**2. Wiederverwendbarkeit**
 
 ```java
-// These methods can be used individually OR in composition:
-double distance = calculateDistance(start, end);  // Use alone
+// Diese Methoden können einzeln ODER in Komposition genutzt werden:
+double distance = calculateDistance(start, end);  // Nutze allein
 
-// Or in report:
+// Oder in Bericht:
 public void generateReport() {
-    double distance = calculateDistance(start, end);  // Use in composition
+    double distance = calculateDistance(start, end);  // Nutze in Komposition
     ...
 }
 ```
 
-**3. Testability**
+**3. Testbarkeit**
 
-Test each method independently:
+Teste jede Methode unabhängig:
 ```java
-// Test calculateDistance separately
+// Teste calculateDistance separat
 double result = calculateDistance(100, 150);
 assert result == 50;
 
-// Test calculateSpeed separately
+// Teste calculateSpeed separat
 double speed = calculateSpeed(50, 2.5);
 assert speed == 20;
 
-// Then test composition
-generateReport();  // Confident each piece works!
+// Dann teste Komposition
+generateReport();  // Zuversicht, dass jedes Stück funktioniert!
 ```
 
-**4. Maintainability**
+**4. Wartbarkeit**
 
-Change one method without breaking others:
+Ändere eine Methode, ohne andere zu brechen:
 ```java
-// Change distance calculation
+// Ändere Distanzberechnung
 public double calculateDistance(double start, double end) {
-    // New formula or validation
+    // Neue Formel oder Validierung
     return end - start;
 }
 
-// generateReport() still works - it calls the updated method!
+// generateReport() funktioniert noch - es ruft die aktualisierte Methode auf!
 ```
 
-### "One Method, One Job" Principle
+### "Eine Methode, eine Aufgabe" Prinzip
 
-Each method should have **one clear responsibility:**
+Jede Methode sollte **eine klare Verantwortung** haben:
 
-**Bad - One method doing everything:**
+**Schlecht - Eine Methode macht alles:**
 ```java
 public void processEverything() {
-    // Check oxygen
+    // Überprüfe Sauerstoff
     double oxygen = 21.2;
     boolean oxygenSafe = (oxygen >= 19.5 && oxygen <= 23.5);
 
-    // Check temperature
+    // Überprüfe Temperatur
     double temp = 22.5;
     boolean tempSafe = (temp >= 18.0 && temp <= 27.0);
 
-    // Check pressure
+    // Überprüfe Druck
     double pressure = 98.7;
     boolean pressureSafe = (pressure >= 95.0 && pressure <= 105.0);
 
-    // Calculate health
+    // Berechne Gesundheit
     int health = 0;
     if (oxygenSafe) health += 25;
     if (tempSafe) health += 25;
     if (pressureSafe) health += 25;
 
-    // Display everything
-    System.out.println("Oxygen: " + (oxygenSafe ? "SAFE" : "UNSAFE"));
-    System.out.println("Temperature: " + (tempSafe ? "SAFE" : "UNSAFE"));
-    System.out.println("Pressure: " + (pressureSafe ? "SAFE" : "UNSAFE"));
-    System.out.println("Health: " + health);
+    // Zeige alles an
+    System.out.println("Sauerstoff: " + (oxygenSafe ? "SICHER" : "UNSICHER"));
+    System.out.println("Temperatur: " + (tempSafe ? "SICHER" : "UNSICHER"));
+    System.out.println("Druck: " + (pressureSafe ? "SICHER" : "UNSICHER"));
+    System.out.println("Gesundheit: " + health);
 }
 ```
 
-**Good - Multiple focused methods:**
+**Gut - Mehrere fokussierte Methoden:**
 ```java
 public boolean checkOxygenLevel(double oxygenPercent) {
     return (oxygenPercent >= 19.5 && oxygenPercent <= 23.5);
@@ -1374,78 +1375,78 @@ public int calculateSystemHealth(boolean oxygen, boolean temp, boolean pressure)
 }
 
 public void displaySystemStatus(String system, boolean safe) {
-    System.out.println(system + ": " + (safe ? "SAFE" : "UNSAFE"));
+    System.out.println(system + ": " + (safe ? "SICHER" : "UNSICHER"));
 }
 
 public void generateLifeSupportReport() {
-    // Coordinate all checks
+    // Koordiniere alle Überprüfungen
     boolean oxygenSafe = checkOxygenLevel(21.2);
     boolean tempSafe = checkTemperature(22.5);
     boolean pressureSafe = checkPressure(98.7);
 
     int health = calculateSystemHealth(oxygenSafe, tempSafe, pressureSafe);
 
-    displaySystemStatus("Oxygen", oxygenSafe);
-    displaySystemStatus("Temperature", tempSafe);
-    displaySystemStatus("Pressure", pressureSafe);
-    System.out.println("Health: " + health);
+    displaySystemStatus("Sauerstoff", oxygenSafe);
+    displaySystemStatus("Temperatur", tempSafe);
+    displaySystemStatus("Druck", pressureSafe);
+    System.out.println("Gesundheit: " + health);
 }
 ```
 
-Much clearer! Each method has one job, and the coordinator method orchestrates them.
+Viel klarer! Jede Methode hat eine Aufgabe, und die Koordinator-Methode orchestriert sie.
 
 ---
 
-## 12. Helper Methods and Modular Design
+## 12. Hilfsmethoden und modulares Design
 
-### What Are Helper Methods?
+### Was sind Hilfsmethoden?
 
-**Helper methods** are methods that assist other methods by handling specific subtasks. They're the "behind the scenes" workers that make the main coordinator method's job easier.
+**Hilfsmethoden** sind Methoden, die andere Methoden unterstützen, indem sie spezifische Unteraufgaben handhaben. Sie sind die "hinter den Kulissen" Arbeiter, die die Arbeit der Haupt-Koordinator-Methode einfacher machen.
 
-### Coordinator vs. Helper Pattern
+### Koordinator vs. Hilfsmuster
 
-**Coordinator Method:**
-- Orchestrates the overall workflow
-- Calls helper methods in sequence
-- Combines results
-- Often void (displays final result)
+**Koordinator-Methode:**
+- Orchestriert den Gesamtworkflow
+- Ruft Hilfsmethoden in Sequenz auf
+- Kombiniert Ergebnisse
+- Oft void (zeigt Endergebnis an)
 
-**Helper Methods:**
-- Handle specific subtasks
-- Often return values (for coordinator to use)
-- Focused responsibility
-- Reusable
+**Hilfsmethoden:**
+- Handhaben spezifische Unteraufgaben
+- Geben oft Werte zurück (damit Koordinator sie nutzen kann)
+- Fokussierte Verantwortung
+- Wiederverwendbar
 
-### Example: Life Support Analysis
+### Beispiel: Lebenserhaltungs-Analyse
 
 ```java
-// COORDINATOR METHOD
+// KOORDINATOR-METHODE
 public void generateLifeSupportReport() {
-    // 1. Check each subsystem (calling helpers)
+    // 1. Überprüfe jedes Subsystem (rufe Hilfsmethoden auf)
     boolean oxygenSafe = checkOxygenLevel(21.2);
     boolean tempSafe = checkTemperature(22.5);
     boolean pressureSafe = checkPressure(98.7);
     boolean co2Safe = checkCO2Level(4200);
 
-    // 2. Calculate overall health (calling helper)
+    // 2. Berechne Gesamtgesundheit (rufe Hilfsmethode auf)
     int health = calculateSystemHealth(oxygenSafe, tempSafe, pressureSafe, co2Safe);
 
-    // 3. Display each system (calling helper)
-    displaySystemStatus("Oxygen", oxygenSafe);
-    displaySystemStatus("Temperature", tempSafe);
-    displaySystemStatus("Pressure", pressureSafe);
+    // 3. Zeige jedes System an (rufe Hilfsmethode auf)
+    displaySystemStatus("Sauerstoff", oxygenSafe);
+    displaySystemStatus("Temperatur", tempSafe);
+    displaySystemStatus("Druck", pressureSafe);
     displaySystemStatus("CO2", co2Safe);
 
-    // 4. Display overall status
-    System.out.println("System Health: " + health + "/100");
+    // 4. Zeige Gesamtstatus an
+    System.out.println("System-Gesundheit: " + health + "/100");
 }
 
-// HELPER METHOD 1
+// HILFSMETHODE 1
 public boolean checkOxygenLevel(double oxygenPercent) {
     return (oxygenPercent >= 19.5 && oxygenPercent <= 23.5);
 }
 
-// HELPER METHOD 2
+// HILFSMETHODE 2
 public int calculateSystemHealth(boolean o, boolean t, boolean p, boolean c) {
     int count = 0;
     if (o) count++;
@@ -1455,107 +1456,107 @@ public int calculateSystemHealth(boolean o, boolean t, boolean p, boolean c) {
     return count * 25;
 }
 
-// HELPER METHOD 3
+// HILFSMETHODE 3
 public void displaySystemStatus(String systemName, boolean isSafe) {
-    System.out.println("[" + systemName + "] " + (isSafe ? "SAFE" : "UNSAFE"));
+    System.out.println("[" + systemName + "] " + (isSafe ? "SICHER" : "UNSICHER"));
 }
 ```
 
-### Benefits of Modular Design
+### Vorteile modularen Designs
 
-**1. Easier to Understand**
-- Read coordinator method to understand overall flow
-- Read individual helpers to understand specific logic
-- Clear separation of concerns
+**1. Leichter zu verstehen**
+- Lies Koordinator-Methode um Gesamtfluss zu verstehen
+- Lies einzelne Hilfsmethoden um spezifische Logik zu verstehen
+- Klare Trennung von Belangen
 
-**2. Easier to Test**
-- Test each helper method independently
-- Verify checkOxygenLevel(21.2) returns true
-- Verify calculateSystemHealth(true, true, false, true) returns 75
-- Then test coordinator knowing helpers work
+**2. Leichter zu testen**
+- Teste jede Hilfsmethode unabhängig
+- Überprüfe dass checkOxygenLevel(21.2) true zurückgibt
+- Überprüfe dass calculateSystemHealth(true, true, false, true) 75 zurückgibt
+- Teste dann Koordinator wissend dass Hilfsmethoden funktionieren
 
-**3. Easier to Reuse**
-- Helper methods can be called from different coordinators
-- `displaySystemStatus()` works for any system type
-- `calculateSystemHealth()` can be called alone or in composition
+**3. Leichter wiederzuverwenden**
+- Hilfsmethoden können aus verschiedenen Koordinatoren aufgerufen werden
+- `displaySystemStatus()` funktioniert für jeden Systemtyp
+- `calculateSystemHealth()` kann allein oder in Komposition aufgerufen werden
 
-**4. Easier to Maintain**
-- Change oxygen threshold: modify ONE method (checkOxygenLevel)
-- Add new system: add new helper, update coordinator
-- Bug in CO2 check: fix ONE method, others unaffected
+**4. Leichter zu warten**
+- Ändere Sauerstoffschwelle: ändere EINE Methode (checkOxygenLevel)
+- Füge neues System hinzu: füge neue Hilfsmethode hinzu, aktualisiere Koordinator
+- Bug in CO2 Überprüfung: behebe EINE Methode, andere unbeein flusst
 
-**5. Easier to Extend**
-- Want to add humidity monitoring?
-  - Add `checkHumidity()` helper
-  - Update `calculateSystemHealth()` to include it
-  - Call in `generateLifeSupportReport()`
-- Most code remains unchanged!
+**5. Leichter zu erweitern**
+- Willst du Feuchtigkeitsüberwachung hinzufügen?
+  - Füge `checkHumidity()` Hilfsmethode hinzu
+  - Aktualisiere `calculateSystemHealth()` um sie einzubeziehen
+  - Rufe in `generateLifeSupportReport()` auf
+- Meiste Code bleibt unverändert!
 
-### Top-Down Design Process
+### Top-Down Design-Prozess
 
-When facing a complex problem:
+Wenn du einem komplexen Problem gegenüber stehst:
 
-1. **Identify the main task** (coordinator)
-2. **Break into subtasks** (helpers)
-3. **Implement each subtask** as a separate method
-4. **Coordinator calls helpers** in appropriate order
-5. **Test each piece** independently
-6. **Test complete system** (coordinator)
+1. **Identifiziere die Hauptaufgabe** (Koordinator)
+2. **Teile in Unteraufgaben** (Hilfsmethoden)
+3. **Implementiere jede Unteraufgabe** als separate Methode
+4. **Koordinator ruft Hilfsmethoden** in geeigneter Reihenfolge auf
+5. **Teste jedes Stück** unabhängig
+6. **Teste komplett System** (Koordinator)
 
-**Example: Mission Data Analysis**
+**Beispiel: Missionsdata-Analyse**
 
-1. Main task: Analyze temperature, radiation, pressure data
-2. Subtasks:
-   - Calculate average (helper)
-   - Find minimum (helper)
-   - Find maximum (helper)
-   - Count above threshold (helper)
-   - Display statistics (helper)
-3. Implement each helper
-4. Coordinator calls helpers for each data type
-5. Test each helper with sample data
-6. Test coordinator with complete dataset
+1. Hauptaufgabe: Analysiere Temperatur-, Strahlungs-, Druckdaten
+2. Unteraufgaben:
+   - Berechne Durchschnitt (Hilfsmethode)
+   - Finde Minimum (Hilfsmethode)
+   - Finde Maximum (Hilfsmethode)
+   - Zähle über Schwelle (Hilfsmethode)
+   - Zeige Statistiken an (Hilfsmethode)
+3. Implementiere jede Hilfsmethode
+4. Koordinator ruft Hilfsmethoden für jeden Datentyp auf
+5. Teste jede Hilfsmethode mit Beispieldaten
+6. Teste Koordinator mit vollständigem Dataset
 
-### Visibility Note
+### Sichtbarkeit-Hinweis
 
-For now, all methods are `public`. In Lesson 9 (Object-Oriented Programming), you'll learn about `private` helper methods that can only be called from within the same class. This further encapsulates implementation details!
+Im Moment sind alle Methoden `public`. In Lektion 9 (Objektorientierte Programmierung) lernst du über `private` Hilfsmethoden, die nur innerhalb derselben Klasse aufgerufen werden können. Dies kapselt Implementierungsdetails weiter ein!
 
 ---
 
-## 13. Integration with Previous Lessons
+## 13. Integration mit vorherigen Lektionen
 
-Methods are not standalone - they integrate with everything you've learned!
+Methoden sind nicht eigenständig - sie integrieren sich mit allem, was du gelernt hast!
 
-### Integration with Lesson 1: Variables and Data Types
+### Integration mit Lektion 1: Variablen und Datentypen
 
-**Local Variables in Methods:**
+**Lokale Variablen in Methoden:**
 ```java
 public double calculateSpeed(double distance, double time) {
-    double speed = distance / time;  // Local variable
+    double speed = distance / time;  // Lokale Variable
     return speed;
 }
 ```
 
-**Parameters Are Typed Variables:**
+**Parameter sind typisierte Variablen:**
 ```java
 public void displayStatus(int sol, String status) {
-    // sol is int, status is String
+    // sol ist int, status ist String
     System.out.println("[SOL " + sol + "] " + status);
 }
 ```
 
-**Return Types Match Variable Types:**
+**Rückgabetypen entsprechen Variablentypen:**
 ```java
 public double getTemperature() {
-    return -41.5;  // double return value
+    return -41.5;  // double Rückgabewert
 }
 
-double temp = getTemperature();  // Store in double variable
+double temp = getTemperature();  // Speichern in double Variable
 ```
 
-### Integration with Lesson 2: Conditionals
+### Integration mit Lektion 2: Bedingungen
 
-**Conditionals Inside Methods:**
+**Bedingungen innerhalb Methoden:**
 ```java
 public boolean isTemperatureSafe(double tempCelsius) {
     if (tempCelsius >= -50.0 && tempCelsius <= 0.0) {
@@ -1564,48 +1565,48 @@ public boolean isTemperatureSafe(double tempCelsius) {
         return false;
     }
 
-    // Or more concisely:
+    // Oder prägnanter:
     // return (tempCelsius >= -50.0 && tempCelsius <= 0.0);
 }
 ```
 
-**Boolean Return Values for Decisions:**
+**Boolesche Rückgabewerte für Entscheidungen:**
 ```java
 public boolean checkOxygenLevel(double oxygenPercent) {
     return (oxygenPercent >= 19.5 && oxygenPercent <= 23.5);
 }
 
-// Using in conditional:
+// In Bedingung nutzen:
 if (checkOxygenLevel(21.2)) {
-    System.out.println("Oxygen level safe");
+    System.out.println("Sauerstoffniveau sicher");
 } else {
-    System.out.println("Oxygen level UNSAFE!");
+    System.out.println("Sauerstoffniveau UNSICHER!");
 }
 ```
 
-**Multi-Path Logic in Methods:**
+**Multi-Pfad Logik in Methoden:**
 ```java
 public String determineStatus(int healthScore) {
     if (healthScore >= 90) {
-        return "EXCELLENT";
+        return "AUSGEZEICHNET";
     } else if (healthScore >= 75) {
-        return "GOOD";
+        return "GUT";
     } else if (healthScore >= 50) {
-        return "FAIR";
+        return "BEFRIEDIGEND";
     } else {
-        return "CRITICAL";
+        return "KRITISCH";
     }
 }
 ```
 
-### Integration with Lesson 3: Loops
+### Integration mit Lektion 3: Schleifen
 
-**Loops Inside Methods:**
+**Schleifen innerhalb Methoden:**
 ```java
 public double calculateAverage(double[] data) {
     double sum = 0.0;
 
-    for (double value : data) {  // Enhanced for-each loop
+    for (double value : data) {  // Erweiterte for-each Schleife
         sum += value;
     }
 
@@ -1613,14 +1614,14 @@ public double calculateAverage(double[] data) {
 }
 ```
 
-**Accumulator Pattern in Methods:**
+**Akkumulator-Muster in Methoden:**
 ```java
 public int countAboveThreshold(double[] data, double threshold) {
-    int count = 0;  // Accumulator
+    int count = 0;  // Akkumulator
 
     for (double value : data) {
         if (value > threshold) {
-            count++;  // Accumulate
+            count++;  // Akkumuliere
         }
     }
 
@@ -1628,7 +1629,7 @@ public int countAboveThreshold(double[] data, double threshold) {
 }
 ```
 
-**Standard For Loop in Methods:**
+**Standard For-Schleife in Methoden:**
 ```java
 public double findMaximum(double[] data) {
     double max = data[0];
@@ -1643,14 +1644,14 @@ public double findMaximum(double[] data) {
 }
 ```
 
-### Integration with Lesson 4: Arrays
+### Integration mit Lektion 4: Arrays
 
-**Arrays as Method Parameters:**
+**Arrays als Methoden-Parameter:**
 ```java
 public double calculateAverage(double[] data) {
-    // data is an array parameter
-    // Can access data.length
-    // Can iterate through elements
+    // data ist ein Array-Parameter
+    // Kann data.length zugreifen
+    // Kann durch Elemente iterieren
     double sum = 0.0;
     for (double value : data) {
         sum += value;
@@ -1658,18 +1659,18 @@ public double calculateAverage(double[] data) {
     return sum / data.length;
 }
 
-// Calling:
+// Aufrufen:
 double[] temperatures = {-42.5, -38.9, -45.1};
 double avg = calculateAverage(temperatures);
 ```
 
-**Processing Array Elements:**
+**Array-Elemente verarbeiten:**
 ```java
 public int countInRange(double[] data, double min, double max) {
     int count = 0;
 
-    for (double value : data) {  // Array traversal
-        if (value >= min && value <= max) {  // Conditional check
+    for (double value : data) {  // Array-Durchlauf
+        if (value >= min && value <= max) {  // Bedingte Überprüfung
             count++;
         }
     }
@@ -1678,9 +1679,9 @@ public int countInRange(double[] data, double min, double max) {
 }
 ```
 
-**Array Processing Patterns:**
+**Array-Verarbeitungsmuster:**
 ```java
-// Find minimum
+// Finde Minimum
 public double findMinimum(double[] data) {
     double min = data[0];
     for (int i = 1; i < data.length; i++) {
@@ -1691,7 +1692,7 @@ public double findMinimum(double[] data) {
     return min;
 }
 
-// Find maximum
+// Finde Maximum
 public double findMaximum(double[] data) {
     double max = data[0];
     for (int i = 1; i < data.length; i++) {
@@ -1703,35 +1704,35 @@ public double findMaximum(double[] data) {
 }
 ```
 
-### Full Integration Example
+### Vollständiges Integrations-Beispiel
 
-This example combines ALL lessons (1-5):
+Dieses Beispiel kombiniert ALLE Lektionen (1-5):
 
 ```java
 /**
- * Analyze temperature data and determine status
+ * Analysiere Temperaturdaten und bestimme Status
  *
  * INTEGRATION:
- * - Lesson 1 (Variables): Local variables, types
- * - Lesson 2 (Conditionals): Safety checks, decisions
- * - Lesson 3 (Loops): Array traversal, accumulation
- * - Lesson 4 (Arrays): Array parameter, processing
- * - Lesson 5 (Methods): Modular organization
+ * - Lektion 1 (Variablen): Lokale Variablen, Typen
+ * - Lektion 2 (Bedingungen): Sicherheitsüberprüfungen, Entscheidungen
+ * - Lektion 3 (Schleifen): Array-Durchlauf, Akkumulation
+ * - Lektion 4 (Arrays): Array-Parameter, Verarbeitung
+ * - Lektion 5 (Methoden): Modulare Organisation
  */
 public void analyzeTemperatureData(double[] temperatures) {
-    // Lesson 1: Variables with appropriate types
+    // Lektion 1: Variablen mit angemessenen Typen
     double sum = 0.0;
     double min = temperatures[0];
     double max = temperatures[0];
     int dangerousCount = 0;
 
-    // Lesson 3: Loop to process data
-    // Lesson 4: Array traversal
+    // Lektion 3: Schleife zur Datenverarbeitung
+    // Lektion 4: Array-Durchlauf
     for (double temp : temperatures) {
-        // Lesson 3: Accumulator pattern
+        // Lektion 3: Akkumulator-Muster
         sum += temp;
 
-        // Lesson 2: Conditional comparisons
+        // Lektion 2: Bedingte Vergleiche
         if (temp < min) {
             min = temp;
         }
@@ -1739,89 +1740,89 @@ public void analyzeTemperatureData(double[] temperatures) {
             max = temp;
         }
 
-        // Lesson 2: Conditional counting
+        // Lektion 2: Bedingte Zählung
         if (temp < -45.0 || temp > 0.0) {
             dangerousCount++;
         }
     }
 
-    // Lesson 1: Calculate average
+    // Lektion 1: Berechne Durchschnitt
     double average = sum / temperatures.length;
 
-    // Display results (Lesson 5: void method displays)
-    System.out.println("Temperature Analysis:");
+    // Zeige Ergebnisse an (Lektion 5: void Methode zeigt an)
+    System.out.println("Temperatur-Analyse:");
     System.out.println("  Minimum: " + min + " °C");
     System.out.println("  Maximum: " + max + " °C");
-    System.out.println("  Average: " + String.format("%.1f", average) + " °C");
-    System.out.println("  Dangerous readings: " + dangerousCount);
+    System.out.println("  Durchschnitt: " + String.format("%.1f", average) + " °C");
+    System.out.println("  Gefährliche Messwerte: " + dangerousCount);
 
-    // Lesson 2: Decision based on analysis
+    // Lektion 2: Entscheidung basierend auf Analyse
     if (dangerousCount > 0) {
-        System.out.println("  STATUS: CAUTION - Extreme temperatures detected");
+        System.out.println("  STATUS: WARNUNG - Extreme Temperaturen erkannt");
     } else {
-        System.out.println("  STATUS: All temperatures within safe range");
+        System.out.println("  STATUS: Alle Temperaturen im sicheren Bereich");
     }
 }
 ```
 
-This one method demonstrates mastery of all five lessons!
+Diese eine Methode zeigt Beherrschung aller fünf Lektionen!
 
 ---
 
-## 14. 7 Common Method Pitfalls
+## 14. 7 häufige Methoden-Fallstricke
 
-Understanding common mistakes helps you avoid them. Here are the 7 most common method pitfalls with prevention strategies.
+Das Verständnis häufiger Fehler hilft dir, sie zu vermeiden. Hier sind die 7 häufigsten Methoden-Fallstricke mit Präventionsstrategien.
 
-### Pitfall 1: Forgetting Return Statement in Non-Void Methods
+### Fallstrick 1: Return-Anweisung in Nicht-Void-Methoden vergessen
 
-**What It Is:**
-Method has a return type but no return statement.
+**Was es ist:**
+Methode hat einen Rückgabetyp, aber keine return-Anweisung.
 
-**Why It Happens:**
-Students focus on the calculation but forget to return the result.
+**Warum es passiert:**
+Schüler konzentrieren sich auf die Berechnung, vergessen aber das Ergebnis zurückzugeben.
 
-**Example (Wrong):**
+**Beispiel (Falsch):**
 ```java
 public double calculateSpeed(double distance, double time) {
     double speed = distance / time;
-    // Missing return statement!
+    // return-Anweisung fehlt!
 }
 ```
 
-**Compiler Error:**
+**Compiler-Fehler:**
 ```
 error: missing return statement
 }
 ^
 ```
 
-**How to Fix It:**
-1. Check the return type in the method signature
-2. If it's NOT `void`, you MUST have a return statement
-3. Return statement must return a value matching the return type
-4. Every execution path must reach a return statement
+**Wie man es behebt:**
+1. Überprüfe den Rückgabetyp in der Methodensignatur
+2. Wenn es NICHT `void` ist, MUSST du eine return-Anweisung haben
+3. Return-Anweisung muss einen Wert zurückgeben, der dem Rückgabetyp entspricht
+4. Jeder Ausführungspfad muss eine return-Anweisung erreichen
 
-**Example (Correct):**
+**Beispiel (Richtig):**
 ```java
 public double calculateSpeed(double distance, double time) {
     double speed = distance / time;
-    return speed;  // Must return a value!
+    return speed;  // Muss einen Wert zurückgeben!
 }
 
-// Or more concisely:
+// Oder prägnanter:
 public double calculateSpeed(double distance, double time) {
     return distance / time;
 }
 ```
 
-**Prevention Tips:**
-- If return type isn't void, immediately write `return ...;` as placeholder
-- Compiler catches this error - read error messages carefully
-- Think: "What value should this method give back?"
-- Test each method as you write it
+**Präventions-Tipps:**
+- Wenn der Rückgabetyp nicht void ist, schreibe sofort `return ...;` als Platzhalter
+- Compiler fängt diesen Fehler - lese Fehlermeldungen sorgfältig
+- Denke: "Welcher Wert sollte diese Methode zurückgeben?"
+- Teste jede Methode während du sie schreibst
 
-**Reflection Question:**
-Why does Java require a return statement for non-void methods? (Answer: The method promises to return a value - the caller depends on it!)
+**Reflexions-Frage:**
+Warum verlangt Java eine return-Anweisung für Nicht-Void-Methoden? (Antwort: Die Methode verspricht, einen Wert zurückzugeben - der Aufrufer ist darauf angewiesen!)
 
 ---
 
@@ -2231,165 +2232,165 @@ What happens when a local variable shadows a parameter? (Answer: Local variable 
 
 ---
 
-### Summary of 7 Pitfalls
+### Zusammenfassung der 7 Fallstricke
 
-| # | Pitfall | Prevention |
-|---|---------|------------|
-| 1 | Missing return statement | If not void, MUST return matching type |
-| 2 | Mismatched parameter types | Check signature, match types exactly |
-| 3 | Ignoring return values | Always capture or use return values |
-| 4 | Printing vs. returning | Calculate = return, Display = print |
-| 5 | Variable scope errors | Use parameters/returns to pass data |
-| 6 | Pass-by-value confusion | Return modified values, don't expect parameter changes |
-| 7 | Shadowing parameters | Use distinct names for parameters and locals |
+| # | Fallstrick | Prävention |
+|---|-----------|------------|
+| 1 | Return-Anweisung fehlt | Wenn nicht void, MUSS passenden Typ zurückgeben |
+| 2 | Nicht übereinstimmende Parameter-Typen | Überprüfe Signatur, stimme Typen genau ab |
+| 3 | Rückgabewerte ignorieren | Erfasse oder nutze immer Rückgabewerte |
+| 4 | Ausgabe vs. Rückgabe | Berechnung = Rückgabe, Anzeige = Ausgabe |
+| 5 | Variable Gültigkeitsbereich-Fehler | Nutze Parameter/Rückgaben um Daten zu übergeben |
+| 6 | Übergabe-nach-Wert-Verwirrung | Gebe modifizierte Werte zurück, erwarte keine Parameteränderungen |
+| 7 | Parameter verschatten | Nutze verschiedene Namen für Parameter und lokale Variablen |
 
-Study these carefully! They're the most common method mistakes.
-
----
-
-## 15. Exercise Descriptions
-
-### Exercise 1: Mission Control Communications
-
-**File:** `Exercise01.java`
-**Sol Range:** Sol 172-178 (7 Sols)
-**Time Estimate:** 30-40 minutes
-**Scaffolding:** Heavy (60% provided)
-
-**Learning Focus:**
-- Void methods without parameters
-- Void methods with parameters
-- Method invocation
-- Organizing repeated actions
-
-**Mission Context:**
-Create mission control communication methods that display formatted status messages. You'll encapsulate repeated display patterns into reusable methods.
-
-**Required Methods:**
-
-1. **`displayMissionBanner()`** - Void, no parameters
-   - Display mission control header
-   - Always the same output
-   - Demonstrates basic method encapsulation
-
-2. **`displaySeparator()`** - Void, no parameters
-   - Print separator line (48 equals signs)
-   - Reusable formatting element
-
-3. **`displaySolStatus(int solNumber, String status)`** - Void, with parameters
-   - Display Sol-specific status
-   - Parameters customize output
-   - Format: `[SOL ###] STATUS: message`
-
-4. **`displaySensorAlert(String sensorName, double value, String unit)`** - Void, with parameters
-   - Display sensor alert with all details
-   - Three parameters of different types
-   - Format: `[ALERT] SensorName: value unit`
-
-**What You'll Learn:**
-- How to define void methods
-- When to use parameters
-- How methods make code more organized
-- How one method can handle multiple cases (via parameters)
-
-**Expected Completion:**
-- 4 methods implemented
-- Program compiles without errors
-- Output matches expected format
-- Reflection questions answered
+Studiere diese sorgfältig! Sie sind die häufigsten Methoden-Fehler.
 
 ---
 
-### Exercise 2: Rover Distance Calculations
+## 15. Aufgabenbeschreibungen
 
-**File:** `Exercise02.java`
-**Sol Range:** Sol 179-188 (10 Sols)
-**Time Estimate:** 35-45 minutes
-**Scaffolding:** Moderate (40% provided)
+### Aufgabe 1: Missionssteuerungs-Kommunikation
 
-**Learning Focus:**
-- Methods with return values (no parameters)
-- Methods with both parameters and return values
-- Using return values in calculations
-- Distinguishing return vs. print
+**Datei:** `Exercise01.java`
+**Sol-Bereich:** Sol 172-178 (7 Sols)
+**Zeitschätzung:** 30-40 Minuten
+**Gerüstbau:** Umfangreich (60% bereitgestellt)
 
-**Mission Context:**
-Create calculation methods for rover navigation. Methods compute distances, speeds, and travel times based on sensor data.
+**Lern-Fokus:**
+- Void-Methoden ohne Parameter
+- Void-Methoden mit Parametern
+- Methoden-Aufrufe
+- Wiederholte Aktionen organisieren
 
-**Required Methods:**
+**Missionskontext:**
+Erstelle Missionssteuerungs-Kommunikationsmethoden, die formatierte Statusmeldungen anzeigen. Du wirst wiederholte Anzeige-Muster in wiederverwendbaren Methoden kapseln.
 
-1. **`getStartingOdometer()`** - Returns double, no parameters (EXAMPLE PROVIDED)
-   - Returns starting odometer reading
-   - Demonstrates simple return
+**Erforderliche Methoden:**
 
-2. **`getEndingOdometer()`** - Returns double, no parameters
-   - Returns ending odometer reading
-   - YOU implement following the pattern
+1. **`displayMissionBanner()`** - Void, keine Parameter
+   - Zeige Missionssteuerungs-Header an
+   - Immer gleiche Ausgabe
+   - Demonstriert grundlegende Methoden-Kapselung
 
-3. **`calculateDistance(double start, double end)`** - Returns double (EXAMPLE PROVIDED)
-   - Computes distance traveled
-   - Shows parameters + return value
+2. **`displaySeparator()`** - Void, keine Parameter
+   - Gib Trennlinie aus (48 Gleichheitszeichen)
+   - Wiederverwendbares Format-Element
 
-4. **`calculateSpeed(double distance, double time)`** - Returns double
-   - Computes average speed
-   - Formula: speed = distance / time
-   - YOU implement
+3. **`displaySolStatus(int solNumber, String status)`** - Void, mit Parametern
+   - Zeige Sol-spezifischen Status an
+   - Parameter passen Ausgabe an
+   - Format: `[SOL ###] STATUS: Nachricht`
 
-5. **`convertMetersToKilometers(double meters)`** - Returns double
-   - Unit conversion
-   - Formula: km = meters / 1000
-   - YOU implement
+4. **`displaySensorAlert(String sensorName, double value, String unit)`** - Void, mit Parametern
+   - Zeige Sensor-Alarm mit allen Details an
+   - Drei Parameter verschiedener Typen
+   - Format: `[ALERT] SensorName: Wert Einheit`
 
-6. **`calculateFuelEfficiency(double distance, double fuel)`** - Returns double
-   - Computes meters per liter
-   - Formula: efficiency = distance / fuel
-   - YOU implement
+**Was du lernen wirst:**
+- Wie man Void-Methoden definiert
+- Wann man Parameter nutzt
+- Wie Methoden Code besser organisieren
+- Wie eine Methode mehrere Fälle handhaben kann (via Parameter)
 
-7. **`displayDistanceReport()`** - Void method
-   - COORDINATOR method
-   - Calls ALL calculation methods
-   - Demonstrates method composition
-   - YOU implement
-
-**What You'll Learn:**
-- How to return values from methods
-- Why returning is more flexible than printing
-- How to use return values in other calculations
-- Method composition (methods calling methods)
-
-**Key Concept:**
-"Calculate = return, Display = print"
-
-**Expected Completion:**
-- 5 TODOs implemented
-- All calculations correct
-- Return values used properly
-- Complete distance report generated
+**Erwartete Fertigstellung:**
+- 4 Methoden implementiert
+- Programm kompiliert ohne Fehler
+- Ausgabe entspricht erwartetes Format
+- Reflexions-Fragen beantwortet
 
 ---
 
-### Exercise 3: Life Support System Manager
+### Aufgabe 2: Rover-Entfernungs-Berechnungen
 
-**File:** `Exercise03.java`
-**Sol Range:** Sol 189-203 (15 Sols)
-**Time Estimate:** 45-60 minutes
-**Scaffolding:** Light (20% provided)
+**Datei:** `Exercise02.java`
+**Sol-Bereich:** Sol 179-188 (10 Sols)
+**Zeitschätzung:** 35-45 Minuten
+**Gerüstbau:** Moderat (40% bereitgestellt)
 
-**Learning Focus:**
-- Breaking complex systems into multiple methods
-- Methods calling other methods (composition)
-- Boolean return values for decision making
-- Integration with conditionals from Lesson 2
+**Lern-Fokus:**
+- Methoden mit Rückgabewerten (keine Parameter)
+- Methoden mit Parametern und Rückgabewerten
+- Rückgabewerte in Berechnungen nutzen
+- Rückgabe vs. Ausgabe unterscheiden
 
-**Mission Context:**
-Create a modular life support monitoring system with multiple subsystems (oxygen, temperature, pressure, CO2). Each subsystem has its own check method, and a coordinator method combines all checks into a comprehensive report.
+**Missionskontext:**
+Erstelle Berechnungs-Methoden für Rover-Navigation. Methoden berechnen Entfernungen, Geschwindigkeiten und Reisezeiten basierend auf Sensordaten.
 
-**System Constants Provided:**
-- Oxygen range: 19.5% - 23.5%
-- Temperature range: 18.0°C - 27.0°C
-- Pressure range: 95.0 kPa - 105.0 kPa
-- CO2 maximum: 5000 PPM
-- Emergency threshold: 75
+**Erforderliche Methoden:**
+
+1. **`getStartingOdometer()`** - Gibt double zurück, keine Parameter (BEISPIEL BEREITGESTELLT)
+   - Gibt Anfangs-Odometer-Messwert zurück
+   - Demonstriert einfache Rückgabe
+
+2. **`getEndingOdometer()`** - Gibt double zurück, keine Parameter
+   - Gibt End-Odometer-Messwert zurück
+   - DU implementierst nach dem Muster
+
+3. **`calculateDistance(double start, double end)`** - Gibt double zurück (BEISPIEL BEREITGESTELLT)
+   - Berechnet zurückgelegte Entfernung
+   - Zeigt Parameter + Rückgabewert
+
+4. **`calculateSpeed(double distance, double time)`** - Gibt double zurück
+   - Berechnet Durchschnittsgeschwindigkeit
+   - Formel: Geschwindigkeit = Entfernung / Zeit
+   - DU implementierst
+
+5. **`convertMetersToKilometers(double meters)`** - Gibt double zurück
+   - Einheiten-Konvertierung
+   - Formel: km = Meter / 1000
+   - DU implementierst
+
+6. **`calculateFuelEfficiency(double distance, double fuel)`** - Gibt double zurück
+   - Berechnet Meter pro Liter
+   - Formel: Effizienz = Entfernung / Treibstoff
+   - DU implementierst
+
+7. **`displayDistanceReport()`** - Void-Methode
+   - KOORDINATOR-Methode
+   - Ruft ALLE Berechnungs-Methoden auf
+   - Demonstriert Methodenkomposition
+   - DU implementierst
+
+**Was du lernen wirst:**
+- Wie man Werte aus Methoden zurückgibt
+- Warum Rückgabe flexibler ist als Ausgabe
+- Wie man Rückgabewerte in anderen Berechnungen nutzt
+- Methodenkomposition (Methoden rufen Methoden auf)
+
+**Schlüssel-Konzept:**
+"Berechnung = Rückgabe, Anzeige = Ausgabe"
+
+**Erwartete Fertigstellung:**
+- 5 TODOs implementiert
+- Alle Berechnungen korrekt
+- Rückgabewerte richtig genutzt
+- Vollständiger Entfernungs-Bericht generiert
+
+---
+
+### Aufgabe 3: Lebenserhaltungs-System-Manager
+
+**Datei:** `Exercise03.java`
+**Sol-Bereich:** Sol 189-203 (15 Sols)
+**Zeitschätzung:** 45-60 Minuten
+**Gerüstbau:** Leicht (20% bereitgestellt)
+
+**Lern-Fokus:**
+- Komplexe Systeme in mehrere Methoden aufteilen
+- Methoden rufen andere Methoden auf (Komposition)
+- Boolesche Rückgabewerte für Entscheidungslogik
+- Integration mit Bedingungen aus Lektion 2
+
+**Missionskontext:**
+Erstelle ein modulares Lebenserhaltungs-Überwachungs-System mit mehreren Subsystemen (Sauerstoff, Temperatur, Druck, CO2). Jedes Subsystem hat seine eigene Check-Methode, und eine Koordinator-Methode kombiniert alle Überprüfungen in einen umfassenden Bericht.
+
+**Bereitgestellte System-Konstanten:**
+- Sauerstoff-Bereich: 19,5% - 23,5%
+- Temperatur-Bereich: 18,0°C - 27,0°C
+- Druck-Bereich: 95,0 kPa - 105,0 kPa
+- CO2-Maximum: 5000 PPM
+- Notfall-Schwelle: 75
 
 **Required Methods:**
 
@@ -2527,7 +2528,7 @@ This exercise demonstrates you've mastered the fundamentals of programming!
 
 ---
 
-## 16. Reflection Questions
+## 16. Reflexionsfragen
 
 Reflection questions help you think about WHY, not just HOW. Answer these thoughtfully after completing each exercise.
 
@@ -2677,9 +2678,9 @@ Good method names:
 
 ---
 
-## 17. Additional Challenges
+## 17. Zusätzliche Herausforderungen
 
-After completing all four exercises, challenge yourself with these extensions!
+Nach Abschluss aller vier Aufgaben fordere dich mit diesen Erweiterungen selbst heraus!
 
 ### Challenge 1: Enhanced Communications
 
@@ -2904,242 +2905,242 @@ public void analyzeDataModular(double[] temps, double[] radiation, double[] pres
 
 ---
 
-## 18. Sol Numbering Reference
+## 18. Sol-Nummerierungsreferenz
 
-This lesson continues the Mars mission narrative chronologically.
+Diese Lektion setzt die Mars-Missions-Erzählung chronologisch fort.
 
-### Complete Mission Timeline
+### Vollständige Missions-Zeitleiste
 
-| Lesson | Sol Range | Duration | Topic |
-|--------|-----------|----------|-------|
-| Lesson 1 | Sol 1-30 | 30 Sols | Variables and Data Types |
-| Lesson 2 | Sol 31-60 | 30 Sols | Conditionals and Boolean Logic |
-| Lesson 3 | Sol 90-130 | 41 Sols | Loops and Iteration |
-| Lesson 4 | Sol 131-171 | 41 Sols | Arrays and Collections |
-| **Lesson 5** | **Sol 172-212** | **41 Sols** | **Methods and Modular Programming** |
-| Lesson 6 | Sol 213+ | TBD | Searching Algorithms |
+| Lektion | Sol-Bereich | Dauer | Thema |
+|---------|-------------|-------|-------|
+| Lektion 1 | Sol 1-30 | 30 Sols | Variablen und Datentypen |
+| Lektion 2 | Sol 31-60 | 30 Sols | Bedingungen und Boolesche Logik |
+| Lektion 3 | Sol 90-130 | 41 Sols | Schleifen und Iteration |
+| Lektion 4 | Sol 131-171 | 41 Sols | Arrays und Sammlungen |
+| **Lektion 5** | **Sol 172-212** | **41 Sols** | **Methoden und modulare Programmierung** |
+| Lektion 6 | Sol 213+ | TBD | Such-Algorithmen |
 
-### Lesson 5 Breakdown
+### Lektion 5 Aufschlüsselung
 
-| Exercise | Sol Range | Duration | Learning Focus | Scaffolding |
-|----------|-----------|----------|----------------|-------------|
-| Exercise 1 | Sol 172-178 | 7 Sols | Void methods (no params & with params) | 60% |
-| Exercise 2 | Sol 179-188 | 10 Sols | Return values | 40% |
-| Exercise 3 | Sol 189-203 | 15 Sols | Method composition, integration | 20% |
-| Exercise 4 | Sol 204-212 | 9 Sols | Full integration, student design | 10% |
+| Aufgabe | Sol-Bereich | Dauer | Lern-Fokus | Gerüstbau |
+|---------|-------------|-------|-----------|----------|
+| Aufgabe 1 | Sol 172-178 | 7 Sols | Void-Methoden (ohne/mit Parametern) | 60% |
+| Aufgabe 2 | Sol 179-188 | 10 Sols | Rückgabewerte | 40% |
+| Aufgabe 3 | Sol 189-203 | 15 Sols | Methodenkomposition, Integration | 20% |
+| Aufgabe 4 | Sol 204-212 | 9 Sols | Vollständige Integration, Schüler-Design | 10% |
 
-**Total:** 41 Sols (consistent with Lessons 3 and 4)
+**Gesamt:** 41 Sols (konsistent mit Lektionen 3 und 4)
 
-### Narrative Continuity
+### Erzählungs-Kontinuität
 
-**Mission Progression:**
-- Sols 1-171: Established foundational programming skills
-- **Sols 172-212: Learning to organize code modularly**
-  - Sol 172-178: Communications systems
-  - Sol 179-188: Navigation calculations
-  - Sol 189-203: Life support monitoring
-  - Sol 204-212: Comprehensive data analysis
-- Sol 213+: Advanced algorithms and data processing
+**Missions-Fortschritt:**
+- Sols 1-171: Etablierte fundamentale Programmierfertigkeiten
+- **Sols 172-212: Lernen Code modular zu organisieren**
+  - Sol 172-178: Kommunikationssysteme
+  - Sol 179-188: Navigations-Berechnungen
+  - Sol 189-203: Lebenserhaltungs-Überwachung
+  - Sol 204-212: Umfassende Daten-Analyse
+- Sol 213+: Erweiterte Algorithmen und Datenverarbeitung
 
-The mission continues to grow in complexity as your programming skills advance!
+Die Mission wächst in Komplexität, während deine Programmierfertigkeiten voranschreiten!
 
 ---
 
-## 19. Glossary of Method Terms
+## 19. Glossar der Methoden-Begriffe
 
-**Method**
-A named block of code that performs a specific task. Can be called (invoked) multiple times.
+**Methode**
+Ein benannter Codeblock, der eine bestimmte Aufgabe ausführt. Kann mehrmals aufgerufen (aufgefordert) werden.
 
-**Method Signature**
-The declaration of a method including return type, name, and parameter list.
-Example: `public double calculateSpeed(double distance, double time)`
+**Methodensignatur**
+Die Deklaration einer Methode einschließlich Rückgabetyp, Name und Parameterliste.
+Beispiel: `public double calculateSpeed(double distance, double time)`
 
 **Parameter**
-A variable in a method signature that accepts input values. Defined with type and name.
-Example: In `displayStatus(int sol, String message)`, `sol` and `message` are parameters.
+Eine Variable in einer Methodensignatur, die Eingabewerte akzeptiert. Definiert mit Typ und Name.
+Beispiel: In `displayStatus(int sol, String message)`, sind `sol` und `message` Parameter.
 
 **Argument**
-The actual value passed to a method when it's called.
-Example: In `displayStatus(172, "ONLINE")`, `172` and `"ONLINE"` are arguments.
+Der tatsächliche Wert, der beim Aufrufen an eine Methode übergeben wird.
+Beispiel: In `displayStatus(172, "ONLINE")`, sind `172` und `"ONLINE"` Argumente.
 
-**Return Type**
-The data type of the value a method returns. Can be void (no return), int, double, boolean, String, etc.
+**Rückgabetyp**
+Der Datentyp des Wertes, den eine Methode zurückgibt. Kann void (keine Rückgabe), int, double, boolean, String usw. sein.
 
-**Return Value**
-The result that a method sends back to its caller via a return statement.
+**Rückgabewert**
+Das Ergebnis, das eine Methode über eine return-Anweisung an ihren Aufrufer zurücksendet.
 
-**Return Statement**
-The `return` keyword followed by a value (for non-void methods).
-Example: `return distance / time;`
+**Return-Anweisung**
+Das `return` Schlüsselwort gefolgt von einem Wert (für Nicht-Void-Methoden).
+Beispiel: `return distance / time;`
 
-**Void Method**
-A method that performs actions but doesn't return a value.
-Example: `public void displayBanner() { ... }`
+**Void-Methode**
+Eine Methode, die Aktionen ausführt, aber keinen Wert zurückgibt.
+Beispiel: `public void displayBanner() { ... }`
 
-**Local Variable**
-A variable declared inside a method. Only accessible within that method. Destroyed when method returns.
+**Lokale Variable**
+Eine Variable, die innerhalb einer Methode deklariert wird. Nur innerhalb dieser Methode zugänglich. Zerstört wenn Methode zurückkehrt.
 
-**Scope**
-The region of code where a variable can be accessed. Local variables have method-level scope.
+**Gültigkeitsbereich**
+Der Bereich des Codes, in dem auf eine Variable zugegriffen werden kann. Lokale Variablen haben Methoden-Gültigkeitsbereich.
 
-**Pass-by-Value**
-When parameters are copies of original values. Applies to primitives (int, double, boolean, char). Changes to parameters don't affect originals.
+**Übergabe nach Wert**
+Wenn Parameter Kopien von Originalwerten sind. Gilt für primitive Typen (int, double, boolean, char). Änderungen an Parametern beeinflussen Originale nicht.
 
-**Helper Method**
-A method that assists another method by handling a specific subtask. Often called by a coordinator method.
+**Hilfsmethode**
+Eine Methode, die eine andere Methode unterstützt, indem sie eine bestimmte Unteraufgabe verwaltet. Wird oft von einer Koordinator-Methode aufgerufen.
 
-**Method Composition**
-When methods call other methods to accomplish complex tasks. Demonstrates modular design.
+**Methodenkomposition**
+Wenn Methoden andere Methoden aufrufen, um komplexe Aufgaben zu erfüllen. Demonstriert modulares Design.
 
-**Modular Design**
-Breaking a program into separate, reusable methods where each method has one clear responsibility.
+**Modulares Design**
+Aufteilen eines Programms in separate, wiederverwendbare Methoden, bei denen jede Methode eine klare Verantwortung hat.
 
-**Separation of Concerns**
-Dividing functionality so each method has one specific purpose (e.g., separate calculation from display).
+**Trennung von Belangen**
+Aufteilung der Funktionalität, so dass jede Methode einen spezifischen Zweck hat (z.B. Berechnung von Anzeige trennen).
 
-**Method Call / Invocation**
-Using a method by writing its name and passing arguments (if needed).
-Example: `double speed = calculateSpeed(100.0, 5.0);`
+**Methodenaufruf / Aufrufen**
+Verwendung einer Methode durch Schreiben ihres Namens und Übergeben von Argumenten (falls nötig).
+Beispiel: `double speed = calculateSpeed(100.0, 5.0);`
 
-**Method Body**
-The code block inside the method, between the opening and closing braces `{ }`.
+**Methodenrumpf**
+Der Codeblock innerhalb der Methode, zwischen den öffnenden und schließenden Klammern `{ }`.
 
-**Coordinator Method**
-A method that orchestrates multiple helper methods to accomplish a complex task.
-Example: `generateLifeSupportReport()` calls multiple check methods.
+**Koordinator-Methode**
+Eine Methode, die mehrere Hilfsmethoden orchestriert, um eine komplexe Aufgabe zu erfüllen.
+Beispiel: `generateLifeSupportReport()` ruft mehrere Check-Methoden auf.
 
-**Boolean Method**
-A method that returns a boolean (true/false) value. Often named with is/has/can prefix.
-Example: `isTemperatureSafe()`, `hasValidData()`, `canProceed()`
+**Boolesche Methode**
+Eine Methode, die einen booleschen (true/false) Wert zurückgibt. Oft mit is/has/can Präfix benannt.
+Beispiel: `isTemperatureSafe()`, `hasValidData()`, `canProceed()`
 
 **camelCase**
-Naming convention for methods and variables. Start lowercase, capitalize each subsequent word.
-Example: `calculateAverageSpeed`, `displaySensorAlert`
+Benennungskonvention für Methoden und Variablen. Mit Kleinbuchstabe beginnen, jeden weiteren Wort kapitalisieren.
+Beispiel: `calculateAverageSpeed`, `displaySensorAlert`
 
 ---
 
-## 20. Preview of Lesson 6
+## 20. Vorschau auf Lektion 6
 
-Now that you've mastered methods and modular programming, you're ready for the next challenge: **Searching Algorithms**!
+Jetzt, wo du Methoden und modulare Programmierung beherrschst, bist du bereit für die nächste Herausforderung: **Such-Algorithmen**!
 
-### Lesson 6: Searching Algorithms
+### Lektion 6: Such-Algorithmen
 
-**What You'll Learn:**
+**Was du lernen wirst:**
 
-**Linear Search**
-- Search through data sequentially
-- Check each element until target found
-- Works on unsorted data
-- Simple but potentially slow for large datasets
+**Lineare Suche**
+- Durchsuche Daten sequenziell
+- Überprüfe jedes Element bis Ziel gefunden
+- Funktioniert mit unsortierten Daten
+- Einfach aber möglicherweise langsam für große Datensets
 
-**Binary Search**
-- Search sorted data efficiently
-- Divide and conquer strategy
-- Much faster for large sorted datasets
-- Requires data to be sorted first
+**Binäre Suche**
+- Durchsuche sortierte Daten effizient
+- Teile-und-herrsche Strategie
+- Viel schneller für große sortierte Datensets
+- Erfordert dass Daten zuerst sortiert werden
 
-**When to Use Each**
-- Linear search: Unsorted data, small datasets
-- Binary search: Sorted data, large datasets
-- Performance comparisons
-- Big-O notation introduction (O(n) vs. O(log n))
+**Wann man jede nutzt**
+- Lineare Suche: Unsortierte Daten, kleine Datensets
+- Binäre Suche: Sortierte Daten, große Datensets
+- Leistungs-Vergleiche
+- Big-O Notation Einführung (O(n) vs. O(log n))
 
-**Search Method Design**
-- Methods that return results (index, value, boolean)
-- Search methods as reusable components
-- Integration with arrays and methods
+**Such-Methoden Design**
+- Methoden, die Ergebnisse zurückgeben (Index, Wert, Boolean)
+- Such-Methoden als wiederverwendbare Komponenten
+- Integration mit Arrays und Methoden
 
-### Why Methods Matter for Searching
+### Warum Methoden für Suche wichtig sind
 
-**Modular Search Algorithms:**
+**Modulare Such-Algorithmen:**
 ```java
 /**
- * Linear search - find target in array
- * @param data Array to search
- * @param target Value to find
- * @return Index where found, or -1 if not found
+ * Lineare Suche - finde Ziel in Array
+ * @param data Array zum Durchsuchen
+ * @param target Zu findeneder Wert
+ * @return Index wo gefunden, oder -1 falls nicht gefunden
  */
 public int linearSearch(int[] data, int target) {
     for (int i = 0; i < data.length; i++) {
         if (data[i] == target) {
-            return i;  // Found! Return index
+            return i;  // Gefunden! Gebe Index zurück
         }
     }
-    return -1;  // Not found
+    return -1;  // Nicht gefunden
 }
 ```
 
-Search algorithms are implemented as methods because:
-- **Reusable** - Search different arrays with same method
-- **Testable** - Verify search works with various test cases
-- **Clear** - Method name documents what it does
-- **Flexible** - Return value can be used in different ways
+Such-Algorithmen werden als Methoden implementiert, weil:
+- **Wiederverwendbar** - Durchsuche verschiedene Arrays mit gleicher Methode
+- **Testbar** - Überprüfe dass Suche mit verschiedenen Test-Fällen funktioniert
+- **Klar** - Methodenname dokumentiert was es tut
+- **Flexibel** - Rückgabewert kann auf verschiedene Arten genutzt werden
 
-### Integration with Previous Lessons
+### Integration mit vorherigen Lektionen
 
-Lesson 6 builds on everything you've learned:
-- **Lesson 1 (Variables):** Index variables, target values
-- **Lesson 2 (Conditionals):** Comparison logic, found/not found decisions
-- **Lesson 3 (Loops):** Iterate through array to search
-- **Lesson 4 (Arrays):** Search operates on array data structures
-- **Lesson 5 (Methods):** Algorithms implemented as reusable methods
+Lektion 6 baut auf allem, das du gelernt hast:
+- **Lektion 1 (Variablen):** Index-Variablen, Zielwerte
+- **Lektion 2 (Bedingungen):** Vergleichslogik, gefunden/nicht gefunden Entscheidungen
+- **Lektion 3 (Schleifen):** Iteriere durch Array zum Durchsuchen
+- **Lektion 4 (Arrays):** Suche operiert auf Array-Datenstrukturen
+- **Lektion 5 (Methoden):** Algorithmen implementiert als wiederverwendbare Methoden
 
-### What's Coming After Lesson 6
+### Was nach Lektion 6 kommt
 
-**Lesson 7: Sorting Algorithms**
-- Bubble sort, selection sort
-- More complex method coordination
-- Algorithm efficiency
+**Lektion 7: Sortier-Algorithmen**
+- Bubble Sort, Selection Sort
+- Komplexere Methoden-Koordination
+- Algorithmen-Effizienz
 
-**Lesson 8: Recursion**
-- Methods that call themselves!
-- Recursive problem solving
-- Base cases and recursive cases
+**Lektion 8: Rekursion**
+- Methoden, die sich selbst aufrufen!
+- Rekursive Problemlösung
+- Basis-Fälle und rekursive Fälle
 
-**Lesson 9: Object-Oriented Programming**
-- Instance methods (methods belonging to objects)
-- Constructors (special methods)
-- `this` keyword
-- Access modifiers (public vs. private methods)
-- Transition from procedural to object-oriented design
+**Lektion 9: Objektorientierte Programmierung**
+- Instanz-Methoden (Methoden die zu Objekten gehören)
+- Konstruktoren (spezielle Methoden)
+- `this` Schlüsselwort
+- Zugriffs-Modifizierer (public vs. private Methoden)
+- Übergang von prozeduralem zu objektorientierten Design
 
-**Lesson 10: File I/O and Data Persistence**
-- Methods for reading and writing files
-- Data persistence between program runs
-- Real-world application integration
+**Lektion 10: Datei-Ein-/Ausgabe und Daten-Persistenz**
+- Methoden zum Lesen und Schreiben von Dateien
+- Daten-Persistenz zwischen Programm-Läufen
+- Real-World-Anwendungs-Integration
 
-### Get Ready!
+### Bereit!
 
-You now have the foundation to build sophisticated programs:
-- ✓ Variables to store data
-- ✓ Conditionals to make decisions
-- ✓ Loops to process repetitively
-- ✓ Arrays to organize collections
-- ✓ Methods to modularize code
+Du hast jetzt die Grundlage zum Bau ausgefeilter Programme:
+- ✓ Variablen zum Speichern von Daten
+- ✓ Bedingungen zum Treffen von Entscheidungen
+- ✓ Schleifen zum wiederholten Verarbeiten
+- ✓ Arrays zum Organisieren von Sammlungen
+- ✓ Methoden zum Modulisieren von Code
 
-You're ready for algorithms, recursion, and object-oriented programming!
+Du bist bereit für Algorithmen, Rekursion und objektorientierte Programmierung!
 
 ---
 
-## Conclusion
+## Fazit
 
-Congratulations on completing Lesson 5: Methods and Modular Programming!
+Glückwunsch zum Abschluss von Lektion 5: Methoden und modulare Programmierung!
 
-You've learned to:
-- Break complex problems into manageable methods
-- Organize code professionally
-- Write reusable, testable, maintainable code
-- Distinguish between calculation (return) and display (print)
-- Integrate all previous lessons into cohesive programs
+Du hast gelernt:
+- Komplexe Probleme in handhabbare Methoden aufzuteilen
+- Code professionell zu organisieren
+- Wiederverwendbar, testbar, wartbaren Code zu schreiben
+- Zwischen Berechnung (Rückgabe) und Anzeige (Ausgabe) zu unterscheiden
+- Alle vorherigen Lektionen in kohärente Programme zu integrieren
 
-**Methods are the foundation of professional programming.** Every program you write from now on will use methods extensively.
+**Methoden sind die Grundlage der professionellen Programmierung.** Jedes Programm, das du von jetzt an schreibst, wird Methoden umfangreich nutzen.
 
-Keep practicing, keep experimenting, and get ready for Lesson 6!
+Übe weiter, experimentiere weiter und bereite dich auf Lektion 6 vor!
 
-**Good luck with your Mars mission programming! 🚀**
+**Viel Glück bei deiner Mars-Missions-Programmierung!**
 
 ---
 
 *Mars Mission Programming Academy*
-*Lesson 5: Methods and Modular Programming*
+*Lektion 5: Methoden und modulare Programmierung*
 *Sol 172-212*

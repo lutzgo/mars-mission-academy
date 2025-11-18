@@ -1,185 +1,185 @@
-# Lesson 2: Conditional Statements and Decision Making
+# Lektion 2: Bedingte Anweisungen und Entscheidungsfindung
 
 ================================================================================
-     MARS MISSION PROGRAMMING ACADEMY - LESSON 02: CONDITIONALS
-                           SAFETY SYSTEMS & DECISION LOGIC
+     MARS-MISSION-PROGRAMMIERAKADEMIE - LEKTION 02: BEDINGUNGEN
+                           SICHERHEITSSYSTEME & ENTSCHEIDUNGSLOGIK
 ================================================================================
         [o==o]              SOL 51-100 (50 SOLS)
-                        Safety Monitoring | Autonomous Decisions
+                        Sicherheitsüberwachung | Autonome Entscheidungen
 ================================================================================
 
-## Table of Contents
-1. [Overview](#overview)
-2. [Mission Context](#mission-context)
-3. [How to Complete This Lesson](#how-to-complete-this-lesson)
-4. [Understanding Conditional Statements](#understanding-conditional-statements)
-5. [Comparison Operators](#comparison-operators)
-6. [Boolean Operators](#boolean-operators)
-7. [Conditional Structures](#conditional-structures)
-8. [Order of Evaluation](#order-of-evaluation)
-9. [Complete Code Example](#complete-code-example)
-10. [Guided Exercises](#guided-exercises)
-11. [Common Pitfalls](#common-pitfalls)
-12. [Reflection Questions](#reflection-questions)
-13. [Summary](#summary)
-14. [Getting Help](#getting-help)
+## Inhaltsverzeichnis
+1. [Überblick](#überblick)
+2. [Missionskontext](#missionskontext)
+3. [Wie du diese Lektion abschließt](#wie-du-diese-lektion-abschließt)
+4. [Bedingte Anweisungen verstehen](#bedingte-anweisungen-verstehen)
+5. [Vergleichsoperatoren](#vergleichsoperatoren)
+6. [Boolesche Operatoren](#boolesche-operatoren)
+7. [Bedingte Strukturen](#bedingte-strukturen)
+8. [Auswertungsreihenfolge](#auswertungsreihenfolge)
+9. [Vollständiges Codebeispiel](#vollständiges-codebeispiel)
+10. [Geführte Übungen](#geführte-übungen)
+11. [Häufige Fehlerquellen](#häufige-fehlerquellen)
+12. [Reflexionsfragen](#reflexionsfragen)
+13. [Zusammenfassung](#zusammenfassung)
+14. [Hilfe bekommen](#hilfe-bekommen)
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Overview
+## Überblick
 
-Welcome to Lesson 2! In Lesson 1, you learned how to store sensor data in variables. Now you'll teach the Mars rover to **make intelligent decisions** based on that data.
+Willkommen zu Lektion 2! In Lektion 1 hast du gelernt, wie man Sensordaten in Variablen speichert. Jetzt wirst du dem Mars-Rover beibringen, **intelligente Entscheidungen** basierend auf diesen Daten zu treffen.
 
-### What You'll Learn
+### Was du lernen wirst
 
-In this lesson, you will master:
-- Writing **if statements** to check conditions and execute code selectively
-- Using **if-else** for binary (yes/no) decisions
-- Building **else-if chains** for multiple exclusive decision paths
-- Creating **nested conditionals** for complex decision trees
-- Applying **comparison operators** (==, !=, <, >, <=, >=) to compare values
-- Using **boolean operators** (&&, ||, !) to combine multiple conditions
-- Understanding the **order of evaluation** in conditional logic
-- Avoiding common mistakes like confusing = (assignment) with == (comparison)
+In dieser Lektion wirst du meistern:
+- Schreiben von **if-Anweisungen**, um Bedingungen zu prüfen und Code selektiv auszuführen
+- Verwendung von **if-else** für binäre (Ja/Nein-) Entscheidungen
+- Aufbau von **else-if-Ketten** für mehrere exklusive Entscheidungspfade
+- Erstellung **verschachtelter Bedingungen** für komplexe Entscheidungsbäume
+- Anwendung von **Vergleichsoperatoren** (==, !=, <, >, <=, >=) zum Vergleichen von Werten
+- Verwendung **boolescher Operatoren** (&&, ||, !) zum Kombinieren mehrerer Bedingungen
+- Verständnis der **Auswertungsreihenfolge** in bedingter Logik
+- Vermeidung häufiger Fehler wie Verwechslung von = (Zuweisung) mit == (Vergleich)
 
-### Why Conditionals Matter
+### Warum Bedingungen wichtig sind
 
-Conditional statements are the foundation of decision-making in programming. They allow programs to:
-- **Respond to different situations** (if temperature is too cold, activate heaters)
-- **Choose between alternatives** (if battery is low, enter power-saving mode, else continue normally)
-- **Handle multiple scenarios** (if obstacle ahead, stop; else if rough terrain, slow down; else full speed)
-- **Make intelligent autonomous decisions** (the Mars rover can't wait for Earth commands - it needs to decide instantly!)
+Bedingte Anweisungen sind die Grundlage der Entscheidungsfindung in der Programmierung. Sie ermöglichen es Programmen:
+- **Auf verschiedene Situationen zu reagieren** (wenn die Temperatur zu kalt ist, Heizungen aktivieren)
+- **Zwischen Alternativen zu wählen** (wenn die Batterie schwach ist, in den Energiesparmodus wechseln, sonst normal weitermachen)
+- **Mehrere Szenarien zu handhaben** (wenn Hindernis voraus, stopp; sonst wenn raues Gelände, verlangsamen; sonst volle Geschwindigkeit)
+- **Intelligente autonome Entscheidungen zu treffen** (der Mars-Rover kann nicht auf Befehle von der Erde warten - er muss sofort entscheiden!)
 
-Real Mars rovers like Curiosity and Perseverance use conditional logic constantly to operate safely millions of miles from Earth.
+Echte Mars-Rover wie Curiosity und Perseverance verwenden ständig bedingte Logik, um sicher Millionen Kilometer von der Erde entfernt zu operieren.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Mission Context
+## Missionskontext
 
-### Building on Lesson 1
+### Aufbauend auf Lektion 1
 
-In **Lesson 1**, you learned to store sensor data:
+In **Lektion 1** hast du gelernt, Sensordaten zu speichern:
 ```java
 int missionDay = 15;
 double temperature = -52.7;
 int battery = 65;
 ```
 
-In **Lesson 2**, you'll use that data to make decisions:
+In **Lektion 2** wirst du diese Daten verwenden, um Entscheidungen zu treffen:
 ```java
 if (temperature < -50) {
-    System.out.println("WARNING: Extreme cold detected");
+    System.out.println("WARNUNG: Extreme Kälte erkannt");
 }
 
 if (battery < 20) {
-    System.out.println("Entering power conservation mode");
+    System.out.println("Wechsle in Energiesparmodus");
 }
 ```
 
-**Programming is cumulative** - each lesson builds on the previous ones!
+**Programmieren ist kumulativ** - jede Lektion baut auf den vorherigen auf!
 
-### The Mars Rover's Challenge
+### Die Herausforderung des Mars-Rovers
 
-The Mars rover operates in an environment where:
-- Communication with Earth has a 20+ minute delay (can't wait for instructions)
-- Conditions change rapidly (temperature swings, dust storms, battery levels)
-- Mistakes can be fatal (falling off cliffs, running out of power, equipment damage)
+Der Mars-Rover operiert in einer Umgebung, wo:
+- Kommunikation mit der Erde eine Verzögerung von über 20 Minuten hat (kann nicht auf Anweisungen warten)
+- Bedingungen sich schnell ändern (Temperaturschwankungen, Staubstürme, Batteriestand)
+- Fehler tödlich sein können (von Klippen fallen, Energie ausgehen, Ausrüstungsschäden)
 
-**Your mission:** Program the rover to make safe, intelligent decisions autonomously using conditional logic.
+**Deine Mission:** Programmiere den Rover so, dass er sichere, intelligente Entscheidungen autonom mit bedingter Logik trifft.
 
-### Lesson 2 Scenarios
+### Lektion-2-Szenarien
 
-You'll implement decision-making systems for:
-1. **Safety Monitoring** (Exercise 1): Check temperature, battery, and radiation thresholds
-2. **Power Management** (Exercise 2): Decide operational modes based on battery AND charging status
-3. **Navigation** (Exercise 3): Process multiple sensors to detect hazards using OR logic
-4. **Mission Operations** (Exercise 4): Complex nested decisions for sample collection
+Du wirst Entscheidungssysteme implementieren für:
+1. **Sicherheitsüberwachung** (Übung 1): Prüfung von Temperatur-, Batterie- und Strahlungsschwellenwerten
+2. **Energieverwaltung** (Übung 2): Entscheidung über Betriebsmodi basierend auf Batterie UND Ladestatus
+3. **Navigation** (Übung 3): Verarbeitung mehrerer Sensoren zur Gefahrenerkennung mit ODER-Logik
+4. **Missionsoperationen** (Übung 4): Komplexe verschachtelte Entscheidungen für Probensammlung
 
-### Sol Number Continuity
+### Sol-Nummern-Kontinuität
 
-Lesson 1 used mission days (Sols) 1-50. This lesson uses Sols 51-100, showing the progression of the Mars mission timeline!
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## How to Complete This Lesson
-
-### Recommended Sequence
-
-Follow these steps in order for the best learning experience:
-
-1. **Read this documentation first** (30-45 minutes)
-   - Don't skip sections - they build on each other
-   - Pay special attention to the = vs == section
-   - Study the code examples
-
-2. **Study the reference implementation** (15-20 minutes)
-   - Open MarsRoverDecisions_REFERENCE_ONLY.java
-   - Read the teaching comments
-   - Run it to see conditional logic in action
-   - Compare sections to exercise requirements
-
-3. **Complete exercises in order** (90-120 minutes total)
-   - Exercise 1: Basic if statements (15-20 min)
-   - Exercise 2: if-else and && operator (20-25 min)
-   - Exercise 3: else-if and || operator (25-30 min)
-   - Exercise 4: Nested conditionals - OPTIONAL (30-45 min)
-
-4. **Answer reflection questions** (15-20 minutes)
-   - Test your conceptual understanding
-   - Think beyond syntax to "why"
-
-5. **Review with solutions if needed**
-   - Located in solutions/ directory
-   - Only look after attempting yourself!
-
-### Study Tips
-
-- **Take your time with Exercise 1** - it's foundational
-- **Don't skip the "= vs ==" warning** - this trips up everyone at first
-- **Run your code frequently** - compile and test after each TODO
-- **Read error messages carefully** - BlueJ tells you what's wrong
-- **Use expected output to self-check** - does your output match?
+Lektion 1 verwendete Missionstage (Sols) 1-50. Diese Lektion verwendet Sols 51-100 und zeigt den Fortschritt der Mars-Missions-Zeitlinie!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Understanding Conditional Statements
+## Wie du diese Lektion abschließt
 
-### What Are Conditional Statements?
+### Empfohlene Reihenfolge
 
-**Conditional statements** allow your program to execute different code based on whether conditions are true or false.
+Folge diesen Schritten in der Reihenfolge für die beste Lernerfahrung:
 
-Think of them as **decision points** in your code:
-- "IF the temperature is below freezing, activate heaters"
-- "IF the battery is low, enter power-saving mode"
-- "IF an obstacle is detected, stop the rover"
+1. **Lies zuerst diese Dokumentation** (30-45 Minuten)
+   - Überspringe keine Abschnitte - sie bauen aufeinander auf
+   - Achte besonders auf den Abschnitt = vs ==
+   - Studiere die Codebeispiele
 
-### Real-World Analogy
+2. **Studiere die Referenzimplementierung** (15-20 Minuten)
+   - Öffne MarsRoverDecisions_REFERENCE_ONLY.java
+   - Lies die Lehrkommentare
+   - Führe es aus, um bedingte Logik in Aktion zu sehen
+   - Vergleiche Abschnitte mit Übungsanforderungen
 
-Imagine you're driving a Mars rover manually. You constantly make decisions:
+3. **Vervollständige Übungen in Reihenfolge** (90-120 Minuten insgesamt)
+   - Übung 1: Grundlegende if-Anweisungen (15-20 Min)
+   - Übung 2: if-else und &&-Operator (20-25 Min)
+   - Übung 3: else-if und ||-Operator (25-30 Min)
+   - Übung 4: Verschachtelte Bedingungen - OPTIONAL (30-45 Min)
+
+4. **Beantworte Reflexionsfragen** (15-20 Minuten)
+   - Teste dein konzeptionelles Verständnis
+   - Denke über die Syntax hinaus zum "Warum"
+
+5. **Überprüfe bei Bedarf mit Lösungen**
+   - Im Verzeichnis solutions/
+   - Schaue erst nach, nachdem du selbst versucht hast!
+
+### Lerntipps
+
+- **Nimm dir Zeit für Übung 1** - sie ist grundlegend
+- **Überspringe nicht die Warnung "= vs =="** - das verwirrt anfangs jeden
+- **Führe deinen Code häufig aus** - kompiliere und teste nach jedem TODO
+- **Lies Fehlermeldungen sorgfältig** - BlueJ sagt dir, was falsch ist
+- **Verwende die erwartete Ausgabe zur Selbstkontrolle** - stimmt deine Ausgabe überein?
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+## Bedingte Anweisungen verstehen
+
+### Was sind bedingte Anweisungen?
+
+**Bedingte Anweisungen** ermöglichen es deinem Programm, unterschiedlichen Code auszuführen, basierend darauf, ob Bedingungen wahr oder falsch sind.
+
+Denke an sie als **Entscheidungspunkte** in deinem Code:
+- "WENN die Temperatur unter dem Gefrierpunkt ist, aktiviere Heizungen"
+- "WENN die Batterie schwach ist, wechsle in den Energiesparmodus"
+- "WENN ein Hindernis erkannt wird, stoppe den Rover"
+
+### Reale Analogie
+
+Stell dir vor, du steuerst einen Mars-Rover manuell. Du triffst ständig Entscheidungen:
 
 ```
-You: "Is there an obstacle ahead?"
-Sensor: "Yes"
-You: "Then STOP immediately!"
+Du: "Ist ein Hindernis voraus?"
+Sensor: "Ja"
+Du: "Dann STOPPE sofort!"
 
-You: "Is the battery below 20%?"
-Sensor: "Yes"
-You: "Is it charging?"
-Sensor: "No"
-You: "Then enter conservation mode!"
+Du: "Ist die Batterie unter 20%?"
+Sensor: "Ja"
+Du: "Lädt sie?"
+Sensor: "Nein"
+Du: "Dann wechsle in den Sparmodus!"
 ```
 
-Conditional statements let you write these decision-making rules in code so the rover can make them automatically.
+Bedingte Anweisungen ermöglichen es dir, diese Entscheidungsregeln im Code zu schreiben, damit der Rover sie automatisch treffen kann.
 
-### The Basic Structure
+### Die Grundstruktur
 
-Every conditional statement has two parts:
+Jede bedingte Anweisung hat zwei Teile:
 
-1. **Condition** - A question that evaluates to true or false
-2. **Action** - Code that runs if the condition is true
+1. **Bedingung** - Eine Frage, die zu wahr oder falsch ausgewertet wird
+2. **Aktion** - Code, der ausgeführt wird, wenn die Bedingung wahr ist
 
 
-[ASCII Diagram Description: Flowchart showing basic if statement decision path with condition diamond, true path executing action, false path skipping to continuation.]
+[ASCII-Diagramm-Beschreibung: Flussdiagramm zeigt grundlegenden if-Anweisungs-Entscheidungspfad mit Bedingungs-Raute, wahrem Pfad zur Aktionsausführung, falschen Pfad zum Überspringen zur Fortsetzung.]
 
          +-------------------+
          | temperature < -50 |
@@ -191,363 +191,364 @@ Every conditional statement has two parts:
          |               |
          v               v
    +-----------+    +-----------+
-   | Display   |    | Skip to   |
-   | Warning   |    | next code |
+   | Zeige     |    | Überspringe |
+   | Warnung   |    | zu nächstem |
+   | an        |    | Code        |
    +-----------+    +-----------+
          |               |
          +-------+-------+
                  |
                  v
-         (program continues)
+         (Programm fährt fort)
 
-**Caption:** If the condition evaluates to true, the warning is displayed; otherwise, the program skips the action and continues. Both paths converge after the decision point.
+**Beschriftung:** Wenn die Bedingung zu wahr ausgewertet wird, wird die Warnung angezeigt; andernfalls überspringt das Programm die Aktion und fährt fort. Beide Pfade konvergieren nach dem Entscheidungspunkt.
 
 
 ```java
-if (condition) {
-    // Action - code to run if condition is true
+if (bedingung) {
+    // Aktion - Code der ausgeführt wird, wenn Bedingung wahr ist
 }
 ```
 
-Example:
+Beispiel:
 ```java
 if (temperature < -60) {
-    System.out.println("WARNING: Extreme cold!");
+    System.out.println("WARNUNG: Extreme Kälte!");
 }
 ```
 
-**How it works:**
-- Java evaluates `temperature < -60`
-- If temperature is -65, the condition is **true**, so the warning prints
-- If temperature is -45, the condition is **false**, so nothing happens
+**Wie es funktioniert:**
+- Java wertet `temperature < -60` aus
+- Wenn temperature -65 ist, ist die Bedingung **wahr**, also wird die Warnung ausgegeben
+- Wenn temperature -45 ist, ist die Bedingung **falsch**, also passiert nichts
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Comparison Operators
+## Vergleichsoperatoren
 
---- Comparison Operators ------------------------------------------------------
+--- Vergleichsoperatoren ------------------------------------------------------
 
-Comparison operators let you compare values and create conditions. They always return `true` or `false` (boolean values).
+Vergleichsoperatoren ermöglichen es dir, Werte zu vergleichen und Bedingungen zu erstellen. Sie geben immer `true` oder `false` (boolesche Werte) zurück.
 
-### All Six Comparison Operators
+### Alle sechs Vergleichsoperatoren
 
-| Operator | Meaning | Example | When True | Mars Mission Use Case |
+| Operator | Bedeutung | Beispiel | Wann wahr | Mars-Missions-Anwendungsfall |
 |----------|---------|---------|-----------|----------------------|
-| `==` | Equal to | `battery == 100` | battery is exactly 100 | Check if fully charged |
-| `!=` | Not equal to | `status != "OFFLINE"` | status is not "OFFLINE" | Verify sensor is working |
-| `<` | Less than | `temperature < -50` | temperature is below -50 | Extreme cold warning |
-| `>` | Greater than | `battery > 80` | battery is above 80 | Sufficient power check |
-| `<=` | Less than or equal | `pressure <= 600` | pressure is 600 or lower | Low pressure alert |
-| `>=` | Greater than or equal | `radiation >= 0.3` | radiation is 0.3 or higher | Radiation safety threshold |
+| `==` | Gleich | `battery == 100` | battery ist genau 100 | Prüfe ob vollständig geladen |
+| `!=` | Ungleich | `status != "OFFLINE"` | status ist nicht "OFFLINE" | Verifiziere dass Sensor funktioniert |
+| `<` | Kleiner als | `temperature < -50` | temperature ist unter -50 | Extreme-Kälte-Warnung |
+| `>` | Größer als | `battery > 80` | battery ist über 80 | Ausreichende-Energie-Prüfung |
+| `<=` | Kleiner oder gleich | `pressure <= 600` | pressure ist 600 oder niedriger | Niedrigdruck-Alarm |
+| `>=` | Größer oder gleich | `radiation >= 0.3` | radiation ist 0,3 oder höher | Strahlungssicherheitsschwelle |
 
 
-[ASCII Diagram Description: Number line showing comparison operators with example temperature values demonstrating less than, equal to, and greater than relationships with safety thresholds.]
+[ASCII-Diagramm-Beschreibung: Zahlenlinie zeigt Vergleichsoperatoren mit Beispieltemperaturwerten, die kleiner-als-, gleich- und größer-als-Beziehungen mit Sicherheitsschwellenwerten demonstrieren.]
 
      <          ==         >
      |-----------|---------|
    -60°C      -50°C      -40°C
      |           |         |
-  (too cold) (threshold) (safe)
+  (zu kalt) (Schwelle)  (sicher)
 
-  temperature < -50  -->  true if temperature is -60
-  temperature == -50 -->  true if temperature is exactly -50
-  temperature > -50  -->  true if temperature is -40
+  temperature < -50  -->  true wenn temperature ist -60
+  temperature == -50 -->  true wenn temperature ist genau -50
+  temperature > -50  -->  true wenn temperature ist -40
 
   -70    -60    -50    -40    -30    -20    -10     0
    |------|------|------|------|------|------|------|
      ^                    ^                    ^
    < -50             >= -50 && <= -20        > -20
-  EXTREME            ACCEPTABLE              WARM
+  EXTREM            AKZEPTABEL              WARM
 
-**Caption:** Comparison operators help establish safety thresholds for decision-making. The number line shows how different temperature ranges trigger different rover responses in the safety system.
+**Beschriftung:** Vergleichsoperatoren helfen, Sicherheitsschwellenwerte für Entscheidungsfindung festzulegen. Die Zahlenlinie zeigt, wie verschiedene Temperaturbereiche unterschiedliche Rover-Reaktionen im Sicherheitssystem auslösen.
 
 
-### Examples in Context
+### Beispiele im Kontext
 
 ```java
-// Exact equality check (==)
+// Exakte Gleichheitsprüfung (==)
 if (battery == 100) {
-    System.out.println("Battery fully charged!");
+    System.out.println("Batterie vollständig geladen!");
 }
 
-// Not equal check (!=)
+// Ungleichheitsprüfung (!=)
 if (battery != 0) {
-    System.out.println("Battery still has charge");
+    System.out.println("Batterie hat noch Ladung");
 }
 
-// Less than (<)
+// Kleiner als (<)
 if (temperature < -60) {
-    System.out.println("Dangerously cold!");
+    System.out.println("Gefährlich kalt!");
 }
 
-// Greater than (>)
+// Größer als (>)
 if (radiation > 0.5) {
-    System.out.println("Radiation too high!");
+    System.out.println("Strahlung zu hoch!");
 }
 
-// Less than or equal (<=)
+// Kleiner oder gleich (<=)
 if (battery <= 20) {
-    System.out.println("Battery low or critically low");
+    System.out.println("Batterie niedrig oder kritisch niedrig");
 }
 
-// Greater than or equal (>=)
+// Größer oder gleich (>=)
 if (temperature >= -40) {
-    System.out.println("Temperature acceptable for operations");
+    System.out.println("Temperatur akzeptabel für Operationen");
 }
 ```
 
-### Range Checks (Combining Operators)
+### Bereichsprüfungen (Operatoren kombinieren)
 
-To check if a value is within a range, combine operators with &&:
+Um zu prüfen, ob ein Wert innerhalb eines Bereichs liegt, kombiniere Operatoren mit &&:
 
 ```java
-// Check if temperature is between -40 and 10
+// Prüfe ob Temperatur zwischen -40 und 10 ist
 if (temperature >= -40 && temperature <= 10) {
-    System.out.println("Temperature in safe operating range");
+    System.out.println("Temperatur im sicheren Betriebsbereich");
 }
 
-// Check if battery is in warning zone (between 10 and 20)
+// Prüfe ob Batterie in Warnzone ist (zwischen 10 und 20)
 if (battery > 10 && battery < 20) {
-    System.out.println("Battery entering warning zone");
+    System.out.println("Batterie geht in Warnzone");
 }
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Boolean Operators
+## Boolesche Operatoren
 
---- Boolean Logic Gates -------------------------------------------------------
+--- Boolesche Logikgatter -------------------------------------------------------
 
-Boolean operators let you **combine multiple conditions** into more complex decision logic.
+Boolesche Operatoren ermöglichen es dir, **mehrere Bedingungen** zu komplexerer Entscheidungslogik zu kombinieren.
 
-### The Three Boolean Operators
+### Die drei booleschen Operatoren
 
-Think of boolean operators as **words that connect conditions**:
+Denke an boolesche Operatoren als **Wörter, die Bedingungen verbinden**:
 
-#### && (AND) - "Both conditions must be true"
+#### && (UND) - "Beide Bedingungen müssen wahr sein"
 
 ```java
 if (battery < 20 && !isCharging) {
-    System.out.println("Low battery AND not charging - Emergency!");
+    System.out.println("Niedrige Batterie UND lädt nicht - Notfall!");
 }
 ```
 
 
-[ASCII Diagram Description: AND gate truth table showing that both inputs must be true for output to be true, with example using battery and charging status.]
+[ASCII-Diagramm-Beschreibung: UND-Gatter-Wahrheitstabelle zeigt, dass beide Eingänge wahr sein müssen, damit die Ausgabe wahr ist, mit Beispiel unter Verwendung von Batterie- und Ladestatus.]
 
-  AND Gate (&&) - Both Required
+  UND-Gatter (&&) - Beide erforderlich
 
   +----------+
-  | Input A  |---\
+  | Eingabe A  |---\
   +----------+    \
-                   +----> Output
+                   +----> Ausgabe
   +----------+    /
-  | Input B  |---/
+  | Eingabe B  |---/
   +----------+
 
-  Truth Table:
-  +-------+-------+--------+
-  |   A   |   B   | Result |
-  +-------+-------+--------+
-  | false | false | false  |
-  | false | true  | false  |
-  | true  | false | false  |
-  | true  | true  | TRUE   | <-- Only this case!
-  +-------+-------+--------+
+  Wahrheitstabelle:
+  +-------+-------+----------+
+  |   A   |   B   | Ergebnis |
+  +-------+-------+----------+
+  | false | false | false    |
+  | false | true  | false    |
+  | true  | false | false    |
+  | true  | true  | TRUE     | <-- Nur dieser Fall!
+  +-------+-------+----------+
 
-  Example: battery < 20 && !isCharging
-  Both "low battery" AND "not charging" must be true
-  to trigger emergency mode
+  Beispiel: battery < 20 && !isCharging
+  Beide "niedrige Batterie" UND "lädt nicht" müssen wahr sein
+  um den Notfallmodus auszulösen
 
-**Caption:** AND operator requires both conditions to be true. Use it when all requirements must be met simultaneously, like checking both battery level AND charging status in safety systems.
+**Beschriftung:** UND-Operator erfordert, dass beide Bedingungen wahr sind. Verwende ihn, wenn alle Anforderungen gleichzeitig erfüllt sein müssen, wie die Prüfung von sowohl Batteriestand UND Ladestatus in Sicherheitssystemen.
 
 
-**Truth table for &&:**
+**Wahrheitstabelle für &&:**
 - `true && true` → **true**
 - `true && false` → false
 - `false && true` → false
 - `false && false` → false
 
-**Only true when BOTH sides are true!**
+**Nur wahr, wenn BEIDE Seiten wahr sind!**
 
-**Mars Mission Example:**
-"Can we drill for samples? We need BOTH sufficient battery AND stable terrain."
+**Mars-Missions-Beispiel:**
+"Können wir nach Proben bohren? Wir brauchen SOWOHL ausreichend Batterie UND stabiles Gelände."
 ```java
 if (battery > 50 && terrainStable) {
-    System.out.println("Conditions met - Proceed with drilling");
+    System.out.println("Bedingungen erfüllt - Mit Bohren fortfahren");
 }
 ```
 
-#### || (OR) - "Either condition can be true"
+#### || (ODER) - "Eine der Bedingungen kann wahr sein"
 
 ```java
 if (obstacleLeft || obstacleRight) {
-    System.out.println("Obstacle detected on either side - Stop!");
+    System.out.println("Hindernis auf einer Seite erkannt - Stopp!");
 }
 ```
 
 
-[ASCII Diagram Description: OR gate truth table showing that any input being true results in true output, with example using obstacle detection sensors.]
+[ASCII-Diagramm-Beschreibung: ODER-Gatter-Wahrheitstabelle zeigt, dass jede wahre Eingabe zu wahrer Ausgabe führt, mit Beispiel unter Verwendung von Hinderniserkennungssensoren.]
 
-  OR Gate (||) - Either Works
+  ODER-Gatter (||) - Eines funktioniert
 
   +----------+
-  | Input A  |---\
+  | Eingabe A  |---\
   +----------+    \
-                   +----> Output
+                   +----> Ausgabe
   +----------+    /
-  | Input B  |---/
+  | Eingabe B  |---/
   +----------+
 
-  Truth Table:
-  +-------+-------+--------+
-  |   A   |   B   | Result |
-  +-------+-------+--------+
-  | false | false | false  | <-- Only this case is false
-  | false | true  | TRUE   |
-  | true  | false | TRUE   |
-  | true  | true  | TRUE   |
-  +-------+-------+--------+
+  Wahrheitstabelle:
+  +-------+-------+----------+
+  |   A   |   B   | Ergebnis |
+  +-------+-------+----------+
+  | false | false | false    | <-- Nur dieser Fall ist falsch
+  | false | true  | TRUE     |
+  | true  | false | TRUE     |
+  | true  | true  | TRUE     |
+  +-------+-------+----------+
 
-  Example: obstacleLeft || obstacleRight
-  Either sensor detecting an obstacle triggers stop
-  Safety systems use OR for hazard detection
+  Beispiel: obstacleLeft || obstacleRight
+  Jeder Sensor, der ein Hindernis erkennt, löst Stopp aus
+  Sicherheitssysteme verwenden ODER für Gefahrenerkennung
 
-**Caption:** OR operator requires at least one condition to be true. Use it when multiple alternative triggers should produce the same response, like detecting hazards from any sensor in the safety system.
+**Beschriftung:** ODER-Operator erfordert, dass mindestens eine Bedingung wahr ist. Verwende ihn, wenn mehrere alternative Auslöser dieselbe Reaktion erzeugen sollen, wie Gefahrenerkennung von jedem Sensor im Sicherheitssystem.
 
 
-**Truth table for ||:**
+**Wahrheitstabelle für ||:**
 - `true || true` → **true**
 - `true || false` → **true**
 - `false || true` → **true**
 - `false || false` → false
 
-**True when ANY side is true (one or both)!**
+**Wahr, wenn EINE Seite wahr ist (eine oder beide)!**
 
-**Mars Mission Example:**
-"Should we stop? Yes, if ANY hazard sensor triggers."
+**Mars-Missions-Beispiel:**
+"Sollen wir stoppen? Ja, wenn IRGENDEIN Gefahrensensor auslöst."
 ```java
 if (cliffAhead || obstacleDetected || unstableTerrain) {
-    System.out.println("Hazard detected - Stopping");
+    System.out.println("Gefahr erkannt - Stoppe");
 }
 ```
 
-#### ! (NOT) - "Reverse the true/false value"
+#### ! (NICHT) - "Kehre den wahr/falsch-Wert um"
 
 ```java
 if (!isCharging) {
-    System.out.println("Not charging - Check solar panels");
+    System.out.println("Lädt nicht - Prüfe Solarpanels");
 }
 ```
 
 
-[ASCII Diagram Description: NOT gate truth table showing logical negation that inverts boolean values, with example checking charging status.]
+[ASCII-Diagramm-Beschreibung: NICHT-Gatter-Wahrheitstabelle zeigt logische Negation, die boolesche Werte umkehrt, mit Beispiel zur Prüfung des Ladestatus.]
 
-  NOT Gate (!) - Inversion
+  NICHT-Gatter (!) - Umkehrung
 
   +----------+
-  |  Input   |----+  NOT  +----> Output
+  |  Eingabe   |----+  NICHT  +----> Ausgabe
   +----------+
 
-  Truth Table:
-  +-------+--------+
-  | Input | Result |
-  +-------+--------+
-  | true  | false  | <-- Inverted
-  | false | true   | <-- Inverted
-  +-------+--------+
+  Wahrheitstabelle:
+  +----------+----------+
+  | Eingabe  | Ergebnis |
+  +----------+----------+
+  | true     | false    | <-- Umgekehrt
+  | false    | true     | <-- Umgekehrt
+  +----------+----------+
 
-  Example: !isCharging
-  If charging is true,  !isCharging is false
-  If charging is false, !isCharging is true
+  Beispiel: !isCharging
+  Wenn charging true ist,  ist !isCharging false
+  Wenn charging false ist, ist !isCharging true
 
-  Safety systems check for absence of required conditions
+  Sicherheitssysteme prüfen auf Abwesenheit erforderlicher Bedingungen
 
-**Caption:** NOT operator inverts boolean values. Use it to check for the absence of a condition, like checking that a system is NOT in a certain state or that a safety requirement is NOT met.
+**Beschriftung:** NICHT-Operator kehrt boolesche Werte um. Verwende ihn, um auf die Abwesenheit einer Bedingung zu prüfen, wie zu prüfen, dass ein System NICHT in einem bestimmten Zustand ist oder dass eine Sicherheitsanforderung NICHT erfüllt ist.
 
 
-**Truth table for !:**
+**Wahrheitstabelle für !:**
 - `!true` → **false**
 - `!false` → **true**
 
-**Reverses the boolean value!**
+**Kehrt den booleschen Wert um!**
 
-**Mars Mission Example:**
-"If the sensor is NOT offline, we can trust the reading."
+**Mars-Missions-Beispiel:**
+"Wenn der Sensor NICHT offline ist, können wir der Messung vertrauen."
 ```java
 if (!sensorOffline) {
-    System.out.println("Sensor operational - Reading valid");
+    System.out.println("Sensor funktionsfähig - Messung gültig");
 }
 ```
 
-### Combining All Three Operators
+### Alle drei Operatoren kombinieren
 
-Real mission logic often combines multiple operators:
+Echte Missionslogik kombiniert oft mehrere Operatoren:
 
 ```java
-// Can we collect a sample?
-// Yes if: (good battery AND safe temp) OR emergency override authorized
+// Können wir eine Probe sammeln?
+// Ja wenn: (gute Batterie UND sichere Temp) ODER Notfallüberschreibung autorisiert
 if ((battery > 50 && temperature > -40) || emergencyOverride) {
-    System.out.println("Sample collection authorized");
+    System.out.println("Probensammlung autorisiert");
 }
 
-// Should we stop?
-// Yes if: any hazard detected AND NOT in override mode
+// Sollen wir stoppen?
+// Ja wenn: irgendeine Gefahr erkannt UND NICHT im Überschreibungsmodus
 if ((cliffAhead || obstacleDetected) && !overrideMode) {
-    System.out.println("Stopping due to hazard");
+    System.out.println("Stoppe aufgrund von Gefahr");
 }
 ```
 
-**Use parentheses** to make complex conditions clear!
+**Verwende Klammern**, um komplexe Bedingungen klar zu machen!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Conditional Structures
+## Bedingte Strukturen
 
---- Decision Making Patterns --------------------------------------------------
+--- Entscheidungsmuster --------------------------------------------------
 
-### Basic if Statement
+### Grundlegende if-Anweisung
 
-**Use when:** You want to do something IF a condition is true
+**Verwende wenn:** Du etwas tun willst, WENN eine Bedingung wahr ist
 
-**Structure:**
+**Struktur:**
 ```java
-if (condition) {
-    // Code runs only if condition is true
+if (bedingung) {
+    // Code läuft nur wenn Bedingung wahr ist
 }
 ```
 
-**Example:**
+**Beispiel:**
 ```java
 if (battery < 10) {
-    System.out.println("CRITICAL: Battery almost empty!");
+    System.out.println("KRITISCH: Batterie fast leer!");
 }
 ```
 
-**What happens:**
-- If battery is 8 → prints "CRITICAL"
-- If battery is 65 → nothing happens, code continues
+**Was passiert:**
+- Wenn battery 8 ist → gibt "KRITISCH" aus
+- Wenn battery 65 ist → passiert nichts, Code fährt fort
 
-**Always use braces { }** even for single statements - it's best practice!
+**Verwende immer geschweifte Klammern { }** auch für einzelne Anweisungen - das ist beste Praxis!
 
-### if-else Statement
+### if-else-Anweisung
 
-**Use when:** You have two exclusive paths (do one thing OR another)
+**Verwende wenn:** Du zwei exklusive Pfade hast (mache das eine ODER das andere)
 
-**Structure:**
+**Struktur:**
 ```java
-if (condition) {
-    // Runs if condition is TRUE
+if (bedingung) {
+    // Läuft wenn Bedingung WAHR ist
 } else {
-    // Runs if condition is FALSE
+    // Läuft wenn Bedingung FALSCH ist
 }
 ```
 
 
-[ASCII Diagram Description: Flowchart showing if-else statement with two distinct execution paths that converge after execution, demonstrating mutually exclusive decision branches.]
+[ASCII-Diagramm-Beschreibung: Flussdiagramm zeigt if-else-Anweisung mit zwei unterschiedlichen Ausführungspfaden, die nach der Ausführung konvergieren und sich gegenseitig ausschließende Entscheidungszweige demonstrieren.]
 
               +-------------------+
-              | condition is true?|
+              | Bedingung ist wahr?|
               +-------------------+
                       |
               +-------+-------+
@@ -556,99 +557,100 @@ if (condition) {
               |               |
               v               v
        +-------------+  +-------------+
-       | Execute     |  | Execute     |
-       | if body     |  | else body   |
+       | Führe       |  | Führe       |
+       | if-Körper   |  | else-Körper |
+       | aus         |  | aus         |
        +-------------+  +-------------+
               |               |
               +-------+-------+
                       |
                       v
-              (program continues)
+              (Programm fährt fort)
 
-**Caption:** If-else provides two mutually exclusive paths. Exactly one branch executes based on the condition evaluation, then both paths converge. This is fundamental to binary decision-making in safety systems.
+**Beschriftung:** If-else bietet zwei sich gegenseitig ausschließende Pfade. Genau ein Zweig wird basierend auf der Bedingungsauswertung ausgeführt, dann konvergieren beide Pfade. Dies ist grundlegend für binäre Entscheidungsfindung in Sicherheitssystemen.
 
 
-**Example:**
+**Beispiel:**
 ```java
 if (battery < 20) {
-    System.out.println("Entering power conservation mode");
+    System.out.println("Wechsle in Energiesparmodus");
 } else {
-    System.out.println("Battery sufficient - Normal operations");
+    System.out.println("Batterie ausreichend - Normalbetrieb");
 }
 ```
 
-**What happens:**
-- If battery is 15 → prints "Entering power conservation mode"
-- If battery is 65 → prints "Battery sufficient - Normal operations"
-- **Exactly ONE of the blocks always executes**
+**Was passiert:**
+- Wenn battery 15 ist → gibt "Wechsle in Energiesparmodus" aus
+- Wenn battery 65 ist → gibt "Batterie ausreichend - Normalbetrieb" aus
+- **Genau EINER der Blöcke wird immer ausgeführt**
 
-**Mars Mission Use:** Binary decisions - charging or not charging, safe or unsafe, go or stop.
+**Mars-Missions-Verwendung:** Binäre Entscheidungen - lädt oder lädt nicht, sicher oder unsicher, gehe oder stoppe.
 
-### else-if Chain
+### else-if-Kette
 
-**Use when:** You have multiple exclusive paths (check several conditions in order)
+**Verwende wenn:** Du mehrere exklusive Pfade hast (prüfe mehrere Bedingungen in Reihenfolge)
 
-**Structure:**
+**Struktur:**
 ```java
-if (condition1) {
-    // Runs if condition1 is TRUE
-} else if (condition2) {
-    // Runs if condition1 is FALSE and condition2 is TRUE
-} else if (condition3) {
-    // Runs if condition1 and condition2 are FALSE and condition3 is TRUE
+if (bedingung1) {
+    // Läuft wenn bedingung1 WAHR ist
+} else if (bedingung2) {
+    // Läuft wenn bedingung1 FALSCH und bedingung2 WAHR ist
+} else if (bedingung3) {
+    // Läuft wenn bedingung1 und bedingung2 FALSCH und bedingung3 WAHR ist
 } else {
-    // Runs if all conditions are FALSE (optional catch-all)
+    // Läuft wenn alle Bedingungen FALSCH sind (optionaler Catch-all)
 }
 ```
 
-**Example:**
+**Beispiel:**
 ```java
 if (temperature < -60) {
-    System.out.println("EXTREME COLD");
+    System.out.println("EXTREME KÄLTE");
 } else if (temperature < -40) {
-    System.out.println("Very Cold");
+    System.out.println("Sehr kalt");
 } else if (temperature < -20) {
-    System.out.println("Cold");
+    System.out.println("Kalt");
 } else if (temperature < 0) {
-    System.out.println("Below Freezing");
+    System.out.println("Unter Gefrierpunkt");
 } else {
-    System.out.println("Above Freezing");
+    System.out.println("Über Gefrierpunkt");
 }
 ```
 
-**What happens:**
-- Checks conditions **top to bottom**
-- **First true condition wins** - executes its block and skips the rest
-- If temperature is -50, prints "Very Cold" and stops checking
-- **Only ONE block ever executes**
+**Was passiert:**
+- Prüft Bedingungen **von oben nach unten**
+- **Erste wahre Bedingung gewinnt** - führt ihren Block aus und überspringt den Rest
+- Wenn temperature -50 ist, gibt "Sehr kalt" aus und stoppt Prüfung
+- **Nur EIN Block wird jemals ausgeführt**
 
-**IMPORTANT:** Order matters! Put most specific conditions first.
+**WICHTIG:** Reihenfolge ist wichtig! Setze spezifischste Bedingungen zuerst.
 
-### Nested Conditionals
+### Verschachtelte Bedingungen
 
-**Use when:** You need to check conditions inside other conditions (decision trees)
+**Verwende wenn:** Du Bedingungen innerhalb anderer Bedingungen prüfen musst (Entscheidungsbäume)
 
-**Structure:**
+**Struktur:**
 ```java
-if (outerCondition) {
-    // Runs if outerCondition is true
+if (äußereBedingung) {
+    // Läuft wenn äußereBedingung wahr ist
 
-    if (innerCondition) {
-        // Runs if BOTH outerCondition AND innerCondition are true
+    if (innereBedingung) {
+        // Läuft wenn SOWOHL äußereBedingung ALS AUCH innereBedingung wahr sind
     } else {
-        // Runs if outerCondition is true but innerCondition is false
+        // Läuft wenn äußereBedingung wahr aber innereBedingung falsch ist
     }
 } else {
-    // Runs if outerCondition is false
+    // Läuft wenn äußereBedingung falsch ist
 }
 ```
 
 
-[ASCII Diagram Description: Nested conditionals decision tree showing multi-level decision-making with outer and inner condition checks, demonstrating hierarchical safety system logic.]
+[ASCII-Diagramm-Beschreibung: Verschachtelte Bedingungen-Entscheidungsbaum zeigt mehrstufige Entscheidungsfindung mit äußeren und inneren Bedingungsprüfungen, demonstriert hierarchische Sicherheitssystemlogik.]
 
                     +--------------------+
                     | battery > 50 ?     |
-                    | (Outer Condition)  |
+                    | (Äußere Bedingung) |
                     +--------------------+
                             |
                     +-------+-------+
@@ -657,494 +659,495 @@ if (outerCondition) {
                     |               |
                     v               v
          +---------------------+   +-------------------+
-         | Check temperature   |   | Battery too low   |
-         | (Inner Condition)   |   | Safety: Return to |
-         | -40 < temp < 10 ?   |   | base immediately  |
-         +---------------------+   +-------------------+
-                    |
-         +----------+----------+
+         | Prüfe Temperatur    |   | Batterie zu       |
+         | (Innere Bedingung)  |   | niedrig           |
+         | -40 < temp < 10 ?   |   | Sicherheit: Kehre |
+         +---------------------+   | sofort zur Basis  |
+                    |               | zurück            |
+         +----------+----------+    +-------------------+
          |                     |
        true                  false
          |                     |
          v                     v
   +--------------+      +--------------------+
-  | All safe     |      | Battery OK but     |
-  | Proceed with |      | temperature unsafe |
-  | sample       |      | Wait for better    |
-  | collection   |      | conditions         |
-  +--------------+      +--------------------+
+  | Alles sicher |      | Batterie OK aber   |
+  | Fahre mit    |      | Temperatur         |
+  | Proben-      |      | unsicher           |
+  | sammlung fort|      | Warte auf bessere  |
+  +--------------+      | Bedingungen        |
+                        +--------------------+
 
-**Caption:** Nested conditionals create decision trees where inner checks only occur if outer conditions are met. This enables efficient "early exit" logic by checking critical requirements first - a key pattern in safety systems.
+**Beschriftung:** Verschachtelte Bedingungen erstellen Entscheidungsbäume, bei denen innere Prüfungen nur erfolgen, wenn äußere Bedingungen erfüllt sind. Dies ermöglicht effiziente "Early-Exit"-Logik durch zuerst kritische Anforderungen zu prüfen - ein Schlüsselmuster in Sicherheitssystemen.
 
 
-**Example:**
+**Beispiel:**
 ```java
 if (battery > 50) {
-    System.out.println("Battery sufficient");
+    System.out.println("Batterie ausreichend");
 
     if (temperature > -40 && temperature < 10) {
-        System.out.println("Temperature also OK");
-        System.out.println("All systems GO - Collect sample");
+        System.out.println("Temperatur auch OK");
+        System.out.println("Alle Systeme GO - Sammle Probe");
     } else {
-        System.out.println("But temperature out of range");
+        System.out.println("Aber Temperatur außerhalb des Bereichs");
     }
 } else {
-    System.out.println("Battery too low - Return to base");
+    System.out.println("Batterie zu niedrig - Kehre zur Basis zurück");
 }
 ```
 
-**What happens:**
-- Inner conditions only checked if outer condition is true
-- Creates a decision tree structure
-- Useful for "early exit" logic (check critical things first)
+**Was passiert:**
+- Innere Bedingungen werden nur geprüft, wenn äußere Bedingung wahr ist
+- Erstellt eine Entscheidungsbaumstruktur
+- Nützlich für "Early-Exit"-Logik (prüfe kritische Dinge zuerst)
 
-**Mars Mission Use:** Sample collection protocol - check battery FIRST (most critical), only then check temperature, terrain, etc.
+**Mars-Missions-Verwendung:** Probensammlungsprotokoll - prüfe ZUERST Batterie (am kritischsten), erst dann prüfe Temperatur, Gelände usw.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Order of Evaluation
+## Auswertungsreihenfolge
 
---- Evaluation Order and Short-Circuiting -------------------------------------
+--- Auswertungsreihenfolge und Kurzschlussauswertung -------------------------------------
 
-### Why Order Matters in else-if Chains
+### Warum Reihenfolge in else-if-Ketten wichtig ist
 
-In an else-if chain, conditions are evaluated **top to bottom**. The **first true condition wins** and all others are skipped.
+In einer else-if-Kette werden Bedingungen **von oben nach unten** ausgewertet. Die **erste wahre Bedingung gewinnt** und alle anderen werden übersprungen.
 
-**WRONG ORDER (unreachable code):**
+**FALSCHE REIHENFOLGE (unerreichbarer Code):**
 ```java
 if (battery < 100) {
-    System.out.println("Battery not full");
-} else if (battery < 50) {  // This NEVER executes!
-    System.out.println("Battery low");
+    System.out.println("Batterie nicht voll");
+} else if (battery < 50) {  // Dies wird NIEMALS ausgeführt!
+    System.out.println("Batterie niedrig");
 }
 ```
 
-**Why broken:** If battery is 30:
-- First condition `battery < 100` is true (30 < 100)
-- Prints "Battery not full"
-- Skips the rest
-- The `battery < 50` check is **unreachable** (never executed)
+**Warum fehlerhaft:** Wenn battery 30 ist:
+- Erste Bedingung `battery < 100` ist wahr (30 < 100)
+- Gibt "Batterie nicht voll" aus
+- Überspringt den Rest
+- Die Prüfung `battery < 50` ist **unerreichbar** (wird nie ausgeführt)
 
-**CORRECT ORDER:**
+**KORREKTE REIHENFOLGE:**
 ```java
 if (battery < 50) {
-    System.out.println("Battery low");
+    System.out.println("Batterie niedrig");
 } else if (battery < 100) {
-    System.out.println("Battery not full");
+    System.out.println("Batterie nicht voll");
 }
 ```
 
-**Why correct:**
-- Most specific condition first (< 50)
-- If battery is 30, catches it in first condition
-- If battery is 75, skips first, catches in second
-- **All cases handled properly**
+**Warum korrekt:**
+- Spezifischste Bedingung zuerst (< 50)
+- Wenn battery 30 ist, fängt es in erster Bedingung ab
+- Wenn battery 75 ist, überspringt erste, fängt in zweiter ab
+- **Alle Fälle korrekt behandelt**
 
-### Best Practices for Ordering
+### Beste Praktiken für Reihenfolge
 
-1. **Most specific conditions first**
+1. **Spezifischste Bedingungen zuerst**
    ```java
-   if (temperature < -70) { ... }       // Most specific
+   if (temperature < -70) { ... }       // Am spezifischsten
    else if (temperature < -50) { ... }
    else if (temperature < 0) { ... }
-   else { ... }                         // Most general
+   else { ... }                         // Am allgemeinsten
    ```
 
-2. **Most critical checks first**
+2. **Kritischste Prüfungen zuerst**
    ```java
-   if (cliffAhead) { ... }        // Most dangerous
+   if (cliffAhead) { ... }        // Am gefährlichsten
    else if (obstacleNear) { ... }
    else if (roughTerrain) { ... }
-   else { ... }                   // Safe
+   else { ... }                   // Sicher
    ```
 
-3. **Equality checks before range checks**
+3. **Gleichheitsprüfungen vor Bereichsprüfungen**
    ```java
-   if (battery == 100) { ... }    // Exact match first
-   else if (battery > 80) { ... } // Range second
+   if (battery == 100) { ... }    // Exakte Übereinstimmung zuerst
+   else if (battery > 80) { ... } // Bereich zweitens
    ```
 
-### Short-Circuit Evaluation
+### Kurzschlussauswertung
 
-Boolean operators evaluate **left to right** and stop as soon as the result is determined:
+Boolesche Operatoren werten **von links nach rechts** aus und stoppen, sobald das Ergebnis feststeht:
 
-**&& short-circuits on false:**
+**&& macht Kurzschluss bei false:**
 ```java
 if (battery > 50 && temperature > -40) { ... }
 ```
-- If `battery > 50` is false, Java doesn't even check temperature
-- Why? Because false && anything = false
+- Wenn `battery > 50` falsch ist, prüft Java nicht einmal temperature
+- Warum? Weil false && irgendetwas = false
 
-**|| short-circuits on true:**
+**|| macht Kurzschluss bei true:**
 ```java
 if (obstacleLeft || obstacleRight) { ... }
 ```
-- If `obstacleLeft` is true, Java doesn't check obstacleRight
-- Why? Because true || anything = true
+- Wenn `obstacleLeft` wahr ist, prüft Java nicht obstacleRight
+- Warum? Weil true || irgendetwas = true
 
-**Practical benefit:** More efficient and safer code!
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## Complete Code Example
-
-The reference implementation `MarsRoverDecisions_REFERENCE_ONLY.java` demonstrates ALL concepts in this lesson:
-
-### What's Demonstrated
-
-**Section 1: Basic if Statements**
-- Single conditions with comparison operators
-- Temperature, battery, and radiation checks
-- Proper use of == for equality (not =)
-
-**Section 2: if-else with && Operator**
-- Binary decisions
-- Combining conditions with AND
-- Boolean negation with !
-
-**Section 3: else-if Chains with || Operator**
-- Multiple exclusive paths
-- Alternative conditions with OR
-- Proper ordering from specific to general
-
-**Section 4: Nested Conditionals**
-- Decision trees
-- All operators combined
-- Real sample collection protocol
-
-**Section 5: Complex Boolean Expressions**
-- Parentheses for precedence
-- Multiple operators together
-- Emergency override logic
-
-### How to Study the Reference
-
-1. **Open the file** in BlueJ
-2. **Read section by section** - don't rush
-3. **Run the code** and observe output
-4. **Try changing values** and re-running
-5. **Compare to exercises** - find similar patterns
-
-The reference is your **roadmap** for completing exercises!
+**Praktischer Nutzen:** Effizienterer und sichererer Code!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Guided Exercises
+## Vollständiges Codebeispiel
 
-### Exercise 1: Basic Conditionals and Safety Checks
+Die Referenzimplementierung `MarsRoverDecisions_REFERENCE_ONLY.java` demonstriert ALLE Konzepte in dieser Lektion:
 
-**File:** Exercise01.java
-**Time:** 15-20 minutes
-**Difficulty:** Easy
+### Was demonstriert wird
 
-**What You'll Practice:**
-- Writing basic if statements
-- Using all six comparison operators (<, >, <=, >=, ==, !=)
-- Understanding the critical difference between = and ==
+**Abschnitt 1: Grundlegende if-Anweisungen**
+- Einzelne Bedingungen mit Vergleichsoperatoren
+- Temperatur-, Batterie- und Strahlungsprüfungen
+- Korrekte Verwendung von == für Gleichheit (nicht =)
 
-**Mission Scenario:**
-Implement automated safety threshold monitoring for temperature, battery, and radiation levels.
+**Abschnitt 2: if-else mit &&-Operator**
+- Binäre Entscheidungen
+- Bedingungen mit UND kombinieren
+- Boolesche Negation mit !
+
+**Abschnitt 3: else-if-Ketten mit ||-Operator**
+- Mehrere exklusive Pfade
+- Alternative Bedingungen mit ODER
+- Korrekte Reihenfolge von spezifisch zu allgemein
+
+**Abschnitt 4: Verschachtelte Bedingungen**
+- Entscheidungsbäume
+- Alle Operatoren kombiniert
+- Echtes Probensammlungsprotokoll
+
+**Abschnitt 5: Komplexe boolesche Ausdrücke**
+- Klammern für Vorrang
+- Mehrere Operatoren zusammen
+- Notfallüberschreibungslogik
+
+### Wie man die Referenz studiert
+
+1. **Öffne die Datei** in BlueJ
+2. **Lies Abschnitt für Abschnitt** - übereile nichts
+3. **Führe den Code aus** und beobachte die Ausgabe
+4. **Versuche Werte zu ändern** und erneut auszuführen
+5. **Vergleiche mit Übungen** - finde ähnliche Muster
+
+Die Referenz ist dein **Wegweiser** zum Vervollständigen der Übungen!
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+## Geführte Übungen
+
+### Übung 1: Grundlegende Bedingungen und Sicherheitsprüfungen
+
+**Datei:** Exercise01.java
+**Zeit:** 15-20 Minuten
+**Schwierigkeit:** Einfach
+
+**Was du üben wirst:**
+- Schreiben grundlegender if-Anweisungen
+- Verwendung aller sechs Vergleichsoperatoren (<, >, <=, >=, ==, !=)
+- Verständnis des kritischen Unterschieds zwischen = und ==
+
+**Missionsszenario:**
+Implementiere automatische Sicherheitsschwellenwertüberwachung für Temperatur-, Batterie- und Strahlungswerte.
 
 
 +-----------------------------------------------------------------------------+
-| WARNING: = vs == is THE most common mistake! Always use == for comparison! |
+| WARNUNG: = vs == ist DER häufigste Fehler! Verwende immer == für Vergleich! |
 +-----------------------------------------------------------------------------+
 
 
-**Key Learning Point:**
-- **=** assigns a value: `battery = 50` (stores 50 in battery)
-- **==** compares values: `battery == 50` (checks if battery equals 50)
-- Using = in a condition causes errors!
+**Wichtiger Lernpunkt:**
+- **=** weist einen Wert zu: `battery = 50` (speichert 50 in battery)
+- **==** vergleicht Werte: `battery == 50` (prüft ob battery gleich 50 ist)
+- Verwendung von = in einer Bedingung verursacht Fehler!
 
-**Expected Output Preview:**
+**Erwartete Ausgabevorschau:**
 ```
-[SOL 52] SAFETY CHECK INITIATED
-WARNING: Extreme cold detected - Temperature: -65.3 C
-CRITICAL: Low battery - Battery: 8%
-ALERT: Elevated radiation levels - 0.35 mSv/day
-```
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-### Exercise 2: Power Management with Compound Conditions
-
-**File:** Exercise02.java
-**Time:** 20-25 minutes
-**Difficulty:** Medium
-
-**What You'll Practice:**
-- if-else statements for binary decisions
-- && (AND) operator for combining conditions
-- ! (NOT) operator for negation
-- Beginning of else-if chains
-
-**Mission Scenario:**
-Implement power management logic that decides operational modes based on battery level AND charging status.
-
-**New Concept Introduced:** && (AND) Operator
-- BOTH conditions must be true
-- Example: `battery < 20 && !isCharging` means "low battery AND not charging"
-
-**Expected Output Preview:**
-```
-[SOL 63] POWER MANAGEMENT SYSTEM
-Decision Log: Battery below 20% and not charging - Entering power conservation mode
-Decision Log: Conditions not met for high-energy operations
+[SOL 52] SICHERHEITSPRÜFUNG INITIIERT
+WARNUNG: Extreme Kälte erkannt - Temperatur: -65,3 C
+KRITISCH: Niedrige Batterie - Batterie: 8%
+ALARM: Erhöhte Strahlungswerte - 0,35 mSv/Tag
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Exercise 3: Navigation with Multi-Sensor Logic
+### Übung 2: Energieverwaltung mit zusammengesetzten Bedingungen
 
-**File:** Exercise03.java
-**Time:** 25-30 minutes
-**Difficulty:** Medium
+**Datei:** Exercise02.java
+**Zeit:** 20-25 Minuten
+**Schwierigkeit:** Mittel
 
-**What You'll Practice:**
-- else-if chains for multiple exclusive paths
-- || (OR) operator for alternative conditions
-- Combining && and || operators
-- Understanding evaluation order importance
+**Was du üben wirst:**
+- if-else-Anweisungen für binäre Entscheidungen
+- &&-Operator (UND) zum Kombinieren von Bedingungen
+- !-Operator (NICHT) für Negation
+- Beginn von else-if-Ketten
 
-**Mission Scenario:**
-Process multiple navigation sensors to detect hazards and choose appropriate responses.
+**Missionsszenario:**
+Implementiere Energieverwaltungslogik, die Betriebsmodi basierend auf Batteriestand UND Ladestatus entscheidet.
 
-**New Concept Introduced:** || (OR) Operator
-- ANY condition being true triggers the action
-- Example: `obstacleLeft || obstacleRight` means "obstacle on either side"
+**Neues eingeführtes Konzept:** &&-Operator (UND)
+- BEIDE Bedingungen müssen wahr sein
+- Beispiel: `battery < 20 && !isCharging` bedeutet "niedrige Batterie UND lädt nicht"
 
-**Important Reflection:**
-After completing, consider: "What if you swap the order of conditions? Can some become unreachable?"
-
-**Expected Output Preview:**
+**Erwartete Ausgabevorschau:**
 ```
-[SOL 74] NAVIGATION SYSTEM ACTIVE
-Hazard Detection: Obstacle detected - STOPPING
-  → Obstacle on RIGHT side
-Sensor Fusion: 1 of 4 sensors report hazards
+[SOL 63] ENERGIEVERWALTUNGSSYSTEM
+Entscheidungslog: Batterie unter 20% und lädt nicht - Wechsle in Energiesparmodus
+Entscheidungslog: Bedingungen nicht erfüllt für energieintensive Operationen
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Exercise 4: Integrated Mission Logic (Extension Challenge)
+### Übung 3: Navigation mit Mehrsensor-Logik
 
-**File:** Exercise04_Extension.java
-**Time:** 30-45 minutes
-**Difficulty:** Challenging (OPTIONAL)
+**Datei:** Exercise03.java
+**Zeit:** 25-30 Minuten
+**Schwierigkeit:** Mittel
 
-**What You'll Practice:**
-- Nested conditionals (conditions within conditions)
-- All three boolean operators (&&, ||, !) combined
-- Complex decision trees
-- Parentheses for controlling evaluation order
-- Professional mission protocol implementation
+**Was du üben wirst:**
+- else-if-Ketten für mehrere exklusive Pfade
+- ||-Operator (ODER) für alternative Bedingungen
+- Kombinieren von &&- und ||-Operatoren
+- Verständnis der Wichtigkeit der Auswertungsreihenfolge
 
-**Mission Scenario:**
-Implement the complete sample collection protocol with multiple nested checks: battery → temperature → terrain → hazard → proximity.
+**Missionsszenario:**
+Verarbeite mehrere Navigationssensoren, um Gefahren zu erkennen und geeignete Reaktionen zu wählen.
 
-**Integration:** This exercise combines EVERYTHING from Exercises 1-3!
+**Neues eingeführtes Konzept:** ||-Operator (ODER)
+- JEDE wahre Bedingung löst die Aktion aus
+- Beispiel: `obstacleLeft || obstacleRight` bedeutet "Hindernis auf einer der Seiten"
 
-**Why Nested?**
-- Check critical resources first (battery)
-- Only check details if resources available (efficient!)
-- "Early exit" pattern - fail fast on major issues
+**Wichtige Reflexion:**
+Überlege nach Abschluss: "Was wenn du die Reihenfolge der Bedingungen tauschst? Können einige unerreichbar werden?"
 
-**Expected Output Preview:**
+**Erwartete Ausgabevorschau:**
 ```
-[SOL 89] SAMPLE COLLECTION PROTOCOL INITIATED
-✓ Battery Check: 65% - PASS
-✓ Temperature Check: -35.2 C - PASS
-✓ Terrain Stability: STABLE - PASS
-✓ Hazard Detection: No hazards detected - PASS
-✓ Sample Proximity: Target within 5m - PASS
-
-DECISION: ALL CONDITIONS MET
-→ Initiating sample collection sequence
+[SOL 74] NAVIGATIONSSYSTEM AKTIV
+Gefahrenerkennung: Hindernis erkannt - STOPPE
+  → Hindernis auf RECHTER Seite
+Sensorfusion: 1 von 4 Sensoren melden Gefahren
 ```
-
-**Multiple Reflection Questions** included to deepen understanding!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Common Pitfalls
+### Übung 4: Integrierte Missionslogik (Erweiterungsherausforderung)
 
-### Pitfall 1: Assignment vs Comparison (= vs ==)
+**Datei:** Exercise04_Extension.java
+**Zeit:** 30-45 Minuten
+**Schwierigkeit:** Herausfordernd (OPTIONAL)
+
+**Was du üben wirst:**
+- Verschachtelte Bedingungen (Bedingungen innerhalb von Bedingungen)
+- Alle drei booleschen Operatoren (&&, ||, !) kombiniert
+- Komplexe Entscheidungsbäume
+- Klammern zur Kontrolle der Auswertungsreihenfolge
+- Professionelle Missionsprotokollimplementierung
+
+**Missionsszenario:**
+Implementiere das vollständige Probensammlungsprotokoll mit mehreren verschachtelten Prüfungen: Batterie → Temperatur → Gelände → Gefahr → Nähe.
+
+**Integration:** Diese Übung kombiniert ALLES aus den Übungen 1-3!
+
+**Warum verschachtelt?**
+- Prüfe zuerst kritische Ressourcen (Batterie)
+- Prüfe Details nur, wenn Ressourcen verfügbar (effizient!)
+- "Early-Exit"-Muster - scheitere schnell bei großen Problemen
+
+**Erwartete Ausgabevorschau:**
+```
+[SOL 89] PROBENSAMMLUNGSPROTOKOLL INITIIERT
+✓ Batterieprüfung: 65% - BESTANDEN
+✓ Temperaturprüfung: -35,2 C - BESTANDEN
+✓ Geländestabilität: STABIL - BESTANDEN
+✓ Gefahrenerkennung: Keine Gefahren erkannt - BESTANDEN
+✓ Probennähe: Ziel innerhalb 5m - BESTANDEN
+
+ENTSCHEIDUNG: ALLE BEDINGUNGEN ERFÜLLT
+→ Initiiere Probensammlungssequenz
+```
+
+**Mehrere Reflexionsfragen** enthalten, um Verständnis zu vertiefen!
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+## Häufige Fehlerquellen
+
+### Fehlerquelle 1: Zuweisung vs Vergleich (= vs ==)
 
 +-----------------------------------------------------------------------------+
-| WARNING: This is the #1 most common mistake for beginners!                 |
+| WARNUNG: Dies ist der häufigste Fehler Nr. 1 für Anfänger!                 |
 +-----------------------------------------------------------------------------+
 
-**The Problem:**
+**Das Problem:**
 ```java
-// WRONG - This assigns 20 to battery!
-if (battery = 20) {  // Compilation error or unexpected behavior
-    System.out.println("Battery is 20%");
+// FALSCH - Dies weist 20 zu battery zu!
+if (battery = 20) {  // Kompilierungsfehler oder unerwartetes Verhalten
+    System.out.println("Batterie ist 20%");
 }
 
-// CORRECT - This checks if battery equals 20
+// KORREKT - Dies prüft ob battery gleich 20 ist
 if (battery == 20) {
-    System.out.println("Battery is 20%");
+    System.out.println("Batterie ist 20%");
 }
 ```
 
-**Why It Happens:**
-- = is for assignment (storing values)
-- == is for comparison (checking equality)
-- They look similar but do completely different things!
+**Warum es passiert:**
+- = ist für Zuweisung (Speichern von Werten)
+- == ist für Vergleich (Prüfen auf Gleichheit)
+- Sie sehen ähnlich aus, machen aber völlig unterschiedliche Dinge!
 
-**How to Remember:**
-- Think "= puts a value IN the variable"
-- Think "== checks if values are EQUAL"
+**Wie man es sich merkt:**
+- Denke "= legt einen Wert IN die Variable"
+- Denke "== prüft ob Werte GLEICH sind"
 
-**Prevention:**
-- Always use == in conditions
-- If you see `if (variable = value)`, it's wrong!
-- This is emphasized in Exercise 1 with a warning box
+**Prävention:**
+- Verwende immer == in Bedingungen
+- Wenn du `if (variable = wert)` siehst, ist es falsch!
+- Dies wird in Übung 1 mit einem Warnkasten betont
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Pitfall 2: Missing Braces in Conditionals
+### Fehlerquelle 2: Fehlende Klammern in Bedingungen
 
-**The Problem:**
+**Das Problem:**
 ```java
-// RISKY - Works but can cause bugs when expanding
+// RISKANT - Funktioniert, kann aber Fehler verursachen beim Erweitern
 if (battery < 20)
-    System.out.println("Low battery");
-    System.out.println("Check power");  // This ALWAYS runs!
+    System.out.println("Niedrige Batterie");
+    System.out.println("Prüfe Energie");  // Dies läuft IMMER!
 
-// The second line is NOT part of the if!
+// Die zweite Zeile ist NICHT Teil des if!
 ```
 
-**Why It's Bad:**
-- Without braces, only the FIRST line is part of the if
-- Easy to make mistakes when adding more code
-- Hard to read and understand
+**Warum es schlecht ist:**
+- Ohne Klammern ist nur die ERSTE Zeile Teil des if
+- Leicht Fehler zu machen beim Hinzufügen von mehr Code
+- Schwer zu lesen und zu verstehen
 
-**RECOMMENDED - Always use braces:**
+**EMPFOHLEN - Verwende immer Klammern:**
 ```java
 if (battery < 20) {
-    System.out.println("Low battery");
-    System.out.println("Check power");  // Now both are in the if
+    System.out.println("Niedrige Batterie");
+    System.out.println("Prüfe Energie");  // Jetzt sind beide im if
 }
 ```
 
-**Best Practice:** Use { } even for single statements!
+**Beste Praxis:** Verwende { } auch für einzelne Anweisungen!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Pitfall 3: Incorrect else-if Ordering (Unreachable Code)
+### Fehlerquelle 3: Falsche else-if-Reihenfolge (Unerreichbarer Code)
 
-**The Problem:**
+**Das Problem:**
 ```java
-// WRONG - Second condition is unreachable!
-if (battery < 100) {  // This catches everything < 100
-    System.out.println("Battery not full");
-} else if (battery < 50) {  // This NEVER executes!
-    System.out.println("Battery low");
+// FALSCH - Zweite Bedingung ist unerreichbar!
+if (battery < 100) {  // Dies fängt alles < 100 ab
+    System.out.println("Batterie nicht voll");
+} else if (battery < 50) {  // Dies wird NIEMALS ausgeführt!
+    System.out.println("Batterie niedrig");
 }
 
-// If battery is 30:
-// - First condition (30 < 100) is true
-// - Prints "Battery not full"
-// - Skips the else-if
-// - "Battery low" never prints!
+// Wenn battery 30 ist:
+// - Erste Bedingung (30 < 100) ist wahr
+// - Gibt "Batterie nicht voll" aus
+// - Überspringt das else-if
+// - "Batterie niedrig" wird nie ausgegeben!
 ```
 
-**CORRECT - Most specific first:**
+**KORREKT - Spezifischstes zuerst:**
 ```java
-if (battery < 50) {  // Check specific case first
-    System.out.println("Battery low");
-} else if (battery < 100) {  // Then more general case
-    System.out.println("Battery not full");
+if (battery < 50) {  // Prüfe spezifischen Fall zuerst
+    System.out.println("Batterie niedrig");
+} else if (battery < 100) {  // Dann allgemeineren Fall
+    System.out.println("Batterie nicht voll");
 }
 ```
 
-**Rule:** Order else-if from **most specific to most general**
+**Regel:** Ordne else-if von **spezifischstem zu allgemeinstem**
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Pitfall 4: Boolean Expression Confusion
+### Fehlerquelle 4: Verwirrung bei booleschen Ausdrücken
 
-**The Problem:**
+**Das Problem:**
 ```java
-// CONFUSING - Too many negations
+// VERWIRREND - Zu viele Negationen
 if (!(battery < 20 || temperature < -50)) {
-    // Hard to understand when this runs
+    // Schwer zu verstehen, wann dies läuft
 }
 
-// CLEARER - Use positive logic
+// KLARER - Verwende positive Logik
 if (battery >= 20 && temperature >= -50) {
-    // Much easier to understand!
+    // Viel leichter zu verstehen!
 }
 ```
 
-**De Morgan's Laws** (advanced):
-- `!(A || B)` is the same as `!A && !B`
-- `!(A && B)` is the same as `!A || !B`
+**De-Morgan-Gesetze** (fortgeschritten):
+- `!(A || B)` ist dasselbe wie `!A && !B`
+- `!(A && B)` ist dasselbe wie `!A || !B`
 
-**Best Practice:** Use positive logic when possible - it's easier to understand!
+**Beste Praxis:** Verwende positive Logik wenn möglich - es ist leichter zu verstehen!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### Pitfall 5: Floating-Point Comparison Issues (Brief Caution)
+### Fehlerquelle 5: Gleitkomma-Vergleichsprobleme (Kurze Warnung)
 
-**The Problem:**
+**Das Problem:**
 ```java
-double temp = 0.1 + 0.2;  // Might be 0.30000000000000004 due to rounding!
+double temp = 0.1 + 0.2;  // Könnte 0,30000000000000004 sein wegen Rundung!
 
-if (temp == 0.3) {  // Might not work as expected!
-    System.out.println("Temp is 0.3");
+if (temp == 0.3) {  // Funktioniert möglicherweise nicht wie erwartet!
+    System.out.println("Temp ist 0,3");
 }
 ```
 
-**Why It Happens:**
-- Computers store decimals in binary (not perfect)
-- Rounding errors can accumulate
-- Exact equality (==) can be unreliable for doubles
+**Warum es passiert:**
+- Computer speichern Dezimalzahlen binär (nicht perfekt)
+- Rundungsfehler können sich anhäufen
+- Exakte Gleichheit (==) kann unzuverlässig für doubles sein
 
-**For This Lesson:**
-- We use safe comparisons like `temperature > -50` (works fine!)
-- Avoid exact equality (==) with doubles when precision matters
+**Für diese Lektion:**
+- Wir verwenden sichere Vergleiche wie `temperature > -50` (funktioniert gut!)
+- Vermeide exakte Gleichheit (==) mit doubles, wenn Präzision wichtig ist
 
-**Advanced Solution (not required now):**
-Use tolerance-based comparison (you'll learn this in advanced lessons).
+**Fortgeschrittene Lösung (jetzt nicht erforderlich):**
+Verwende toleranzbasierten Vergleich (das lernst du in fortgeschrittenen Lektionen).
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Reflection Questions
+## Reflexionsfragen
 
-Answer these questions to test your understanding beyond just syntax:
+Beantworte diese Fragen, um dein Verständnis über Syntax hinaus zu testen:
 
-### Conceptual Understanding
+### Konzeptionelles Verständnis
 
-**Question 1: = vs == Explanation**
-Explain the difference between = and == in Java. Why would using = instead of == in a condition cause problems? Give an example from your Mars rover code where this mistake would break the logic.
+**Frage 1: = vs == Erklärung**
+Erkläre den Unterschied zwischen = und == in Java. Warum würde die Verwendung von = anstelle von == in einer Bedingung Probleme verursachen? Gib ein Beispiel aus deinem Mars-Rover-Code, wo dieser Fehler die Logik brechen würde.
 
-**Question 2: AND vs OR Logic**
-When should you use && versus ||? Describe a Mars rover scenario where && is appropriate and another where || is appropriate. Explain why each operator fits its scenario.
+**Frage 2: UND vs ODER Logik**
+Wann solltest du && versus || verwenden? Beschreibe ein Mars-Rover-Szenario, wo && geeignet ist, und ein anderes, wo || geeignet ist. Erkläre, warum jeder Operator zu seinem Szenario passt.
 
-**Question 3: Evaluation Order**
-Look at this code:
+**Frage 3: Auswertungsreihenfolge**
+Schaue dir diesen Code an:
 ```java
 if (battery < 100) {
-    System.out.println("Not full");
+    System.out.println("Nicht voll");
 } else if (battery < 20) {
-    System.out.println("Low");
+    System.out.println("Niedrig");
 } else if (battery < 50) {
-    System.out.println("Medium");
+    System.out.println("Mittel");
 }
 ```
-What's wrong with this ordering? If battery is 30, what prints? What SHOULD print? Fix the ordering.
+Was ist falsch mit dieser Reihenfolge? Wenn battery 30 ist, was wird ausgegeben? Was SOLLTE ausgegeben werden? Korrigiere die Reihenfolge.
 
-**Question 4: Nested vs Flat Conditionals**
-Why would you use nested conditionals instead of a flat if-else chain? What's the advantage of checking battery level BEFORE checking temperature in the sample collection protocol?
+**Frage 4: Verschachtelt vs Flache Bedingungen**
+Warum würdest du verschachtelte Bedingungen anstelle einer flachen if-else-Kette verwenden? Was ist der Vorteil, Batteriestand VOR Temperatur im Probensammlungsprotokoll zu prüfen?
 
-### Tracing Execution
+### Ausführungsverfolgung
 
-**Question 5: Trace Through Code**
-Given these values: `battery = 45`, `temperature = -35`, `terrainStable = true`, `hazardDetected = false`
+**Frage 5: Verfolge Code**
+Gegeben diese Werte: `battery = 45`, `temperature = -35`, `terrainStable = true`, `hazardDetected = false`
 
-Trace through this code and predict what prints:
+Verfolge diesen Code und sage vorher, was ausgegeben wird:
 ```java
 if (battery > 50) {
     if (temperature > -40) {
@@ -1159,179 +1162,179 @@ if (battery > 50) {
 }
 ```
 
-### Application
+### Anwendung
 
-**Question 6: Design a Decision Tree**
-Design an else-if chain for categorizing wind speed on Mars:
-- Calm: < 10 m/s
-- Breezy: 10-20 m/s
-- Windy: 20-30 m/s
-- Strong winds: 30-40 m/s
-- Dangerous: > 40 m/s
+**Frage 6: Entwerfe einen Entscheidungsbaum**
+Entwerfe eine else-if-Kette zur Kategorisierung der Windgeschwindigkeit auf dem Mars:
+- Ruhig: < 10 m/s
+- Luftig: 10-20 m/s
+- Windig: 20-30 m/s
+- Starker Wind: 30-40 m/s
+- Gefährlich: > 40 m/s
 
-Write the code with proper ordering. Why must it be ordered this way?
+Schreibe den Code mit korrekter Reihenfolge. Warum muss er so geordnet sein?
 
-**Question 7: Real-World Connection**
-How does Lesson 2 build on Lesson 1? What can the rover do now that it couldn't before? Preview: How might conditionals be used with loops (Lesson 3)?
+**Frage 7: Verbindung zur realen Welt**
+Wie baut Lektion 2 auf Lektion 1 auf? Was kann der Rover jetzt tun, was er vorher nicht konnte? Vorschau: Wie könnten Bedingungen mit Schleifen verwendet werden (Lektion 3)?
 
-### Critical Thinking
+### Kritisches Denken
 
-**Question 8: Debugging Challenge**
-A student writes:
+**Frage 8: Debugging-Herausforderung**
+Ein Schüler schreibt:
 ```java
 if (battery < 20 || isCharging) {
-    System.out.println("Conservation mode");
+    System.out.println("Sparmodus");
 }
 ```
 
-They wanted: "Enter conservation mode if battery is low AND not charging"
-What's wrong with their code? How should they fix it?
+Sie wollten: "Wechsle in Sparmodus, wenn Batterie niedrig ist UND nicht lädt"
+Was ist falsch mit ihrem Code? Wie sollten sie es korrigieren?
 
-**Question 9: Boolean Logic Simplification**
-Can you simplify this condition?
+**Frage 9: Vereinfachung boolescher Logik**
+Kannst du diese Bedingung vereinfachen?
 ```java
 if (battery > 20 && battery > 30) { ... }
 ```
-Why does your simplified version work the same way?
+Warum funktioniert deine vereinfachte Version genauso?
 
-**Question 10: Mission Scenario Design**
-Create a new mission scenario requiring:
-- At least one if-else statement
-- Use of both && and || operators
-- Nested conditionals
-Describe the scenario and write the pseudocode.
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## Summary
-
-Congratulations on completing Lesson 2! Let's review what you've mastered:
-
-### Key Concepts Learned
-
-**Conditional Structures:**
-- Basic **if statements** for single conditions
-- **if-else** for binary (yes/no) decisions
-- **else-if chains** for multiple exclusive paths
-- **Nested conditionals** for complex decision trees
-
-**Operators Mastered:**
-- **Comparison:** ==, !=, <, >, <=, >= (all six!)
-- **Boolean AND (&&):** Both conditions must be true
-- **Boolean OR (||):** Any condition can be true
-- **Boolean NOT (!):** Reverses true/false
-
-**Important Concepts:**
-- **= vs ==** - Assignment vs comparison (critical!)
-- **Evaluation order** - First true condition wins in else-if
-- **Short-circuit evaluation** - Operators stop early when result known
-- **Nesting logic** - Check critical conditions first
-
-### Skills You Can Now Demonstrate
-
-You can now:
-1. Write conditional statements to make decisions based on sensor data
-2. Combine multiple conditions using boolean operators
-3. Build complex decision trees with nested logic
-4. Debug common conditional statement errors
-5. Apply conditionals to real-world Mars rover scenarios
-6. Make the rover act **autonomously** based on conditions
-
-### From Lesson 1 to Lesson 2
-
-- **Lesson 1:** You learned to STORE data (variables)
-- **Lesson 2:** You learned to MAKE DECISIONS based on that data (conditionals)
-- **Next (Lesson 3):** You'll learn to REPEAT decisions (loops)
-
-Each lesson builds on the previous - **programming is cumulative!**
-
-### The Big Picture
-
-Conditional statements are **fundamental to all programming**. Every program you'll ever write uses them:
-- Web apps: "If user is logged in, show dashboard"
-- Games: "If player health < 0, game over"
-- Robots: "If obstacle detected, stop"
-- Spacecraft: "If temperature too high, activate cooling"
-
-You're learning the decision-making logic used in **every real-world system**!
-
-### Mission Achievement
-
-**Sol 52-89:** You've successfully programmed the Mars rover to:
-- Monitor safety thresholds automatically
-- Manage power systems intelligently
-- Navigate using multiple sensors
-- Execute complex mission protocols
-
-The rover can now **think for itself** and make safe decisions autonomously millions of miles from Earth!
+**Frage 10: Missionsszenario-Entwurf**
+Erstelle ein neues Missionsszenario, das erfordert:
+- Mindestens eine if-else-Anweisung
+- Verwendung sowohl von &&- als auch ||-Operatoren
+- Verschachtelte Bedingungen
+Beschreibe das Szenario und schreibe den Pseudocode.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Getting Help
+## Zusammenfassung
 
-### When You're Stuck
+Herzlichen Glückwunsch zum Abschluss von Lektion 2! Lass uns überprüfen, was du gemeistert hast:
 
-**1. Check the TODO Hints**
-- Every TODO includes guidance
-- Read the comments carefully - they often contain the answer
+### Gelernte Schlüsselkonzepte
 
-**2. Study the Reference Implementation**
-- Look for similar patterns
-- Read the teaching comments
-- Run it to see how it works
+**Bedingte Strukturen:**
+- Grundlegende **if-Anweisungen** für einzelne Bedingungen
+- **if-else** für binäre (Ja/Nein-) Entscheidungen
+- **else-if-Ketten** für mehrere exklusive Pfade
+- **Verschachtelte Bedingungen** für komplexe Entscheidungsbäume
 
-**3. Review This Documentation**
-- Concept explanations with examples
-- Common pitfalls section
-- Code examples for every structure
+**Gemeisterte Operatoren:**
+- **Vergleich:** ==, !=, <, >, <=, >= (alle sechs!)
+- **Boolesches UND (&&):** Beide Bedingungen müssen wahr sein
+- **Boolesches ODER (||):** Jede Bedingung kann wahr sein
+- **Boolesches NICHT (!):** Kehrt wahr/falsch um
 
-**4. Compare Your Output**
-- Look at expected output in exercise comments
-- What's different in yours?
-- Trace through your code step-by-step
+**Wichtige Konzepte:**
+- **= vs ==** - Zuweisung vs Vergleich (kritisch!)
+- **Auswertungsreihenfolge** - Erste wahre Bedingung gewinnt in else-if
+- **Kurzschlussauswertung** - Operatoren stoppen früh, wenn Ergebnis bekannt
+- **Verschachtelungslogik** - Prüfe kritische Bedingungen zuerst
 
-**5. Use the Solutions (Last Resort)**
-- Try hard first - struggling helps you learn!
-- Solutions are in solutions/ directory
-- Understand WHY, don't just copy
+### Fähigkeiten, die du jetzt demonstrieren kannst
 
-### Understanding Error Messages
+Du kannst jetzt:
+1. Bedingte Anweisungen schreiben, um Entscheidungen basierend auf Sensordaten zu treffen
+2. Mehrere Bedingungen mit booleschen Operatoren kombinieren
+3. Komplexe Entscheidungsbäume mit verschachtelter Logik aufbauen
+4. Häufige Fehler bei bedingten Anweisungen debuggen
+5. Bedingungen auf reale Mars-Rover-Szenarien anwenden
+6. Den Rover **autonom** basierend auf Bedingungen handeln lassen
+
+### Von Lektion 1 zu Lektion 2
+
+- **Lektion 1:** Du hast gelernt, Daten zu SPEICHERN (Variablen)
+- **Lektion 2:** Du hast gelernt, ENTSCHEIDUNGEN basierend auf diesen Daten zu treffen (Bedingungen)
+- **Nächste (Lektion 3):** Du wirst lernen, Entscheidungen zu WIEDERHOLEN (Schleifen)
+
+Jede Lektion baut auf der vorherigen auf - **Programmieren ist kumulativ!**
+
+### Das große Ganze
+
+Bedingte Anweisungen sind **fundamental für alle Programmierung**. Jedes Programm, das du jemals schreiben wirst, verwendet sie:
+- Web-Apps: "Wenn Benutzer angemeldet ist, zeige Dashboard"
+- Spiele: "Wenn Spielergesundheit < 0, Spiel vorbei"
+- Roboter: "Wenn Hindernis erkannt, stopp"
+- Raumfahrzeuge: "Wenn Temperatur zu hoch, aktiviere Kühlung"
+
+Du lernst die Entscheidungslogik, die in **jedem realen System** verwendet wird!
+
+### Missionserfolg
+
+**Sol 52-89:** Du hast den Mars-Rover erfolgreich programmiert, um:
+- Sicherheitsschwellenwerte automatisch zu überwachen
+- Energiesysteme intelligent zu verwalten
+- Mit mehreren Sensoren zu navigieren
+- Komplexe Missionsprotokolle auszuführen
+
+Der Rover kann jetzt **selbst denken** und sichere Entscheidungen autonom Millionen Kilometer von der Erde entfernt treffen!
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+## Hilfe bekommen
+
+### Wenn du feststeckst
+
+**1. Überprüfe die TODO-Hinweise**
+- Jedes TODO enthält Anleitung
+- Lies die Kommentare sorgfältig - sie enthalten oft die Antwort
+
+**2. Studiere die Referenzimplementierung**
+- Suche nach ähnlichen Mustern
+- Lies die Lehrkommentare
+- Führe sie aus, um zu sehen, wie es funktioniert
+
+**3. Überprüfe diese Dokumentation**
+- Konzepterklärungen mit Beispielen
+- Abschnitt zu häufigen Fehlerquellen
+- Codebeispiele für jede Struktur
+
+**4. Vergleiche deine Ausgabe**
+- Schau dir erwartete Ausgabe in Übungskommentaren an
+- Was ist anders bei deiner?
+- Verfolge deinen Code Schritt für Schritt
+
+**5. Verwende die Lösungen (letzter Ausweg)**
+- Versuche zuerst hart - Kämpfen hilft beim Lernen!
+- Lösungen sind im Verzeichnis solutions/
+- Verstehe WARUM, kopiere nicht nur
+
+### Fehlermeldungen verstehen
 
 **"cannot find symbol"**
-- You used a variable that doesn't exist
-- Check spelling (case-sensitive!)
-- Make sure variable is declared
+- Du hast eine Variable verwendet, die nicht existiert
+- Überprüfe Rechtschreibung (Groß-/Kleinschreibung!)
+- Stelle sicher, dass Variable deklariert ist
 
 **"= cannot be converted to boolean"**
-- You used = instead of == in a condition
-- Change to ==
+- Du hast = anstelle von == in einer Bedingung verwendet
+- Ändere zu ==
 
 **"'}' expected"**
-- Missing closing brace
-- Count { and } - they must match
+- Fehlende schließende Klammer
+- Zähle { und } - sie müssen übereinstimmen
 
 **"unreachable statement"**
-- Dead code that can never execute
-- Check else-if ordering
-- Simplify logic
+- Toter Code, der nie ausgeführt werden kann
+- Überprüfe else-if-Reihenfolge
+- Vereinfache Logik
 
-### Additional Resources
+### Zusätzliche Ressourcen
 
-- **Mars Mission Context:** Every example relates to real rover operations
-- **Comparison Operators Table:** Section 5 of this document
-- **Boolean Operators Guide:** Section 6 of this document
-- **Common Pitfalls:** Section 11 of this document
-- **Reflection Questions:** Section 12 tests understanding
+- **Mars-Missions-Kontext:** Jedes Beispiel bezieht sich auf echte Rover-Operationen
+- **Vergleichsoperatoren-Tabelle:** Abschnitt 5 dieses Dokuments
+- **Boolesche-Operatoren-Leitfaden:** Abschnitt 6 dieses Dokuments
+- **Häufige Fehlerquellen:** Abschnitt 11 dieses Dokuments
+- **Reflexionsfragen:** Abschnitt 12 testet Verständnis
 
-### Remember
+### Denk dran
 
-- **Everyone struggles with = vs ==** - you're not alone!
-- **Order matters in else-if** - this trips up even experienced programmers
-- **Take your time** - understanding is more important than speed
-- **Practice makes perfect** - try modifying the exercises after completing them
+- **Jeder kämpft mit = vs ==** - du bist nicht allein!
+- **Reihenfolge ist wichtig in else-if** - das verwirrt selbst erfahrene Programmierer
+- **Nimm dir Zeit** - Verständnis ist wichtiger als Geschwindigkeit
+- **Übung macht den Meister** - versuche die Übungen nach Abschluss zu modifizieren
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-**You're making excellent progress! Keep going - you're building real programming skills that apply everywhere!**
+**Du machst ausgezeichnete Fortschritte! Mach weiter - du baust echte Programmierfähigkeiten auf, die überall gelten!**
 
-*Mars Mission Programming Academy - Lesson 2: Conditional Statements and Decision Making*
+*Mars-Mission-Programmierakademie - Lektion 2: Bedingte Anweisungen und Entscheidungsfindung*

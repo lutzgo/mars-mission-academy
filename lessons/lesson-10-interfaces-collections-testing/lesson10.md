@@ -1,96 +1,96 @@
 ==========================================================================
-     MARS MISSION PROGRAMMING ACADEMY - LESSON 10: INTERFACES & COLLECTIONS
+     MARS MISSION PROGRAMMING ACADEMY - LEKTION 10: SCHNITTSTELLEN & SAMMLUNGEN
 ================================================================================
     [o==o]   <^>   /___\            SOL 411-461 (51 SOLS)
              |
             /|\
 ================================================================================
 
-# Lesson 10: Interfaces, Collections, Testing & Intro Design Patterns
+# Lektion 10: Schnittstellen, Sammlungen, Testen & Einführung in Entwurfsmuster
 
-**Complete Tutorial and Reference Guide**
+**Vollständiges Lernprogramm und Nachschlagewerk**
 
 ---
 
-## Table of Contents
+## Inhaltsverzeichnis
 
-1. [Introduction](#introduction)
-2. [Interfaces & Protocols](#interfaces--protocols)
-3. [Collections Framework](#collections-framework)
-4. [JUnit Testing](#junit-testing)
-5. [Strategy Design Pattern](#strategy-design-pattern)
+1. [Einleitung](#einleitung)
+2. [Schnittstellen & Protokolle](#schnittstellen--protokolle)
+3. [Sammlungs-Framework](#sammlungs-framework)
+4. [JUnit-Testen](#junit-testen)
+5. [Strategy Entwurfsmuster](#strategy-entwurfsmuster)
 6. [Integration & Best Practices](#integration--best-practices)
-7. [Common Pitfalls](#common-pitfalls)
-8. [Collection API Reference](#collection-api-reference)
-9. [Glossary](#glossary)
+7. [Häufige Fehler](#häufige-fehler)
+8. [Sammlungs-API-Referenz](#sammlungs-api-referenz)
+9. [Glossar](#glossar)
 
 ---
 
-## Introduction
+## Einleitung
 
-### Mission Brief
+### Missionsauftrag
 
-Build resilient mission services — units that talk a common language (interfaces), store and query mission data (collections), and are proven by automated checks (unit tests). Finish by learning a small design pattern that makes behavior pluggable in mission systems.
+Erstellen Sie robuste Missionsservices — Einheiten, die eine gemeinsame Sprache sprechen (Schnittstellen), Missionsdaten speichern und abfragen (Sammlungen) und durch automatisierte Überprüfungen validiert werden (Unit-Tests). Abschließend lernen Sie ein kleines Entwurfsmuster, das das Verhalten in Missionsystemen austauschbar macht.
 
-### Why This Lesson Matters
+### Warum diese Lektion wichtig ist
 
-You've mastered OOP fundamentals in Lesson 9 (classes, encapsulation, inheritance, polymorphism). Now you'll learn **professional development practices**:
+Sie haben die OOP-Grundlagen in Lektion 9 (Klassen, Kapselung, Vererbung, Polymorphie) beherrscht. Jetzt lernen Sie **professionelle Entwicklungspraktiken**:
 
-- **Interfaces**: Define flexible contracts for diverse types
-- **Collections**: Replace rigid arrays with dynamic, feature-rich data structures
-- **Testing**: Shift from manual console testing to automated verification
-- **Design Patterns**: Apply proven solutions to common problems
+- **Schnittstellen**: Definieren Sie flexible Verträge für vielfältige Typen
+- **Sammlungen**: Ersetzen Sie starre Arrays mit dynamischen, funktionsreichen Datenstrukturen
+- **Testen**: Wechseln Sie vom manuellen Konsolen-Testen zur automatisierten Verifikation
+- **Entwurfsmuster**: Wenden Sie bewährte Lösungen auf häufige Probleme an
 
-These aren't academic concepts — they're **essential tools** used daily in professional software development.
+Dies sind keine akademischen Konzepte — sie sind **unverzichtbare Werkzeuge**, die täglich in der professionellen Softwareentwicklung verwendet werden.
 
-### Prerequisites
+### Voraussetzungen
 
-**Required**:
-- Lesson 9: OOP (Classes, Encapsulation, Inheritance, Polymorphism)
-- Lesson 4: Arrays (as foundation for ArrayList)
-- Lesson 6: Searching (as context for HashMap efficiency)
+**Erforderlich**:
+- Lektion 9: OOP (Klassen, Kapselung, Vererbung, Polymorphie)
+- Lektion 4: Arrays (als Grundlage für ArrayList)
+- Lektion 6: Suchen (als Kontext für HashMap-Effizienz)
 
-**Helpful But Not Required**:
-- Lesson 7: Sorting (for Collections.sort() understanding)
-- Lesson 8: Recursion (for A* algorithm context)
+**Hilfreich, aber nicht erforderlich**:
+- Lektion 7: Sortieren (zum Verständnis von Collections.sort())
+- Lektion 8: Rekursion (für A*-Algorithmus-Kontext)
 
-### Learning Outcomes
+### Lernziele
 
-By completing this lesson, you will:
+Nach Abschluss dieser Lektion werden Sie:
 
-1. Define and implement Java interfaces
-2. Use ArrayList and HashMap effectively
-3. Write automated JUnit tests
-4. Implement the Strategy design pattern
-5. Integrate all concepts in cohesive systems
+1. Java-Schnittstellen definieren und implementieren
+2. ArrayList und HashMap effektiv nutzen
+3. Automatisierte JUnit-Tests schreiben
+4. Das Strategy-Entwurfsmuster implementieren
+5. Alle Konzepte in kohärenten Systemen integrieren
 
-### Sol Timeline
+### Sol-Zeitplan
 
-**Total Duration**: Sol 411-461 (51 Sols)
+**Gesamtdauer**: Sol 411-461 (51 Sols)
 
-- **Exercise 1**: Sol 411-435 (25 Sols) - Interfaces & Mission Protocols
-- **Exercise 2**: Sol 436-455 (20 Sols) - Collections & Lookup
-- **Exercise 3**: Sol 456-459 (4 Sols) - JUnit Testing + Integration
-- **Exercise 4**: Sol 460-461 (2 Sols) - Strategy Pattern & Mission Challenge
+- **Übung 1**: Sol 411-435 (25 Sols) - Schnittstellen & Missionsprotokolle
+- **Übung 2**: Sol 436-455 (20 Sols) - Sammlungen & Lookup
+- **Übung 3**: Sol 456-459 (4 Sols) - JUnit-Testen + Integration
+- **Übung 4**: Sol 460-461 (2 Sols) - Strategy-Muster & Missionsherausforderung
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Interfaces & Protocols
+## Schnittstellen & Protokolle
 
-### What Are Interfaces?
+### Was sind Schnittstellen?
 
-**Definition**: An interface is a **contract** that defines method signatures without implementations. Any class implementing the interface MUST provide implementations for all its methods.
+**Definition**: Eine Schnittstelle ist ein **Vertrag**, der Methodensignaturen ohne Implementierungen definiert. Jede Klasse, die die Schnittstelle implementiert, MUSS Implementierungen für alle ihre Methoden bereitstellen.
 
-**Analogy**: Think of interfaces as **job descriptions**:
-- Job description says: "Must be able to drive, navigate, report status"
-- Different applicants (Rover, Orbiter, BaseStation) fulfill requirements differently
-- Employer (Mission Control) doesn't care HOW they do it, just that they CAN
+**Analogie**: Stellen Sie sich Schnittstellen als **Stellenbeschreibungen** vor:
+- Stellenbeschreibung sagt: "Muss fahren, navigieren und Status berichten können"
+- Verschiedene Kandidaten (Rover, Orbiter, Basisstation) erfüllen Anforderungen unterschiedlich
+- Arbeitgeber (Missionskontrolle) kümmert sich nicht DARUM, wie sie es tun, nur dass sie es KÖNNEN
 
-### Why Use Interfaces?
+### Warum Schnittstellen verwenden?
 
-**Problem Without Interfaces**:
+**Problem ohne Schnittstellen**:
 ```java
-// Mission Control needs different logic for each type
+// Missionskontrolle benötigt für jeden Typ unterschiedliche Logik
 public void commandUnits() {
     if (unit instanceof Rover) {
         Rover rover = (Rover) unit;
@@ -99,68 +99,68 @@ public void commandUnits() {
         Orbiter orbiter = (Orbiter) unit;
         orbiter.executeMission();
     } else if (unit instanceof BaseStation) {
-        // ... more conditional logic
+        // ... mehr Bedingungslogik
     }
 }
 ```
 
-**Problems**:
-- Repetitive conditional logic
-- Breaks when new unit type added (need to modify all code)
-- Tightly coupled (Mission Control knows all specific types)
+**Probleme**:
+- Wiederholte Bedingungslogik
+- Funktioniert nicht, wenn ein neuer Einheitentyp hinzugefügt wird (alle Codes müssen geändert werden)
+- Tightly Coupled (Missionskontrolle kennt alle spezifischen Typen)
 
-**Solution With Interfaces**:
+**Lösung mit Schnittstellen**:
 ```java
-// Mission Control works with interface reference
+// Missionskontrolle arbeitet mit Schnittstellenreferenz
 public void commandUnits(List<IMissionUnit> units) {
     for (IMissionUnit unit : units) {
-        unit.executeMission(); // Polymorphic call!
+        unit.executeMission(); // Polymorphe Aufrufe!
     }
 }
 ```
 
-**Benefits**:
-- **Flexibility**: Add new unit types without changing Mission Control
-- **Polymorphism**: Treat diverse types uniformly via interface reference
-- **Contract Enforcement**: Compiler ensures all implementations complete
-- **Decoupling**: Mission Control doesn't know (or care about) specific types
+**Vorteile**:
+- **Flexibilität**: Neue Einheitentypen hinzufügen, ohne die Missionskontrolle zu ändern
+- **Polymorphie**: Vielfältige Typen einheitlich über Schnittstellenreferenz verwalten
+- **Vertragsdurchsetzung**: Der Compiler stellt sicher, dass alle Implementierungen vollständig sind
+- **Entkopplung**: Missionskontrolle kennt (oder kümmert sich um) bestimmte Typen nicht
 
-### Interface Definition Syntax
+### Schnittstellendefinition-Syntax
 
 ```java
 public interface IMissionUnit {
-    // Method signatures (no implementation)
-    void executeMission();      // Execute assigned mission
-    String sendReport();         // Report current status
-    int getPriority();           // Mission priority level
+    // Methodensignaturen (keine Implementierung)
+    void executeMission();      // Zugeordnete Mission ausführen
+    String sendReport();         // Aktuellen Status berichten
+    int getPriority();           // Missions-Prioritätslevel
 }
 ```
 
-**Key Points**:
-- Interface methods are `public abstract` by default (implicit)
-- No method bodies (no `{ }` implementation)
-- Can have constants (`public static final` fields)
-- Cannot be instantiated directly (`new IMissionUnit()` → compiler error)
+**Wichtige Punkte**:
+- Schnittstellenmethoden sind standardmäßig `public abstract` (implizit)
+- Keine Methodenrümpfe (keine `{ }` Implementierung)
+- Kann Konstanten enthalten (`public static final` Felder)
+- Können nicht direkt instanziiert werden (`new IMissionUnit()` → Compilerfehler)
 
-### Implementing Interfaces
+### Schnittstellen implementieren
 
 ```java
 public class Rover implements IMissionUnit {
-    // Rover-specific fields
+    // Rover-spezifische Felder
     private String roverId;
     private int energyLevel;
 
-    // Constructor
+    // Konstruktor
     public Rover(String id, int energy) {
         this.roverId = id;
         this.energyLevel = energy;
     }
 
-    // MUST implement all interface methods
+    // MUSS alle Schnittstellenmethoden implementieren
     @Override
     public void executeMission() {
         System.out.println(roverId + " executing mission...");
-        // Rover-specific implementation
+        // Rover-spezifische Implementierung
         energyLevel -= 15;
     }
 
@@ -171,91 +171,91 @@ public class Rover implements IMissionUnit {
 
     @Override
     public int getPriority() {
-        return 5; // Medium priority
+        return 5; // Mittlere Priorität
     }
 }
 ```
 
-**Key Points**:
-- `implements IMissionUnit` declares contract fulfillment
-- **Must implement ALL interface methods** (compiler enforces)
-- `@Override` annotation indicates method implements interface
-- Implementation is class-specific (Rover vs Orbiter behave differently)
+**Wichtige Punkte**:
+- `implements IMissionUnit` deklariert die Vertragserfullung
+- **MUSS ALLE Schnittstellenmethoden implementieren** (Compiler erzwingt)
+- `@Override` Anmerkung zeigt an, dass Methode Schnittstelle implementiert
+- Implementierung ist klassenspezifisch (Rover vs. Orbiter verhalten sich unterschiedlich)
 
 
 [ASCII Diagram Description: Comparison showing interface with no implementation on left and class with complete implementation on right, demonstrating that interfaces define WHAT while classes define HOW.]
 
 ```
-  INTERFACE                         CLASS
-  (Contract - no implementation)    (Blueprint - with implementation)
+  SCHNITTSTELLE                     KLASSE
+  (Vertrag - keine Implementierung) (Bauplan - mit Implementierung)
 
   +------------------+              +------------------+
   | IMissionUnit     |              | Rover            |
-  | (interface)      |              | (class)          |
+  | (schnittstelle)  |              | (klasse)         |
   +------------------+              +------------------+
   |                  |              | - roverId        |
-  | (no fields)      |              | - energy         |
+  | (keine Felder)   |              | - energyLevel    |
   |                  |              | - location       |
   +------------------+              +------------------+
   | executeMission() |              | executeMission() |
-  | sendReport()     |  implements  | sendReport()     |
-  | getPriority()    |  <---------  | getPriority()    |
+  | sendReport()     | implementiert| sendReport()     |
+  | getPriority()    | <---------   | getPriority()    |
   |                  |              | move()           |
-  | (no body)        |              | recharge()       |
+  | (kein Text)      |              | recharge()       |
   +------------------+              |                  |
-                                    | (all with bodies)|
+                                    | (alle mit Text)  |
                                     +------------------+
 ```
 
-**Caption:** Interface defines WHAT, Class defines HOW.
+**Beschriftung:** Schnittstelle definiert WAS, Klasse definiert WIE.
 
-### Polymorphic Collections with Interfaces
+### Polymorphe Sammlungen mit Schnittstellen
 
-**The Power of Interface References**:
+**Die Kraft von Schnittstellenreferenzen**:
 
 ```java
-// Create polymorphic collection
+// Erstelle polymorphe Sammlung
 List<IMissionUnit> missionUnits = new ArrayList<>();
 
-// Add diverse types - all implement IMissionUnit
+// Vielfältige Typen hinzufügen - alle implementieren IMissionUnit
 missionUnits.add(new Rover("Spirit", 100));
 missionUnits.add(new Orbiter("MarsRecon", 400));
 missionUnits.add(new BaseStation("AlphaBase"));
 
-// Iterate and invoke interface methods
+// Durchlaufen und Schnittstellenmethoden aufrufen
 for (IMissionUnit unit : missionUnits) {
-    unit.executeMission(); // Polymorphic method invocation!
+    unit.executeMission(); // Polymorphe Methodenaufrufe!
     System.out.println(unit.sendReport());
 }
 ```
 
-**What Happens**:
-1. List holds references to `IMissionUnit` (interface type)
-2. References point to actual objects (Rover, Orbiter, BaseStation)
-3. When `unit.executeMission()` is called:
-   - If unit points to Rover → Rover's executeMission() runs
-   - If unit points to Orbiter → Orbiter's executeMission() runs
-   - **Same method call, different behavior = Polymorphism!**
+**Was passiert**:
+1. Liste hält Referenzen zu `IMissionUnit` (Schnittstellentyp)
+2. Referenzen zeigen auf tatsächliche Objekte (Rover, Orbiter, Basisstation)
+3. Wenn `unit.executeMission()` aufgerufen wird:
+   - Wenn Unit auf Rover zeigt → Rovers executeMission() läuft
+   - Wenn Unit auf Orbiter zeigt → Orbiters executeMission() läuft
+   - **Gleicher Methodenaufruf, unterschiedliches Verhalten = Polymorphie!**
 
 
-[ASCII Diagram Description: Interface at top with three implementing classes below, showing implements relationships with dashed arrows, demonstrating that all classes must implement all interface methods.]
+[ASCII Diagram Description: Schnittstelle oben mit drei implementierenden Klassen unten, zeigt implementiert Beziehungen mit gestrichelten Pfeilen, demonstriert dass alle Klassen alle Schnittstellenmethoden implementieren müssen.]
 
 ```
                     +------------------+
                     |  IMissionUnit    |
-                    |  (interface)     |
+                    |  (schnittstelle) |
                     +------------------+
                     | + executeMission()|
                     | + sendReport()   |
                     | + getPriority()  |
                     +------------------+
                              △
-                             : implements
+                             : implementiert
               +--------------+-------------+
               :              :             :
       +-------+------+  +----+--------+  +-+----------+
-      |   Rover      |  |   Orbiter   |  | BaseStation|
-      | (implements) |  | (implements)|  |(implements)|
+      |   Rover      |  |   Orbiter   |  | Basisstat. |
+      |(implementiert| |(implementiert| |(implement) |
       +--------------+  +-------------+  +------------+
       |+ execute...()| |+ execute...()| |+ execute...|
       |+ sendReport()| |+ sendReport()| |+ sendReport|
@@ -263,113 +263,113 @@ for (IMissionUnit unit : missionUnits) {
       +--------------+  +-------------+  +------------+
 ```
 
-**Caption:** All classes MUST implement ALL interface methods.
+**Beschriftung:** ALLE Klassen MÜSSEN ALLE Schnittstellenmethoden implementieren.
 
-### Interfaces vs Abstract Classes
+### Schnittstellen vs. abstrakte Klassen
 
-**When to Use Interface**:
-- Define "what" an object can do (capabilities)
-- Multiple unrelated classes need same capability
-- Want flexibility (class can implement multiple interfaces)
-- Pure contract, no shared implementation
+**Wann Schnittstelle verwenden**:
+- Definieren Sie „was" ein Objekt kann tun (Fähigkeiten)
+- Mehrere unrelated Klassen benötigen gleiche Fähigkeit
+- Möchten Flexibilität (Klasse kann mehrere Schnittstellen implementieren)
+- Reiner Vertrag, keine gemeinsame Implementierung
 
-**When to Use Abstract Class**:
-- Define "what and how" (partial implementation)
-- Related classes share common behavior
-- Need fields and constructors
-- Want to provide default implementations
+**Wann abstrakte Klasse verwenden**:
+- Definieren Sie „was und wie" (teilweise Implementierung)
+- Verwandte Klassen teilen gemeinsames Verhalten
+- Benötigen Felder und Konstruktoren
+- Möchten Standard-Implementierungen bereitstellen
 
-**Comparison Table**:
+**Vergleichstabelle**:
 
-| Feature | Interface | Abstract Class |
+| Feature | Schnittstelle | Abstrakte Klasse |
 |---------|-----------|----------------|
-| Purpose | Contract (capabilities) | Partial implementation |
-| Methods | Signatures only (Java 7) | Can have implementations |
-| Fields | Constants only | Any fields allowed |
-| Constructors | Not allowed | Allowed |
-| Multiple inheritance | Class can implement many | Class extends only one |
-| When to use | "can do" relationships | "is a" relationships |
+| Zweck | Vertrag (Fähigkeiten) | Teilweise Implementierung |
+| Methoden | Nur Signaturen (Java 7) | Können Implementierungen haben |
+| Felder | Nur Konstanten | Beliebige Felder erlaubt |
+| Konstruktoren | Nicht erlaubt | Erlaubt |
+| Mehrfachvererbung | Klasse kann viele implementieren | Klasse erweitert nur eine |
+| Wann zu verwenden | "kann tun" Beziehungen | "ist eine" Beziehungen |
 
-**Example**:
+**Beispiel**:
 ```java
-// Interface: Define capability
+// Schnittstelle: Definiere Fähigkeit
 public interface PowerConsumer {
     void consumeEnergy(int amount);
     int getEnergyLevel();
 }
 
-// Abstract class: Shared implementation
+// Abstrakte Klasse: Gemeinsame Implementierung
 public abstract class MissionEquipment {
     protected String equipmentId;
 
-    public abstract void performMaintenance(); // Abstract
+    public abstract void performMaintenance(); // Abstrakt
 
-    public String getEquipmentId() { // Concrete
+    public String getEquipmentId() { // Konkret
         return equipmentId;
     }
 }
 
-// Class can do BOTH!
+// Klasse kann BEIDES tun!
 public class Rover extends MissionEquipment implements PowerConsumer {
-    // Implements both contracts
+    // Implementiert beide Verträge
 }
 ```
 
-### Multiple Interface Implementation
+### Mehrfach-Schnittstellenimplementierung
 
-**A class can implement MULTIPLE interfaces**:
+**Eine Klasse kann MEHRERE Schnittstellen implementieren**:
 
 ```java
 public class Rover implements IMissionUnit, PowerConsumer, Communicable {
-    // Must implement methods from ALL three interfaces
+    // Muss Methoden aus ALLEN drei Schnittstellen implementieren
 
-    // From IMissionUnit
+    // Von IMissionUnit
     public void executeMission() { ... }
     public String sendReport() { ... }
     public int getPriority() { ... }
 
-    // From PowerConsumer
+    // Von PowerConsumer
     public void consumeEnergy(int amount) { ... }
     public int getEnergyLevel() { ... }
 
-    // From Communicable
+    // Von Communicable
     public void sendMessage(String msg) { ... }
     public String receiveMessage() { ... }
 }
 ```
 
-**Use Case**: Rover has multiple capabilities (mission execution, power management, communication). Each interface defines one aspect.
+**Anwendungsfall**: Rover hat mehrere Fähigkeiten (Missionsausführung, Stromverwaltung, Kommunikation). Jede Schnittstelle definiert einen Aspekt.
 
-### Interface Benefits Summary
+### Zusammenfassung der Schnittstellenvorteile
 
-1. **Flexibility**: New implementations added without changing client code
-2. **Polymorphism**: Uniform handling of diverse types
-3. **Contract Enforcement**: Compiler guarantees complete implementation
-4. **Testability**: Easy to create mock implementations for testing
-5. **Decoupling**: Client code depends on interface, not concrete classes
+1. **Flexibilität**: Neue Implementierungen hinzufügen, ohne Client-Code zu ändern
+2. **Polymorphie**: Einheitliche Verwaltung vielfältiger Typen
+3. **Vertragsdurchsetzung**: Compiler garantiert vollständige Implementierung
+4. **Testbarkeit**: Einfach Mock-Implementierungen zum Testen erstellen
+5. **Entkopplung**: Client-Code hängt von Schnittstelle, nicht von konkreten Klassen ab
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Collections Framework
+## Sammlungs-Framework
 
-### Why Collections?
+### Warum Sammlungen?
 
-**Problem with Arrays**:
+**Problem mit Arrays**:
 ```java
-// Fixed size - must know capacity upfront
+// Feste Größe - müssen Kapazität im Voraus kennen
 Rover[] fleet = new Rover[10];
 
-// Manual index management
+// Manuelle Indexverwaltung
 int fleetSize = 0;
 fleet[fleetSize++] = new Rover("Spirit");
 
-// Removing requires shifting elements
+// Entfernen erfordert Verschieben von Elementen
 for (int i = removeIndex; i < fleetSize - 1; i++) {
     fleet[i] = fleet[i + 1];
 }
 fleetSize--;
 
-// Searching requires manual loops
+// Suchen erfordert manuelle Schleifen
 Rover found = null;
 for (int i = 0; i < fleetSize; i++) {
     if (fleet[i].getId().equals(targetId)) {
@@ -379,278 +379,278 @@ for (int i = 0; i < fleetSize; i++) {
 }
 ```
 
-**Problems**:
-- Fixed size (must resize manually)
-- Manual index tracking
-- No built-in operations (search, remove, contains)
-- Verbose code
+**Probleme**:
+- Feste Größe (manuelle Anpassung erforderlich)
+- Manuelle Indexverfolgung
+- Keine Built-in-Operationen (Suchen, Entfernen, Enthält)
+- Ausführlicher Code
 
-**Solution: Collections**:
+**Lösung: Sammlungen**:
 ```java
-// Dynamic sizing
+// Dynamische Größe
 ArrayList<Rover> fleet = new ArrayList<>();
 
-// Rich API
-fleet.add(new Rover("Spirit"));        // Add
-Rover rover = fleet.get(0);            // Get by index
-fleet.remove(rover);                    // Remove by object
-boolean hasRover = fleet.contains(rover); // Contains check
-int size = fleet.size();                // Size tracking
+// Umfangreiche API
+fleet.add(new Rover("Spirit"));        // Hinzufügen
+Rover rover = fleet.get(0);            // Nach Index abrufen
+fleet.remove(rover);                    // Nach Objekt entfernen
+boolean hasRover = fleet.contains(rover); // Enthält-Prüfung
+int size = fleet.size();                // Größe verfolgen
 
-// Built-in iteration
+// Built-in Iteration
 for (Rover rover : fleet) {
     rover.executeMission();
 }
 ```
 
-**Benefits**:
-- Dynamic sizing (grows automatically)
-- Rich API (add, remove, contains, size, etc.)
-- Type safety with generics (`ArrayList<Rover>`)
-- No manual index management
+**Vorteile**:
+- Dynamische Größe (wächst automatisch)
+- Umfangreiche API (add, remove, contains, size, usw.)
+- Typ-Sicherheit mit Generika (`ArrayList<Rover>`)
+- Keine manuelle Indexverwaltung
 
-### ArrayList<E>: Dynamic Arrays
+### ArrayList<E>: Dynamische Arrays
 
-**What Is ArrayList?**
+**Was ist ArrayList?**
 
-ArrayList is a **dynamic array** that:
-- Grows automatically when elements added
-- Provides indexed access like arrays (`get(index)`)
-- Implements List interface
+ArrayList ist ein **dynamisches Array**, das:
+- Automatisch wächst, wenn Elemente hinzugefügt werden
+- Indexierten Zugriff wie Arrays bietet (`get(index)`)
+- List-Schnittstelle implementiert
 
-**Generic Type Parameter `<E>`**:
-- `<E>` is a placeholder for element type
-- Example: `ArrayList<Rover>` means "ArrayList of Rovers"
-- Provides compile-time type safety
+**Generic-Typparameter `<E>`**:
+- `<E>` ist Platzhalter für Elementtyp
+- Beispiel: `ArrayList<Rover>` bedeutet "ArrayList von Rovern"
+- Bietet Typ-Sicherheit zur Kompilierzeit
 
 
-[ASCII Diagram Description: Side-by-side comparison showing fixed-size array on left and dynamic ArrayList on right, demonstrating syntax differences and growth capabilities.]
+[ASCII Diagram Description: Nebeneinandervergleich zwischen Fixed-Size Array auf der linken Seite und dynamischem ArrayList auf der rechten Seite, zeigt Syntax-Unterschiede und Wachstumsfähigkeiten.]
 
 ```
-  ARRAY (Fixed Size)                 ARRAYLIST (Dynamic Size)
+  ARRAY (Feste Größe)                 ARRAYLIST (Dynamische Größe)
 
-  int[] numbers = new int[5];        ArrayList<Integer> numbers =
-                                         new ArrayList<>();
+  int[] numbers = new int[5];         ArrayList<Integer> numbers =
+                                          new ArrayList<>();
 
-  [ 10 | 20 | 30 | __ | __ ]        [ 10 | 20 | 30 ]
-    0    1    2    3    4              0    1    2
+  [ 10 | 20 | 30 | __ | __ ]         [ 10 | 20 | 30 ]
+    0    1    2    3    4               0    1    2
 
-  Size: 5 (fixed, cannot change)    Size: 3 (can grow/shrink)
+  Größe: 5 (fest, kann nicht ändern) Größe: 3 (kann wachsen/schrumpfen)
 
-  numbers[0] = 10;                   numbers.add(10);
-  numbers[1] = 20;                   numbers.add(20);
-  numbers[2] = 30;                   numbers.add(30);
+  numbers[0] = 10;                    numbers.add(10);
+  numbers[1] = 20;                    numbers.add(20);
+  numbers[2] = 30;                    numbers.add(30);
 
-  Cannot add 6th element!            numbers.add(40);  // Grows automatically!
-                                     [ 10 | 20 | 30 | 40 ]
-                                       0    1    2    3
+  Kann 6. Element nicht hinzufügen!   numbers.add(40);  // Wächst automatisch!
+                                      [ 10 | 20 | 30 | 40 ]
+                                        0    1    2    3
 
-  Length: numbers.length             Size: numbers.size()
-  (property, no parentheses)         (method, with parentheses)
+  Länge: numbers.length              Größe: numbers.size()
+  (eigenschaft, keine klammern)      (method, mit klammern)
 ```
 
-**Caption:** Arrays have fixed size; ArrayList grows dynamically as needed.
+**Beschriftung:** Arrays haben feste Größe; ArrayList wächst bei Bedarf dynamisch.
 
-**Common Operations**:
+**Allgemeine Operationen**:
 
 ```java
 import java.util.ArrayList;
 
-// Create empty ArrayList
+// Leeres ArrayList erstellen
 ArrayList<Rover> fleet = new ArrayList<>();
 
-// Add elements (appends to end)
+// Elemente hinzufügen (zum Ende anhängen)
 fleet.add(new Rover("Spirit", 100));
 fleet.add(new Rover("Opportunity", 90));
 fleet.add(new Rover("Curiosity", 95));
 
-// Get element by index (0-based)
+// Element nach Index abrufen (0-basiert)
 Rover first = fleet.get(0);           // Spirit
 Rover second = fleet.get(1);          // Opportunity
 
-// Size
+// Größe
 int count = fleet.size();              // 3
 
-// Contains check
+// Enthält-Prüfung
 boolean hasSpirit = fleet.contains(first); // true
 
-// Remove by index
-fleet.remove(0);                       // Removes Spirit
+// Nach Index entfernen
+fleet.remove(0);                       // Entfernt Spirit
 
-// Remove by object
-fleet.remove(second);                  // Removes Opportunity
+// Nach Objekt entfernen
+fleet.remove(second);                  // Entfernt Opportunity
 
-// Set (replace at index)
+// Set (an Index ersetzen)
 fleet.set(0, new Rover("Perseverance", 100));
 
-// Clear all elements
+// Alle Elemente löschen
 fleet.clear();
 
-// Check if empty
+// Prüfe ob leer
 boolean isEmpty = fleet.isEmpty();     // true
 ```
 
-**Iteration Patterns**:
+**Iterationsmuster**:
 
 ```java
-// For-each loop (recommended for simple iteration)
+// For-each Schleife (empfohlen für einfache Iteration)
 for (Rover rover : fleet) {
     System.out.println(rover.getId());
 }
 
-// Index-based loop (when you need index)
+// Index-basierte Schleife (wenn Sie Index benötigen)
 for (int i = 0; i < fleet.size(); i++) {
     Rover rover = fleet.get(i);
     System.out.println("Index " + i + ": " + rover.getId());
 }
 
-// Iterator (for safe removal during iteration)
+// Iterator (für sicheres Entfernen während Iteration)
 Iterator<Rover> iterator = fleet.iterator();
 while (iterator.hasNext()) {
     Rover rover = iterator.next();
     if (rover.getEnergyLevel() < 20) {
-        iterator.remove(); // Safe removal!
+        iterator.remove(); // Sicheres Entfernen!
     }
 }
 ```
 
-**Performance Characteristics**:
+**Leistungsmerkmale**:
 
-| Operation | Time Complexity | Notes |
+| Vorgang | Zeit-Komplexität | Anmerkungen |
 |-----------|----------------|-------|
-| `add(element)` | O(1) amortized | Occasional resize O(n) |
-| `get(index)` | O(1) | Direct array access |
-| `set(index, element)` | O(1) | Direct array access |
-| `remove(index)` | O(n) | Shifts elements |
-| `contains(element)` | O(n) | Linear search |
-| `size()` | O(1) | Cached value |
+| `add(element)` | O(1) amortisiert | Gelegentliche Größenänderung O(n) |
+| `get(index)` | O(1) | Direkter Array-Zugriff |
+| `set(index, element)` | O(1) | Direkter Array-Zugriff |
+| `remove(index)` | O(n) | Verschiebt Elemente |
+| `contains(element)` | O(n) | Lineare Suche |
+| `size()` | O(1) | Zwischengespeicherter Wert |
 
-**When to Use ArrayList**:
-- Need indexed access (frequent `get(i)`)
-- Iterate frequently (fast traversal)
-- Add to end frequently (O(1) amortized)
-- Rarely remove from middle
+**Wann ArrayList verwenden**:
+- Benötigen indexierten Zugriff (häufiger `get(i)`)
+- Häufig durchlaufen (schnelle Durchquerung)
+- Häufig zum Ende hinzufügen (O(1) amortisiert)
+- Selten von Mitte entfernen
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-### HashMap<K,V>: Keyed Lookups
+### HashMap<K,V>: Schlüssel-basierte Lookups
 
-**What Is HashMap?**
+**Was ist HashMap?**
 
-HashMap is a **key-value store** that:
-- Stores pairs: key → value
-- Provides O(1) average lookup by key
-- Implements Map interface
+HashMap ist ein **Schlüssel-Wert-Speicher**, der:
+- Paare speichert: Schlüssel → Wert
+- O(1) durchschnittliche Suche nach Schlüssel bietet
+- Map-Schnittstelle implementiert
 
-**Generic Type Parameters `<K,V>`**:
-- `<K>` is key type
-- `<V>` is value type
-- Example: `HashMap<String, SensorReading>` means "String keys, SensorReading values"
+**Generic-Typparameter `<K,V>`**:
+- `<K>` ist Schlüsseltyp
+- `<V>` ist Werttyp
+- Beispiel: `HashMap<String, SensorReading>` bedeutet "String-Schlüssel, SensorReading-Werte"
 
 
-[ASCII Diagram Description: HashMap internal structure showing how a key is hashed to find a bucket containing the value, with two example entries demonstrating O(1) lookup.]
+[ASCII Diagram Description: HashMap-interne Struktur zeigt wie Schlüssel gehasht wird um Bucket zu finden der Wert enthält, mit zwei Beispieleinträgen demonstriert O(1) Lookup.]
 
 ```
   HashMap<String, SensorReading> registry = new HashMap<>();
 
-  registry.put("TEMP-01", new SensorReading(-42.5, "°C"));
-  registry.put("RAD-05", new SensorReading(0.25, "mSv"));
+  registry.put("TEMP-01", new SensorReading(-42,5, "°C"));
+  registry.put("RAD-05", new SensorReading(0,25, "mSv"));
 
-  Internal Structure:
+  Interne Struktur:
 
-    Key          Hash Function       Bucket       Value
+    Schlüssel      Hash-Funktion       Bucket       Wert
   +---------+       |              +--------+  +--------------+
   |"TEMP-01"|  -->  |  hash()  --> | Bucket |  | SensorReading|
-  +---------+       |              |   3    |  | -42.5, "°C"  |
+  +---------+       |              |   3    |  | -42,5, "°C"  |
                     |              +--------+  +--------------+
 
   +---------+       |              +--------+  +--------------+
   |"RAD-05" |  -->  |  hash()  --> | Bucket |  | SensorReading|
-  +---------+       |              |   7    |  | 0.25, "mSv"  |
+  +---------+       |              |   7    |  | 0,25, "mSv"  |
                     |              +--------+  +--------------+
 
-  Retrieval:
+  Abruf:
   SensorReading temp = registry.get("TEMP-01");
                         |
-                   hash("TEMP-01") -> Bucket 3 -> retrieve value
+                   hash("TEMP-01") -> Bucket 3 -> Wert abrufen
 
-  O(1) average lookup time!
+  O(1) durchschnittliche Suchzeit!
 ```
 
-**Caption:** HashMap uses hash function to map keys to buckets for constant-time lookup.
+**Beschriftung:** HashMap nutzt Hash-Funktion um Schlüssel in Buckets abzubilden für konstante Suchzeit.
 
-**Common Operations**:
+**Allgemeine Operationen**:
 
 ```java
 import java.util.HashMap;
 
-// Create empty HashMap
+// Leeres HashMap erstellen
 HashMap<String, SensorReading> registry = new HashMap<>();
 
-// Put (add/update key-value pair)
-registry.put("TEMP-001", new SensorReading(-63.0, "°C"));
-registry.put("PRES-002", new SensorReading(610.0, "Pa"));
+// Put (Schlüssel-Wert-Paar hinzufügen/aktualisieren)
+registry.put("TEMP-001", new SensorReading(-63,0, "°C"));
+registry.put("PRES-002", new SensorReading(610,0, "Pa"));
 
-// Get value by key
+// Wert nach Schlüssel abrufen
 SensorReading temp = registry.get("TEMP-001");
 
-// Check if key exists
+// Prüfe ob Schlüssel existiert
 boolean hasSensor = registry.containsKey("TEMP-001"); // true
 
-// Check if value exists (less common)
+// Prüfe ob Wert existiert (weniger häufig)
 boolean hasValue = registry.containsValue(temp);
 
-// Remove by key
+// Nach Schlüssel entfernen
 SensorReading removed = registry.remove("TEMP-001");
 
-// Size
+// Größe
 int count = registry.size();
 
-// Clear all entries
+// Alle Einträge löschen
 registry.clear();
 
-// Check if empty
+// Prüfe ob leer
 boolean isEmpty = registry.isEmpty();
 ```
 
-**Critical: Null-Check on get()**:
+**Kritisch: Null-Prüfung bei get()**:
 
 ```java
-// get() returns NULL if key doesn't exist!
+// get() gibt NULL zurück wenn Schlüssel nicht existiert!
 SensorReading reading = registry.get("MISSING-999");
 
-// WRONG: Causes NullPointerException!
-double value = reading.getValue(); // reading is null!
+// FALSCH: Verursacht NullPointerException!
+double value = reading.getValue(); // reading ist null!
 
-// CORRECT: Check for null first
+// RICHTIG: Erst auf null prüfen
 SensorReading reading = registry.get("TEMP-001");
 if (reading != null) {
-    double value = reading.getValue(); // Safe!
+    double value = reading.getValue(); // Sicher!
 } else {
-    System.out.println("Sensor not found");
+    System.out.println("Sensor nicht gefunden");
 }
 
-// ALTERNATIVE: Use containsKey first
+// ALTERNATIVE: Erst containsKey nutzen
 if (registry.containsKey("TEMP-001")) {
     SensorReading reading = registry.get("TEMP-001");
-    // Guaranteed non-null here
+    // Garantiert nicht-null hier
 }
 ```
 
-**Iteration Patterns**:
+**Iterationsmuster**:
 
 ```java
-// Iterate over keys
+// Über Schlüssel durchlaufen
 for (String sensorId : registry.keySet()) {
-    System.out.println("Key: " + sensorId);
+    System.out.println("Schlüssel: " + sensorId);
 }
 
-// Iterate over values
+// Über Werte durchlaufen
 for (SensorReading reading : registry.values()) {
-    System.out.println("Value: " + reading);
+    System.out.println("Wert: " + reading);
 }
 
-// Iterate over entries (key-value pairs)
+// Über Einträge durchlaufen (Schlüssel-Wert-Paare)
 for (Map.Entry<String, SensorReading> entry : registry.entrySet()) {
     String key = entry.getKey();
     SensorReading value = entry.getValue();
@@ -658,96 +658,96 @@ for (Map.Entry<String, SensorReading> entry : registry.entrySet()) {
 }
 ```
 
-**Performance Characteristics**:
+**Leistungsmerkmale**:
 
-| Operation | Time Complexity | Notes |
+| Vorgang | Zeit-Komplexität | Anmerkungen |
 |-----------|----------------|-------|
-| `put(key, value)` | O(1) average | Occasional resize O(n) |
-| `get(key)` | O(1) average | Hash-based lookup |
-| `containsKey(key)` | O(1) average | Hash-based check |
-| `remove(key)` | O(1) average | Hash-based removal |
-| `size()` | O(1) | Cached value |
+| `put(key, value)` | O(1) durchschnittlich | Gelegentliche Größenänderung O(n) |
+| `get(key)` | O(1) durchschnittlich | Hash-basierte Suche |
+| `containsKey(key)` | O(1) durchschnittlich | Hash-basierte Prüfung |
+| `remove(key)` | O(1) durchschnittlich | Hash-basierte Entfernung |
+| `size()` | O(1) | Zwischengespeicherter Wert |
 
-**When to Use HashMap**:
-- Need fast lookup by key (O(1) vs O(n) for ArrayList)
-- Natural key-value associations (ID → Object)
-- Unique keys (no duplicates)
-- Don't care about order
+**Wann HashMap verwenden**:
+- Benötigen schnelle Suche nach Schlüssel (O(1) vs. O(n) für ArrayList)
+- Natürliche Schlüssel-Wert-Zuordnungen (ID → Objekt)
+- Eindeutige Schlüssel (keine Duplikate)
+- Reihenfolge ist egal
 
-### ArrayList vs HashMap: When to Use Which
+### ArrayList vs HashMap: Wann welche verwenden
 
-| Scenario | Use ArrayList | Use HashMap |
+| Szenario | ArrayList verwenden | HashMap verwenden |
 |----------|---------------|-------------|
-| **Need indexed access** | ✓ `get(0)`, `get(1)` | ✗ No indices |
-| **Need keyed lookup** | ✗ Requires linear search | ✓ `get("TEMP-001")` |
-| **Order matters** | ✓ Insertion order | ✗ No guaranteed order |
-| **Duplicates allowed** | ✓ Same object multiple times | ✗ Keys unique |
-| **Frequent add to end** | ✓ O(1) amortized | — |
-| **Frequent lookup** | ✗ O(n) linear search | ✓ O(1) hash lookup |
-| **Iterate frequently** | ✓ Fast traversal | ✓ Can iterate |
-| **Remove from middle** | ✗ O(n) shifts elements | — |
+| **Benötigen indexierten Zugriff** | ✓ `get(0)`, `get(1)` | ✗ Keine Indizes |
+| **Benötigen Schlüssel-Lookup** | ✗ Erfordert lineare Suche | ✓ `get("TEMP-001")` |
+| **Reihenfolge ist wichtig** | ✓ Einfügungsreihenfolge | ✗ Keine garantierte Reihenfolge |
+| **Duplikate erlaubt** | ✓ Gleiches Objekt mehrmals | ✗ Schlüssel eindeutig |
+| **Häufig zum Ende hinzufügen** | ✓ O(1) amortisiert | — |
+| **Häufige Suche** | ✗ O(n) lineare Suche | ✓ O(1) Hash-Lookup |
+| **Häufig durchlaufen** | ✓ Schnelle Durchquerung | ✓ Kann durchlaufen |
+| **Aus Mitte entfernen** | ✗ O(n) verschiebt Elemente | — |
 
-**Examples**:
+**Beispiele**:
 
 ```java
-// Fleet management: indexed access, iteration
+// Flottenmanagement: indexierter Zugriff, Iteration
 ArrayList<Rover> fleet = new ArrayList<>();
 fleet.add(rover);
 Rover first = fleet.get(0);
 for (Rover rover : fleet) { ... }
 
-// Equipment registry: keyed lookup by ID
+// Ausrüstungsregister: Schlüssel-Lookup nach ID
 HashMap<String, Equipment> registry = new HashMap<>();
 registry.put("ROV-001", rover);
-Equipment equip = registry.get("ROV-001"); // O(1) lookup!
+Equipment equip = registry.get("ROV-001"); // O(1) Lookup!
 
-// Task queue: ordered processing
+// Task-Warteschlange: sortierte Verarbeitung
 LinkedList<Task> taskQueue = new LinkedList<>();
-taskQueue.addFirst(urgentTask);  // Add to front
-Task next = taskQueue.removeFirst(); // Process from front
+taskQueue.addFirst(urgentTask);  // Zum Anfang hinzufügen
+Task next = taskQueue.removeFirst(); // Aus Anfang verarbeiten
 ```
 
-### LinkedList<E>: Alternative to ArrayList
+### LinkedList<E>: Alternative zu ArrayList
 
-**What Is LinkedList?**
+**Was ist LinkedList?**
 
-LinkedList is a **doubly-linked list** that:
-- Each element links to next and previous
-- Fast insertion/deletion at ends (O(1))
-- Slower indexed access (O(n))
+LinkedList ist eine **doppelt verlinkte Liste**, die:
+- Jedes Element verlinkt sich zu nächstem und vorherigem
+- Schnelles Einfügen/Löschen an den Enden (O(1))
+- Langsamerer indexierter Zugriff (O(n))
 
-**When to Use LinkedList Instead of ArrayList**:
+**Wann LinkedList statt ArrayList verwenden**:
 
-| Operation | ArrayList | LinkedList |
+| Vorgang | ArrayList | LinkedList |
 |-----------|-----------|------------|
-| Get by index | O(1) ✓ | O(n) ✗ |
-| Add to end | O(1) ✓ | O(1) ✓ |
-| Add to front | O(n) ✗ | O(1) ✓ |
-| Remove from middle | O(n) ✗ | O(n) ✗ |
-| Memory overhead | Lower | Higher (link pointers) |
+| Nach Index abrufen | O(1) ✓ | O(n) ✗ |
+| Zum Ende hinzufügen | O(1) ✓ | O(1) ✓ |
+| Zum Anfang hinzufügen | O(n) ✗ | O(1) ✓ |
+| Aus Mitte entfernen | O(n) ✗ | O(n) ✗ |
+| Speicher-Overhead | Niedriger | Höher (Verknüpfungszeiger) |
 
-**Use LinkedList When**:
-- Frequent insertion/deletion at beginning
-- Implementing queue (FIFO) or deque
-- Rarely access by index
+**LinkedList verwenden wenn**:
+- Häufiges Einfügen/Löschen am Anfang
+- Implementierung von Warteschlange (FIFO) oder Deque
+- Selten nach Index abrufen
 
-**Use ArrayList When** (Most Common):
-- Frequent indexed access
-- Add to end most of the time
-- Iterate frequently
-- **Default choice** for most scenarios
+**ArrayList verwenden wenn** (am häufigsten):
+- Häufiger indexierter Zugriff
+- Meist zum Ende hinzufügen
+- Häufig durchlaufen
+- **Standardwahl** für die meisten Szenarien
 
-**Example: Task Queue**:
+**Beispiel: Task-Warteschlange**:
 ```java
 LinkedList<Task> taskQueue = new LinkedList<>();
 
-// Queue operations (FIFO - First In, First Out)
-taskQueue.addLast(task);          // Enqueue (add to back)
-Task next = taskQueue.removeFirst(); // Dequeue (remove from front)
+// Warteschlangen-Operationen (FIFO - First In, First Out)
+taskQueue.addLast(task);          // Einreihen (zum Ende hinzufügen)
+Task next = taskQueue.removeFirst(); // Ausreihen (von Anfang entfernen)
 
-// Stack operations (LIFO - Last In, First Out)
-taskQueue.addFirst(task);         // Push (add to front)
-Task top = taskQueue.removeFirst();  // Pop (remove from front)
+// Stack-Operationen (LIFO - Last In, First Out)
+taskQueue.addFirst(task);         // Push (zum Anfang hinzufügen)
+Task top = taskQueue.removeFirst();  // Pop (von Anfang entfernen)
 ```
 
 
@@ -755,14 +755,14 @@ Task top = taskQueue.removeFirst();  // Pop (remove from front)
 
 ```
                         +--------------+
-                        |  Collection  |
+                        |  Sammlung    |
                         +--------------+
                                |
                 +--------------+----------------+
                 |              |                |
          +------+------+  +----+-----+   +------+------+
-         |    List     |  |   Set    |   |     Map     |
-         | (ordered)   |  | (unique) |   | (key-value) |
+         |    Liste   |  |  Menge   |   |   Karte     |
+         | (sortiert) |  | (eindeutig)| (schlüssel-wert)|
          +-------------+  +----------+   +-------------+
                |                |              |
         +------+------+         |         +----+----+
@@ -770,105 +770,105 @@ Task top = taskQueue.removeFirst();  // Pop (remove from front)
    +----+-----+  +----+-----+  ++-+  +----+----+  +-+----+
    | ArrayList|  |LinkedList|  |HashSet|  |HashMap|  |TreeMap|
    +----------+  +----------+  +-------+  +-------+  +-------+
-   | Dynamic  |  | Linked   |  | No    |  | Key -> |  | Sorted|
-   | array    |  | nodes    |  | dups  |  | Value  |  | keys  |
-   | O(1) get |  | O(1) add |  | Fast  |  | O(1)   |  | O(logn|
-   +----------+  | at ends  |  | lookup|  | lookup |  | lookup|
+   | Dynamisch|  | Verlinkt |  | Keine |  | Schlüs->| Sortiert|
+   | Array    |  | Knoten   |  | Dupl. |  | Wert    | Schlüs.|
+   | O(1) get |  | O(1) add |  | Schnell| O(1)    | O(log n)|
+   +----------+  | am Ende  |  | Lookup | Lookup  | Lookup |
                  +----------+  +-------+  +--------+  +-------+
 ```
 
-**Caption:** Java Collections hierarchy showing interfaces and common implementations.
+**Beschriftung:** Java-Sammlungshierarchie zeigt Schnittstellen und häufige Implementierungen.
 
-### Safe Iteration with Iterator.remove()
+### Sichere Iteration mit Iterator.remove()
 
 **Problem: ConcurrentModificationException**:
 
 ```java
-// WRONG: Modifying collection during for-each loop
+// FALSCH: Sammlung während For-each Schleife modifizieren
 for (Rover rover : fleet) {
     if (rover.getEnergyLevel() < 20) {
-        fleet.remove(rover); // EXCEPTION!
+        fleet.remove(rover); // FEHLER!
     }
 }
 ```
 
-**Why It Fails**:
-- For-each loop uses internal iterator
-- Removing via `fleet.remove()` modifies collection
-- Iterator detects modification and throws exception (fail-fast behavior)
+**Warum es fehlschlägt**:
+- For-each Schleife nutzt internen Iterator
+- Entfernen über `fleet.remove()` modifiziert Sammlung
+- Iterator erkennt Änderung und wirft Ausnahme (Fail-fast-Verhalten)
 
-**Solution: Use Iterator.remove()**:
+**Lösung: Iterator.remove() verwenden**:
 
 ```java
-// CORRECT: Use Iterator.remove() for safe deletion
+// RICHTIG: Iterator.remove() für sicheres Löschen verwenden
 Iterator<Rover> iterator = fleet.iterator();
 while (iterator.hasNext()) {
     Rover rover = iterator.next();
     if (rover.getEnergyLevel() < 20) {
-        iterator.remove(); // Safe removal!
+        iterator.remove(); // Sicheres Entfernen!
     }
 }
 ```
 
-**Why It Works**:
-- Iterator knows about removal (it performed it)
-- No concurrent modification detected
-- Internal state stays consistent
+**Warum es funktioniert**:
+- Iterator kennt das Entfernen (hat es durchgeführt)
+- Keine gleichzeitige Änderung erkannt
+- Interner Status bleibt konsistent
 
-**Rule**: Always use `Iterator.remove()` when removing during iteration.
+**Regel**: Verwenden Sie immer `Iterator.remove()` beim Entfernen während Iteration.
 
-### Collections Summary
+### Sammlungen-Zusammenfassung
 
-**Key Takeaways**:
+**Wichtige Erkenntnisse**:
 
-1. **ArrayList**: Dynamic array, indexed access, O(1) get/add
-2. **HashMap**: Key-value store, O(1) lookup, unique keys
-3. **LinkedList**: Doubly-linked, O(1) add/remove at ends, O(n) indexed access
-4. **Generics**: `<E>`, `<K,V>` ensure type safety
-5. **Iterator.remove()**: Safe deletion during iteration
-6. **Null-check**: Always check HashMap.get() result for null
+1. **ArrayList**: Dynamisches Array, indexierter Zugriff, O(1) get/add
+2. **HashMap**: Schlüssel-Wert-Speicher, O(1) Lookup, eindeutige Schlüssel
+3. **LinkedList**: Doppelt verlinkt, O(1) add/remove an Enden, O(n) indexierter Zugriff
+4. **Generika**: `<E>`, `<K,V>` stellen Typ-Sicherheit sicher
+5. **Iterator.remove()**: Sicheres Löschen während Iteration
+6. **Null-Prüfung**: Immer HashMap.get() Ergebnis auf null prüfen
 
-**Collection Choice Decision Tree**:
+**Sammlungs-Auswahlentscheidungsbaum**:
 
 ```
-Need keyed lookup by ID?
-├─ Yes → HashMap<K,V>
-└─ No  → Need indexed access?
-         ├─ Yes → ArrayList<E>
-         └─ No  → Frequent add/remove at front?
-                  ├─ Yes → LinkedList<E>
-                  └─ No  → ArrayList<E> (default)
+Benötigen Sie Schlüssel-Lookup nach ID?
+├─ Ja → HashMap<K,V>
+└─ Nein → Benötigen indexierten Zugriff?
+         ├─ Ja → ArrayList<E>
+         └─ Nein → Häufiges Add/Remove am Anfang?
+                  ├─ Ja → LinkedList<E>
+                  └─ Nein → ArrayList<E> (Standard)
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## JUnit Testing
+## JUnit-Testen
 
-### Why Automated Testing?
+### Warum automatisiertes Testen?
 
-**Problem: Manual Testing**:
+**Problem: Manuelles Testen**:
 
 ```java
-// Lesson 9 approach: manual console testing
+// Lektion 9 Ansatz: manuelles Konsolen-Testen
 public static void main(String[] args) {
     Rover rover = new Rover("Test", 100);
     rover.move("Zone Alpha");
 
-    // Manual verification: read console, check output
+    // Manuelle Verifikation: Konsole lesen, Ausgabe prüfen
     System.out.println("Energy: " + rover.getEnergyLevel());
-    // Expected: 85% (100 - 15)
-    // Did it work? You check manually!
+    // Erwartet: 85% (100 - 15)
+    // Hat es funktioniert? Sie prüfen manuell!
 }
 ```
 
-**Problems**:
-- **Tedious**: Run program, read output, verify manually each time
-- **Error-prone**: Easy to miss failures
-- **Not reproducible**: No record of what was tested
-- **Regression-prone**: Changes break old features, you don't notice
-- **Time-consuming**: Re-test everything after each change
+**Probleme**:
+- **Mühsam**: Programm ausführen, Ausgabe lesen, jedes Mal manuell verifizieren
+- **Fehleranfällig**: Leicht Fehler zu übersehen
+- **Nicht reproduzierbar**: Keine Aufzeichnung was getestet wurde
+- **Regressions-anfällig**: Änderungen brechen alte Features, Sie bemerken es nicht
+- **Zeitaufwendig**: Alles nach jeder Änderung neu testen
 
-**Solution: Automated Testing with JUnit**:
+**Lösung: Automatisiertes Testen mit JUnit**:
 
 ```java
 @Test
@@ -876,47 +876,47 @@ public void testRoverMove() {
     Rover rover = new Rover("Test", 100);
     rover.move("Zone Alpha");
 
-    // Automated verification: assertion checks
+    // Automatisierte Verifikation: Assertions prüfen
     assertEquals(85, rover.getEnergyLevel());
-    // Test PASSES or FAILS automatically!
+    // Test BESTANDEN oder FEHLGESCHLAGEN automatisch!
 }
 ```
 
-**Benefits**:
-- **Fast**: Run all tests in seconds
-- **Reliable**: Computer verifies, never gets tired
-- **Reproducible**: Same tests, same results every time
-- **Regression prevention**: Catches bugs when code changes
-- **Documentation**: Tests show expected behavior
-- **Confidence**: Know your code works
+**Vorteile**:
+- **Schnell**: Alle Tests in Sekunden ausführen
+- **Zuverlässig**: Computer verifikiert, wird nie müde
+- **Reproduzierbar**: Gleiche Tests, gleiche Ergebnisse jedes Mal
+- **Regressions-Vermeidung**: Fängt Bugs wenn Code sich ändert
+- **Dokumentation**: Tests zeigen erwartetes Verhalten
+- **Vertrauen**: Wissen Ihr Code funktioniert
 
-### JUnit Basics
+### JUnit-Grundlagen
 
-**What Is JUnit?**
+**Was ist JUnit?**
 
-JUnit is a **testing framework** that:
-- Provides annotations (`@Test`, `@Before`) to mark test methods
-- Provides assertions (`assertEquals`, `assertTrue`) to verify behavior
-- Runs tests automatically and reports results (green/red)
-- Integrates with IDEs (BlueJ, IntelliJ, Eclipse)
+JUnit ist ein **Test-Framework**, das:
+- Anmerkungen (`@Test`, `@Before`) bereitstellt um Test-Methoden zu markieren
+- Assertions (`assertEquals`, `assertTrue`) bereitstellt um Verhalten zu verifizieren
+- Tests automatisch ausführt und Ergebnisse meldet (grün/rot)
+- Mit IDEs integriert ist (BlueJ, IntelliJ, Eclipse)
 
 
 [ASCII Diagram Description: Test class structure showing @Test annotation marking test methods, assertion methods for verification, and arrange-act-assert pattern organization.]
 
 ```
   +-----------------------------------------------------------+
-  |                    RoverTest (Test Class)                 |
+  |                    RoverTest (Test-Klasse)                |
   +-----------------------------------------------------------+
   |                                                           |
   |  @Test                                                    |
   |  public void testRoverMove() {                            |
-  |      // ARRANGE: Set up test data                         |
+  |      // ARRANGE: Test-Daten einrichten                    |
   |      Rover rover = new Rover("Test", 100);                |
   |                                                           |
-  |      // ACT: Perform action                               |
+  |      // ACT: Aktion ausführen                             |
   |      rover.move("Zone Alpha");                            |
   |                                                           |
-  |      // ASSERT: Verify outcome                            |
+  |      // ASSERT: Ergebnis verifizieren                     |
   |      assertEquals(85, rover.getEnergyLevel());            |
   |  }                                                        |
   |                                                           |
@@ -932,18 +932,18 @@ JUnit is a **testing framework** that:
   |      assertTrue(rover.getEnergyLevel() > 50);             |
   |  }                                                        |
   |                                                           |
-  |  Assertion Methods:                                       |
-  |  - assertEquals(expected, actual)                         |
-  |  - assertTrue(condition)                                  |
-  |  - assertFalse(condition)                                 |
-  |  - assertNotNull(object)                                  |
-  |  - assertNull(object)                                     |
+  |  Assertion-Methoden:                                      |
+  |  - assertEquals(erwartet, aktuell)                        |
+  |  - assertTrue(bedingung)                                  |
+  |  - assertFalse(bedingung)                                 |
+  |  - assertNotNull(objekt)                                  |
+  |  - assertNull(objekt)                                     |
   +-----------------------------------------------------------+
 ```
 
-**Caption:** JUnit test structure with @Test annotations and arrange-act-assert pattern.
+**Beschriftung:** JUnit Test-Struktur mit @Test Anmerkungen und Arrange-Act-Assert Muster.
 
-**Simple Test Example**:
+**Einfaches Test-Beispiel**:
 
 ```java
 import org.junit.Test;
@@ -953,90 +953,90 @@ public class RoverTest {
 
     @Test
     public void testRoverMove() {
-        // Arrange: Set up test data
+        // Arrange: Test-Daten einrichten
         Rover rover = new Rover("Test", 100);
 
-        // Act: Perform action
+        // Act: Aktion ausführen
         rover.move("Zone Alpha");
 
-        // Assert: Verify outcome
+        // Assert: Ergebnis verifizieren
         assertEquals(85, rover.getEnergyLevel());
     }
 }
 ```
 
-**Test Structure (AAA Pattern)**:
-1. **Arrange**: Set up test data and preconditions
-2. **Act**: Execute the method being tested
-3. **Assert**: Verify the outcome matches expectations
+**Test-Struktur (AAA-Muster)**:
+1. **Arrange**: Test-Daten und Vorbedingungen einrichten
+2. **Act**: Zu testende Methode ausführen
+3. **Assert**: Verifiziere dass Ergebnis Erwartungen entspricht
 
-### JUnit Annotations
+### JUnit-Anmerkungen
 
-**@Test**: Marks method as a test
+**@Test**: Markiert Methode als Test
 ```java
 @Test
 public void testMethodName() {
-    // Test code
+    // Test-Code
 }
 ```
-- JUnit runs this method automatically
-- Method must be `public void` with no parameters
-- Use descriptive names: `testCalculateDistance()` not `test1()`
+- JUnit führt diese Methode automatisch aus
+- Methode muss `public void` mit keinen Parametern sein
+- Nutzen Sie aussagekräftige Namen: `testCalculateDistance()` nicht `test1()`
 
-**@Before** (JUnit 4) / **@BeforeEach** (JUnit 5): Runs before each test
+**@Before** (JUnit 4) / **@BeforeEach** (JUnit 5): Läuft vor jedem Test
 ```java
 @Before  // JUnit 4
 public void setUp() {
-    // Initialize common test data
+    // Gemeinsame Test-Daten initialisieren
     rover = new Rover("Test", 100);
 }
 
 @Test
 public void testA() {
-    // rover already initialized by setUp()
+    // rover ist bereits von setUp() initialisiert
 }
 
 @Test
 public void testB() {
-    // setUp() runs again, fresh rover instance
+    // setUp() läuft wieder, frische Rover-Instanz
 }
 ```
 
-**@After** (JUnit 4) / **@AfterEach** (JUnit 5): Runs after each test
+**@After** (JUnit 4) / **@AfterEach** (JUnit 5): Läuft nach jedem Test
 ```java
 @After  // JUnit 4
 public void tearDown() {
-    // Clean up resources (close files, connections, etc.)
+    // Ressourcen bereinigen (Dateien schließen, Verbindungen, usw.)
 }
 ```
 
-**@BeforeClass** / **@AfterClass**: Runs once for entire test class
+**@BeforeClass** / **@AfterClass**: Läuft einmal für gesamte Test-Klasse
 ```java
 @BeforeClass
 public static void setUpClass() {
-    // Expensive setup (runs once)
-    // Example: Connect to database
+    // Teure Einrichtung (läuft einmal)
+    // Beispiel: Mit Datenbank verbinden
 }
 
 @AfterClass
 public static void tearDownClass() {
-    // Cleanup after all tests
-    // Example: Close database connection
+    // Aufräumen nach allen Tests
+    // Beispiel: Datenbank-Verbindung schließen
 }
 ```
 
-### Assertions: Verifying Behavior
+### Assertions: Verhalten verifizieren
 
-**assertEquals(expected, actual)**: Check if two values equal
+**assertEquals(erwartet, aktuell)**: Prüfe ob zwei Werte gleich sind
 ```java
 @Test
 public void testCalculateDistance() {
     double distance = MissionSystem.calculateDistance(0, 0, 3, 4);
-    assertEquals(5.0, distance, 0.001); // Delta for floating-point comparison
+    assertEquals(5.0, distance, 0.001); // Delta für Fließkomma-Vergleich
 }
 ```
 
-**assertTrue(condition)**: Check if condition is true
+**assertTrue(bedingung)**: Prüfe ob Bedingung wahr ist
 ```java
 @Test
 public void testRoverImplementsInterface() {
@@ -1045,7 +1045,7 @@ public void testRoverImplementsInterface() {
 }
 ```
 
-**assertFalse(condition)**: Check if condition is false
+**assertFalse(bedingung)**: Prüfe ob Bedingung falsch ist
 ```java
 @Test
 public void testFleetNotEmpty() {
@@ -1054,7 +1054,7 @@ public void testFleetNotEmpty() {
 }
 ```
 
-**assertNotNull(object)**: Check if object is not null
+**assertNotNull(objekt)**: Prüfe ob Objekt nicht null ist
 ```java
 @Test
 public void testGetRoverById() {
@@ -1063,7 +1063,7 @@ public void testGetRoverById() {
 }
 ```
 
-**assertNull(object)**: Check if object is null
+**assertNull(objekt)**: Prüfe ob Objekt null ist
 ```java
 @Test
 public void testGetMissingRover() {
@@ -1072,93 +1072,93 @@ public void testGetMissingRover() {
 }
 ```
 
-**assertSame(expected, actual)**: Check if same object reference
+**assertSame(erwartet, aktuell)**: Prüfe ob gleiche Objekt-Referenz
 ```java
 @Test
 public void testSingletonInstance() {
     MissionControl control1 = MissionControl.getInstance();
     MissionControl control2 = MissionControl.getInstance();
-    assertSame(control1, control2); // Same object
+    assertSame(control1, control2); // Gleiches Objekt
 }
 ```
 
-**fail(message)**: Force test to fail
+**fail(message)**: Erzwinge Test-Fehler
 ```java
 @Test
 public void testExceptionThrown() {
     try {
-        rover.setEnergyLevel(-10); // Should throw exception
+        rover.setEnergyLevel(-10); // Sollte Ausnahme werfen
         fail("Expected IllegalArgumentException");
     } catch (IllegalArgumentException e) {
-        // Test passes (exception thrown as expected)
+        // Test besteht (Ausnahme wie erwartet geworfen)
     }
 }
 ```
 
-### Test Fixtures: Reducing Duplication
+### Test-Fixtures: Duplikation reduzieren
 
-**Problem: Repeated Setup Code**:
+**Problem: Wiederholter Einrichtungs-Code**:
 
 ```java
 @Test
 public void testA() {
     Rover rover = new Rover("Test", 100);
     rover.setPosition(0, 0);
-    // Test code using rover
+    // Test-Code mit Rover
 }
 
 @Test
 public void testB() {
     Rover rover = new Rover("Test", 100);
     rover.setPosition(0, 0);
-    // Different test, same setup
+    // Anderer Test, gleiche Einrichtung
 }
 ```
 
-**Solution: Test Fixtures with @Before**:
+**Lösung: Test-Fixtures mit @Before**:
 
 ```java
 public class RoverTest {
-    private Rover rover; // Fixture field
+    private Rover rover; // Fixture-Feld
 
     @Before
     public void setUp() {
-        // Runs before EACH test
+        // Läuft vor JEDEM Test
         rover = new Rover("Test", 100);
         rover.setPosition(0, 0);
     }
 
     @Test
     public void testA() {
-        // rover already initialized
+        // rover ist bereits initialisiert
         rover.move("Zone Alpha");
         assertEquals(85, rover.getEnergyLevel());
     }
 
     @Test
     public void testB() {
-        // setUp() runs again, fresh rover
+        // setUp() läuft wieder, frischer Rover
         assertEquals(100, rover.getEnergyLevel());
     }
 }
 ```
 
-**Benefits**:
-- Reduces code duplication
-- Ensures consistent test setup
-- Fresh fixtures for each test (tests don't interfere)
+**Vorteile**:
+- Reduziert Code-Duplikation
+- Stellt konsistente Test-Einrichtung sicher
+- Frische Fixtures für jeden Test (Tests beeinflussen sich nicht)
 
-### Test-Driven Development (TDD)
+### Test-Getriebene Entwicklung (TDD)
 
-**Red/Green/Refactor Cycle**:
+**Red/Green/Refactor-Zyklus**:
 
-1. **RED**: Write failing test (method doesn't exist or has bugs)
-2. **GREEN**: Implement method to pass test (minimum code to pass)
-3. **REFACTOR**: Clean up code while keeping tests green
+1. **ROT**: Fehlgeschlagener Test schreiben (Methode existiert nicht oder hat Fehler)
+2. **GRÜN**: Methode implementieren um Test zu bestehen (minimaler Code)
+3. **REFACTOR**: Code aufräumen während Tests grün bleiben
 
-**Example: TDD Workflow**:
+**Beispiel: TDD-Arbeitsablauf**:
 
-**Step 1 - RED: Write failing test FIRST**:
+**Schritt 1 - ROT: Fehlgeschlagener Test ZUERST schreiben**:
 ```java
 @Test
 public void testFindNearestRover() {
@@ -1172,9 +1172,9 @@ public void testFindNearestRover() {
 }
 ```
 
-Run test → **RED** (fails because `findNearestRover()` doesn't exist)
+Test ausführen → **ROT** (fehlgeschlagen weil `findNearestRover()` nicht existiert)
 
-**Step 2 - GREEN: Implement method to pass test**:
+**Schritt 2 - GRÜN: Methode implementieren um Test zu bestehen**:
 ```java
 public Rover findNearestRover(double x, double y) {
     if (fleet.isEmpty()) return null;
@@ -1193,32 +1193,32 @@ public Rover findNearestRover(double x, double y) {
 }
 ```
 
-Run test → **GREEN** (passes!)
+Test ausführen → **GRÜN** (bestanden!)
 
-**Step 3 - REFACTOR: Clean up (optional)**:
+**Schritt 3 - REFACTOR: Aufräumen (optional)**:
 ```java
-// Maybe extract distance calculation, optimize, etc.
-// Tests still green after refactoring → safe!
+// Vielleicht Distanzberechnung extrahieren, optimieren, usw.
+// Tests sind immer noch grün nach Refactor → sicher!
 ```
 
-**TDD Benefits**:
-- **Tests guide design**: Writing test first forces you to think about API
-- **Confidence**: If tests pass, code works
-- **Regression prevention**: Tests catch bugs if you break something later
-- **Documentation**: Tests show how to use code
+**TDD-Vorteile**:
+- **Tests leiten Design**: Test zuerst schreiben erzwingt API-Gedanken
+- **Vertrauen**: Wenn Tests bestehen, funktioniert Code
+- **Regressions-Vermeidung**: Tests fangen Bugs wenn Sie später etwas brechen
+- **Dokumentation**: Tests zeigen wie Code zu verwenden ist
 
-### Testing Best Practices
+### Test-Best-Practices
 
-**1. Test Public Contract, Not Implementation**:
+**1. Öffentlichen Vertrag testen, nicht Implementierung**:
 
 ```java
-// WRONG: Testing private implementation details
+// FALSCH: Private Implementierungsdetails testen
 @Test
 public void testInternalCacheSize() {
-    // Don't test private fields or methods
+    // Testen Sie nicht private Felder oder Methoden!
 }
 
-// CORRECT: Test public behavior
+// RICHTIG: Öffentliches Verhalten testen
 @Test
 public void testGetRoverReturnsCorrectRover() {
     fleet.add(rover);
@@ -1227,20 +1227,20 @@ public void testGetRoverReturnsCorrectRover() {
 }
 ```
 
-**2. Use Descriptive Test Names**:
+**2. Aussagekräftige Test-Namen verwenden**:
 
 ```java
-// BAD: Unclear what's being tested
+// SCHLECHT: Unklar was getestet wird
 @Test public void test1() { ... }
 @Test public void test2() { ... }
 
-// GOOD: Clear, self-documenting
+// GUT: Klar, selbst-dokumentierend
 @Test public void testAddRoverIncreasesFleetSize() { ... }
 @Test public void testRemoveNonexistentRoverReturnsFalse() { ... }
 @Test public void testFindNearestRoverReturnsClosestOne() { ... }
 ```
 
-**3. Test Normal Cases AND Edge Cases**:
+**3. Normale Fälle UND Grenzfälle testen**:
 
 ```java
 @Test
@@ -1262,49 +1262,49 @@ public void testCalculateDistance_NegativeCoordinates() {
 }
 ```
 
-**4. Keep Tests Independent**:
+**4. Tests unabhängig halten**:
 
 ```java
-// WRONG: Tests depend on each other
+// FALSCH: Tests hängen voneinander ab
 @Test public void testA() { fleet.add(rover); }
-@Test public void testB() { // Assumes rover from testA is there } // FRAGILE!
+@Test public void testB() { // Annahme: Rover von testA ist da } // ZERBRECHLICH!
 
-// CORRECT: Each test is independent
+// RICHTIG: Jeder Test ist unabhängig
 @Test
 public void testA() {
     fleet.add(rover);
-    // Test code
+    // Test-Code
 }
 
 @Test
 public void testB() {
-    fleet.add(rover); // Set up own data
-    // Test code
+    fleet.add(rover); // Richten Sie eigene Daten ein
+    // Test-Code
 }
 ```
 
-**5. One Assertion Per Concept (Not Necessarily Per Test)**:
+**5. Eine Assertion pro Konzept (nicht unbedingt pro Test)**:
 
 ```java
-// Acceptable: Related assertions testing same concept
+// Akzeptabel: Verwandte Assertions testen gleiches Konzept
 @Test
 public void testFleetAddRemove() {
-    assertEquals(0, fleet.size()); // Starts empty
+    assertEquals(0, fleet.size()); // Startet leer
     fleet.add(rover);
-    assertEquals(1, fleet.size()); // After add
+    assertEquals(1, fleet.size()); // Nach Hinzufügen
     fleet.remove(rover);
-    assertEquals(0, fleet.size()); // After remove
+    assertEquals(0, fleet.size()); // Nach Entfernen
 }
 
-// But separate tests for different concepts
+// Aber separate Tests für verschiedene Konzepte
 @Test public void testFleetAdd() { ... }
 @Test public void testFleetRemove() { ... }
 @Test public void testFleetSearch() { ... }
 ```
 
-### Fallback: Testing Without JUnit
+### Fallback: Testen ohne JUnit
 
-**If JUnit is unavailable**, use manual test harness:
+**Wenn JUnit nicht verfügbar ist**, nutzen Sie manuelles Test-Harness:
 
 ```java
 public class ManualTests {
@@ -1316,39 +1316,39 @@ public class ManualTests {
         // Test 1
         try {
             testCalculateDistance();
-            System.out.println("✓ testCalculateDistance PASSED");
+            System.out.println("✓ testCalculateDistance BESTANDEN");
             passed++;
         } catch (AssertionError e) {
-            System.out.println("✗ testCalculateDistance FAILED: " + e.getMessage());
+            System.out.println("✗ testCalculateDistance FEHLGESCHLAGEN: " + e.getMessage());
             failed++;
         }
 
         // Test 2
         try {
             testFleetAddRemove();
-            System.out.println("✓ testFleetAddRemove PASSED");
+            System.out.println("✓ testFleetAddRemove BESTANDEN");
             passed++;
         } catch (AssertionError e) {
-            System.out.println("✗ testFleetAddRemove FAILED: " + e.getMessage());
+            System.out.println("✗ testFleetAddRemove FEHLGESCHLAGEN: " + e.getMessage());
             failed++;
         }
 
-        System.out.println("\nTests run: " + (passed + failed));
-        System.out.println("Passed: " + passed);
-        System.out.println("Failed: " + failed);
+        System.out.println("\nTests durchgeführt: " + (passed + failed));
+        System.out.println("Bestanden: " + passed);
+        System.out.println("Fehlgeschlagen: " + failed);
     }
 
     public static void testCalculateDistance() {
         double dist = MissionSystem.calculateDistance(0, 0, 3, 4);
-        assert Math.abs(dist - 5.0) < 0.001 : "Expected 5.0, got " + dist;
+        assert Math.abs(dist - 5.0) < 0.001 : "Erwartet 5.0, bekam " + dist;
     }
 
     public static void testFleetAddRemove() {
         FleetManager fleet = new FleetManager();
-        assert fleet.getFleetSize() == 0 : "Fleet should start empty";
+        assert fleet.getFleetSize() == 0 : "Flotte sollte leer starten";
 
         fleet.add(new Rover("R1", 100));
-        assert fleet.getFleetSize() == 1 : "Fleet should have 1 rover after add";
+        assert fleet.getFleetSize() == 1 : "Flotte sollte 1 Rover nach Hinzufügen haben";
     }
 
     public static void main(String[] args) {
@@ -1357,82 +1357,82 @@ public class ManualTests {
 }
 ```
 
-**Limitations vs JUnit**:
-- No IDE integration (green/red visual feedback)
-- Manual test runner
-- Less sophisticated failure reporting
-- No test fixtures (@Before)
+**Beschränkungen vs. JUnit**:
+- Keine IDE-Integration (grün/rot visuelles Feedback)
+- Manueller Test-Runner
+- Weniger ausgefeilte Fehlerberichterstattung
+- Keine Test-Fixtures (@Before)
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Strategy Design Pattern
+## Strategy-Entwurfsmuster
 
-### What Are Design Patterns?
+### Was sind Entwurfsmuster?
 
-**Definition**: Design patterns are **proven solutions** to **common problems** in software design.
+**Definition**: Entwurfsmuster sind **bewährte Lösungen** zu **häufigen Problemen** in der Softwaredesign.
 
-**Analogy**: Like architectural blueprints for buildings:
-- Problem: Need bridge across river
-- Patterns: Suspension bridge, arch bridge, truss bridge
-- Choose pattern based on context (span, load, materials)
+**Analogie**: Wie architektonische Baupläne für Gebäude:
+- Problem: Brücke über Fluss benötigt
+- Muster: Hängebrücke, Bogenbrücke, Fachwerk-Brücke
+- Wählen Sie Muster basierend auf Kontext (Spannweite, Last, Materialien)
 
-**Benefits**:
-- **Reusability**: Don't reinvent the wheel
-- **Communication**: Developers understand "Strategy pattern" instantly
-- **Best practices**: Proven in real-world projects
-- **Flexibility**: Design for change
+**Vorteile**:
+- **Wiederverwendbarkeit**: Das Rad nicht neu erfinden
+- **Kommunikation**: Entwickler verstehen "Strategy-Muster" sofort
+- **Best Practices**: Bewährt in realen Projekten
+- **Flexibilität**: Design für Änderungen
 
-### Strategy Pattern: Overview
+### Strategy-Muster: Übersicht
 
-**Problem**: Need to use different algorithms interchangeably, and be able to swap them at runtime.
+**Problem**: Verschiedene Algorithmen austauschbar nutzen und zur Laufzeit wechseln können.
 
-**Example**: Rover navigation
-- Rocky terrain → A* pathfinding (optimal but slow)
-- Flat terrain → Greedy straight-line (fast but may not avoid obstacles)
-- Sand terrain → Cautious navigation (avoids getting stuck)
+**Beispiel**: Rover-Navigation
+- Felsiges Terrain → A*-Pfadfindung (optimal aber langsam)
+- Flaches Terrain → Greedy gerade Linie (schnell aber kann Hindernisse nicht ausweichen)
+- Sand-Terrain → Vorsichtige Navigation (verhindert Steckenbleiben)
 
-**Without Pattern** (❌ Inflexible):
+**Ohne Muster** (❌ Unflexibel):
 ```java
 public class Rover {
     private String navigationType;
 
     public Path navigate(Point start, Point end) {
         if (navigationType.equals("A*")) {
-            // A* algorithm code here
+            // A*-Algorithmus-Code hier
         } else if (navigationType.equals("Greedy")) {
-            // Greedy algorithm code here
+            // Greedy-Algorithmus-Code hier
         } else if (navigationType.equals("Cautious")) {
-            // Cautious algorithm code here
+            // Vorsichtig-Algorithmus-Code hier
         }
-        // Problems:
-        // - All algorithms in one method (bloated)
-        // - Adding new algorithm requires modifying Rover class
-        // - Hard to test algorithms independently
+        // Probleme:
+        // - Alle Algorithmen in einer Methode (überaufgeblasen)
+        // - Neuen Algorithmus hinzufügen erfordert Rover-Klasse ändern
+        // - Schwer Algorithmen unabhängig zu testen
     }
 }
 ```
 
-**With Strategy Pattern** (✓ Flexible):
+**Mit Strategy-Muster** (✓ Flexibel):
 ```java
-// Strategy interface
+// Strategy-Schnittstelle
 public interface NavigationStrategy {
     Path navigate(Point start, Point end);
 }
 
-// Concrete strategies
+// Konkrete Strategien
 public class AStarStrategy implements NavigationStrategy {
     public Path navigate(Point start, Point end) {
-        // A* algorithm
+        // A*-Algorithmus
     }
 }
 
 public class GreedyStrategy implements NavigationStrategy {
     public Path navigate(Point start, Point end) {
-        // Greedy algorithm
+        // Greedy-Algorithmus
     }
 }
 
-// Context (Rover) uses strategy
+// Context (Rover) nutzt Strategy
 public class Rover {
     private NavigationStrategy strategy;
 
@@ -1445,21 +1445,21 @@ public class Rover {
     }
 }
 
-// Usage: Runtime strategy swapping
+// Verwendung: Laufzeit-Strategy-Austausch
 Rover rover = new Rover();
-rover.setNavigationStrategy(new AStarStrategy()); // Use A*
+rover.setNavigationStrategy(new AStarStrategy()); // Nutzen Sie A*
 Path path1 = rover.navigate(p1, p2);
 
-rover.setNavigationStrategy(new GreedyStrategy()); // Swap to Greedy!
-Path path2 = rover.navigate(p1, p2); // Different behavior, same method call
+rover.setNavigationStrategy(new GreedyStrategy()); // Wechsel zu Greedy!
+Path path2 = rover.navigate(p1, p2); // Anderes Verhalten, gleicher Methodenaufruf
 ```
 
-**Benefits**:
-- **Flexibility**: Swap algorithms at runtime
-- **Extensibility**: Add new strategies without modifying Rover
-- **Testability**: Test strategies independently
-- **Clean code**: Each algorithm in separate class
-- **Open/Closed Principle**: Open for extension, closed for modification
+**Vorteile**:
+- **Flexibilität**: Tauschen Sie Algorithmen zur Laufzeit
+- **Erweiterbarkeit**: Fügen Sie neue Strategien ohne Rover zu ändern
+- **Testbarkeit**: Testen Sie Strategien unabhängig
+- **Clean Code**: Jeder Algorithmus in separater Klasse
+- **Open/Closed-Prinzip**: Offen für Erweiterung, geschlossen für Änderung
 
 
 [ASCII Diagram Description: Strategy pattern diagram showing NavigationStrategy interface at top, two concrete strategy implementations below, and Rover context class that uses and swaps strategies at runtime.]
@@ -1467,19 +1467,19 @@ Path path2 = rover.navigate(p1, p2); // Different behavior, same method call
 ```
                  +----------------------+
                  | NavigationStrategy   |
-                 |    (interface)       |
+                 |    (schnittstelle)   |
                  +----------------------+
                  | + navigate(start,end)|
                  +----------------------+
                           △
-                          : implements
+                          : implementiert
               +-----------+----------+
               :                      :
      +--------+--------+     +-------+--------+
      | AStarStrategy   |     | GreedyStrategy |
      +-----------------+     +----------------+
      |+ navigate()     |     |+ navigate()    |
-     |  (optimal path) |     |  (straight line)|
+     |  (optimaler Pfad)|    |  (gerade Linie)|
      +-----------------+     +----------------+
 
   +------------------------------------------+
@@ -1492,43 +1492,43 @@ Path path2 = rover.navigate(p1, p2); // Different behavior, same method call
   |     -> strategy.navigate(start, end)     |
   +------------------------------------------+
              |
-             | uses
+             | nutzt
              v
   rover.setNavigationStrategy(new AStarStrategy());
-  rover.navigate(A, B);  // Uses A* algorithm
+  rover.navigate(A, B);  // Nutzt A*-Algorithmus
 
   rover.setNavigationStrategy(new GreedyStrategy());
-  rover.navigate(A, B);  // Uses greedy algorithm
+  rover.navigate(A, B);  // Nutzt Greedy-Algorithmus
 
-  Same rover, different behavior at runtime!
+  Gleicher Rover, anderes Verhalten zur Laufzeit!
 ```
 
-**Caption:** Strategy pattern enables swapping algorithms at runtime through composition.
+**Beschriftung:** Strategy-Muster ermöglicht Tausch von Algorithmen zur Laufzeit durch Komposition.
 
-### Strategy Pattern: Structure
+### Strategy-Muster: Struktur
 
-**Pattern Components**:
+**Muster-Komponenten**:
 
-1. **Strategy Interface**: Defines algorithm contract
+1. **Strategy-Schnittstelle**: Definiert Algorithmus-Vertrag
    ```java
    public interface NavigationStrategy {
        Path navigate(Point start, Point end);
    }
    ```
 
-2. **Concrete Strategies**: Implement different algorithms
+2. **Konkrete Strategien**: Implementieren verschiedene Algorithmen
    ```java
    public class AStarStrategy implements NavigationStrategy { ... }
    public class GreedyStrategy implements NavigationStrategy { ... }
    ```
 
-3. **Context**: Uses strategy (holds reference, delegates)
+3. **Context**: Nutzt Strategy (hält Referenz, delegiert)
    ```java
    public class Rover {
-       private NavigationStrategy strategy; // HAS-A strategy
+       private NavigationStrategy strategy; // HAT-EINE Strategy
 
        public void setNavigationStrategy(NavigationStrategy strategy) {
-           this.strategy = strategy; // Setter for swapping
+           this.strategy = strategy; // Setter zum Austausch
        }
 
        public Path navigate(Point start, Point end) {
@@ -1537,7 +1537,7 @@ Path path2 = rover.navigate(p1, p2); // Different behavior, same method call
    }
    ```
 
-4. **Client**: Selects and sets strategy
+4. **Client**: Wählt und setzt Strategy
    ```java
    Rover rover = new Rover();
    NavigationStrategy strategy = selectStrategyByTerrain(terrain);
@@ -1545,16 +1545,16 @@ Path path2 = rover.navigate(p1, p2); // Different behavior, same method call
    rover.navigate(start, end);
    ```
 
-**UML Diagram (Text Representation)**:
+**UML-Diagramm (Text-Darstellung)**:
 ```
 ┌───────────────────────┐
-│  NavigationStrategy   │ (Interface)
-│  «interface»          │
+│  NavigationStrategy   │ (Schnittstelle)
+│  «schnittstelle»      │
 ├───────────────────────┤
 │ + navigate(start, end)│
 └───────────────────────┘
          △
-         │ implements
+         │ implementiert
     ┌────┴────┐
     │         │
 ┌───┴────┐  ┌┴───────┐
@@ -1566,85 +1566,85 @@ Path path2 = rover.navigate(p1, p2); // Different behavior, same method call
        │   Rover   │ (Context)
        ├───────────┤
        │ - strategy│─────┐
-       ├───────────┤     │ HAS-A
+       ├───────────┤     │ HAT-EINE
        │ + navigate│     │
        │ + setStra │     │
        └───────────┘     │
               │          │
               └──────────┘
-             Delegates to strategy
+             Delegiert zu Strategy
 ```
 
-### Strategy Pattern: Implementation Steps
+### Strategy-Muster: Implementierungsschritte
 
-**Step 1: Define Strategy Interface**:
+**Schritt 1: Strategy-Schnittstelle definieren**:
 ```java
 public interface NavigationStrategy {
     /**
-     * Calculate navigation path from start to end
-     * @param start Starting position
-     * @param end   Destination
-     * @return Path with waypoints
+     * Berechne Navigationspfad von Start zu Ende
+     * @param start Startposition
+     * @param end   Ziel
+     * @return Pfad mit Wegpunkten
      */
     Path navigate(Point start, Point end);
 
     /**
-     * Get strategy name for logging
+     * Hole Strategy-Name zum Protokollieren
      */
     String getStrategyName();
 }
 ```
 
-**Step 2: Implement Concrete Strategies**:
+**Schritt 2: Konkrete Strategien implementieren**:
 ```java
 public class AStarStrategy implements NavigationStrategy {
     @Override
     public Path navigate(Point start, Point end) {
-        System.out.println("Using A* pathfinding...");
+        System.out.println("Nutze A*-Pfadfindung...");
 
-        // A* algorithm: optimal path, considers obstacles
+        // A*-Algorithmus: optimaler Pfad, berücksichtigt Hindernisse
         Path path = new Path();
-        // ... A* implementation (simplified for demo)
-        int waypoints = 12; // More waypoints = careful navigation
-        // ... generate waypoints avoiding obstacles
-        path.setEstimatedTime(45); // Slower but safer
+        // ... A*-Implementierung (vereinfacht für Demo)
+        int waypoints = 12; // Mehr Wegpunkte = vorsichtige Navigation
+        // ... generiere Wegpunkte die Hindernisse ausweichen
+        path.setEstimatedTime(45); // Langsamer aber sicherer
 
         return path;
     }
 
     @Override
     public String getStrategyName() {
-        return "A* Pathfinding";
+        return "A*-Pfadfindung";
     }
 }
 
 public class GreedyStrategy implements NavigationStrategy {
     @Override
     public Path navigate(Point start, Point end) {
-        System.out.println("Using greedy direct navigation...");
+        System.out.println("Nutze Greedy direkte Navigation...");
 
-        // Greedy: straight line, fast but may hit obstacles
+        // Greedy: gerade Linie, schnell aber kann Hindernisse treffen
         Path path = new Path();
         path.addWaypoint(start);
-        path.addWaypoint(end); // Only 2 waypoints
-        path.setEstimatedTime(20); // Faster
+        path.addWaypoint(end); // Nur 2 Wegpunkte
+        path.setEstimatedTime(20); // Schneller
 
         return path;
     }
 
     @Override
     public String getStrategyName() {
-        return "Greedy (Direct)";
+        return "Greedy (Direkt)";
     }
 }
 ```
 
-**Step 3: Create Context (Rover) with Strategy**:
+**Schritt 3: Context (Rover) mit Strategy erstellen**:
 ```java
 public class Rover {
     private String roverId;
     private Point position;
-    private NavigationStrategy strategy; // HAS-A strategy
+    private NavigationStrategy strategy; // HAT-EINE Strategy
 
     public Rover(String id, Point position, NavigationStrategy strategy) {
         this.roverId = id;
@@ -1653,22 +1653,22 @@ public class Rover {
     }
 
     /**
-     * Set navigation strategy (runtime swapping)
+     * Setz Navigation-Strategy (Laufzeit-Austausch)
      */
     public void setNavigationStrategy(NavigationStrategy strategy) {
         this.strategy = strategy;
     }
 
     /**
-     * Navigate to destination (delegates to strategy)
+     * Navigiere zum Ziel (delegiert zu Strategy)
      */
     public Path navigate(Point destination) {
-        System.out.println(roverId + " navigating from " + position + " to " + destination);
+        System.out.println(roverId + " navigiert von " + position + " zu " + destination);
 
-        // DELEGATION: Ask strategy to compute path
+        // DELEGATION: Frag Strategy um Pfad zu berechnen
         Path path = strategy.navigate(position, destination);
 
-        // Update position after navigation
+        // Aktualisiere Position nach Navigation
         position = destination;
 
         return path;
@@ -1680,105 +1680,105 @@ public class Rover {
 }
 ```
 
-**Step 4: Client Selects and Sets Strategy**:
+**Schritt 4: Client wählt und setzt Strategy**:
 ```java
 public class MissionControl {
 
     /**
-     * Select optimal strategy based on terrain type
+     * Wähle optimale Strategy basierend auf Terrain-Typ
      */
     public NavigationStrategy selectStrategyByTerrain(String terrain) {
         if (terrain.equalsIgnoreCase("ROCKY")) {
-            return new AStarStrategy(); // Optimal for obstacles
+            return new AStarStrategy(); // Optimal für Hindernisse
         } else if (terrain.equalsIgnoreCase("FLAT")) {
-            return new GreedyStrategy(); // Fast for clear terrain
+            return new GreedyStrategy(); // Schnell für klares Terrain
         } else {
-            return new AStarStrategy(); // Default: safer choice
+            return new AStarStrategy(); // Standard: sicherere Wahl
         }
     }
 
     public static void main(String[] args) {
         MissionControl control = new MissionControl();
 
-        // Create rover with initial strategy
+        // Erstelle Rover mit initiale Strategy
         Rover spirit = new Rover("Spirit", new Point(0, 0), new AStarStrategy());
 
-        // Navigate with A* (rocky terrain)
+        // Navigiere mit A* (felsiges Terrain)
         spirit.navigate(new Point(50, 50));
 
-        // Terrain changes to flat → swap strategy!
-        System.out.println("Terrain changed to FLAT");
+        // Terrain wechselt zu flach → tausche Strategy!
+        System.out.println("Terrain wechselt zu FLACH");
         spirit.setNavigationStrategy(control.selectStrategyByTerrain("FLAT"));
 
-        // Navigate with Greedy (flat terrain)
+        // Navigiere mit Greedy (flaches Terrain)
         spirit.navigate(new Point(100, 100));
     }
 }
 ```
 
-### Strategy Pattern: When to Use
+### Strategy-Muster: Wann zu verwenden
 
-**Use Strategy Pattern When**:
-- Have multiple algorithms for same operation
-- Want to swap algorithms at runtime
-- Need to isolate algorithm from client code
-- Conditional logic grows complex (`if-else` or `switch` for algorithm selection)
+**Verwenden Sie Strategy-Muster wenn**:
+- Sie mehrere Algorithmen für gleiche Operation haben
+- Algorithmen zur Laufzeit tauschen möchten
+- Algorithmen vom Client-Code isolieren müssen
+- Bedingungslogik wird komplex (`if-else` oder `switch` für Algorithmus-Auswahl)
 
-**Examples**:
-- **Sorting**: Different sort algorithms (QuickSort, MergeSort, InsertionSort)
-- **Compression**: Different formats (ZIP, GZIP, TAR)
-- **Payment**: Different methods (CreditCard, PayPal, Bitcoin)
-- **Navigation**: Different strategies (A*, Greedy, Dijkstra)
-- **Pricing**: Different strategies (RegularPrice, DiscountPrice, SalePrice)
+**Beispiele**:
+- **Sortieren**: Verschiedene Sortier-Algorithmen (QuickSort, MergeSort, InsertionSort)
+- **Kompression**: Verschiedene Formate (ZIP, GZIP, TAR)
+- **Zahlung**: Verschiedene Methoden (Kreditkarte, PayPal, Bitcoin)
+- **Navigation**: Verschiedene Strategien (A*, Greedy, Dijkstra)
+- **Preisgestaltung**: Verschiedene Strategien (RegularPrice, DiscountPrice, SalePrice)
 
-**Don't Use Strategy Pattern When**:
-- Only one algorithm (overkill)
-- Algorithm never changes
-- Simple logic (pattern adds complexity)
+**Verwenden Sie NICHT Strategy-Muster wenn**:
+- Nur ein Algorithmus (Overkill)
+- Algorithmus ändert sich nie
+- Einfache Logik (Muster fügt Komplexität hinzu)
 
-### Strategy Pattern: Benefits & Trade-offs
+### Strategy-Muster: Vorteile & Trade-offs
 
-**Benefits**:
-1. **Runtime flexibility**: Swap algorithms dynamically
-2. **Open/Closed Principle**: Add new strategies without modifying context
-3. **Single Responsibility**: Each strategy in separate class
-4. **Testability**: Mock strategies for unit tests
-5. **Eliminates conditionals**: No messy if-else chains
+**Vorteile**:
+1. **Laufzeit-Flexibilität**: Tauschen Sie Algorithmen dynamisch
+2. **Open/Closed-Prinzip**: Fügen Sie neue Strategien ohne Context zu ändern
+3. **Einzelne Verantwortung**: Jede Strategy in separater Klasse
+4. **Testbarkeit**: Mock-Strategien für Unit-Tests
+5. **Eliminiert Bedingungen**: Keine ungeordneten if-else Ketten
 
 **Trade-offs**:
-1. **More classes**: Each strategy is a separate class
-2. **Client must know strategies**: Client chooses which strategy to use
-3. **Overhead for simple cases**: Pattern adds complexity for trivial algorithms
+1. **Mehr Klassen**: Jede Strategy ist separate Klasse
+2. **Client muss Strategien kennen**: Client wählt welche Strategy zu verwenden
+3. **Overhead für einfache Fälle**: Muster fügt Komplexität für triviale Algorithmen
 
-### Strategy Pattern: Comparison to Other Patterns
+### Strategy-Muster: Vergleich zu anderen Mustern
 
-**Strategy vs State Pattern**:
-- **Strategy**: Behavior changes based on algorithm choice (client decides)
-- **State**: Behavior changes based on internal state (object decides)
+**Strategy vs. State-Muster**:
+- **Strategy**: Verhalten ändert sich basierend auf Algorithmus-Wahl (Client entscheidet)
+- **State**: Verhalten ändert sich basierend auf internem Zustand (Objekt entscheidet)
 
-**Strategy vs Template Method**:
-- **Strategy**: Whole algorithm swappable (composition, HAS-A)
-- **Template Method**: Steps of algorithm customizable (inheritance, IS-A)
+**Strategy vs. Template-Method**:
+- **Strategy**: Ganzer Algorithmus austauschbar (Komposition, HAT-EINE)
+- **Template-Method**: Schritte des Algorithmus anpassbar (Vererbung, IST-EINE)
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
 ## Integration & Best Practices
 
-### Bringing It All Together
+### Alles zusammenbringen
 
-**Professional Mission System**:
+**Professionelles Missions-System**:
 
 ```java
-// 1. INTERFACES: Define contracts
+// 1. SCHNITTSTELLEN: Definieren Sie Verträge
 public interface IMissionUnit {
     void executeMission();
     String sendReport();
 }
 
-// 2. COLLECTIONS: Manage dynamic data
+// 2. SAMMLUNGEN: Verwalten Sie dynamische Daten
 public class MissionControl {
-    private List<IMissionUnit> units = new ArrayList<>(); // Polymorphic collection
-    private HashMap<String, Equipment> registry = new HashMap<>(); // Keyed lookup
+    private List<IMissionUnit> units = new ArrayList<>(); // Polymorphe Sammlung
+    private HashMap<String, Equipment> registry = new HashMap<>(); // Schlüssel-Lookup
 
     public void registerUnit(IMissionUnit unit) {
         units.add(unit);
@@ -1786,16 +1786,16 @@ public class MissionControl {
 
     public void executeAllMissions() {
         for (IMissionUnit unit : units) {
-            unit.executeMission(); // Polymorphic invocation
+            unit.executeMission(); // Polymorphe Aufrufe
         }
     }
 
     public Equipment getEquipment(String id) {
-        return registry.get(id); // O(1) lookup
+        return registry.get(id); // O(1) Lookup
     }
 }
 
-// 3. STRATEGY PATTERN: Pluggable algorithms
+// 3. STRATEGY-MUSTER: Austauschbare Algorithmen
 public class Rover implements IMissionUnit {
     private NavigationStrategy strategy;
 
@@ -1804,11 +1804,11 @@ public class Rover implements IMissionUnit {
     }
 
     public void setNavigationStrategy(NavigationStrategy strategy) {
-        this.strategy = strategy; // Runtime swapping
+        this.strategy = strategy; // Laufzeit-Austausch
     }
 }
 
-// 4. TESTING: Automated verification
+// 4. TESTEN: Automatisierte Verifikation
 public class MissionSystemTest {
     @Test
     public void testPolymorphicExecution() {
@@ -1817,68 +1817,68 @@ public class MissionSystemTest {
         units.add(new Orbiter(...));
 
         for (IMissionUnit unit : units) {
-            unit.executeMission(); // Should not throw
+            unit.executeMission(); // Sollte nicht werfen
         }
 
-        assertTrue(true); // If we get here, test passed
+        assertTrue(true); // Wenn wir hier ankommen, Test bestanden
     }
 }
 ```
 
-### Design Principles Applied
+### Angewandte Design-Prinzipien
 
-**1. Program to Interface, Not Implementation**:
+**1. Programmieren Sie gegen Schnittstellen, nicht Implementierung**:
 ```java
-// WRONG: Depends on concrete class
+// FALSCH: Hängt von konkreter Klasse ab
 public void commandUnit(Rover rover) {
     rover.executeMission();
 }
 
-// CORRECT: Depends on interface
+// RICHTIG: Hängt von Schnittstelle ab
 public void commandUnit(IMissionUnit unit) {
     unit.executeMission();
 }
 ```
 
-**2. Favor Composition Over Inheritance**:
+**2. Bevorzugen Sie Komposition über Vererbung**:
 ```java
-// WRONG: Inheritance for behavior change
+// FALSCH: Vererbung für Verhaltens-Änderung
 public class RoverWithAStar extends Rover {
-    public void navigate() { /* A* algorithm */ }
+    public void navigate() { /* A*-Algorithmus */ }
 }
 public class RoverWithGreedy extends Rover {
-    public void navigate() { /* Greedy algorithm */ }
+    public void navigate() { /* Greedy-Algorithmus */ }
 }
 
-// CORRECT: Composition with Strategy pattern
+// RICHTIG: Komposition mit Strategy-Muster
 public class Rover {
-    private NavigationStrategy strategy; // Composition!
+    private NavigationStrategy strategy; // Komposition!
 
     public void navigate() {
-        strategy.navigate(); // Delegate
+        strategy.navigate(); // Delegieren
     }
 }
 ```
 
-**3. Open/Closed Principle**:
-- **Open for extension**: Add new strategies, unit types
-- **Closed for modification**: Don't change existing code
+**3. Open/Closed-Prinzip**:
+- **Offen für Erweiterung**: Fügen Sie neue Strategien, Einheitstypen hinzu
+- **Geschlossen für Änderung**: Ändern Sie bestehenden Code nicht
 
 ```java
-// Adding new unit type: just implement interface
+// Neuen Einheitstyp hinzufügen: Implementieren Sie einfach Schnittstelle
 public class SolarPanel implements IMissionUnit {
-    // No changes to MissionControl!
+    // Keine Änderungen zu MissionControl!
 }
 
-// Adding new strategy: just implement interface
+// Neue Strategy hinzufügen: Implementieren Sie einfach Schnittstelle
 public class DijkstraStrategy implements NavigationStrategy {
-    // No changes to Rover!
+    // Keine Änderungen zu Rover!
 }
 ```
 
-### Code Organization Best Practices
+### Code-Organisations-Best-Practices
 
-**Package Structure**:
+**Paket-Struktur**:
 ```
 mars.mission/
 ├── interfaces/
@@ -1901,220 +1901,220 @@ mars.mission/
     └── MissionSystemTest.java
 ```
 
-**Naming Conventions**:
-- Interfaces: `IMissionUnit` (prefix with I) or `MissionUnit` (no prefix)
-- Implementations: `Rover`, `Orbiter` (descriptive nouns)
-- Strategies: `AStarStrategy`, `GreedyStrategy` (algorithm name + Strategy)
-- Tests: `MissionSystemTest` (class name + Test)
-- Test methods: `testMethodName_Scenario()` (descriptive)
+**Benennungskonventionen**:
+- Schnittstellen: `IMissionUnit` (Präfix mit I) oder `MissionUnit` (kein Präfix)
+- Implementierungen: `Rover`, `Orbiter` (aussagekräftige Substantive)
+- Strategien: `AStarStrategy`, `GreedyStrategy` (Algorithmus-Name + Strategy)
+- Tests: `MissionSystemTest` (Klassen-Name + Test)
+- Test-Methoden: `testMethodName_Scenario()` (aussagekräftig)
 
-**Documentation Standards**:
+**Dokumentations-Standards**:
 ```java
 /**
- * Navigate to destination using current strategy
+ * Navigiere zum Ziel mit aktuelle Strategy
  *
- * @param destination Target coordinates
- * @return Path with waypoints and estimated time
- * @throws IllegalStateException if strategy not set
+ * @param destination Ziel-Koordinaten
+ * @return Pfad mit Wegpunkten und geschätzter Zeit
+ * @throws IllegalStateException wenn Strategy nicht gesetzt
  */
 public Path navigate(Point destination) {
     if (strategy == null) {
-        throw new IllegalStateException("Strategy not set");
+        throw new IllegalStateException("Strategy nicht gesetzt");
     }
     return strategy.navigate(position, destination);
 }
 ```
 
-### Performance Considerations
+### Leistungs-Überlegungen
 
-**ArrayList vs LinkedList**:
+**ArrayList vs. LinkedList**:
 ```java
-// Frequent indexed access → ArrayList
+// Häufiger indexierter Zugriff → ArrayList
 for (int i = 0; i < fleet.size(); i++) {
-    Rover rover = fleet.get(i); // O(1) for ArrayList, O(n) for LinkedList
+    Rover rover = fleet.get(i); // O(1) für ArrayList, O(n) für LinkedList
 }
 
-// Frequent add/remove at beginning → LinkedList
-taskQueue.addFirst(urgentTask); // O(1) for LinkedList, O(n) for ArrayList
+// Häufiges Add/Remove am Anfang → LinkedList
+taskQueue.addFirst(urgentTask); // O(1) für LinkedList, O(n) für ArrayList
 ```
 
-**HashMap Key Selection**:
+**HashMap-Schlüssel-Auswahl**:
 ```java
-// GOOD: Immutable keys (String, Integer)
+// GUT: Unveränderliche Schlüssel (String, Integer)
 HashMap<String, Rover> registry = new HashMap<>();
 
-// BAD: Mutable keys (custom objects without proper hashCode/equals)
-// If key changes after insertion, cannot retrieve value!
+// SCHLECHT: Veränderliche Schlüssel (Custom-Objekte ohne proper hashCode/equals)
+// Wenn Schlüssel nach Einfügen sich ändert, kann Wert nicht abgerufen werden!
 ```
 
-**Collection Size Hints**:
+**Sammlungs-Größen-Hinweise**:
 ```java
-// If you know size upfront, provide initial capacity
-ArrayList<Rover> fleet = new ArrayList<>(100); // Reduces resizing
+// Wenn Sie Größe voraus kennen, geben Sie initiale Kapazität
+ArrayList<Rover> fleet = new ArrayList<>(100); // Reduziert Größenänderung
 
-HashMap<String, Equipment> registry = new HashMap<>(50); // Initial capacity
+HashMap<String, Equipment> registry = new HashMap<>(50); // Initiale Kapazität
 ```
 
-### Error Handling Best Practices
+### Fehlerbehandlung Best Practices
 
-**Null-Check HashMap Results**:
+**Null-Prüfung HashMap-Ergebnisse**:
 ```java
-// Always check for null
+// Immer auf null prüfen
 SensorReading reading = registry.get(sensorId);
 if (reading == null) {
-    // Handle missing key
-    System.out.println("Sensor not found: " + sensorId);
+    // Fehlendem Schlüssel behandeln
+    System.out.println("Sensor nicht gefunden: " + sensorId);
     return defaultValue;
 }
 return reading.getValue();
 ```
 
-**Validate Strategy Not Null**:
+**Strategy-Nicht-Null validieren**:
 ```java
 public Path navigate(Point dest) {
     if (strategy == null) {
-        throw new IllegalStateException("Strategy not set");
+        throw new IllegalStateException("Strategy nicht gesetzt");
     }
     return strategy.navigate(position, dest);
 }
 ```
 
-**Safe Iteration**:
+**Sichere Iteration**:
 ```java
-// Always use Iterator.remove() when removing during iteration
+// Verwenden Sie immer Iterator.remove() beim Entfernen während Iteration
 Iterator<Rover> iterator = fleet.iterator();
 while (iterator.hasNext()) {
     Rover rover = iterator.next();
     if (condition) {
-        iterator.remove(); // Safe!
+        iterator.remove(); // Sicher!
     }
 }
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Common Pitfalls
+## Häufige Fehler
 
-### Interface Pitfalls
+### Schnittstellen-Fehler
 
-**Pitfall 1: Trying to Instantiate Interface**:
+**Fehler 1: Versuchen Sie Schnittstelle zu instanziieren**:
 ```java
-// WRONG: Cannot instantiate interface
-IMissionUnit unit = new IMissionUnit(); // Compiler error!
+// FALSCH: Kann Schnittstelle nicht instanziieren
+IMissionUnit unit = new IMissionUnit(); // Compilerfehler!
 
-// CORRECT: Instantiate implementing class
+// RICHTIG: Implementierende Klasse instanziieren
 IMissionUnit unit = new Rover("Spirit", 100);
 ```
 
-**Pitfall 2: Forgetting to Implement All Methods**:
+**Fehler 2: Vergessen ALL Methoden zu implementieren**:
 ```java
-// WRONG: Missing getPriority() method
+// FALSCH: getPriority() Methode fehlt
 public class Rover implements IMissionUnit {
     public void executeMission() { ... }
     public String sendReport() { ... }
-    // Missing getPriority() → Compiler error!
+    // getPriority() fehlt → Compilerfehler!
 }
 
-// CORRECT: Implement ALL interface methods
+// RICHTIG: Implementieren Sie ALLE Schnittstellenmethoden
 public class Rover implements IMissionUnit {
     public void executeMission() { ... }
     public String sendReport() { ... }
-    public int getPriority() { return 5; } // All methods implemented
+    public int getPriority() { return 5; } // Alle Methoden implementiert
 }
 ```
 
-**Pitfall 3: Confusing `implements` vs `extends`**:
+**Fehler 3: Verwechseln Sie `implements` mit `extends`**:
 ```java
-// WRONG: Use extends for interfaces
-public class Rover extends IMissionUnit { ... } // Error!
+// FALSCH: Verwenden Sie extends für Schnittstellen
+public class Rover extends IMissionUnit { ... } // Fehler!
 
-// CORRECT: Use implements for interfaces
+// RICHTIG: Verwenden Sie implements für Schnittstellen
 public class Rover implements IMissionUnit { ... }
 
-// CORRECT: Use extends for classes
+// RICHTIG: Verwenden Sie extends für Klassen
 public class Rover extends MissionEquipment { ... }
 
-// BOTH: Can do both!
+// BEIDES: Können beides tun!
 public class Rover extends MissionEquipment implements IMissionUnit { ... }
 ```
 
-### Collection Pitfalls
+### Sammlungs-Fehler
 
-**Pitfall 1: ConcurrentModificationException**:
+**Fehler 1: ConcurrentModificationException**:
 ```java
-// WRONG: Removing during for-each loop
+// FALSCH: Entfernen während For-each Schleife
 for (Rover rover : fleet) {
     if (rover.getEnergy() < 20) {
-        fleet.remove(rover); // EXCEPTION!
+        fleet.remove(rover); // FEHLER!
     }
 }
 
-// CORRECT: Use Iterator.remove()
+// RICHTIG: Verwenden Sie Iterator.remove()
 Iterator<Rover> iterator = fleet.iterator();
 while (iterator.hasNext()) {
     Rover rover = iterator.next();
     if (rover.getEnergy() < 20) {
-        iterator.remove(); // Safe!
+        iterator.remove(); // Sicher!
     }
 }
 ```
 
-**Pitfall 2: Not Null-Checking HashMap.get()**:
+**Fehler 2: Nicht Null-Prüfung HashMap.get()**:
 ```java
-// WRONG: Causes NullPointerException if key missing
+// FALSCH: Verursacht NullPointerException wenn Schlüssel fehlt
 SensorReading reading = registry.get("MISSING-999");
-double value = reading.getValue(); // reading is null → CRASH!
+double value = reading.getValue(); // reading ist null → CRASH!
 
-// CORRECT: Check for null
+// RICHTIG: Auf null prüfen
 SensorReading reading = registry.get("TEMP-001");
 if (reading != null) {
-    double value = reading.getValue(); // Safe!
+    double value = reading.getValue(); // Sicher!
 } else {
-    System.out.println("Sensor not found");
+    System.out.println("Sensor nicht gefunden");
 }
 ```
 
-**Pitfall 3: Off-by-One Errors with ArrayList**:
+**Fehler 3: Off-by-One Fehler mit ArrayList**:
 ```java
-// WRONG: fleet.size() is NOT valid index
-for (int i = 0; i <= fleet.size(); i++) { // <= is wrong!
-    Rover rover = fleet.get(i); // IndexOutOfBoundsException on last iteration
+// FALSCH: fleet.size() ist NICHT gültiger Index
+for (int i = 0; i <= fleet.size(); i++) { // <= ist falsch!
+    Rover rover = fleet.get(i); // IndexOutOfBoundsException auf letzte Iteration
 }
 
-// CORRECT: Use < (not <=)
+// RICHTIG: Verwenden Sie < (nicht <=)
 for (int i = 0; i < fleet.size(); i++) {
-    Rover rover = fleet.get(i); // Valid indices: 0 to size-1
+    Rover rover = fleet.get(i); // Gültige Indizes: 0 bis size-1
 }
 ```
 
-**Pitfall 4: Assuming HashMap Maintains Order**:
+**Fehler 4: Annahme HashMap hält Reihenfolge**:
 ```java
-// WRONG: Expecting insertion order
+// FALSCH: Erwartet Einfügungsreihenfolge
 HashMap<String, Rover> map = new HashMap<>();
 map.put("R1", rover1);
 map.put("R2", rover2);
 map.put("R3", rover3);
 
 for (String key : map.keySet()) {
-    // May NOT be R1, R2, R3 order!
+    // Könnte NICHT R1, R2, R3 Reihenfolge sein!
 }
 
-// CORRECT: Use LinkedHashMap if order matters
+// RICHTIG: Verwenden Sie LinkedHashMap wenn Reihenfolge wichtig
 LinkedHashMap<String, Rover> map = new LinkedHashMap<>();
-// Maintains insertion order
+// Behält Einfügungsreihenfolge bei
 ```
 
-### Testing Pitfalls
+### Test-Fehler
 
-**Pitfall 1: Testing Implementation Instead of Behavior**:
+**Fehler 1: Implementierung statt Verhalten testen**:
 ```java
-// WRONG: Testing private implementation details
+// FALSCH: Private Implementierungsdetails testen
 @Test
 public void testInternalCacheSize() {
-    // Don't test private fields!
+    // Testen Sie nicht private Felder!
 }
 
-// CORRECT: Test public behavior
+// RICHTIG: Öffentliches Verhalten testen
 @Test
 public void testGetRoverReturnsCorrectRover() {
     fleet.add(rover);
@@ -2123,13 +2123,13 @@ public void testGetRoverReturnsCorrectRover() {
 }
 ```
 
-**Pitfall 2: Tests Depending on Each Other**:
+**Fehler 2: Tests hängen voneinander ab**:
 ```java
-// WRONG: testB depends on testA running first
+// FALSCH: testB hängt davon ab dass testA zuerst läuft
 @Test public void testA() { fleet.add(rover); }
-@Test public void testB() { assertEquals(1, fleet.size()); } // Fragile!
+@Test public void testB() { assertEquals(1, fleet.size()); } // Zerbrechlich!
 
-// CORRECT: Each test is independent
+// RICHTIG: Jeder Test ist unabhängig
 @Test
 public void testA() {
     fleet.add(rover);
@@ -2138,15 +2138,15 @@ public void testA() {
 
 @Test
 public void testB() {
-    fleet.add(rover); // Own setup
+    fleet.add(rover); // Eigene Einrichtung
     fleet.remove(rover);
     assertEquals(0, fleet.size());
 }
 ```
 
-**Pitfall 3: Not Testing Edge Cases**:
+**Fehler 3: Nicht Grenzfälle testen**:
 ```java
-// INCOMPLETE: Only tests normal case
+// UNVOLLSTÄNDIG: Testet nur normalen Fall
 @Test
 public void testFindRover() {
     fleet.add(rover);
@@ -2154,7 +2154,7 @@ public void testFindRover() {
     assertNotNull(found);
 }
 
-// COMPLETE: Also tests edge cases
+// VOLLSTÄNDIG: Testet auch Grenzfälle
 @Test
 public void testFindRover_WhenExists() {
     fleet.add(rover);
@@ -2165,198 +2165,198 @@ public void testFindRover_WhenExists() {
 @Test
 public void testFindRover_WhenMissing() {
     Rover found = fleet.findById("NONEXISTENT");
-    assertNull(found); // Edge case!
+    assertNull(found); // Grenzfall!
 }
 
 @Test
 public void testFindRover_WhenFleetEmpty() {
     Rover found = fleet.findById("ANY");
-    assertNull(found); // Edge case!
+    assertNull(found); // Grenzfall!
 }
 ```
 
-### Strategy Pattern Pitfalls
+### Strategy-Muster-Fehler
 
-**Pitfall 1: Forgetting to Set Strategy**:
+**Fehler 1: Vergessen Sie Strategy zu setzen**:
 ```java
-// WRONG: Strategy is null
+// FALSCH: Strategy ist null
 Rover rover = new Rover("Spirit", new Point(0, 0), null);
 rover.navigate(destination); // NullPointerException!
 
-// CORRECT: Always set strategy
+// RICHTIG: Immer Strategy setzen
 Rover rover = new Rover("Spirit", new Point(0, 0), new AStarStrategy());
 rover.navigate(destination);
 
-// OR: Validate in navigate()
+// ODER: Validieren Sie in navigate()
 public Path navigate(Point dest) {
     if (strategy == null) {
-        throw new IllegalStateException("Strategy not set");
+        throw new IllegalStateException("Strategy nicht gesetzt");
     }
     return strategy.navigate(position, dest);
 }
 ```
 
-**Pitfall 2: Over-Engineering with Patterns**:
+**Fehler 2: Über-Engineering mit Mustern**:
 ```java
-// WRONG: Using pattern when not needed (only one algorithm)
-// Just implement directly in class!
+// FALSCH: Muster nutzen wenn nicht benötigt (nur ein Algorithmus)
+// Implementieren Sie einfach direkt in Klasse!
 
-// CORRECT: Use pattern when multiple algorithms exist
-// And need to swap at runtime
+// RICHTIG: Nutzen Sie Muster wenn mehrere Algorithmen existieren
+// Und Austausch zur Laufzeit nötig ist
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Collection API Reference
+## Sammlungs-API-Referenz
 
-### ArrayList<E> Method Reference
+### ArrayList<E> Methoden-Referenz
 
-| Method | Description | Time Complexity |
+| Methode | Beschreibung | Zeit-Komplexität |
 |--------|-------------|----------------|
-| `add(E element)` | Append element to end | O(1) amortized |
-| `add(int index, E element)` | Insert element at index | O(n) |
-| `get(int index)` | Get element at index | O(1) |
-| `set(int index, E element)` | Replace element at index | O(1) |
-| `remove(int index)` | Remove element at index | O(n) |
-| `remove(Object o)` | Remove first occurrence | O(n) |
-| `contains(Object o)` | Check if contains element | O(n) |
-| `indexOf(Object o)` | Find first index of element | O(n) |
-| `size()` | Get number of elements | O(1) |
-| `isEmpty()` | Check if empty | O(1) |
-| `clear()` | Remove all elements | O(n) |
+| `add(E element)` | Element zum Ende anhängen | O(1) amortisiert |
+| `add(int index, E element)` | Element an Index einfügen | O(n) |
+| `get(int index)` | Element an Index abrufen | O(1) |
+| `set(int index, E element)` | Element an Index ersetzen | O(1) |
+| `remove(int index)` | Element an Index entfernen | O(n) |
+| `remove(Object o)` | Erste Vorkommen entfernen | O(n) |
+| `contains(Object o)` | Prüfe ob Element enthält | O(n) |
+| `indexOf(Object o)` | Finde ersten Index von Element | O(n) |
+| `size()` | Anzahl der Elemente abrufen | O(1) |
+| `isEmpty()` | Prüfe ob leer | O(1) |
+| `clear()` | Alle Elemente entfernen | O(n) |
 
-### HashMap<K,V> Method Reference
+### HashMap<K,V> Methoden-Referenz
 
-| Method | Description | Time Complexity |
+| Methode | Beschreibung | Zeit-Komplexität |
 |--------|-------------|----------------|
-| `put(K key, V value)` | Add/update key-value pair | O(1) average |
-| `get(Object key)` | Get value by key (null if missing) | O(1) average |
-| `containsKey(Object key)` | Check if key exists | O(1) average |
-| `containsValue(Object value)` | Check if value exists | O(n) |
-| `remove(Object key)` | Remove entry by key | O(1) average |
-| `keySet()` | Get set of all keys | O(1) |
-| `values()` | Get collection of all values | O(1) |
-| `entrySet()` | Get set of key-value entries | O(1) |
-| `size()` | Get number of entries | O(1) |
-| `isEmpty()` | Check if empty | O(1) |
-| `clear()` | Remove all entries | O(n) |
+| `put(K key, V value)` | Schlüssel-Wert-Paar hinzufügen/aktualisieren | O(1) durchschnittlich |
+| `get(Object key)` | Wert nach Schlüssel abrufen (null wenn fehlt) | O(1) durchschnittlich |
+| `containsKey(Object key)` | Prüfe ob Schlüssel existiert | O(1) durchschnittlich |
+| `containsValue(Object value)` | Prüfe ob Wert existiert | O(n) |
+| `remove(Object key)` | Eintrag nach Schlüssel entfernen | O(1) durchschnittlich |
+| `keySet()` | Menge aller Schlüssel abrufen | O(1) |
+| `values()` | Sammlung aller Werte abrufen | O(1) |
+| `entrySet()` | Menge von Schlüssel-Wert-Einträgen abrufen | O(1) |
+| `size()` | Anzahl der Einträge abrufen | O(1) |
+| `isEmpty()` | Prüfe ob leer | O(1) |
+| `clear()` | Alle Einträge entfernen | O(n) |
 
-### When to Use Which Collection
+### Wann welche Sammlung verwenden
 
-| Scenario | Best Collection | Reason |
+| Szenario | Beste Sammlung | Grund |
 |----------|----------------|--------|
-| Indexed access (get by position) | `ArrayList` | O(1) indexed get |
-| Keyed access (get by ID) | `HashMap` | O(1) hash lookup |
-| Frequent add to end | `ArrayList` | O(1) amortized |
-| Frequent add/remove at front | `LinkedList` | O(1) at ends |
-| Maintain insertion order | `LinkedHashMap` | Preserves order |
-| Sorted order | `TreeMap` | Sorted by keys |
-| Unique elements | `HashSet` | No duplicates |
-| Need stack (LIFO) | `LinkedList` or `ArrayDeque` | addFirst/removeFirst |
-| Need queue (FIFO) | `LinkedList` or `ArrayDeque` | addLast/removeFirst |
+| Indexierter Zugriff (nach Position abrufen) | `ArrayList` | O(1) indexierter get |
+| Schlüssel-Zugriff (nach ID abrufen) | `HashMap` | O(1) Hash-Lookup |
+| Häufiges Hinzufügen zum Ende | `ArrayList` | O(1) amortisiert |
+| Häufiges Add/Remove am Anfang | `LinkedList` | O(1) an Enden |
+| Einfügungsreihenfolge beibehalten | `LinkedHashMap` | Erhält Reihenfolge |
+| Sortierte Reihenfolge | `TreeMap` | Nach Schlüsseln sortiert |
+| Eindeutige Elemente | `HashSet` | Keine Duplikate |
+| Stack benötigt (LIFO) | `LinkedList` oder `ArrayDeque` | addFirst/removeFirst |
+| Warteschlange benötigt (FIFO) | `LinkedList` oder `ArrayDeque` | addLast/removeFirst |
 
 ---
 
-## Glossary
+## Glossar
 
-**Abstract Class**: Class with abstract methods (no implementation); subclasses provide implementations. Can have fields and constructors.
+**Abstrakte Klasse**: Klasse mit abstrakten Methoden (keine Implementierung); Unterklassen stellen Implementierungen bereit. Kann Felder und Konstruktoren haben.
 
-**Aggregation**: Combining multiple values into summary (e.g., sum, average, count).
+**Aggregation**: Kombinieren mehrerer Werte in Zusammenfassung (z.B. Summe, Durchschnitt, Anzahl).
 
-**ArrayList**: Dynamic array that grows automatically; provides indexed access (O(1)).
+**ArrayList**: Dynamisches Array das automatisch wächst; bietet indexierten Zugriff (O(1)).
 
-**Assertion**: Statement in test checking expected vs actual value; test fails if assertion fails.
+**Assertion**: Aussage in Test die erwarteten vs. aktuellen Wert prüft; Test schlägt fehl wenn Assertion fehlschlägt.
 
-**Collection**: Data structure holding group of objects (ArrayList, HashMap, etc.).
+**Sammlung**: Datenstruktur die Gruppe von Objekten hält (ArrayList, HashMap, etc.).
 
-**ConcurrentModificationException**: Exception thrown when collection modified during iteration without using Iterator.remove().
+**ConcurrentModificationException**: Ausnahme geworfen wenn Sammlung während Iteration ohne Iterator.remove() modifiziert.
 
-**Contract**: Interface defines contract (required methods); implementing class fulfills contract.
+**Vertrag**: Schnittstelle definiert Vertrag (erforderliche Methoden); implementierende Klasse erfüllt Vertrag.
 
-**Delegation**: Object asks another object to perform operation (Strategy pattern uses delegation).
+**Delegation**: Objekt bittet anderes Objekt um Operation auszuführen (Strategy-Muster nutzt Delegation).
 
-**Design Pattern**: Proven solution to common design problem.
+**Entwurfsmuster**: Bewährte Lösung zu häufigen Design-Problem.
 
-**Fixture (Test Fixture)**: Common test data set up before each test (using @Before/@BeforeEach).
+**Fixture (Test-Fixture)**: Gemeinsame Test-Daten vor jedem Test eingerichtet (mit @Before/@BeforeEach).
 
-**Generic Type**: Type parameter (e.g., `<E>`, `<K,V>`) ensuring compile-time type safety.
+**Generic-Typ**: Typ-Parameter (z.B. `<E>`, `<K,V>`) der Typ-Sicherheit zur Kompilierzeit stellt sicher.
 
-**HashMap**: Key-value store with O(1) average lookup by key.
+**HashMap**: Schlüssel-Wert-Speicher mit O(1) durchschnittlicher Suche nach Schlüssel.
 
-**Interface**: Contract defining method signatures without implementations.
+**Schnittstelle**: Vertrag der Methodensignaturen ohne Implementierungen definiert.
 
-**Iterator**: Object for traversing collection; Iterator.remove() allows safe deletion during iteration.
+**Iterator**: Objekt zum Durchlaufen von Sammlung; Iterator.remove() ermöglicht sicheres Löschen während Iteration.
 
-**JUnit**: Testing framework providing annotations (@Test) and assertions (assertEquals).
+**JUnit**: Test-Framework das Anmerkungen (@Test) und Assertions (assertEquals) bereitstellt.
 
-**LinkedList**: Doubly-linked list; O(1) add/remove at ends, O(n) indexed access.
+**LinkedList**: Doppelt verlinkte Liste; O(1) add/remove an Enden, O(n) indexierter Zugriff.
 
-**Map**: Collection of key-value pairs (HashMap, TreeMap, LinkedHashMap).
+**Karte**: Sammlung von Schlüssel-Wert-Paaren (HashMap, TreeMap, LinkedHashMap).
 
-**Mock**: Test double that simulates real object for testing.
+**Mock**: Test-Double das reales Objekt zum Testen simuliert.
 
-**Null-Check**: Checking if reference is null before using it (prevents NullPointerException).
+**Null-Prüfung**: Prüfen ob Referenz null ist vor Verwendung (verhindert NullPointerException).
 
-**O(1)**: Constant time complexity (operation time independent of size).
+**O(1)**: Konstante Zeit-Komplexität (Operationszeit unabhängig von Größe).
 
-**O(n)**: Linear time complexity (operation time proportional to size).
+**O(n)**: Lineare Zeit-Komplexität (Operationszeit proportional zu Größe).
 
-**Polymorphism**: Same method call, different behavior (via interfaces or inheritance).
+**Polymorphie**: Gleicher Methodenaufruf, anderes Verhalten (über Schnittstellen oder Vererbung).
 
-**Red/Green/Refactor**: TDD cycle: write failing test (RED) → implement to pass (GREEN) → clean up (REFACTOR).
+**Red/Green/Refactor**: TDD-Zyklus: fehlgeschlagenen Test schreiben (ROT) → implementieren zum Bestehen (GRÜN) → aufräumen (REFACTOR).
 
-**Regression**: Bug reappearing after code change; automated tests prevent regressions.
+**Regression**: Bug der nach Code-Änderung wieder auftaucht; automatisierte Tests verhindert Regressions.
 
-**Strategy Pattern**: Design pattern making algorithms interchangeable at runtime.
+**Strategy-Muster**: Entwurfsmuster das Algorithmen zur Laufzeit austauschbar macht.
 
-**Test-Driven Development (TDD)**: Write test first, implement to pass test.
+**Test-Getriebene Entwicklung (TDD)**: Test zuerst schreiben, implementieren zum Bestehen des Tests.
 
-**Test Suite**: Collection of tests run together.
+**Test-Suite**: Sammlung von Tests die zusammen laufen.
 
 ---
 
-## Conclusion
+## Schluss
 
-You've completed Lesson 10: Interfaces, Collections, Testing & Intro Design Patterns!
+Sie haben Lektion 10 abgeschlossen: Schnittstellen, Sammlungen, Testen & Einführung in Entwurfsmuster!
 
-### What You've Learned
+### Was Sie gelernt haben
 
-1. **Interfaces**: Define flexible contracts enabling polymorphism
-2. **Collections**: ArrayList and HashMap for dynamic data management
-3. **JUnit Testing**: Automated verification preventing regressions
-4. **Strategy Pattern**: Pluggable algorithms swapped at runtime
+1. **Schnittstellen**: Definieren flexible Verträge die Polymorphie ermöglichen
+2. **Sammlungen**: ArrayList und HashMap für dynamische Datenverwaltung
+3. **JUnit-Testen**: Automatisierte Verifikation verhindert Regressions
+4. **Strategy-Muster**: Austauschbare Algorithmen zur Laufzeit
 
-### Professional Skills Acquired
+### Erworbene professionelle Fertigkeiten
 
-- Program to interface, not implementation
-- Favor composition over inheritance
-- Write automated tests for confidence
-- Apply design patterns solving real problems
-- Build flexible, extensible systems
+- Programmieren Sie gegen Schnittstellen, nicht Implementierung
+- Bevorzugen Sie Komposition über Vererbung
+- Schreiben Sie automatisierte Tests für Vertrauen
+- Wenden Sie Entwurfsmuster zur Lösung echter Probleme an
+- Bauen Sie flexible, erweiterbare Systeme
 
-### Next Steps
+### Nächste Schritte
 
-1. **Practice**: Build mini-project combining all concepts
-2. **Study**: Review `MarsCollections_REFERENCE_ONLY.java`
-3. **Explore**: Read about more design patterns (Observer, Factory, Singleton)
-4. **Advance**: Prepare for Streams API, lambda expressions, advanced collections
+1. **Üben**: Bauen Sie Mini-Projekt das alle Konzepte kombiniert
+2. **Studieren**: Überprüfen Sie `MarsCollections_REFERENCE_ONLY.java`
+3. **Erforschen**: Lesen Sie über mehr Entwurfsmuster (Observer, Factory, Singleton)
+4. **Fortschritt**: Bereiten Sie sich auf Streams API, Lambda-Ausdrücke, erweiterte Sammlungen vor
 
-### Final Mission Status
+### Letzter Missionen-Status
 
 ```
-[SOL 461] MISSION STATUS: Complete mission system operational
+[SOL 461] MISSIONS-STATUS: Komplettes Missionsystem betriebsbereit
 ================================================
 
-SYSTEMS ONLINE:
-  ✓ Interfaces define contracts (IMissionUnit, NavigationStrategy)
-  ✓ Collections manage dynamic data (ArrayList, HashMap)
-  ✓ JUnit tests verify behavior automatically
-  ✓ Strategy pattern provides pluggable algorithms
+SYSTEME ONLINE:
+  ✓ Schnittstellen definieren Verträge (IMissionUnit, NavigationStrategy)
+  ✓ Sammlungen verwalten dynamische Daten (ArrayList, HashMap)
+  ✓ JUnit-Tests verifizieren Verhalten automatisch
+  ✓ Strategy-Muster bietet austauschbare Algorithmen
 
-CONGRATULATIONS: Lesson 10 Complete!
+GLÜCKWUNSCH: Lektion 10 abgeschlossen!
 ```
 
-You're now equipped with professional development practices used in real-world software engineering. Keep exploring, keep coding, and build amazing mission systems!
+Sie sind jetzt mit professionellen Entwicklungspraktiken ausgestattet die in echter Software-Ingenieurwesen verwendet werden. Weiter erkunden, weiter programmieren, und bauen Sie fantastische Missionsysteme!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
