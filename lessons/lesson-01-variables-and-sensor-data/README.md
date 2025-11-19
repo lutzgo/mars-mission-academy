@@ -75,7 +75,7 @@ Each exercise file includes:
 ### Step 1: Open the Project in BlueJ
 1. Launch BlueJ
 2. Click **Project** > **Open Project...**
-3. Navigate to `/home/lgo/Pictures/Algorithmen/lessons/lesson-01-variables-and-sensor-data/`
+3. Navigate to the lesson folder `lessons/lesson-01-variables-and-sensor-data/`
 4. Click **Open**
 
 ### Step 2: Read the Lesson Documentation

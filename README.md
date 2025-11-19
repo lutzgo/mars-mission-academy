@@ -57,7 +57,7 @@ cd Algorithmen
 4. Klicke auf **Open**
 5. Die Lektionsdateien erscheinen in BlueJs Klassendiagramm
 
-Für detaillierte Setup-Anweisungen siehe **[Einstiegsanleitung](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)**.
+Für detaillierte Setup-Anweisungen siehe **[Einstiegsanleitung](docs/getting-started.md)**.
 
 ## Kursübersicht
 
@@ -75,7 +75,7 @@ Lerne die Grundlagen von Variablen und Datentypen, indem du Sensorablesungen von
 - String-Verkettung und Ausgabeformatierung
 - Datenpräzision in wissenschaftlichen Berechnungen
 
-**Hier starten:** [Lektion 1 README](/home/lgo/Pictures/Algorithmen/lessons/lesson-01-variables-and-sensor-data/README.md)
+**Hier starten:** [Lektion 1 README](lessons/lesson-01-variables-and-sensor-data/README.md)
 
 ### Lektion 2: Bedingungen und Entscheidungsfindung
 **Status:** Bald verfügbar
@@ -167,8 +167,8 @@ Alle Materialien sind eigenständig und für die unabhängige Nutzung durch Stud
 
 ## Zusätzliche Ressourcen
 
-- **Einstiegsanleitung:** [docs/getting-started.md](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)
-- **Fehlerbehebungsanleitung:** [docs/troubleshooting.md](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)
+- **Einstiegsanleitung:** [docs/getting-started.md](docs/getting-started.md)
+- **Fehlerbehebungsanleitung:** [docs/troubleshooting.md](docs/troubleshooting.md)
 - **Algorithmen.pdf:** Referenzlehrbuch im `assets/`-Ordner enthalten
 - **BlueJ-Dokumentation:** [www.bluej.org/doc/documentation.html](https://www.bluej.org/doc/documentation.html)
 - **Java-Tutorials:** [Oracle Java Tutorials](https://docs.oracle.com/javase/tutorial/)
@@ -177,8 +177,8 @@ Alle Materialien sind eigenständig und für die unabhängige Nutzung durch Stud
 
 Probleme aufgetreten? Verbesserungsvorschläge?
 
-1. Überprüfe die **[Fehlerbehebungsanleitung](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)** für häufige Probleme
-2. Lies die **[Einstiegsanleitung](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)** für Setup-Hilfe
+1. Überprüfe die **[Fehlerbehebungsanleitung](docs/troubleshooting.md)** für häufige Probleme
+2. Lies die **[Einstiegsanleitung](docs/getting-started.md)** für Setup-Hilfe
 3. Überprüfe lektionsspezifische README-Dateien für lektionsbezogene Fragen
 
 ## Projektstatus
@@ -204,9 +204,9 @@ Dieses Bildungsprojekt ist darauf ausgelegt, Programmierung für Gymnasiasten we
 
 ## Schnelllinks
 
-- [Mit Lektion 1 beginnen](/home/lgo/Pictures/Algorithmen/lessons/lesson-01-variables-and-sensor-data/README.md)
-- [Einstiegsanleitung](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)
-- [Fehlerbehebung](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)
+- [Mit Lektion 1 beginnen](lessons/lesson-01-variables-and-sensor-data/README.md)
+- [Einstiegsanleitung](docs/getting-started.md)
+- [Fehlerbehebung](docs/troubleshooting.md)
 
 **Bereit, deine Mars-Mission zu beginnen? Starte mit Lektion 1!**
 
