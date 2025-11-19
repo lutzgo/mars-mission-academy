@@ -1,30 +1,30 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 9: Object-Oriented Programming (Building Mission Systems)
- * Exercise 3: Fleet Management System - Polymorphism
+ * Lektion 9: Objektorientierte Programmierung (Aufbau von Missionssystemen)
+ * Übung 3: Fleet Management System - Polymorphism
  *
- * Mission Brief: Managing Diverse Equipment Through Polymorphic Design
- * Sol Range: 394-404 (11 Sols)
- * Scaffolding Level: 20% provided
+ * Missionsbeschreibung: Managing Diverse Equipment Through Polymorphic Design
+ * Sol-Bereich: 394-404 (11 Sols)
+ * Gerüst-Level: 20% bereitgestellt
  *
- * LEARNING OBJECTIVES:
- * - Understand polymorphism and runtime method resolution
- * - Create abstract classes and abstract methods
- * - Implement polymorphic collections (MissionEquipment[] array)
- * - Use method overriding for polymorphic behavior
+ * LERNZIELE:
+ * - Understand polymorphism und runtime method resolution
+ * - Erstellung abstract classes und abstract methods
+ * - Implementierung polymorphic collections (MissionEquipment[] array)
+ * - Verwendung method overriding for polymorphic Verhalten
  * - Build MissionControl class that manages diverse equipment uniformly
  * - Understand benefits of polymorphism for extensibility
  *
- * MISSION CONTEXT:
- * Mission Control needs to manage a diverse fleet of equipment (Rovers, Drills,
+ * MISSIONSKONTEXT:
+ * Mission Control needs zu manage a diverse fleet of equipment (Rovers, Drills,
  * SolarPanels) without knowing specific types. Polymorphism allows treating all
- * equipment uniformly through a common base class interface, while each type
- * responds with specialized behavior at runtime.
+ * equipment uniformly through a common Basisklasse interface, while each type
+ * responds mit specialized Verhalten bei runtime.
  *
  * KEY CONCEPT - POLYMORPHISM:
- * "Many forms" - Same method call produces different behavior depending on
- * the actual object type at runtime. MissionControl calls equipment.performMaintenanceCheck(),
- * and each equipment type executes its own specialized maintenance routine.
+ * "Many forms" - Same method call produces different Verhalten depending on
+ * the actual object type bei runtime. MissionControl calls equipment.performMaintenanceCheck(),
+ * und each equipment type executes its own specialized maintenance routine.
  *
  * POLYMORPHIC DISPATCH FLOW:
  *
@@ -42,14 +42,14 @@
  *   Rover       Drill    SolarPanel
  * (check nav) (check bit) (check align)
  *
- * Runtime determines which method executes based on actual object type!
+ * Runtime determines which method executes based auf actual object type!
  *
- * EXPECTED OUTPUT:
+ * ERWARTETE AUSGABE:
  * [SOL 394] FLEET MANAGEMENT SYSTEM - Polymorphism
  * ================================================
  * Mission Control initializing...
  *
- * [SOL 396] Adding equipment to fleet:
+ * [SOL 396] Adding equipment zu fleet:
  *   + Rover: Spirit (ROV-001)
  *   + Drill: DeepCore (DRL-002)
  *   + SolarPanel: SolarWing-Alpha (SOL-003)
@@ -75,25 +75,25 @@
  * [SOL 404] POLYMORPHISM DEMONSTRATION:
  *   - MissionControl doesn't know specific equipment types
  *   - Fleet array holds MissionEquipment references
- *   - Runtime method resolution dispatches to correct subclass method
- *   - Easy to add new equipment types without changing MissionControl
+ *   - Runtime method resolution dispatches zu correct Unterklasse method
+ *   - Easy zu add new equipment types without changing MissionControl
  */
 
 public class Exercise03 {
 
     /**
-     * TODO 3.1: Make MissionEquipment abstract with abstract method
+     * TODO 3.1: Make MissionEquipment abstract mit abstract method
      *
      * ABSTRACT CLASS:
-     * - Cannot be instantiated directly (no 'new MissionEquipment()')
-     * - Can have concrete methods (with implementation)
-     * - Can have abstract methods (no implementation, subclasses must provide)
-     * - Serves as blueprint for subclasses
+     * - Cannot sein instantiated directly (no 'new MissionEquipment()')
+     * - Can haben concrete methods (with implementation)
+     * - Can haben abstract methods (no implementation, Unterklassees muss provide)
+     * - Serves as blueprint for Unterklassees
      *
      * ABSTRACT METHOD:
-     * - Declared but not implemented in base class
-     * - Forces all subclasses to provide implementation
-     * - Ensures polymorphic behavior consistency
+     * - Declared but not implemented in Basisklasse
+     * - Forces all Unterklassees zu provide implementation
+     * - Ensures polymorphic Verhalten consistency
      */
     public static abstract class MissionEquipment {
 
@@ -122,11 +122,11 @@ public class Exercise03 {
 
 
         // ==================== CONCRETE METHODS ====================
-        // (Have implementation, inherited by all subclasses)
+        // (Have implementation, inherited by all Unterklassees)
 
         public void displayStatus() {
             System.out.println("  Equipment ID: " + equipmentID);
-            System.out.println("  Energy Level: " + energyLevel + "%");
+            System.out.println("  Energielevel: " + energyLevel + "%");
             System.out.println("  Status: " + operationalStatus);
         }
 
@@ -154,15 +154,15 @@ public class Exercise03 {
 
 
         // ==================== ABSTRACT METHOD ====================
-        // (No implementation, subclasses MUST provide)
+        // (No implementation, Unterklassees MUST provide)
 
         /**
          * TODO 3.1: Declare abstract method performMaintenanceCheck()
          *
-         * This method has NO implementation here. Each subclass must provide
+         * Diese Methode hat NO implementation here. Each Unterklasse muss provide
          * its own specialized maintenance check routine.
          *
-         * This forces polymorphic behavior: all equipment can be checked for
+         * This forces polymorphic Verhalten: all equipment kann sein checked for
          * maintenance, but each type performs different checks.
          */
         public abstract void performMaintenanceCheck();
@@ -170,7 +170,7 @@ public class Exercise03 {
 
 
     /**
-     * TODO 3.2: Rover subclass with performMaintenanceCheck() implementation
+     * TODO 3.2: Rover Unterklasse mit performMaintenanceCheck() implementation
      */
     public static class Rover extends MissionEquipment {
 
@@ -216,7 +216,7 @@ public class Exercise03 {
 
 
         /**
-         * TODO 3.2: Implement performMaintenanceCheck() for Rover
+         * TODO 3.2: Implementierung performMaintenanceCheck() for Rover
          *
          * Rover-specific maintenance: check navigation system, wheel integrity
          */
@@ -225,7 +225,7 @@ public class Exercise03 {
             System.out.println("Maintenance check for " + equipmentID + " (Rover):");
             System.out.println("  ✓ Navigation system calibrated");
 
-            // Simulate wheel integrity check based on energy
+            // Simulate wheel integrity check based auf energy
             int wheelIntegrity = 70 + (energyLevel / 4);
             System.out.println("  ✓ Wheel integrity: " + wheelIntegrity + "%");
 
@@ -237,7 +237,7 @@ public class Exercise03 {
 
 
     /**
-     * TODO 3.3: Drill subclass with performMaintenanceCheck() implementation
+     * TODO 3.3: Drill Unterklasse mit performMaintenanceCheck() implementation
      */
     public static class Drill extends MissionEquipment {
 
@@ -261,7 +261,7 @@ public class Exercise03 {
                 System.out.println("  ERROR: Insufficient energy for drilling.");
                 return;
             }
-            System.out.println("  Drilling to " + targetDepth + "m...");
+            System.out.println("  Drilling zu " + targetDepth + "m...");
             energyLevel -= 30;
         }
 
@@ -287,7 +287,7 @@ public class Exercise03 {
 
 
         /**
-         * TODO 3.3: Implement performMaintenanceCheck() for Drill
+         * TODO 3.3: Implementierung performMaintenanceCheck() for Drill
          *
          * Drill-specific maintenance: check drill bit condition, sample capacity
          */
@@ -295,7 +295,7 @@ public class Exercise03 {
         public void performMaintenanceCheck() {
             System.out.println("Maintenance check for " + equipmentID + " (Drill):");
 
-            // Simulate drill bit condition based on usage
+            // Simulate drill bit condition based auf usage
             int bitCondition = 100 - (rockHardness * 3);
             System.out.println("  ✓ Drill bit condition: " + bitCondition + "%");
 
@@ -315,7 +315,7 @@ public class Exercise03 {
 
 
     /**
-     * TODO 3.4: SolarPanel subclass with performMaintenanceCheck() implementation
+     * TODO 3.4: SolarPanel Unterklasse mit performMaintenanceCheck() implementation
      */
     public static class SolarPanel extends MissionEquipment {
 
@@ -343,7 +343,7 @@ public class Exercise03 {
         }
 
         public void adjust(String newOrientation) {
-            System.out.println("  Adjusting from " + orientation + " to " + newOrientation);
+            System.out.println("  Adjusting von " + orientation + " zu " + newOrientation);
             this.orientation = newOrientation;
         }
 
@@ -358,7 +358,7 @@ public class Exercise03 {
 
 
         /**
-         * TODO 3.4: Implement performMaintenanceCheck() for SolarPanel
+         * TODO 3.4: Implementierung performMaintenanceCheck() for SolarPanel
          *
          * SolarPanel-specific maintenance: check panel alignment, efficiency rating
          */
@@ -376,12 +376,12 @@ public class Exercise03 {
 
 
     /**
-     * TODO 3.5: MissionControl class - Fleet management with polymorphism
+     * TODO 3.5: MissionControl class - Fleet management mit polymorphism
      *
-     * This class demonstrates the POWER of polymorphism:
+     * Diese Klasse demonstriert the POWER of polymorphism:
      * - Manages diverse equipment types uniformly
-     * - Doesn't need to know specific types
-     * - Polymorphic dispatch handles specialized behaviors automatically
+     * - Doesn't need zu know specific types
+     * - Polymorphic dispatch handles specialized Verhaltens automatically
      */
     public static class MissionControl {
 
@@ -395,13 +395,13 @@ public class Exercise03 {
         // ==================== CONSTRUCTOR ====================
 
         /**
-         * TODO 3.5: Constructor initializes fleet array
+         * TODO 3.5: Constructor initialisiert fleet array
          *
-         * @param capacity Maximum number of equipment units to manage
+         * @param capacity Maximum number of equipment units zu manage
          */
         public MissionControl(int capacity) {
             this.capacity = capacity;
-            this.fleet = new MissionEquipment[capacity]; // Array of base class type
+            this.fleet = new MissionEquipment[capacity]; // Array of Basisklasse type
             this.fleetSize = 0;
         }
 
@@ -409,17 +409,17 @@ public class Exercise03 {
         // ==================== FLEET MANAGEMENT METHODS ====================
 
         /**
-         * TODO 3.6: Add equipment to fleet
+         * TODO 3.6: Add equipment zu fleet
          *
-         * Notice: parameter type is MissionEquipment (base class).
-         * This method can accept ANY subclass: Rover, Drill, SolarPanel, etc.
-         * This is POLYMORPHISM in action!
+         * Notice: parameter type ist MissionEquipment (Basisklasse).
+         * Diese Methode kann accept ANY Unterklasse: Rover, Drill, SolarPanel, etc.
+         * Dies ist POLYMORPHISM in action!
          *
-         * @param equipment Equipment to add (can be any MissionEquipment subclass)
+         * @param equipment Equipment zu add (can sein any MissionEquipment Unterklasse)
          */
         public void addEquipment(MissionEquipment equipment) {
             if (fleetSize >= capacity) {
-                System.out.println("  ERROR: Fleet at capacity. Cannot add " + equipment.getEquipmentID());
+                System.out.println("  ERROR: Fleet bei capacity. Cannot add " + equipment.getEquipmentID());
                 return;
             }
 
@@ -429,14 +429,14 @@ public class Exercise03 {
         }
 
         /**
-         * TODO 3.6: Remove equipment from fleet by ID
+         * TODO 3.6: Remove equipment von fleet by ID
          *
-         * @param equipmentID ID of equipment to remove
+         * @param equipmentID ID of equipment zu remove
          */
         public void removeEquipment(String equipmentID) {
             int indexToRemove = -1;
 
-            // Find equipment with matching ID
+            // Find equipment mit matching ID
             for (int i = 0; i < fleetSize; i++) {
                 if (fleet[i].getEquipmentID().equals(equipmentID)) {
                     indexToRemove = i;
@@ -465,9 +465,9 @@ public class Exercise03 {
         /**
          * TODO 3.7: Activate all equipment polymorphically
          *
-         * Notice: This method doesn't check types. It just calls methods
-         * on MissionEquipment references, and runtime dispatch ensures the
-         * correct subclass method executes!
+         * Notice: Diese Methode doesn't check types. It just calls methods
+         * auf MissionEquipment references, und runtime dispatch ensures the
+         * correct Unterklasse method executes!
          */
         public void activateAll() {
             System.out.println("\n[SOL 398] COMMAND: Activate All Equipment");
@@ -478,13 +478,13 @@ public class Exercise03 {
 
                 System.out.print("Activating " + equipment.getEquipmentID());
 
-                // Determine type and simulate activation
-                // In real polymorphism, we'd have an activate() method in base class
-                if (equipment instanceof Rover) {
+                // Determine type und simulate activation
+                // In real polymorphism, we'd haben an activate() method in Basisklasse
+                if (equipment Instanzof Rover) {
                     System.out.println(" (Rover)... Navigation system online");
-                } else if (equipment instanceof Drill) {
+                } else if (equipment Instanzof Drill) {
                     System.out.println(" (Drill)... Drill motor engaged");
-                } else if (equipment instanceof SolarPanel) {
+                } else if (equipment Instanzof SolarPanel) {
                     System.out.println(" (SolarPanel)... Panel orientation optimized");
                 }
             }
@@ -494,10 +494,10 @@ public class Exercise03 {
          * TODO 3.8: Display status for all equipment polymorphically
          *
          * POLYMORPHIC DISPATCH IN ACTION:
-         * - fleet[i] is declared as MissionEquipment
-         * - Actual object might be Rover, Drill, or SolarPanel
-         * - displayStatus() call dispatches to correct overridden method AT RUNTIME
-         * - This is the essence of polymorphism!
+         * - fleet[i] ist declared as MissionEquipment
+         * - Actual object might sein Rover, Drill, oder SolarPanel
+         * - displayStatus() call dispatches zu correct overridden method AT RUNTIME
+         * - Dies ist the essence of polymorphism!
          */
         public void statusReportAll() {
             System.out.println("\n[SOL 400] COMMAND: Status Report All");
@@ -511,12 +511,12 @@ public class Exercise03 {
         }
 
         /**
-         * TODO 3.9: Perform maintenance check on all equipment polymorphically
+         * TODO 3.9: Perform maintenance check auf all equipment polymorphically
          *
          * ABSTRACT METHOD POLYMORPHISM:
-         * - performMaintenanceCheck() is abstract in MissionEquipment
-         * - Each subclass provides its own implementation
-         * - MissionControl doesn't know or care about specifics
+         * - performMaintenanceCheck() ist abstract in MissionEquipment
+         * - Each Unterklasse bietet its own implementation
+         * - MissionControl doesn't know oder care about specifics
          * - Runtime dispatch handles everything!
          */
         public void maintenanceCheckAll() {
@@ -555,7 +555,7 @@ public class Exercise03 {
     }
 
 
-    // ==================== TESTING AND DEMONSTRATIONS ====================
+    // ==================== TESTS UND DEMONSTRATIONEN ====================
 
     /**
      * Test polymorphic fleet management
@@ -565,17 +565,17 @@ public class Exercise03 {
         System.out.println("================================================");
         System.out.println("Mission Control initializing...\n");
 
-        // Create MissionControl
+        // Erstellung MissionControl
         MissionControl missionControl = new MissionControl(10);
 
-        // Create diverse equipment
-        System.out.println("[SOL 396] Adding equipment to fleet:");
+        // Erstellung diverse equipment
+        System.out.println("[SOL 396] Adding equipment zu fleet:");
         Rover spirit = new Rover("ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS+IMU");
         Drill deepCore = new Drill("DRL-002", 80, "ACTIVE", 50, 7, 10);
         SolarPanel solarWing = new SolarPanel("SOL-003", 100, "ACTIVE", 25.0, 92.0, "South");
         Rover opportunity = new Rover("ROV-004", 92, "ACTIVE", "Sandy", 18, "GPS+LIDAR");
 
-        // Add to fleet - POLYMORPHIC CALLS!
+        // Add zu fleet - POLYMORPHIC CALLS!
         missionControl.addEquipment(spirit);      // Rover IS-A MissionEquipment
         missionControl.addEquipment(deepCore);    // Drill IS-A MissionEquipment
         missionControl.addEquipment(solarWing);   // SolarPanel IS-A MissionEquipment
@@ -584,7 +584,7 @@ public class Exercise03 {
         // Display fleet
         missionControl.displayFleetSummary();
 
-        // Test polymorphic commands
+        // Test polymorphic Befehls
         missionControl.activateAll();           // Polymorphic activation
         missionControl.statusReportAll();       // Polymorphic status display
         missionControl.maintenanceCheckAll();   // Polymorphic abstract method calls
@@ -597,34 +597,34 @@ public class Exercise03 {
         System.out.println("\n[SOL 404] POLYMORPHISM DEMONSTRATION:");
         System.out.println("================================================");
 
-        System.out.println("KEY CONCEPTS:");
+        System.out.println("SCHLÜSSELKONZEPTE:");
         System.out.println("  1. MissionControl doesn't know specific equipment types");
-        System.out.println("     - Works with MissionEquipment references only");
+        System.out.println("     - Works mit MissionEquipment references only");
         System.out.println("     - Type-agnostic fleet management");
         System.out.println();
 
         System.out.println("  2. Fleet array holds MissionEquipment references");
-        System.out.println("     - Can store ANY subclass (Rover, Drill, SolarPanel)");
+        System.out.println("     - Can store ANY Unterklasse (Rover, Drill, SolarPanel)");
         System.out.println("     - MissionEquipment[] fleet = new MissionEquipment[10];");
         System.out.println("     - fleet[0] = new Rover(...);  // Valid!");
         System.out.println("     - fleet[1] = new Drill(...);  // Valid!");
         System.out.println();
 
         System.out.println("  3. Runtime method resolution (dynamic dispatch)");
-        System.out.println("     - Compiler knows: fleet[i] is MissionEquipment");
-        System.out.println("     - Runtime knows: fleet[i] is ACTUALLY a Rover");
+        System.out.println("     - Compiler knows: fleet[i] ist MissionEquipment");
+        System.out.println("     - Runtime knows: fleet[i] ist ACTUALLY a Rover");
         System.out.println("     - fleet[i].displayStatus() calls Rover.displayStatus()");
-        System.out.println("     - Decision made at RUNTIME based on actual object type!");
+        System.out.println("     - Decision made bei RUNTIME based auf actual object type!");
         System.out.println();
 
-        System.out.println("  4. Easy to extend - Add new equipment without changing MissionControl");
-        System.out.println("     - Create new subclass: class Excavator extends MissionEquipment");
-        System.out.println("     - Implement abstract methods: performMaintenanceCheck()");
-        System.out.println("     - Add to fleet: missionControl.addEquipment(new Excavator(...))");
-        System.out.println("     - MissionControl commands work automatically!");
+        System.out.println("  4. Easy zu extend - Add new equipment without changing MissionControl");
+        System.out.println("     - Erstellung new Unterklasse: class Excavator extends MissionEquipment");
+        System.out.println("     - Implementierung abstract methods: performMaintenanceCheck()");
+        System.out.println("     - Add zu fleet: missionControl.addEquipment(new Excavator(...))");
+        System.out.println("     - MissionControl Befehls work automatically!");
         System.out.println();
 
-        System.out.println("  ✓ This is the POWER of polymorphism!");
+        System.out.println("  ✓ Dies ist the POWER of polymorphism!");
     }
 
     /**
@@ -634,19 +634,19 @@ public class Exercise03 {
         System.out.println("\n\n[SOL 403] ABSTRACT CLASS TEST:");
         System.out.println("================================================");
 
-        System.out.println("Attempting to instantiate abstract class:");
+        System.out.println("Attempting zu instantiate abstract class:");
         System.out.println("  Code: MissionEquipment generic = new MissionEquipment(\"GEN\", 100, \"ACTIVE\");");
         System.out.println("  Result: COMPILER ERROR!");
-        System.out.println("  Error message: 'MissionEquipment is abstract; cannot be instantiated'");
+        System.out.println("  Error message: 'MissionEquipment ist abstract; kann nicht sein instantiated'");
         System.out.println();
 
-        System.out.println("Why abstract classes cannot be instantiated:");
-        System.out.println("  - Abstract methods have no implementation");
-        System.out.println("  - What would performMaintenanceCheck() do on generic equipment?");
-        System.out.println("  - Abstract class is incomplete - subclasses complete it");
+        System.out.println("Why abstract classes kann nicht sein instantiated:");
+        System.out.println("  - Abstract methods haben no implementation");
+        System.out.println("  - What would performMaintenanceCheck() do auf generic equipment?");
+        System.out.println("  - Abstract class ist incomplete - Unterklassees complete it");
         System.out.println();
 
-        // Uncomment to see compiler error:
+        // Uncomment zu see compiler error:
         // MissionEquipment generic = new MissionEquipment("GEN", 100, "ACTIVE");
 
         System.out.println("  ✓ Abstract classes serve as blueprints, not instantiable objects");
@@ -658,32 +658,32 @@ public class Exercise03 {
      * POLYMORPHISM TESTING WORKFLOW:
      * =============================
      * 1. Compile all classes
-     * 2. Create MissionControl:
-     *    Right-click MissionControl → new MissionControl(10)
-     * 3. Create equipment instances:
+     * 2. Erstellung MissionControl:
+     *    Rechtsklick MissionControl → new MissionControl(10)
+     * 3. Erstellung equipment Instanzs:
      *    - new Rover("ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS")
      *    - new Drill("DRL-001", 80, "ACTIVE", 50, 7, 10)
      *    - new SolarPanel("SOL-001", 100, "ACTIVE", 25.0, 92.0, "South")
-     * 4. Add equipment to MissionControl:
-     *    - Right-click missionControl object
-     *    - Invoke addEquipment(equipment)
+     * 4. Add equipment zu MissionControl:
+     *    - Rechtsklick missionControl object
+     *    - Rufe auf addEquipment(equipment)
      *    - Pass each equipment object as parameter
-     * 5. Test polymorphic commands:
+     * 5. Test polymorphic Befehls:
      *    - activateAll() - observe different activation messages
      *    - statusReportAll() - observe polymorphic displayStatus() calls
      *    - maintenanceCheckAll() - observe abstract method implementations
-     * 6. Try to create abstract class:
+     * 6. Versuche zu create abstract class:
      *    - Attempt: new MissionEquipment(...)
-     *    - Observe: COMPILER ERROR (abstract class cannot be instantiated)
+     *    - Observe: COMPILER ERROR (abstract class kann nicht sein instantiated)
      *
      * OBSERVE:
      * - MissionControl manages diverse types uniformly
-     * - Runtime dispatches to correct subclass methods
-     * - Easy to add new equipment types
+     * - Runtime dispatches zu correct Unterklasse methods
+     * - Easy zu add new equipment types
      */
 
     /**
-     * Main method - Run all tests
+     * Hauptmethode - Führe alle Tests aus
      */
     public static void main(String[] args) {
         // Test 1: Polymorphic fleet management
@@ -697,15 +697,15 @@ public class Exercise03 {
 
         // Final mission status
         System.out.println("\n\n================================================");
-        System.out.println("[SOL 404] MISSION STATUS: Fleet management operational");
+        System.out.println("[SOL 404] MISSIONSSTATUS: Fleet management operational");
         System.out.println("================================================");
         System.out.println("\nKEY LEARNINGS:");
-        System.out.println("  1. Abstract classes cannot be instantiated directly");
-        System.out.println("  2. Abstract methods force subclasses to provide implementations");
-        System.out.println("  3. Polymorphic collections hold base class references to subclass objects");
-        System.out.println("  4. Runtime method resolution dispatches to correct subclass method");
+        System.out.println("  1. Abstract classes kann nicht sein instantiated directly");
+        System.out.println("  2. Abstract methods force Unterklassees zu provide implementations");
+        System.out.println("  3. Polymorphic collections hold Basisklasse references zu Unterklasse objects");
+        System.out.println("  4. Runtime method resolution dispatches zu correct Unterklasse method");
         System.out.println("  5. Polymorphism enables extensible, maintainable system design");
-        System.out.println("  6. MissionControl is type-agnostic - works with any MissionEquipment subclass");
+        System.out.println("  6. MissionControl ist type-agnostic - works mit any MissionEquipment Unterklasse");
         System.out.println("\nREADY FOR EXERCISE 4: Integration challenge - Design your own system!");
     }
 }

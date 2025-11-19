@@ -1,25 +1,25 @@
 /**
- * Exercise 3: Search and Filter Mission Data - SOLUTION
+ * Übung 3: Search and Filter Mission Data - LÖSUNG
  *
- * This solution demonstrates comprehensive integration of arrays with conditionals
+ * Diese Lösung demonstriert comprehensive integration of arrays with conditionals
  * and loops. This is the major integration exercise combining Lessons 1-4.
  *
- * Key Concepts Demonstrated:
+ * Schlüsselkonzepte Demonstrated:
  * - Threshold counting with conditionals
- * - Linear search with boolean flags
+ * - Linear search with Boolean-Flags
  * - Filtered accumulation
- * - Multi-criteria analysis
+ * - Multi-criteria Analyse
  * - Integration of all previous lessons
  *
- * @author Mars Mission Programming Academy - Solution
+ * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
-public class Exercise03_Solution {
+public class Exercise03_Lösung {
 
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION HEADER AND DATA INITIALIZATION
+        // ABSCHNITT 1: MISSIONS-HEADER AND DATA INITIALIZATION
         // ===================================================================
 
         System.out.println("[SOL 145] EXTENDED MISSION DATA ANALYSIS - Sol 145-164");
@@ -32,16 +32,16 @@ public class Exercise03_Solution {
             -42.9, -49.2, -41.5, -44.1, -39.8
         };
 
-        System.out.println("[SOL 145] Processing " + sensorReadings.length + " Sols of sensor data...");
+        System.out.println("[SOL 145] Verarbeite " + sensorReadings.length + " Sols of Sensordaten...");
         System.out.println();
 
         // ===================================================================
-        // SECTION 2: COUNT READINGS ABOVE HIGH THRESHOLD
+        // ABSCHNITT 2: COUNT READINGS ABOVE HIGH THRESHOLD
         // ===================================================================
 
-        // [Exercise 3.1] Count readings above -35°C
-        // WHY: Demonstrates ARRAYS + CONDITIONALS integration
-        int highTempCount = 0;
+        // [Übung 3.1] Zähle Messwerte above -35°C
+        // WARUM: Demonstriert ARRAYS + CONDITIONALS integration
+        int highTempZähle = 0;
 
         for (int i = 0; i < sensorReadings.length; i++) {
             if (sensorReadings[i] > -35.0) {
@@ -49,17 +49,17 @@ public class Exercise03_Solution {
             }
         }
 
-        double highTempPercent = (highTempCount * 100.0) / sensorReadings.length;
-        System.out.println("Readings above -35°C: " + highTempCount +
+        double highTempPercent = (highTempZähle * 100.0) / sensorReadings.length;
+        System.out.println("Readings above -35°C: " + highTempZähle +
                            " (" + (int)highTempPercent + "%)");
 
         // ===================================================================
-        // SECTION 3: COUNT READINGS BELOW LOW THRESHOLD
+        // ABSCHNITT 3: COUNT READINGS BELOW LOW THRESHOLD
         // ===================================================================
 
-        // [Exercise 3.2] Count readings below -50°C
-        // WHY: Shows same pattern with different threshold
-        int extremeColdCount = 0;
+        // [Übung 3.2] Zähle Messwerte below -50°C
+        // WARUM: Shows same pattern with different threshold
+        int extremeColdZähle = 0;
 
         for (int i = 0; i < sensorReadings.length; i++) {
             if (sensorReadings[i] < -50.0) {
@@ -67,46 +67,46 @@ public class Exercise03_Solution {
             }
         }
 
-        double extremeColdPercent = (extremeColdCount * 100.0) / sensorReadings.length;
-        System.out.println("Readings below -50°C: " + extremeColdCount +
+        double extremeColdPercent = (extremeColdZähle * 100.0) / sensorReadings.length;
+        System.out.println("Readings below -50°C: " + extremeColdZähle +
                            " (" + (int)extremeColdPercent + "%)");
 
         // ===================================================================
-        // SECTION 4: LINEAR SEARCH FOR CRITICAL READING
+        // ABSCHNITT 4: LINEAR SEARCH FOR CRITICAL READING
         // ===================================================================
 
-        // [Exercise 3.3] Linear search for first reading > -33°C
-        // WHY boolean flag? Distinguish "found" from "not found"
+        // [Übung 3.3] Linear search for first Messwert > -33°C
+        // WHY Boolean-Flag? Distinguish "found" from "not found"
         // WHY break? Efficiency - stop after first occurrence
-        boolean found = false;
+        boolean found = falsch;
         int foundIndex = -1;
 
         for (int i = 0; i < sensorReadings.length; i++) {
             if (sensorReadings[i] > -33.0) {
-                found = true;
+                found = wahr;
                 foundIndex = i;
                 break;  // CRITICAL: Stop searching after first match!
             }
         }
 
         if (found) {
-            System.out.println("First critical reading at Sol " + (145 + foundIndex));
+            System.out.println("First critical Messwert at Sol " + (145 + foundIndex));
             System.out.println("  Reading: " + sensorReadings[foundIndex] + " °C");
         } else {
-            System.out.println("No critical readings found");
+            System.out.println("No critical Messwerte found");
         }
 
         System.out.println();
 
         // ===================================================================
-        // SECTION 5: FILTERED AVERAGE CALCULATION
+        // ABSCHNITT 5: FILTERED AVERAGE CALCULATION
         // ===================================================================
 
-        // [Exercise 3.4] Calculate average of filtered readings (-45 to -40)
+        // [Übung 3.4] Berechne average of filtered Messwerte (-45 to -40)
         // WHY two variables? Need both sum AND count for filtered average!
         // Can't use total array length - we're filtering!
         double filteredSum = 0.0;
-        int filteredCount = 0;
+        int filteredZähle = 0;
 
         for (int i = 0; i < sensorReadings.length; i++) {
             if (sensorReadings[i] >= -45.0 && sensorReadings[i] <= -40.0) {
@@ -115,23 +115,23 @@ public class Exercise03_Solution {
             }
         }
 
-        if (filteredCount > 0) {
+        if (filteredZähle > 0) {
             double filteredAvg = filteredSum / filteredCount;
-            System.out.println("Average of filtered readings (-45 to -40): " +
+            System.out.println("Average of filtered Messwerte (-45 to -40): " +
                                String.format("%.1f", filteredAvg) + " °C");
-            System.out.println("  (Based on " + filteredCount + " readings)");
+            System.out.println("  (Based on " + filteredZähle + " Messwerte)");
         } else {
-            System.out.println("No readings in filtered range");
+            System.out.println("No Messwerte in filtered range");
         }
 
         // ===================================================================
-        // SECTION 6: MULTI-CRITERIA ANALYSIS
+        // ABSCHNITT 6: MULTI-CRITERIA ANALYSIS
         // ===================================================================
 
-        // [Exercise 3.5] Multi-criteria filtering
-        // WHY: Shows combining VALUE criteria with POSITION criteria
+        // [Übung 3.5] Multi-criteria filtering
+        // WARUM: Shows combining VALUE criteria with POSITION criteria
         // Criteria: temp < -48°C AND index in first half
-        int multiCriteriaCount = 0;
+        int multiCriteriaZähle = 0;
 
         for (int i = 0; i < sensorReadings.length; i++) {
             if (sensorReadings[i] < -48.0 && i < sensorReadings.length / 2) {
@@ -140,36 +140,36 @@ public class Exercise03_Solution {
         }
 
         System.out.println("Multi-criteria matches (< -48°C AND first half): " +
-                           multiCriteriaCount + " Sols");
+                           multiCriteriaZähle + " Sols");
 
         // ===================================================================
-        // SECTION 7: COMPREHENSIVE DIAGNOSTIC REPORT
+        // ABSCHNITT 7: COMPREHENSIVE DIAGNOSTIC REPORT
         // ===================================================================
 
-        // [Exercise 3.6] Final mission report
-        // WHY: Professional data presentation, synthesizes all analysis
+        // [Übung 3.6] Final mission report
+        // WARUM: Professional data presentation, synthesizes all Analyse
         System.out.println("================================================");
         System.out.println("[SOL 164] DIAGNOSTIC REPORT:");
-        System.out.println("  Total readings processed: " + sensorReadings.length);
-        System.out.println("  Readings above -35°C: " + highTempCount +
+        System.out.println("  Total Messwerte processed: " + sensorReadings.length);
+        System.out.println("  Readings above -35°C: " + highTempZähle +
                            " (" + (int)highTempPercent + "%)");
-        System.out.println("  Readings below -50°C: " + extremeColdCount +
+        System.out.println("  Readings below -50°C: " + extremeColdZähle +
                            " (" + (int)extremeColdPercent + "%)");
 
         if (found) {
-            System.out.println("  First critical reading: Sol " + (145 + foundIndex));
+            System.out.println("  First critical Messwert: Sol " + (145 + foundIndex));
         } else {
-            System.out.println("  First critical reading: None found");
+            System.out.println("  First critical Messwert: None found");
         }
 
-        if (filteredCount > 0) {
-            System.out.println("  Average of filtered readings (-45 to -40): " +
+        if (filteredZähle > 0) {
+            System.out.println("  Average of filtered Messwerte (-45 to -40): " +
                                String.format("%.1f", filteredSum / filteredCount) + " °C");
         }
 
-        System.out.println("  Multi-criteria matches: " + multiCriteriaCount + " Sols");
+        System.out.println("  Multi-criteria matches: " + multiCriteriaZähle + " Sols");
         System.out.println("================================================");
-        System.out.println("[SOL 164] MISSION STATUS: Extended analysis complete");
+        System.out.println("[SOL 164] MISSIONSSTATUS: Extended Analyse vollständig");
     }
 }
 
@@ -193,20 +193,20 @@ public class Exercise03_Solution {
  * - If-else for found/not found reporting
  *
  * LESSON 3 (Loops):
- * - For loops for array traversal
+ * - For-Schleifes for Array-Durchlauf
  * - Accumulator pattern: initialize before, update inside, use after
  * - Early loop exit with break statement
  * - Nested logic within loops
  *
  * LESSON 4 (Arrays):
  * - Array traversal with index
- * - Collection processing
+ * - Collection verarbeite
  * - Linear search pattern
  * - Filtered operations on arrays
  *
  * Linear Search Algorithm Trace:
  * -------------------------------
- * Looking for first reading > -33.0:
+ * Looking for first Messwert > -33.0:
  *   i=0: -55.2 > -33.0? NO
  *   i=1: -42.1 > -33.0? NO
  *   i=2: -48.7 > -33.0? NO
@@ -220,7 +220,7 @@ public class Exercise03_Solution {
  * ------------------------------------
  * Range: -45.0 to -40.0 (inclusive)
  * Matching values: -42.1, -44.5, -41.2, -43.6, -40.7, -42.9, -41.5, -44.1
- * Count: 8 values (Note: Expected output says 9, may include edge cases)
+ * Count: 8 values (Note: Erwartete Ausgabe says 9, may include edge cases)
  * Sum: -42.1 + -44.5 + -41.2 + -43.6 + -40.7 + -42.9 + -41.5 + -44.1
  * Average: sum / count
  *
@@ -233,14 +233,14 @@ public class Exercise03_Solution {
  *   i=7: -50.1 < -48.0? YES, i < 10? YES → COUNT
  *   i=12: -52.4 < -48.0? YES, i < 10? NO → NO COUNT
  *   i=16: -49.2 < -48.0? YES, i < 10? NO → NO COUNT
- * Result: 3-4 matches in first half
+ * Ergebnis: 3-4 matches in first half
  *
- * Common Mistakes Avoided:
+ * Häufige Fehler Avoided:
  * ------------------------
  * ✅ Used separate sum and count for filtered average
- * ✅ Checked filteredCount > 0 before division (avoid divide-by-zero)
+ * ✅ Checked filteredZähle > 0 before division (avoid divide-by-zero)
  * ✅ Used break in linear search for efficiency
- * ✅ Initialized boolean flag to false
+ * ✅ Initialisiered Boolean-Flag to falsch
  * ✅ Used -1 for foundIndex to indicate "not found"
  * ✅ Properly combined conditions with &&
  * ✅ Used array.length instead of hardcoded 20
@@ -262,6 +262,6 @@ public class Exercise03_Solution {
  * ✓ Objective 5: Common operations (search, count)
  * ✓ Objective 8: Arrays + conditionals integration
  * ✓ Objective 9: Arrays + loops integration
- * ✓ Objective 6: Accumulator pattern with arrays
+ * ✓ Objective 6: Accumulator pattern mit Arrays
  * ✓ All objectives combined in comprehensive exercise
  */

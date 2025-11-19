@@ -1,10 +1,10 @@
 /**
- * Exercise 2 Solution: Selection Sort Implementation
+ * Übung 2 Lösung: Selection Sort Implementierung
  * Sol 278-293 (16 Sols)
  *
- * SOLUTION FILE: Complete working implementation
+ * SOLUTION FILE: Complete working Implementierung
  *
- * This solution demonstrates:
+ * Diese Lösung demonstriert:
  * - Finding minimum element in unsorted portion
  * - Maintaining clear sorted/unsorted boundary
  * - Single swap per pass (efficiency advantage)
@@ -17,12 +17,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise02_Solution {
+public class Exercise02_Lösung {
 
     public static void main(String[] args) {
         System.out.println("=== SUPPLY INVENTORY SORTING - SELECTION SORT ===\n");
 
-        Exercise02_Solution mission = new Exercise02_Solution();
+        Exercise02_Lösung mission = new Exercise02_Lösung();
 
         int[] supplyIDs = {305, 102, 458, 201, 389, 156};
 
@@ -39,17 +39,17 @@ public class Exercise02_Solution {
         System.out.println("\nSorted supply IDs:");
         mission.displayArray(supplyIDs);
         System.out.println("================================================");
-        System.out.println("[SOL 293] MISSION STATUS: Inventory organized");
+        System.out.println("[SOL 293] MISSIONSSTATUS: Inventory organized");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 2 Complete ===");
+        System.out.println("\n=== Übung 2 Complete ===");
     }
 
     /**
-     * SOLUTION TODO 2.1-2.6: Complete Selection Sort implementation
+     * SOLUTION TODO 2.1-2.6: Complete Selection Sort Implementierung
      *
      * WHY Selection Sort works:
-     * - Maintains sorted/unsorted boundary that grows from left
+     * - Maintains sorted/unsorted boundary that gZeiles from left
      * - Each pass: find minimum in unsorted portion
      * - Swap minimum to end of sorted portion (one swap per pass)
      * - After n-1 passes, array is sorted
@@ -59,7 +59,7 @@ public class Exercise02_Solution {
      * - Selection Sort: ONE swap per pass (after finding minimum)
      * - Selection Sort: Fewer swaps, but same number of comparisons
      *
-     * WHY sorted boundary grows from left:
+     * WHY sorted boundary gZeiles from left:
      * - Position i marks end of sorted portion
      * - Elements [0...i-1] are sorted
      * - Elements [i...n-1] are unsorted
@@ -82,10 +82,10 @@ public class Exercise02_Solution {
         // WHY array.length - 1: Last element automatically correct after n-1 passes
         // Variable i represents: boundary between sorted and unsorted portions
         for (int i = 0; i < array.length - 1; i++) {
-            // Display pass information
+            // Zeige an pass information
             System.out.println("[SOL " + (280 + i * 2) + "] Pass " + (i + 1) + ":");
 
-            // TODO 2.2: Find index of minimum element in unsorted portion
+            // TODO 2.2: Finde index of minimum element in unsorted portion
             // WHY initialize to i: Assume first unsorted element is minimum
             // Then check if any element in rest of unsorted portion is smaller
             int minIndex = i;
@@ -94,7 +94,7 @@ public class Exercise02_Solution {
             // WHY start at i+1: Already initialized minIndex to i
             for (int j = i + 1; j < array.length; j++) {
                 // CRITICAL: Compare with array[minIndex], NOT array[i]!
-                // WHY: minIndex updates as we find smaller elements
+                // WARUM: minIndex updates as we find smaller elements
                 // Comparing with array[i] would miss those updates!
                 if (array[j] < array[minIndex]) {
                     minIndex = j;  // Found new minimum
@@ -108,7 +108,7 @@ public class Exercise02_Solution {
                 swap(array, i, minIndex);
             }
 
-            // TODO 2.4: Display sorted boundary growth after each pass
+            // TODO 2.4: Zeige an sorted boundary gZeileth after each pass
             System.out.print("After pass " + (i + 1) + ": ");
             displayArray(array);
             // Show how many elements are now in sorted portion
@@ -127,8 +127,8 @@ public class Exercise02_Solution {
         // - Bubble Sort: Fewer comparisons if array partially sorted
         //
         // Sorted boundary:
-        // - Selection Sort: Grows from LEFT (clear visual progression)
-        // - Bubble Sort: Grows from RIGHT (largest bubble to end)
+        // - Selection Sort: GZeiles from LEFT (clear visual progression)
+        // - Bubble Sort: GZeiles from RIGHT (largest bubble to end)
         //
         // Efficiency:
         // - Both are quadratic: roughly n² operations
@@ -148,7 +148,7 @@ public class Exercise02_Solution {
      * Same three-step pattern as Bubble Sort
      *
      * @param array The array containing elements to swap
-     * @param i Index of first element
+     * @param i Index of erstes Element
      * @param j Index of second element
      */
     public void swap(int[] array, int i, int j) {
@@ -185,14 +185,14 @@ public class Exercise02_Solution {
         selectionSort(testArray);
         System.out.print("Sorted: ");
         displayArray(testArray);
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
-        System.out.println("Result: " + (isSorted ? "PASS" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS" : "FAIL"));
     }
 
     public void testMinimumFinding() {
@@ -207,7 +207,7 @@ public class Exercise02_Solution {
             }
         }
         System.out.println("Minimum element: " + testArray[minIndex] + " at index " + minIndex);
-        System.out.println("Result: " + (testArray[minIndex] == 102 && minIndex == 1 ? "PASS" : "FAIL"));
+        System.out.println("Ergebnis: " + (testArray[minIndex] == 102 && minIndex == 1 ? "PASS" : "FAIL"));
     }
 
     public void testReverseSorted() {
@@ -218,14 +218,14 @@ public class Exercise02_Solution {
         selectionSort(testArray);
         System.out.print("Sorted: ");
         displayArray(testArray);
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
-        System.out.println("Result: " + (isSorted ? "PASS" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS" : "FAIL"));
     }
 
     public void testPartiallySorted() {
@@ -236,14 +236,14 @@ public class Exercise02_Solution {
         selectionSort(testArray);
         System.out.print("Sorted: ");
         displayArray(testArray);
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
-        System.out.println("Result: " + (isSorted ? "PASS" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS" : "FAIL"));
     }
 
     public void runAllTests() {

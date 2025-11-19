@@ -1,184 +1,184 @@
-# Lesson 4: Arrays and Data Collections
+# Lektion 4: Arrays und Datensammlungen
 
 ================================================================================
-     MARS MISSION PROGRAMMING ACADEMY - LESSON 04: ARRAYS
+     MARS-MISSION-PROGRAMMIERAKADEMIE - LEKTION 04: ARRAYS
 ================================================================================
         [o==o]              SOL 131-171 (41 SOLS)
 ================================================================================
 
-## Mars Mission Programming Academy
+## Mars-Mission-Programmierakademie
 
-**Mission Phase:** Sol 131-171 (41 Sols)
-**Core Concept:** Arrays - storing and processing collections of related data
-**Integration:** Combines variables, conditionals, loops, and introduces arrays
-**Estimated Time:** 4-6 hours
+**Missionsphase:** Sol 131-171 (41 Sols)
+**Kernkonzept:** Arrays - Speicherung und Verarbeitung von Sammlungen verwandter Daten
+**Integration:** Kombiniert Variablen, Bedingungen, Schleifen und führt Arrays ein
+**Geschätzte Zeit:** 4-6 Stunden
 
 ---
 
-## Table of Contents
+## Inhaltsverzeichnis
 
-1. [Lesson Overview and Objectives](#1-lesson-overview-and-objectives)
-2. [Array Fundamentals](#2-array-fundamentals)
-3. [Array Declaration and Initialization](#3-array-declaration-and-initialization)
-4. [Array Access and Properties](#4-array-access-and-properties)
-5. [Array Traversal Methods](#5-array-traversal-methods)
-6. [Common Array Operations](#6-common-array-operations)
-7. [Accumulator Pattern with Arrays](#7-accumulator-pattern-with-arrays)
-8. [Parallel Arrays](#8-parallel-arrays)
-9. [2D Arrays Introduction](#9-2d-arrays-introduction)
-10. [Integration with Previous Lessons](#10-integration-with-previous-lessons)
-11. [Common Array Pitfalls](#11-common-array-pitfalls)
-12. [Exercise Descriptions](#12-exercise-descriptions)
-13. [Reflection Questions](#13-reflection-questions)
-14. [Additional Challenges](#14-additional-challenges)
-15. [Sol Numbering Reference](#15-sol-numbering-reference)
-16. [Glossary of Array Terms](#16-glossary-of-array-terms)
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## 1. Lesson Overview and Objectives
-
-### Why Arrays?
-
-Imagine you need to track temperature readings for a week of Mars Sols. Without arrays:
-
-```java
-double temp1 = -42.5;
-double temp2 = -38.7;
-double temp3 = -45.2;
-double temp4 = -40.1;
-double temp5 = -43.8;
-double temp6 = -39.5;
-double temp7 = -41.2;
-```
-
-This is tedious, error-prone, and doesn't scale. What if you needed 100 Sols? 1000?
-
-**With arrays:**
-
-```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
-```
-
-One variable, all data organized!
-
-### Learning Objectives
-
-By the end of this lesson, you will be able to:
-
-1. **Declare and initialize 1D arrays** using multiple syntax forms
-2. **Access array elements** using index notation with proper bounds checking
-3. **Traverse arrays** using both standard for loops and enhanced for-each loops
-4. **Apply array.length property** correctly (without parentheses)
-5. **Implement common array operations**: find min/max, calculate average, search, count
-6. **Use the accumulator pattern** with arrays (reinforcement from Lesson 3)
-7. **Work with parallel arrays** (multiple related arrays)
-8. **Integrate arrays with conditionals** (from Lesson 2) for filtering and categorization
-9. **Integrate arrays with loops** (from Lesson 3) for traversal and processing
-10. **Understand and avoid common array pitfalls** (7 pitfalls explicitly covered)
-11. **Explain when to use standard for vs for-each loops** (demonstrate understanding of trade-offs)
-12. **Work with 2D arrays** for grid-based data (basic introduction in Exercise 4)
-13. **Debug ArrayIndexOutOfBoundsException** and related errors
+1. [Lektionsüberblick und Lernziele](#1-lektionsüberblick-und-lernziele)
+2. [Array-Grundlagen](#2-array-grundlagen)
+3. [Array-Deklaration und -Initialisierung](#3-array-deklaration-und--initialisierung)
+4. [Array-Zugriff und -Eigenschaften](#4-array-zugriff-und--eigenschaften)
+5. [Array-Durchlaufmethoden](#5-array-durchlaufmethoden)
+6. [Häufige Array-Operationen](#6-häufige-array-operationen)
+7. [Akkumulator-Muster mit Arrays](#7-akkumulator-muster-mit-arrays)
+8. [Parallele Arrays](#8-parallele-arrays)
+9. [2D-Arrays-Einführung](#9-2d-arrays-einführung)
+10. [Integration mit vorherigen Lektionen](#10-integration-mit-vorherigen-lektionen)
+11. [Häufige Array-Fallstricke](#11-häufige-array-fallstricke)
+12. [Übungsbeschreibungen](#12-übungsbeschreibungen)
+13. [Reflexionsfragen](#13-reflexionsfragen)
+14. [Zusätzliche Herausforderungen](#14-zusätzliche-herausforderungen)
+15. [Sol-Nummerierungs-Referenz](#15-sol-nummerierungs-referenz)
+16. [Glossar der Array-Begriffe](#16-glossar-der-array-begriffe)
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 2. Array Fundamentals
+## 1. Lektionsüberblick und Lernziele
 
-### What is an Array?
+### Warum Arrays?
 
-An **array** is a container that holds a fixed number of values of a single type. Think of it as a row of numbered boxes, where each box holds one value.
+Stell dir vor, du musst Temperaturmessungen für eine Woche von Mars-Sols verfolgen. Ohne Arrays:
 
-**Key Characteristics:**
+```java
+double temp1 = -42,5;
+double temp2 = -38,7;
+double temp3 = -45,2;
+double temp4 = -40,1;
+double temp5 = -43,8;
+double temp6 = -39,5;
+double temp7 = -41,2;
+```
 
-- **Fixed Size:** Once created, array size cannot change
-- **Same Type:** All elements must be the same data type
-- **Indexed Access:** Access elements by position number (index)
-- **Zero-Based:** First element is at index 0, not 1!
+Das ist mühsam, fehleranfällig und skaliert nicht. Was, wenn du 100 Sols bräuchtest? 1000?
+
+**Mit Arrays:**
+
+```java
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8, -39,5, -41,2};
+```
+
+Eine Variable, alle Daten organisiert!
+
+### Lernziele
+
+Am Ende dieser Lektion wirst du in der Lage sein:
+
+1. **1D-Arrays deklarieren und initialisieren** unter Verwendung mehrerer Syntaxformen
+2. **Auf Array-Elemente zugreifen** mit Indexnotation und korrekter Grenzprüfung
+3. **Arrays durchlaufen** mit sowohl Standard-for-Schleifen als auch erweiterten for-each-Schleifen
+4. **array.length-Eigenschaft korrekt anwenden** (ohne Klammern)
+5. **Häufige Array-Operationen implementieren**: Min/Max finden, Durchschnitt berechnen, suchen, zählen
+6. **Das Akkumulator-Muster verwenden** mit Arrays (Verstärkung aus Lektion 3)
+7. **Mit parallelen Arrays arbeiten** (mehrere verwandte Arrays)
+8. **Arrays mit Bedingungen integrieren** (aus Lektion 2) zum Filtern und Kategorisieren
+9. **Arrays mit Schleifen integrieren** (aus Lektion 3) zum Durchlaufen und Verarbeiten
+10. **Häufige Array-Fallstricke verstehen und vermeiden** (7 Fallstricke explizit behandelt)
+11. **Standard-for vs. for-each-Schleifen erklären** (Verständnis der Kompromisse demonstrieren)
+12. **Mit 2D-Arrays arbeiten** für gitterbasierte Daten (grundlegende Einführung in Übung 4)
+13. **ArrayIndexOutOfBoundsException debuggen** und verwandte Fehler
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+## 2. Array-Grundlagen
+
+### Was ist ein Array?
+
+Ein **Array** ist ein Container, der eine feste Anzahl von Werten eines einzigen Typs enthält. Stell es dir als eine Reihe nummerierter Boxen vor, wo jede Box einen Wert enthält.
+
+**Hauptmerkmale:**
+
+- **Feste Größe:** Einmal erstellt, kann die Array-Größe nicht geändert werden
+- **Gleicher Typ:** Alle Elemente müssen vom selben Datentyp sein
+- **Indizierter Zugriff:** Zugriff auf Elemente über Positionsnummer (Index)
+- **Nullbasiert:** Erstes Element ist bei Index 0, nicht 1!
 
 
-[ASCII Diagram Description: Array showing contiguous memory layout with memory addresses, indices, and values demonstrating how arrays store data sequentially in memory.]
+[ASCII-Diagramm-Beschreibung: Array zeigt zusammenhängendes Speicherlayout mit Speicheradressen, Indizes und Werten, das demonstriert, wie Arrays Daten sequenziell im Speicher speichern.]
 
-Memory:  0x100  0x108  0x110  0x118  0x120
+Speicher:  0x100  0x108  0x110  0x118  0x120
         +------+------+------+------+------+
-Value:  | -42.5| -38.7| -45.2| -40.1| -43.8|
+Wert:   | -42,5| -38,7| -45,2| -40,1| -43,8|
         +------+------+------+------+------+
 Index:     0      1      2      3      4
-        temperatures[0] through temperatures[4]
+        temperatures[0] bis temperatures[4]
 
-**Caption:** Arrays store elements in contiguous memory locations, enabling fast index-based access. Memory addresses shown are conceptual.
+**Beschriftung:** Arrays speichern Elemente in zusammenhängenden Speicherorten und ermöglichen schnellen indexbasierten Zugriff. Die gezeigten Speicheradressen sind konzeptionell.
 
 
-### Why Use Arrays?
+### Warum Arrays verwenden?
 
-**Problem:** Track 7 days of temperature readings
+**Problem:** 7 Tage Temperaturmessungen verfolgen
 
-**Without Arrays (BAD):**
+**Ohne Arrays (SCHLECHT):**
 ```java
-double day1 = -42.5;
-double day2 = -38.7;
-// ... 5 more variables
-// How do you calculate average? Sum them all individually!
+double day1 = -42,5;
+double day2 = -38,7;
+// ... 5 weitere Variablen
+// Wie berechnet man den Durchschnitt? Addiere sie alle einzeln!
 ```
 
-**With Arrays (GOOD):**
+**Mit Arrays (GUT):**
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
-// Can loop through all values easily!
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8, -39,5, -41,2};
+// Kann einfach durch alle Werte schleifen!
 for (int i = 0; i < temperatures.length; i++) {
-    // Process each temperature
+    // Verarbeite jede Temperatur
 }
 ```
 
-**Benefits:**
-- Single variable name for collection
-- Easy to loop through all values
-- Scalable (works for 7 or 700 values)
-- Organized and maintainable code
+**Vorteile:**
+- Einzelner Variablenname für Sammlung
+- Einfach durch alle Werte zu schleifen
+- Skalierbar (funktioniert für 7 oder 700 Werte)
+- Organisierter und wartbarer Code
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 3. Array Declaration and Initialization
+## 3. Array-Deklaration und -Initialisierung
 
-### Three Initialization Patterns
+### Drei Initialisierungsmuster
 
-Java provides three ways to create and initialize arrays. Each has its use case.
+Java bietet drei Möglichkeiten, Arrays zu erstellen und zu initialisieren. Jede hat ihren Anwendungsfall.
 
-#### Pattern 1: Literal Initializer (Convenience Form)
+#### Muster 1: Literal-Initialisierer (Komfortform)
 
-**When to use:** You know all values upfront
+**Wann zu verwenden:** Du kennst alle Werte im Voraus
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8, -39,5, -41,2};
 ```
 
-**How it works:**
-- Declare array and provide values in curly braces
-- Java automatically determines size (7 elements here)
-- Values are assigned to indices 0-6
+**Wie es funktioniert:**
+- Deklariere Array und gib Werte in geschweiften Klammern an
+- Java ermittelt automatisch die Größe (hier 7 Elemente)
+- Werte werden den Indizes 0-6 zugewiesen
 
-**Example:**
+**Beispiel:**
 ```java
-String[] crewMembers = {"Commander", "Pilot", "Engineer", "Scientist"};
-// Array has 4 elements at indices 0-3
+String[] crewMembers = {"Kommandant", "Pilot", "Ingenieur", "Wissenschaftler"};
+// Array hat 4 Elemente bei Indizes 0-3
 ```
 
-#### Pattern 2: Declare then Populate in Loop (PRIMARY PATTERN)
+#### Muster 2: Deklarieren, dann in Schleife füllen (PRIMÄRES MUSTER)
 
-**When to use:** Dynamic data, calculations, most flexible
+**Wann zu verwenden:** Dynamische Daten, Berechnungen, am flexibelsten
 
 ```java
-double[] temperatures = new double[7];  // Create array of size 7
+double[] temperatures = new double[7];  // Erstelle Array der Größe 7
 for (int i = 0; i < temperatures.length; i++) {
-    temperatures[i] = -45.0 + (i * 1.5);  // Calculate each value
+    temperatures[i] = -45,0 + (i * 1,5);  // Berechne jeden Wert
 }
 ```
 
-**How it works:**
-- `new double[7]` creates array with 7 empty slots
-- Loop populates each slot with calculated values
-- Most flexible - can use conditionals, calculations, input
+**Wie es funktioniert:**
+- `new double[7]` erstellt Array mit 7 leeren Slots
+- Schleife füllt jeden Slot mit berechneten Werten
+- Am flexibelsten - kann Bedingungen, Berechnungen, Eingaben verwenden
 
-**Example:**
+**Beispiel:**
 ```java
 int[] fibonacci = new int[10];
 fibonacci[0] = 0;
@@ -188,311 +188,311 @@ for (int i = 2; i < fibonacci.length; i++) {
 }
 ```
 
-#### Pattern 3: Declare with Size, Populate Later (Explicit Form)
+#### Muster 3: Mit Größe deklarieren, später füllen (Explizite Form)
 
-**When to use:** Teaching zero-based indexing, sparse data
+**Wann zu verwenden:** Nullbasierte Indizierung lehren, spärliche Daten
 
 ```java
 double[] temperatures = new double[7];
-temperatures[0] = -42.5;
-temperatures[1] = -38.7;
-temperatures[2] = -45.2;
-// ... etc
+temperatures[0] = -42,5;
+temperatures[1] = -38,7;
+temperatures[2] = -45,2;
+// ... usw.
 ```
 
-**How it works:**
-- Create array with specific size
-- Assign values to specific indices explicitly
-- Good for conceptual clarity
+**Wie es funktioniert:**
+- Erstelle Array mit spezifischer Größe
+- Weise Werte spezifischen Indizes explizit zu
+- Gut für konzeptionelle Klarheit
 
-### Comparison Table
+### Vergleichstabelle
 
-| Pattern | Syntax | Best For | Example |
+| Muster | Syntax | Am besten für | Beispiel |
 |---------|--------|----------|---------|
-| Literal | `{v1, v2, v3}` | Known values | Test data, constants |
-| Loop-based | `new type[size]` + loop | Dynamic data | Calculations, input |
-| Explicit | `new type[size]` + `[i] = v` | Sparse data | Specific indices |
+| Literal | `{v1, v2, v3}` | Bekannte Werte | Testdaten, Konstanten |
+| Schleifen-basiert | `new Typ[Größe]` + Schleife | Dynamische Daten | Berechnungen, Eingabe |
+| Explizit | `new Typ[Größe]` + `[i] = v` | Spärliche Daten | Spezifische Indizes |
 
-### Default Values
+### Standardwerte
 
-When you create an array without initializing values, Java assigns **default values**:
+Wenn du ein Array ohne Initialisierung der Werte erstellst, weist Java **Standardwerte** zu:
 
 ```java
-int[] numbers = new int[5];      // All elements are 0
-double[] temps = new double[5];  // All elements are 0.0
-boolean[] flags = new boolean[5]; // All elements are false
-String[] names = new String[5];  // All elements are null
+int[] numbers = new int[5];      // Alle Elemente sind 0
+double[] temps = new double[5];  // Alle Elemente sind 0,0
+boolean[] flags = new boolean[5]; // Alle Elemente sind false
+String[] names = new String[5];  // Alle Elemente sind null
 ```
 
 +-----------------------------------------------------------------------------+
-| WARNING: Default values are NOT errors, but may not represent valid data!  |
+| WARNUNG: Standardwerte sind KEINE Fehler, aber repräsentieren möglicherweise keine gültigen Daten! |
 +-----------------------------------------------------------------------------+
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 4. Array Access and Properties
+## 4. Array-Zugriff und -Eigenschaften
 
-### Index-Based Access
+### Indexbasierter Zugriff
 
-Access array elements using **square bracket notation**: `arrayName[index]`
+Greife auf Array-Elemente mit **eckiger Klammernotation** zu: `arrayName[index]`
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8};
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8};
 
-double first = temperatures[0];   // -42.5 (first element)
-double second = temperatures[1];  // -38.7 (second element)
-double last = temperatures[4];    // -43.8 (last element)
+double first = temperatures[0];   // -42,5 (erstes Element)
+double second = temperatures[1];  // -38,7 (zweites Element)
+double last = temperatures[4];    // -43,8 (letztes Element)
 ```
 
-**Reading:** `variable = arrayName[index];`
-**Writing:** `arrayName[index] = value;`
+**Lesen:** `variable = arrayName[index];`
+**Schreiben:** `arrayName[index] = wert;`
 
---- Zero-Based Indexing ---------------------------------------------------
+--- Nullbasierte Indizierung ---------------------------------------------------
 
-### Zero-Based Indexing
+### Nullbasierte Indizierung
 
-**Critical Concept:** Arrays start counting at 0, not 1!
+**Kritisches Konzept:** Arrays beginnen bei 0 zu zählen, nicht bei 1!
 
 
-[ASCII Diagram Description: Visual demonstration of zero-based indexing showing why arrays start at index 0 and explaining the offset-from-start concept.]
+[ASCII-Diagramm-Beschreibung: Visuelle Demonstration der nullbasierten Indizierung, die zeigt, warum Arrays bei Index 0 beginnen und das Offset-vom-Start-Konzept erklärt.]
 
-Understanding Zero-Based Indexing:
+Nullbasierte Indizierung verstehen:
 ==================================
 
-Think of index as "offset from start":
+Denke an Index als "Offset vom Start":
 
-   Index 0 = No offset (first element)
+   Index 0 = Kein Offset (erstes Element)
           ↓
         +------+------+------+------+------+
-Array:  | first|second| third|fourth| last |
+Array:  |erstes|zweites|drittes|viertes|letztes|
         +------+------+------+------+------+
 Index:     0      1      2      3      4
            ↑                          ↑
-   First element              Last element (index 4 for 5 elements)
+   Erstes Element          Letztes Element (Index 4 für 5 Elemente)
 
-**Caption:** Zero-based indexing means the first element is at index 0. For an array of length N, valid indices are 0 through N-1.
+**Beschriftung:** Nullbasierte Indizierung bedeutet, dass das erste Element bei Index 0 ist. Für ein Array der Länge N sind gültige Indizes 0 bis N-1.
 
 
-**Common Mental Mistake:**
-- "5 elements means indices 1-5" ❌ WRONG!
-- "5 elements means indices 0-4" ✅ CORRECT!
+**Häufiger mentaler Fehler:**
+- "5 Elemente bedeutet Indizes 1-5" ❌ FALSCH!
+- "5 Elemente bedeutet Indizes 0-4" ✅ RICHTIG!
 
-**Why zero-based?**
-Historical computer science convention. Think of index as "offset" from beginning:
-- First element: 0 steps from start
-- Second element: 1 step from start
-- etc.
+**Warum nullbasiert?**
+Historische Informatikkonvention. Denke an Index als "Offset" vom Anfang:
+- Erstes Element: 0 Schritte vom Start
+- Zweites Element: 1 Schritt vom Start
+- usw.
 
---- Array Bounds -----------------------------------------------------------
+--- Array-Grenzen -----------------------------------------------------------
 
-### The array.length Property
+### Die array.length-Eigenschaft
 
-Every array has a **length property** that tells you how many elements it contains.
+Jedes Array hat eine **length-Eigenschaft**, die dir sagt, wie viele Elemente es enthält.
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8};
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8};
 int size = temperatures.length;  // 5
 ```
 
 
-[ASCII Diagram Description: Side-by-side comparison showing the critical difference between array.length (property without parentheses) and String.length() (method with parentheses).]
+[ASCII-Diagramm-Beschreibung: Nebeneinanderstellung, die den kritischen Unterschied zwischen array.length (Eigenschaft ohne Klammern) und String.length() (Methode mit Klammern) zeigt.]
 
-CRITICAL: No Parentheses for Arrays!
+KRITISCH: Keine Klammern für Arrays!
 ====================================
 
   ARRAYS                        STRINGS
   ------                        -------
 
   .length                       .length()
-  (property)                    (method)
+  (Eigenschaft)                 (Methode)
 
   int size =                    String mission = "Mars";
     temps.length;  ✅           int len = mission.length();  ✅
 
-  WRONG:                        WRONG:
+  FALSCH:                       FALSCH:
   temps.length()  ❌            mission.length  ❌
-  (ERROR!)                      (ERROR!)
+  (FEHLER!)                     (FEHLER!)
 
-**Caption:** Arrays use .length (property), Strings use .length() (method). Don't mix them up!
-
-
-### Valid Index Range
-
-For an array of length N:
-- **Minimum valid index:** 0
-- **Maximum valid index:** N - 1 (which is `array.length - 1`)
+**Beschriftung:** Arrays verwenden .length (Eigenschaft), Strings verwenden .length() (Methode). Verwechsle sie nicht!
 
 
-[ASCII Diagram Description: Diagram showing valid index range for an array of length 7, highlighting the boundary conditions and demonstrating what causes ArrayIndexOutOfBoundsException.]
+### Gültiger Indexbereich
 
-Array Bounds Demonstration (Array of length 7):
+Für ein Array der Länge N:
+- **Minimaler gültiger Index:** 0
+- **Maximaler gültiger Index:** N - 1 (was `array.length - 1` ist)
+
+
+[ASCII-Diagramm-Beschreibung: Diagramm zeigt gültigen Indexbereich für ein Array der Länge 7, hebt Grenzbedingungen hervor und demonstriert, was ArrayIndexOutOfBoundsException verursacht.]
+
+Array-Grenzen-Demonstration (Array der Länge 7):
 ===============================================
 
         +------+------+------+------+------+------+------+
-Value:  | -42.5| -38.7| -45.2| -40.1| -43.8| -39.5| -41.2|
+Wert:   | -42,5| -38,7| -45,2| -40,1| -43,8| -39,5| -41,2|
         +------+------+------+------+------+------+------+
 Index:     0      1      2      3      4      5      6      [7]
            ↑                                        ↑        ↑
-         VALID                                   VALID   INVALID!
-        (first)                                  (last)
+         GÜLTIG                                  GÜLTIG   UNGÜLTIG!
+        (erstes)                                 (letztes)
 
-Valid Range: 0 to 6 (length - 1)
-Invalid Access: temps[7]  ❌  ArrayIndexOutOfBoundsException!
+Gültiger Bereich: 0 bis 6 (length - 1)
+Ungültiger Zugriff: temps[7]  ❌  ArrayIndexOutOfBoundsException!
 
-**Caption:** Valid indices range from 0 to length-1. Accessing index 7 in a 7-element array causes an exception because counting starts at 0.
+**Beschriftung:** Gültige Indizes reichen von 0 bis length-1. Zugriff auf Index 7 in einem 7-Elemente-Array verursacht eine Exception, da das Zählen bei 0 beginnt.
 
 
 ```java
-double[] temps = new double[7];  // Length is 7
+double[] temps = new double[7];  // Länge ist 7
 
-// Valid indices: 0, 1, 2, 3, 4, 5, 6
-temps[0] = -42.5;  ✅ Valid
-temps[6] = -41.2;  ✅ Valid (last element)
+// Gültige Indizes: 0, 1, 2, 3, 4, 5, 6
+temps[0] = -42,5;  ✅ Gültig
+temps[6] = -41,2;  ✅ Gültig (letztes Element)
 
-// Invalid index:
-temps[7] = -40.0;  ❌ ArrayIndexOutOfBoundsException!
+// Ungültiger Index:
+temps[7] = -40,0;  ❌ ArrayIndexOutOfBoundsException!
 ```
 
-**Why is index 7 invalid?** Because counting starts at 0, so:
-- Index 0 = 1st element
-- Index 6 = 7th element (last)
-- Index 7 = doesn't exist!
+**Warum ist Index 7 ungültig?** Weil das Zählen bei 0 beginnt, also:
+- Index 0 = 1. Element
+- Index 6 = 7. Element (letztes)
+- Index 7 = existiert nicht!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 5. Array Traversal Methods
+## 5. Array-Durchlaufmethoden
 
-"Traversal" means visiting each element in the array, usually to process or display it.
+"Durchlaufen" bedeutet, jedes Element im Array zu besuchen, normalerweise um es zu verarbeiten oder anzuzeigen.
 
-### Method 1: Standard For Loop
+### Methode 1: Standard-For-Schleife
 
-**When to use:** Need index, need to modify array, need control
+**Wann zu verwenden:** Index benötigt, Array modifizieren, Kontrolle benötigt
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8, -39,5, -41,2};
 
 for (int i = 0; i < temperatures.length; i++) {
-    System.out.println("[SOL " + (131 + i) + "] Temperature: " + temperatures[i]);
+    System.out.println("[SOL " + (131 + i) + "] Temperatur: " + temperatures[i]);
 }
 ```
 
-**Pattern:**
+**Muster:**
 ```java
 for (int i = 0; i < arrayName.length; i++) {
-    // Use arrayName[i] and/or i
+    // Verwende arrayName[i] und/oder i
 }
 ```
 
 
-[ASCII Diagram Description: Step-by-step visualization showing a loop index moving through an array, highlighting how the current element is accessed at each iteration.]
+[ASCII-Diagramm-Beschreibung: Schrittweise Visualisierung, die einen Schleifen-Index zeigt, der sich durch ein Array bewegt, und hervorhebt, wie auf das aktuelle Element bei jeder Iteration zugegriffen wird.]
 
-Array Traversal with For Loop:
+Array-Durchlauf mit For-Schleife:
 ==============================
 
-Step 1: i = 0                Step 2: i = 1
-   ↓                            ↓
+Schritt 1: i = 0                Schritt 2: i = 1
+   ↓                               ↓
 +------+------+------+      +------+------+------+
-| -42.5| -38.7| -45.2|      | -42.5| -38.7| -45.2|
+| -42,5| -38,7| -45,2|      | -42,5| -38,7| -45,2|
 +------+------+------+      +------+------+------+
   [o==o] -->                        [o==o] -->
 
-Processing temps[0]         Processing temps[1]
+Verarbeite temps[0]         Verarbeite temps[1]
 
-Step 3: i = 2                ...continues...
+Schritt 3: i = 2                ...setzt sich fort...
            ↓
 +------+------+------+
-| -42.5| -38.7| -45.2|
+| -42,5| -38,7| -45,2|
 +------+------+------+
               [o==o] -->
 
-Processing temps[2]
+Verarbeite temps[2]
 
-**Caption:** Loop index (i) moves through array positions, accessing each element in sequence with arrayName[i].
+**Beschriftung:** Schleifen-Index (i) bewegt sich durch Array-Positionen und greift auf jedes Element nacheinander mit arrayName[i] zu.
 
 
-**Why use i < array.length?**
-- Loop runs while i is 0, 1, 2, ..., length-1
-- Stops before reaching length (which would be out of bounds!)
+**Warum i < array.length verwenden?**
+- Schleife läuft, während i 0, 1, 2, ..., length-1 ist
+- Stoppt vor Erreichen von length (was außerhalb der Grenzen wäre!)
 
-**Use cases:**
-- Need index for calculations (like Sol number: 131 + i)
-- Modifying array elements
-- Skipping certain elements
-- Parallel array access (same index in multiple arrays)
-- Reverse traversal
+**Anwendungsfälle:**
+- Index für Berechnungen benötigt (wie Sol-Nummer: 131 + i)
+- Array-Elemente modifizieren
+- Bestimmte Elemente überspringen
+- Paralleler Array-Zugriff (gleicher Index in mehreren Arrays)
+- Umgekehrtes Durchlaufen
 
-### Method 2: Enhanced For-Each Loop
+### Methode 2: Erweiterte For-Each-Schleife
 
-**When to use:** Only need values, read-only, cleaner syntax
+**Wann zu verwenden:** Nur Werte benötigt, nur-lesend, sauberere Syntax
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8, -39,5, -41,2};
 
 for (double temp : temperatures) {
-    System.out.println("Temperature: " + temp);
+    System.out.println("Temperatur: " + temp);
 }
 ```
 
-**Pattern:**
+**Muster:**
 ```java
-for (dataType element : arrayName) {
-    // Use element directly (no index available)
+for (datentyp element : arrayName) {
+    // Verwende element direkt (kein Index verfügbar)
 }
 ```
 
-**How to read it:** "For each temp in temperatures..."
+**Wie man es liest:** "Für jedes temp in temperatures..."
 
-**Use cases:**
-- Calculating sum/average (only need values)
-- Searching for value (don't need position)
-- Displaying all values without indices
-- Any read-only operation
+**Anwendungsfälle:**
+- Summe/Durchschnitt berechnen (nur Werte benötigt)
+- Nach Wert suchen (Position nicht benötigt)
+- Alle Werte ohne Indizes anzeigen
+- Jede nur-lesende Operation
 
-**What you CANNOT do with for-each:**
-- Access the index/position
-- Modify array elements
-- Skip elements based on position
-- Traverse multiple arrays in parallel
+**Was du NICHT mit for-each tun kannst:**
+- Auf Index/Position zugreifen
+- Array-Elemente modifizieren
+- Elemente basierend auf Position überspringen
+- Mehrere Arrays parallel durchlaufen
 
---- Loop Comparison --------------------------------------------------------
+--- Schleifen-Vergleich --------------------------------------------------------
 
-### Decision Table: Which Loop to Use?
+### Entscheidungstabelle: Welche Schleife verwenden?
 
 
-[ASCII Diagram Description: Comparison table showing when to use standard for loop versus for-each loop for different array operations.]
+[ASCII-Diagramm-Beschreibung: Vergleichstabelle zeigt, wann Standard-for-Schleife vs. for-each-Schleife für verschiedene Array-Operationen zu verwenden ist.]
 
-For Loop vs For-Each Loop Decision Guide:
+For-Schleife vs. For-Each-Schleife-Entscheidungshilfe:
 =========================================
 
-Scenario                        Standard For    For-Each
+Szenario                        Standard-For    For-Each
 --------                        ------------    --------
-Need index for calculation           ✓             ✗
-Modifying array elements             ✓             ✗
-Only reading values                  ✓         ✓ (cleaner)
-Parallel array access                ✓             ✗
-Reverse traversal                    ✓             ✗
-Calculating sum/average              ✓         ✓ (cleaner)
-Skip elements by position            ✓             ✗
+Index für Berechnung benötigt        ✓             ✗
+Array-Elemente modifizieren          ✓             ✗
+Nur Werte lesen                      ✓         ✓ (sauberer)
+Paralleler Array-Zugriff             ✓             ✗
+Umgekehrtes Durchlaufen              ✓             ✗
+Summe/Durchschnitt berechnen         ✓         ✓ (sauberer)
+Elemente nach Position überspringen  ✓             ✗
 
-**Caption:** Choose standard for when you need index or modification; choose for-each for simple read-only operations.
+**Beschriftung:** Wähle Standard-for, wenn du Index oder Modifikation benötigst; wähle for-each für einfache nur-lesende Operationen.
 
 
-### Comparison Example
+### Vergleichsbeispiel
 
-**Task:** Display temperatures with Sol numbers
+**Aufgabe:** Temperaturen mit Sol-Nummern anzeigen
 
 ```java
-// MUST use standard for (need index for Sol number)
+// MUSS Standard-for verwenden (Index für Sol-Nummer benötigt)
 for (int i = 0; i < temperatures.length; i++) {
     System.out.println("[SOL " + (131 + i) + "] " + temperatures[i]);
 }
 ```
 
-**Task:** Calculate average temperature
+**Aufgabe:** Durchschnittstemperatur berechnen
 
 ```java
-// Can use for-each (only need values, cleaner)
-double total = 0.0;
+// Kann for-each verwenden (nur Werte benötigt, sauberer)
+double total = 0,0;
 for (double temp : temperatures) {
     total += temp;
 }
@@ -501,59 +501,59 @@ double average = total / temperatures.length;
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 6. Common Array Operations
+## 6. Häufige Array-Operationen
 
-### Operation 1: Finding Minimum Value
+### Operation 1: Minimalwert finden
 
-**Pattern:**
-1. Initialize min to first element (NOT to 0!)
-2. Loop through remaining elements
-3. If current element < min, update min
+**Muster:**
+1. Initialisiere min auf erstes Element (NICHT auf 0!)
+2. Durchlaufe verbleibende Elemente
+3. Wenn aktuelles Element < min, aktualisiere min
 
 
-[ASCII Diagram Description: Step-by-step visualization showing the process of finding the minimum value in an array, tracking comparisons and updates to the min variable.]
+[ASCII-Diagramm-Beschreibung: Schrittweise Visualisierung zeigt den Prozess, den Minimalwert in einem Array zu finden, Vergleiche und Aktualisierungen der min-Variable zu verfolgen.]
 
-Finding Minimum Value Algorithm:
+Algorithmus zum Finden des Minimalwerts:
 ================================
 
-Array: [-42.5, -38.7, -45.2, -40.1, -43.8]
+Array: [-42,5, -38,7, -45,2, -40,1, -43,8]
 
-Step 1: Initialize           Step 2: Compare i=1      Step 3: Compare i=2
-min = temps[0] = -42.5       -38.7 < -42.5?           -45.2 < -42.5?
-                             NO (keep -42.5)          YES (update!)
+Schritt 1: Initialisieren      Schritt 2: Vergleiche i=1    Schritt 3: Vergleiche i=2
+min = temps[0] = -42,5       -38,7 < -42,5?             -45,2 < -42,5?
+                             NEIN (behalte -42,5)       JA (aktualisiere!)
 
   +-------+                    +-------+                  +-------+
-  | -42.5 | <- min             | -42.5 | <- min           | -45.2 | <- NEW min
+  | -42,5 | <- min             | -42,5 | <- min           | -45,2 | <- NEUES min
   +-------+                    +-------+                  +-------+
      ↓                            ↓                          ↓
-  [-42.5, -38.7, -45.2, ...]  [-42.5, -38.7, -45.2, ...]  [-42.5, -38.7, -45.2, ...]
+  [-42,5, -38,7, -45,2, ...]  [-42,5, -38,7, -45,2, ...]  [-42,5, -38,7, -45,2, ...]
 
-...continues comparing remaining elements...
+...setzt Vergleich mit verbleibenden Elementen fort...
 
-Final Result: min = -45.2 (coldest temperature)
+Endergebnis: min = -45,2 (kälteste Temperatur)
 
-**Caption:** Initialize min to first element, then compare with each remaining element, updating when a smaller value is found.
+**Beschriftung:** Initialisiere min auf erstes Element, dann vergleiche mit jedem verbleibenden Element und aktualisiere, wenn ein kleinerer Wert gefunden wird.
 
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8};
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8};
 
-double minTemp = temperatures[0];  // Start with first element
+double minTemp = temperatures[0];  // Beginne mit erstem Element
 
-for (int i = 1; i < temperatures.length; i++) {  // Start at i=1
+for (int i = 1; i < temperatures.length; i++) {  // Beginne bei i=1
     if (temperatures[i] < minTemp) {
         minTemp = temperatures[i];
     }
 }
 
-System.out.println("Coldest temperature: " + minTemp);  // -45.2
+System.out.println("Kälteste Temperatur: " + minTemp);  // -45,2
 ```
 
-**Why initialize to temperatures[0]?**
-- Ensures min is an actual array value
-- Works even if all values are negative (initializing to 0 wouldn't!)
+**Warum auf temperatures[0] initialisieren?**
+- Stellt sicher, dass min ein tatsächlicher Array-Wert ist
+- Funktioniert auch wenn alle Werte negativ sind (Initialisierung auf 0 würde nicht funktionieren!)
 
-**Tracking index too:**
+**Index auch verfolgen:**
 ```java
 double minTemp = temperatures[0];
 int minIndex = 0;
@@ -565,12 +565,12 @@ for (int i = 1; i < temperatures.length; i++) {
     }
 }
 
-System.out.println("Coldest: " + minTemp + " at index " + minIndex);
+System.out.println("Kälteste: " + minTemp + " bei Index " + minIndex);
 ```
 
-### Operation 2: Finding Maximum Value
+### Operation 2: Maximalwert finden
 
-**Pattern:** Same as minimum, but use `>` instead of `<`
+**Muster:** Gleich wie Minimum, aber verwende `>` statt `<`
 
 ```java
 double maxTemp = temperatures[0];
@@ -583,158 +583,158 @@ for (int i = 1; i < temperatures.length; i++) {
     }
 }
 
-System.out.println("Warmest: " + maxTemp + " at index " + maxIndex);
+System.out.println("Wärmste: " + maxTemp + " bei Index " + maxIndex);
 ```
 
-### Operation 3: Calculating Average
+### Operation 3: Durchschnitt berechnen
 
-**Pattern:** Sum all elements, then divide by count
+**Muster:** Summiere alle Elemente, dann dividiere durch Anzahl
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8};
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8};
 
-double total = 0.0;
+double total = 0,0;
 for (int i = 0; i < temperatures.length; i++) {
     total += temperatures[i];
 }
 
 double average = total / temperatures.length;
-System.out.println("Average: " + average);  // -42.06
+System.out.println("Durchschnitt: " + average);  // -42,06
 ```
 
-**With for-each (cleaner):**
+**Mit for-each (sauberer):**
 ```java
-double total = 0.0;
+double total = 0,0;
 for (double temp : temperatures) {
     total += temp;
 }
 double average = total / temperatures.length;
 ```
 
-**This is the ACCUMULATOR PATTERN from Lesson 3!**
-- Initialize before loop: `total = 0.0`
-- Accumulate inside loop: `total += temp`
-- Use after loop: `average = total / count`
+**Das ist das AKKUMULATOR-MUSTER aus Lektion 3!**
+- Initialisiere vor Schleife: `total = 0,0`
+- Akkumuliere in Schleife: `total += temp`
+- Verwende nach Schleife: `average = total / count`
 
-### Operation 4: Linear Search
+### Operation 4: Lineare Suche
 
-**Pattern:** Find if value exists, optionally track position
+**Muster:** Finde, ob Wert existiert, optional Position verfolgen
 
 
-[ASCII Diagram Description: Linear search visualization showing sequential element-by-element comparison until the target value is found or the end is reached.]
+[ASCII-Diagramm-Beschreibung: Lineare Such-Visualisierung zeigt sequenziellen Element-für-Element-Vergleich, bis der Zielwert gefunden oder das Ende erreicht ist.]
 
-Linear Search Process:
+Linearer Suchprozess:
 =====================
 
-Searching for: -40.1
+Suche nach: -40,1
 
-Array: [-42.5, -38.7, -45.2, -40.1, -43.8]
+Array: [-42,5, -38,7, -45,2, -40,1, -43,8]
 
-Step 1:                  Step 2:                  Step 3:
-  ↓                        ↓                        ↓
-[-42.5, -38.7, -45.2, -40.1, -43.8]    [-42.5, -38.7, -45.2, -40.1, -43.8]    [-42.5, -38.7, -45.2, -40.1, -43.8]
-  ≠ -40.1                    ≠ -40.1                    ≠ -40.1
-  Continue -->               Continue -->               Continue -->
+Schritt 1:                  Schritt 2:                  Schritt 3:
+  ↓                           ↓                           ↓
+[-42,5, -38,7, -45,2, -40,1, -43,8]    [-42,5, -38,7, -45,2, -40,1, -43,8]    [-42,5, -38,7, -45,2, -40,1, -43,8]
+  ≠ -40,1                       ≠ -40,1                       ≠ -40,1
+  Weiter -->                    Weiter -->                    Weiter -->
 
-Step 4:
+Schritt 4:
            ↓
-[-42.5, -38.7, -45.2, -40.1, -43.8]
-                      = -40.1  ✓ FOUND at index 3!
+[-42,5, -38,7, -45,2, -40,1, -43,8]
+                      = -40,1  ✓ GEFUNDEN bei Index 3!
 
-**Caption:** Linear search examines each element sequentially until the target is found or the array ends.
+**Beschriftung:** Lineare Suche untersucht jedes Element sequenziell, bis das Ziel gefunden wird oder das Array endet.
 
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8};
-double searchValue = -40.1;
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8};
+double searchValue = -40,1;
 
 boolean found = false;
-int foundIndex = -1;  // -1 means "not found"
+int foundIndex = -1;  // -1 bedeutet "nicht gefunden"
 
 for (int i = 0; i < temperatures.length; i++) {
     if (temperatures[i] == searchValue) {
         found = true;
         foundIndex = i;
-        break;  // Stop searching after first match
+        break;  // Suche nach erstem Treffer stoppen
     }
 }
 
 if (found) {
-    System.out.println("Found " + searchValue + " at index " + foundIndex);
+    System.out.println("Gefunden " + searchValue + " bei Index " + foundIndex);
 } else {
-    System.out.println(searchValue + " not found");
+    System.out.println(searchValue + " nicht gefunden");
 }
 ```
 
-**Why use break?** Efficiency - no need to keep searching after finding match!
+**Warum break verwenden?** Effizienz - keine Notwendigkeit weiterzusuchen nach Finden eines Treffers!
 
-### Operation 5: Counting with Criteria
+### Operation 5: Zählen mit Kriterien
 
-**Pattern:** Counter + conditional check
+**Muster:** Zähler + bedingte Prüfung
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8};
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8};
 int count = 0;
 
 for (int i = 0; i < temperatures.length; i++) {
-    if (temperatures[i] < -42.0) {
+    if (temperatures[i] < -42,0) {
         count++;
     }
 }
 
-System.out.println("Temperatures below -42°C: " + count);  // 3
+System.out.println("Temperaturen unter -42°C: " + count);  // 3
 ```
 
-**This combines arrays with conditionals (Lesson 2)!**
+**Das kombiniert Arrays mit Bedingungen (Lektion 2)!**
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 7. Accumulator Pattern with Arrays
+## 7. Akkumulator-Muster mit Arrays
 
-The **accumulator pattern** from Lesson 3 is fundamental to array processing!
+Das **Akkumulator-Muster** aus Lektion 3 ist fundamental für die Array-Verarbeitung!
 
-### Pattern Structure
+### Musterstruktur
 
-1. **Initialize** accumulator before loop
-2. **Update** accumulator inside loop
-3. **Use** accumulator after loop
+1. **Initialisiere** Akkumulator vor Schleife
+2. **Aktualisiere** Akkumulator in Schleife
+3. **Verwende** Akkumulator nach Schleife
 
-### Example: Sum and Average
+### Beispiel: Summe und Durchschnitt
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8};
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8};
 
-// Step 1: Initialize
-double totalTemp = 0.0;
+// Schritt 1: Initialisieren
+double totalTemp = 0,0;
 
-// Step 2: Accumulate in loop
+// Schritt 2: In Schleife akkumulieren
 for (double temp : temperatures) {
     totalTemp += temp;
 }
 
-// Step 3: Use after loop
+// Schritt 3: Nach Schleife verwenden
 double average = totalTemp / temperatures.length;
-System.out.println("Average: " + average);
+System.out.println("Durchschnitt: " + average);
 ```
 
-### Multiple Accumulators
+### Mehrere Akkumulatoren
 
-You can use multiple accumulators simultaneously:
+Du kannst mehrere Akkumulatoren gleichzeitig verwenden:
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8};
+double[] temperatures = {-42,5, -38,7, -45,2, -40,1, -43,8};
 
-double totalTemp = 0.0;
-int coldCount = 0;     // Count below -42
-int moderateCount = 0; // Count between -42 and -40
-int warmCount = 0;     // Count above -40
+double totalTemp = 0,0;
+int coldCount = 0;     // Anzahl unter -42
+int moderateCount = 0; // Anzahl zwischen -42 und -40
+int warmCount = 0;     // Anzahl über -40
 
 for (double temp : temperatures) {
     totalTemp += temp;
 
-    if (temp < -42.0) {
+    if (temp < -42,0) {
         coldCount++;
-    } else if (temp < -40.0) {
+    } else if (temp < -40,0) {
         moderateCount++;
     } else {
         warmCount++;
@@ -742,75 +742,75 @@ for (double temp : temperatures) {
 }
 
 double average = totalTemp / temperatures.length;
-System.out.println("Average: " + average);
-System.out.println("Cold: " + coldCount + ", Moderate: " + moderateCount + ", Warm: " + warmCount);
+System.out.println("Durchschnitt: " + average);
+System.out.println("Kalt: " + coldCount + ", Moderat: " + moderateCount + ", Warm: " + warmCount);
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 8. Parallel Arrays
+## 8. Parallele Arrays
 
-**Parallel arrays** are multiple arrays where the same index refers to related data.
+**Parallele Arrays** sind mehrere Arrays, bei denen derselbe Index auf verwandte Daten verweist.
 
-### Concept
+### Konzept
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2};
-double[] radiation = {0.25, 0.30, 0.28};
+double[] temperatures = {-42,5, -38,7, -45,2};
+double[] radiation = {0,25, 0,30, 0,28};
 
-// temperatures[0] and radiation[0] both refer to Sol 131
-// temperatures[1] and radiation[1] both refer to Sol 132
-// Same index = same time point!
+// temperatures[0] und radiation[0] beziehen sich beide auf Sol 131
+// temperatures[1] und radiation[1] beziehen sich beide auf Sol 132
+// Gleicher Index = gleicher Zeitpunkt!
 ```
 
 
-[ASCII Diagram Description: Parallel arrays diagram showing two synchronized arrays where the same index in each array refers to related data from the same time point.]
+[ASCII-Diagramm-Beschreibung: Parallele Arrays-Diagramm zeigt zwei synchronisierte Arrays, bei denen derselbe Index in jedem Array auf verwandte Daten vom selben Zeitpunkt verweist.]
 
-Parallel Arrays Synchronization:
+Parallele Arrays-Synchronisation:
 ================================
 
-  [===]  Sensor Package - Multiple readings per Sol
+  [===]  Sensor-Paket - Mehrere Messungen pro Sol
   | o |
   |---|
   [___]
 
 Index:           0        1        2
               +--------+--------+--------+
-temperatures: | -42.5  | -38.7  | -45.2  |  (Sol 131, 132, 133)
+temperatures: | -42,5  | -38,7  | -45,2  |  (Sol 131, 132, 133)
               +--------+--------+--------+
                   ||       ||       ||
-                  ||       ||       ||  Same index = Same Sol
+                  ||       ||       ||  Gleicher Index = Gleicher Sol
                   \/       \/       \/
               +--------+--------+--------+
-radiation:    |  0.25  |  0.30  |  0.28  |  (Sol 131, 132, 133)
+radiation:    |  0,25  |  0,30  |  0,28  |  (Sol 131, 132, 133)
               +--------+--------+--------+
 
-**Caption:** Parallel arrays maintain synchronization: same index across arrays refers to related data from the same observation point.
+**Beschriftung:** Parallele Arrays bewahren Synchronisation: gleicher Index über Arrays hinweg verweist auf verwandte Daten vom selben Beobachtungspunkt.
 
 
-### Synchronized Traversal
+### Synchronisiertes Durchlaufen
 
 ```java
-double[] temperatures = {-42.5, -38.7, -45.2};
-double[] radiation = {0.25, 0.30, 0.28};
+double[] temperatures = {-42,5, -38,7, -45,2};
+double[] radiation = {0,25, 0,30, 0,28};
 
 for (int i = 0; i < temperatures.length; i++) {
     System.out.println("[SOL " + (131 + i) + "] Temp: " + temperatures[i] +
-                       ", Radiation: " + radiation[i]);
+                       ", Strahlung: " + radiation[i]);
 }
 ```
 
-**Output:**
+**Ausgabe:**
 ```
-[SOL 131] Temp: -42.5, Radiation: 0.25
-[SOL 132] Temp: -38.7, Radiation: 0.30
-[SOL 133] Temp: -45.2, Radiation: 0.28
+[SOL 131] Temp: -42,5, Strahlung: 0,25
+[SOL 132] Temp: -38,7, Strahlung: 0,30
+[SOL 133] Temp: -45,2, Strahlung: 0,28
 ```
 
-### Combined Analysis
+### Kombinierte Analyse
 
 ```java
-// Find Sol with highest combined sensor reading
+// Finde Sol mit höchstem kombinierten Sensorwert
 double maxCombined = temperatures[0] + radiation[0];
 int maxSol = 0;
 
@@ -822,79 +822,79 @@ for (int i = 1; i < temperatures.length; i++) {
     }
 }
 
-System.out.println("Highest combined reading: Sol " + (131 + maxSol));
+System.out.println("Höchster kombinierter Wert: Sol " + (131 + maxSol));
 ```
 
 +-----------------------------------------------------------------------------+
-| WARNING: Both arrays MUST have the same length for synchronization!        |
+| WARNUNG: Beide Arrays MÜSSEN die gleiche Länge haben für Synchronisation!  |
 +-----------------------------------------------------------------------------+
 
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 9. 2D Arrays Introduction
+## 9. 2D-Arrays-Einführung
 
-### What is a 2D Array?
+### Was ist ein 2D-Array?
 
-A **2D array** is an array of arrays - think of it as a grid or table with rows and columns.
+Ein **2D-Array** ist ein Array von Arrays - stell es dir als Gitter oder Tabelle mit Zeilen und Spalten vor.
 
-**1D Array (row):**
+**1D-Array (Zeile):**
 ```
 [120, 115, 110, 105]
 ```
 
-**2D Array (grid):**
+**2D-Array (Gitter):**
 ```
-       Col 0  Col 1  Col 2  Col 3
-Row 0:  120    115    110    105
-Row 1:  125    130    120    115
-Row 2:  135    140    145    140
+       Spalte 0  Spalte 1  Spalte 2  Spalte 3
+Zeile 0:  120    115    110    105
+Zeile 1:  125    130    120    115
+Zeile 2:  135    140    145    140
 ```
 
 
-[ASCII Diagram Description: 2D array visualization showing grid structure with labeled rows and columns, demonstrating how to access elements using row and column indices.]
+[ASCII-Diagramm-Beschreibung: 2D-Array-Visualisierung zeigt Gitterstruktur mit beschrifteten Zeilen und Spalten und demonstriert, wie auf Elemente mit Zeilen- und Spaltenindizes zugegriffen wird.]
 
-2D Array Structure (Terrain Elevation Grid):
+2D-Array-Struktur (Gelände-Höhen-Gitter):
 ============================================
 
-              Column Indices
+              Spaltenindizes
                  ↓  ↓  ↓  ↓
-           Col: 0  1  2  3
+           Sp.: 0  1  2  3
                 +--+--+--+--+
-Row 0:          |120|115|110|105|  ← terrainGrid[0]
+Zeile 0:        |120|115|110|105|  ← terrainGrid[0]
                 +--+--+--+--+
-Row 1:          |125|130|120|115|  ← terrainGrid[1]
+Zeile 1:        |125|130|120|115|  ← terrainGrid[1]
                 +--+--+--+--+
-Row 2:          |135|140|145|140|  ← terrainGrid[2]
+Zeile 2:        |135|140|145|140|  ← terrainGrid[2]
                 +--+--+--+--+
                  ↑
-              Row Indices
+              Zeilenindizes
 
-Access: terrainGrid[row][column]
-Example: terrainGrid[1][2] = 120
+Zugriff: terrainGrid[zeile][spalte]
+Beispiel: terrainGrid[1][2] = 120
 
-**Caption:** 2D arrays are accessed using [row][column] notation. Each row is itself an array.
+**Beschriftung:** 2D-Arrays werden mit [zeile][spalte]-Notation zugegriffen. Jede Zeile ist selbst ein Array.
 
 
-### Declaration and Initialization
+### Deklaration und Initialisierung
 
 ```java
-// Method 1: Literal initialization
+// Methode 1: Literal-Initialisierung
 int[][] terrainGrid = {
-    {120, 115, 110, 105},  // Row 0
-    {125, 130, 120, 115},  // Row 1
-    {135, 140, 145, 140}   // Row 2
+    {120, 115, 110, 105},  // Zeile 0
+    {125, 130, 120, 115},  // Zeile 1
+    {135, 140, 145, 140}   // Zeile 2
 };
 
-// Method 2: Declare with size, populate later
-int[][] grid = new int[3][4];  // 3 rows, 4 columns
+// Methode 2: Mit Größe deklarieren, später füllen
+int[][] grid = new int[3][4];  // 3 Zeilen, 4 Spalten
 grid[0][0] = 120;
 grid[0][1] = 115;
-// etc.
+// usw.
 ```
 
-### Accessing Elements
+### Zugriff auf Elemente
 
-**Syntax:** `arrayName[row][column]`
+**Syntax:** `arrayName[zeile][spalte]`
 
 ```java
 int[][] terrainGrid = {
@@ -910,22 +910,22 @@ int middleCenter = terrainGrid[1][1]; // 130
 ```
 
 +-----------------------------------------------------------------------------+
-| TIP: Remember [row][column] NOT [column][row]!                             |
+| TIPP: Merke [zeile][spalte] NICHT [spalte][zeile]!                         |
 +-----------------------------------------------------------------------------+
 
-### Dimensions
+### Dimensionen
 
 ```java
-int numRows = terrainGrid.length;           // 3 (number of rows)
-int numCols = terrainGrid[0].length;        // 4 (number of columns in row 0)
-int totalCells = numRows * numCols;         // 12 (total cells)
+int numRows = terrainGrid.length;           // 3 (Anzahl Zeilen)
+int numCols = terrainGrid[0].length;        // 4 (Anzahl Spalten in Zeile 0)
+int totalCells = numRows * numCols;         // 12 (Gesamtzellen)
 ```
 
-### Nested Loop Traversal
+### Verschachtelte Schleifen-Durchlauf
 
-**Pattern:**
-- **Outer loop:** Processes each row
-- **Inner loop:** Processes each column in that row
+**Muster:**
+- **Äußere Schleife:** Verarbeitet jede Zeile
+- **Innere Schleife:** Verarbeitet jede Spalte in dieser Zeile
 
 ```java
 int[][] terrainGrid = {
@@ -934,23 +934,23 @@ int[][] terrainGrid = {
     {135, 140, 145, 140}
 };
 
-// Display all elements
+// Alle Elemente anzeigen
 for (int row = 0; row < terrainGrid.length; row++) {
     for (int col = 0; col < terrainGrid[row].length; col++) {
         System.out.print(terrainGrid[row][col] + " ");
     }
-    System.out.println();  // New line after each row
+    System.out.println();  // Neue Zeile nach jeder Zeile
 }
 ```
 
-**Output:**
+**Ausgabe:**
 ```
 120 115 110 105
 125 130 120 115
 135 140 145 140
 ```
 
-### Finding Max in 2D Array
+### Maximum in 2D-Array finden
 
 ```java
 int max = terrainGrid[0][0];
@@ -967,638 +967,687 @@ for (int row = 0; row < terrainGrid.length; row++) {
     }
 }
 
-System.out.println("Max: " + max + " at [" + maxRow + "," + maxCol + "]");
+System.out.println("Max: " + max + " bei [" + maxRow + "," + maxCol + "]");
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 10. Integration with Previous Lessons
+## 10. Integration mit vorherigen Lektionen
 
-Arrays don't exist in isolation - they integrate with everything you've learned!
+Arrays existieren nicht isoliert - sie integrieren sich mit allem, was du gelernt hast!
 
-### Integration with Lesson 1 (Variables)
+### Integration mit Lektion 1 (Variablen)
 
-**Multiple accumulators:**
+**Verwendete Konzepte:**
+- Ganzzahl-Variablen für Indizes (`low`, `high`, `mid`, `i`)
+- Boolean-Flags zum Verfolgen (`found`)
+- Variablenbenennung-Konventionen (camelCase)
+- Sentinel-Werte (`-1` für nicht gefunden)
+
+**Beispiel:**
 ```java
-double totalTemp = 0.0;
+int low = 0;              // Lektion 1: Ganzzahl-Variable
+int high = array.length - 1;
+boolean found = false;    // Lektion 1: Boolean-Flag
+int result = -1;          // Lektion 1: Sentinel-Wert
+```
+
+### Integration mit Lektion 2 (Bedingungen)
+
+**Verwendete Konzepte:**
+- Vergleichsoperatoren (`==`, `<`, `>`)
+- If-else-Logik für Algorithmusauswahl
+- Mehrfach-Verzweigungen in binärer Suche
+- Boolean-Logik für gefunden/nicht gefunden-Prüfungen
+
+**Beispiel:**
+```java
+for (int i = 0; i < temperatures.length; i++) {
+    if (temperatures[i] < -50,0) {
+        System.out.println("KRITISCH: Extreme Kälte erkannt!");
+    } else if (temperatures[i] < -40,0) {
+        System.out.println("WARNUNG: Kalte Temperatur");
+    } else {
+        System.out.println("Temperatur normal");
+    }
+}
+```
+
+**Multi-Kriterien-Filterung:**
+```java
+for (int i = 0; i < temperatures.length; i++) {
+    if (temperatures[i] < -45,0 && i < temperatures.length / 2) {
+        // Kalte Temperatur in erster Hälfte des Datensatzes
+        System.out.println("Früher Missions-Kältespitze bei Index " + i);
+    }
+}
+```
+
+### Integration mit Lektion 3 (Schleifen)
+
+**Verwendete Konzepte:**
+- For-Schleifen für Array-Durchlauf
+- While-Schleifen für binäre Such-Grenzen
+- Schleifenbedingungen und -beendigung
+- Break-Anweisung für frühe Beendigung
+
+**Beispiel (Lineare Suche mit For-Schleife):**
+```java
+for (int i = 0; i < array.length; i++) {  // Lektion 3: for-Schleife
+    if (array[i] == target) {
+        return i;
+        // Könnte break hier verwenden (Lektion 3-Konzept)
+    }
+}
+```
+
+**Beispiel (Binäre Suche mit While-Schleife):**
+```java
+while (low <= high) {  // Lektion 3: while-Schleife mit dynamischer Bedingung
+    int mid = (low + high) / 2;
+    // Such-Logik...
+    // Grenzaktualisierungen ändern low/high, beeinflussen Schleifenbedingung
+}
+```
+
+### Integration mit Lektion 4 (Arrays)
+
+**Verwendete Konzepte:**
+- Array-Deklaration und -Initialisierung
+- Array-Indizierung (`array[i]`, `array[mid]`)
+- `array.length`-Eigenschaft für Grenzen
+- Array-Durchlaufmuster
+- Nullbasierte Indizierung
+
+**Beispiel:**
+```java
+int[] sensorData = {45, 23, 67, 12, 89};  // Lektion 4: Array-Initialisierung
+
+for (int i = 0; i < sensorData.length; i++) {  // Lektion 4: array.length
+    if (sensorData[i] == target) {             // Lektion 4: Array-Indizierung
+        return i;                               // Lektion 4: nullbasierter Index
+    }
+}
+```
+
+**Lektion 4 Übung 3-Muster wiederverwendet:**
+```java
+// Lektion 4 lehrte dieses Muster zum Filtern
+// Lektion 6 verwendet es zum Suchen mit Filterung (Übung 4)
 int count = 0;
-double maxTemp = temperatures[0];
-boolean anomalyDetected = false;
-```
-
-**Type-appropriate storage:**
-```java
-double[] temperatures;  // Decimal values
-int[] solNumbers;       // Whole numbers
-String[] statusCodes;   // Text data
-boolean[] safetyFlags;  // True/false values
-```
-
-### Integration with Lesson 2 (Conditionals)
-
-**Threshold checking:**
-```java
 for (int i = 0; i < temperatures.length; i++) {
-    if (temperatures[i] < -50.0) {
-        System.out.println("CRITICAL: Extreme cold detected!");
-    } else if (temperatures[i] < -40.0) {
-        System.out.println("WARNING: Cold temperature");
+    if (temperatures[i] > threshold) {  // Filterbedingung
+        count++;
+        // Könnte hier auch nach spezifischen Werten suchen
+    }
+}
+```
+
+### Vollständiges Integrationsbeispiel
+
+```java
+// Temperaturdaten analysieren und Status bestimmen
+//
+// INTEGRATION:
+// - Lektion 1 (Variablen): Lokale Variablen, Typen
+// - Lektion 2 (Bedingungen): Sicherheitsprüfungen, Entscheidungen
+// - Lektion 3 (Schleifen): Array-Durchlauf, Akkumulation
+// - Lektion 4 (Arrays): Array-Parameter, Verarbeitung
+// - Lektion 5 (Methoden): Modulare Organisation
+public void analyzeTemperatureData(double[] temperatures) {
+    // Lektion 1: Variablen mit geeigneten Typen
+    double sum = 0,0;
+    double min = temperatures[0];
+    double max = temperatures[0];
+    int dangerousCount = 0;
+
+    // Lektion 3: Schleife zur Datenverarbeitung
+    // Lektion 4: Array-Durchlauf
+    for (double temp : temperatures) {
+        // Lektion 3: Akkumulator-Muster
+        sum += temp;
+
+        // Lektion 2: Bedingte Vergleiche
+        if (temp < min) {
+            min = temp;
+        }
+        if (temp > max) {
+            max = temp;
+        }
+
+        // Lektion 2: Bedingtes Zählen
+        if (temp < -45,0 || temp > 0,0) {
+            dangerousCount++;
+        }
+    }
+
+    // Lektion 1: Durchschnitt berechnen
+    double average = sum / temperatures.length;
+
+    // Ergebnisse anzeigen (Lektion 5: void-Methode zeigt an)
+    System.out.println("Temperaturanalyse:");
+    System.out.println("  Minimum: " + min + " °C");
+    System.out.println("  Maximum: " + max + " °C");
+    System.out.println("  Durchschnitt: " + String.format("%.1f", average) + " °C");
+    System.out.println("  Gefährliche Messwerte: " + dangerousCount);
+
+    // Lektion 2: Entscheidung basierend auf Analyse
+    if (dangerousCount > 0) {
+        System.out.println("  STATUS: VORSICHT - Extreme Temperaturen erkannt");
     } else {
-        System.out.println("Temperature normal");
+        System.out.println("  STATUS: Alle Temperaturen im sicheren Bereich");
     }
 }
 ```
 
-**Multi-criteria filtering:**
-```java
-for (int i = 0; i < temperatures.length; i++) {
-    if (temperatures[i] < -45.0 && i < temperatures.length / 2) {
-        // Cold temperature in first half of dataset
-        System.out.println("Early mission cold spike at index " + i);
-    }
-}
-```
-
-### Integration with Lesson 3 (Loops)
-
-**For loop traversal:**
-```java
-for (int i = 0; i < temperatures.length; i++) {
-    // Process each temperature
-}
-```
-
-**Accumulator pattern:**
-```java
-double total = 0.0;
-for (double temp : temperatures) {
-    total += temp;
-}
-double average = total / temperatures.length;
-```
-
-**Nested loops for 2D arrays:**
-```java
-for (int row = 0; row < grid.length; row++) {
-    for (int col = 0; col < grid[row].length; col++) {
-        // Process grid[row][col]
-    }
-}
-```
-
-### Complete Integration Example
-
-```java
-// Combining all lessons: Analyze temperature data for anomalies
-
-double[] temperatures = {-55.2, -42.1, -48.7, -39.3, -44.5, -41.2, -36.8};
-
-// LESSON 1: Variables - multiple accumulators
-double totalTemp = 0.0;
-int coldCount = 0;
-int normalCount = 0;
-boolean criticalFound = false;
-
-// LESSON 3: Loop - array traversal
-for (int i = 0; i < temperatures.length; i++) {
-
-    // LESSON 1: Accumulator
-    totalTemp += temperatures[i];
-
-    // LESSON 2: Conditionals - categorize
-    if (temperatures[i] < -50.0) {
-        coldCount++;
-        criticalFound = true;
-        System.out.println("[SOL " + (131 + i) + "] CRITICAL: " + temperatures[i]);
-    } else if (temperatures[i] < -40.0) {
-        coldCount++;
-    } else {
-        normalCount++;
-    }
-}
-
-// LESSON 4: Array operations
-double average = totalTemp / temperatures.length;
-
-// Display results
-System.out.println("Average: " + average);
-System.out.println("Cold readings: " + coldCount);
-System.out.println("Normal readings: " + normalCount);
-System.out.println("Critical alert: " + (criticalFound ? "YES" : "NO"));
-```
-
-This example combines:
-- **Lesson 1:** Variables (accumulators, flags)
-- **Lesson 2:** Conditionals (threshold checks, categorization)
-- **Lesson 3:** Loops (for loop, accumulator pattern)
-- **Lesson 4:** Arrays (traversal, operations, integration)
+Diese eine Methode demonstriert Beherrschung aller fünf Lektionen!
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 11. Common Array Pitfalls
+## 11. Häufige Array-Fallstricke
 
-Understanding common mistakes helps you avoid them!
+Das Verstehen häufiger Fehler hilft dir, sie zu vermeiden!
 
-### Pitfall 1: ArrayIndexOutOfBoundsException
+### Fallstrick 1: ArrayIndexOutOfBoundsException
 
-**Problem:** Accessing index outside valid range [0, length-1]
+**Problem:** Zugriff auf Index außerhalb des gültigen Bereichs [0, length-1]
 
 ```java
-double[] temps = new double[7];  // Valid indices: 0-6
+double[] temps = new double[7];  // Gültige Indizes: 0-6
 
-double last = temps[7];  // ❌ ERROR! Index 7 doesn't exist!
+double last = temps[7];  // ❌ FEHLER! Index 7 existiert nicht!
 ```
 
-**Error message:**
+**Fehlermeldung:**
 ```
 java.lang.ArrayIndexOutOfBoundsException: Index 7 out of bounds for length 7
 ```
 
-**Why it happens:**
-- Array has 7 elements: indices 0, 1, 2, 3, 4, 5, 6
-- Index 7 is the 8th element, which doesn't exist!
-- Zero-based indexing confusion
+**Warum es passiert:**
+- Array hat 7 Elemente: Indizes 0, 1, 2, 3, 4, 5, 6
+- Index 7 ist das 8. Element, das nicht existiert!
+- Verwirrung durch nullbasierte Indizierung
 
-**Prevention:**
+**Prävention:**
 ```java
-// ✅ CORRECT: Use < array.length
+// ✅ RICHTIG: Verwende < array.length
 for (int i = 0; i < temps.length; i++) {
     System.out.println(temps[i]);
 }
 
-// ❌ WRONG: Using <= would try temps[7]
+// ❌ FALSCH: Verwendung von <= würde temps[7] versuchen
 for (int i = 0; i <= temps.length; i++) {
-    System.out.println(temps[i]);  // Crashes when i=7!
+    System.out.println(temps[i]);  // Stürzt ab wenn i=7!
 }
 ```
 
-**Always remember:**
-- Valid range: `0` to `array.length - 1`
-- Loop condition: `i < array.length` (NOT `i <= array.length`)
+**Immer daran denken:**
+- Gültiger Bereich: `0` bis `array.length - 1`
+- Schleifenbedingung: `i < array.length` (NICHT `i <= array.length`)
 
-### Pitfall 2: Off-By-One Errors
+### Fallstrick 2: Off-By-One-Fehler
 
-**Problem:** Loop runs one too many or one too few times
+**Problem:** Schleife läuft zu oft oder zu selten
 
 ```java
-// ❌ WRONG: Runs 8 times (0-7), crashes on temps[7]
+// ❌ FALSCH: Läuft 8 Mal (0-7), stürzt bei temps[7] ab
 for (int i = 0; i <= temps.length; i++) {
     System.out.println(temps[i]);
 }
 
-// ✅ CORRECT: Runs 7 times (0-6)
+// ✅ RICHTIG: Läuft 7 Mal (0-6)
 for (int i = 0; i < temps.length; i++) {
     System.out.println(temps[i]);
 }
 ```
 
-**Another example:**
+**Anderes Beispiel:**
 ```java
-// ❌ WRONG: Misses last element
+// ❌ FALSCH: Verpasst letztes Element
 for (int i = 0; i < temps.length - 1; i++) {
-    // Only processes indices 0-5, skips index 6!
+    // Verarbeitet nur Indizes 0-5, überspringt Index 6!
 }
 
-// ✅ CORRECT: Processes all elements
+// ✅ RICHTIG: Verarbeitet alle Elemente
 for (int i = 0; i < temps.length; i++) {
-    // Processes indices 0-6
+    // Verarbeitet Indizes 0-6
 }
 ```
 
-**Prevention:**
-- Use `i < array.length` as standard pattern
-- Understand that length is "count", not "last index"
-- Last valid index is always `length - 1`
+**Prävention:**
+- Verwende `i < array.length` als Standardmuster
+- Verstehe, dass length "Anzahl" ist, nicht "letzter Index"
+- Letzter gültiger Index ist immer `length - 1`
 
-### Pitfall 3: Forgetting Zero-Based Indexing
+### Fallstrick 3: Nullbasierte Indizierung vergessen
 
-**Problem:** Thinking first element is at index 1
+**Problem:** Denken, erstes Element ist bei Index 1
 
 ```java
-double[] temps = {-42.5, -38.7, -45.2, -40.1, -43.8};
+double[] temps = {-42,5, -38,7, -45,2, -40,1, -43,8};
 
-// ❌ WRONG mental model: "5 elements = indices 1-5"
-// ✅ CORRECT: 5 elements = indices 0-4
+// ❌ FALSCHES mentales Modell: "5 Elemente = Indizes 1-5"
+// ✅ RICHTIG: 5 Elemente = Indizes 0-4
 
-double first = temps[1];  // ❌ Gets SECOND element!
-double first = temps[0];  // ✅ Gets first element
+double first = temps[1];  // ❌ Holt ZWEITES Element!
+double first = temps[0];  // ✅ Holt erstes Element
 ```
 
-**Why zero-based?**
-Think of index as "offset from beginning":
-- Index 0: No offset (first element)
-- Index 1: 1 position offset (second element)
-- Index 4: 4 positions offset (fifth element)
+**Warum nullbasiert?**
+Denke an Index als "Offset vom Anfang":
+- Index 0: Kein Offset (erstes Element)
+- Index 1: 1 Position Offset (zweites Element)
+- Index 4: 4 Positionen Offset (fünftes Element)
 
-**Prevention:**
-- Always remember: First = 0, Last = length-1
-- Visualize array with index numbers above elements
-- Practice with small examples
+**Prävention:**
+- Immer daran denken: Erstes = 0, Letztes = length-1
+- Array mit Indexnummern über Elementen visualisieren
+- Mit kleinen Beispielen üben
 
-### Pitfall 4: Confusing array.length vs String.length()
+### Fallstrick 4: array.length vs String.length() verwechseln
 
-**Problem:** Mixing syntax (property vs method)
+**Problem:** Syntax mischen (Eigenschaft vs. Methode)
 
 ```java
 double[] temps = new double[7];
 String mission = "Mars";
 
-// ✅ CORRECT:
-int arraySize = temps.length;      // NO parentheses (property)
-int stringSize = mission.length(); // WITH parentheses (method)
+// ✅ RICHTIG:
+int arraySize = temps.length;      // KEINE Klammern (Eigenschaft)
+int stringSize = mission.length(); // MIT Klammern (Methode)
 
-// ❌ WRONG:
-int wrong1 = temps.length();       // ERROR! Arrays don't have length()
-int wrong2 = mission.length;       // ERROR! Strings don't have length property
+// ❌ FALSCH:
+int wrong1 = temps.length();       // FEHLER! Arrays haben keine length()
+int wrong2 = mission.length;       // FEHLER! Strings haben keine length-Eigenschaft
 ```
 
-**Why the difference?**
-- Arrays: `.length` is a public field (property)
-- Strings: `.length()` is a method
+**Warum der Unterschied?**
+- Arrays: `.length` ist ein öffentliches Feld (Eigenschaft)
+- Strings: `.length()` ist eine Methode
 
-**Memory trick:** "Arrays don't need parentheses, Strings do"
+**Merkhilfe:** "Arrays brauchen keine Klammern, Strings schon"
 
-**Prevention:**
-- When working with arrays, think: "length property"
-- When working with Strings, think: "length method"
-- Compiler will catch this error immediately
+**Prävention:**
+- Bei Arrays denke: "length-Eigenschaft"
+- Bei Strings denke: "length-Methode"
+- Compiler fängt diesen Fehler sofort ab
 
-### Pitfall 5: Uninitialized Array Elements
+### Fallstrick 5: Nicht-initialisierte Array-Elemente
 
-**Problem:** Assuming uninitialized elements are "empty" or cause errors
+**Problem:** Annehmen, nicht-initialisierte Elemente sind "leer" oder verursachen Fehler
 
 ```java
 double[] temps = new double[5];
-// All elements are 0.0 by default (not "empty"!)
+// Alle Elemente sind standardmäßig 0,0 (nicht "leer"!)
 
-System.out.println(temps[0]);  // Prints: 0.0 (not an error!)
+System.out.println(temps[0]);  // Gibt aus: 0,0 (kein Fehler!)
 ```
 
-**Default values by type:**
+**Standardwerte nach Typ:**
 - `int[]` → 0
-- `double[]` → 0.0
+- `double[]` → 0,0
 - `boolean[]` → false
 - `String[]` → null
 
-**Why this matters:**
+**Warum das wichtig ist:**
 ```java
 int[] readings = new int[7];
-// readings is filled with 0s
+// readings ist mit 0en gefüllt
 
-// Later in code:
+// Später im Code:
 if (readings[0] == 0) {
-    System.out.println("No data");  // Might be wrong! Was it never set, or is 0 valid data?
+    System.out.println("Keine Daten");  // Könnte falsch sein! Wurde es nie gesetzt oder ist 0 gültiger Datenwert?
 }
 ```
 
-**Prevention:**
-- Always initialize arrays explicitly before using data
-- Don't rely on default values representing "no data"
-- Use sentinel values (like -999) if you need to mark "unset"
+**Prävention:**
+- Initialisiere Arrays immer explizit vor Verwendung von Daten
+- Verlasse dich nicht auf Standardwerte, die "keine Daten" repräsentieren
+- Verwende Sentinel-Werte (wie -999), wenn du "nicht gesetzt" markieren musst
 
-### Pitfall 6: Arrays Are Fixed-Size
+### Fallstrick 6: Arrays sind fester Größe
 
-**Problem:** Attempting to change array size after creation
+**Problem:** Versuch, Array-Größe nach Erstellung zu ändern
 
 ```java
 double[] temps = new double[7];
 
-// Later: "I need more space!"
-temps.length = 10;  // ❌ ERROR! Cannot change array size!
+// Später: "Ich brauche mehr Platz!"
+temps.length = 10;  // ❌ FEHLER! Kann Array-Größe nicht ändern!
 
-// Must create new array:
-temps = new double[10];  // ✅ Creates new array, loses old data
+// Muss neues Array erstellen:
+temps = new double[10];  // ✅ Erstellt neues Array, verliert alte Daten
 ```
 
-**Why fixed-size?**
-- Arrays allocate contiguous memory
-- Changing size requires new memory allocation
-- That's why ArrayList exists (future lesson!)
+**Warum feste Größe?**
+- Arrays allokieren zusammenhängenden Speicher
+- Größenänderung erfordert neue Speicherzuweisung
+- Deshalb gibt es ArrayList (zukünftige Lektion!)
 
 **Workarounds:**
-1. **Create larger array from start:** Plan ahead
-2. **Create new array and copy:** Tedious
-3. **Use ArrayList:** Dynamic sizing (Lesson 5!)
+1. **Größeres Array von Anfang an erstellen:** Vorausplanen
+2. **Neues Array erstellen und kopieren:** Mühsam
+3. **ArrayList verwenden:** Dynamische Größenanpassung (Lektion 5!)
 
-**Prevention:**
-- Plan array size carefully
-- Overestimate if unsure
-- Understand this motivates ArrayList
+**Prävention:**
+- Array-Größe sorgfältig planen
+- Überschätzen bei Unsicherheit
+- Verstehen, dass dies ArrayList motiviert
 
-### Pitfall 7: Data "Ghosting" - Reusing Arrays
+### Fallstrick 7: Daten-"Ghosting" - Arrays wiederverwenden
 
-**Problem:** Reusing array variables without clearing old data
+**Problem:** Array-Variablen ohne Löschen alter Daten wiederverwenden
 
 ```java
 double[] readings = new double[7];
 
-// Populate for Sol 131
+// Für Sol 131 füllen
 for (int i = 0; i < 7; i++) {
-    readings[i] = -42.0 - i;
+    readings[i] = -42,0 - i;
 }
 
-// Later: Reuse for Sol 138 (only update first 3)
-readings[0] = -45.0;
-readings[1] = -43.0;
-readings[2] = -41.0;
+// Später: Für Sol 138 wiederverwenden (nur erste 3 aktualisieren)
+readings[0] = -45,0;
+readings[1] = -43,0;
+readings[2] = -41,0;
 
-// Indices 3-6 still have Sol 131 data! ("ghosting")
-System.out.println(readings[5]);  // Old data: -47.0
+// Indizes 3-6 haben immer noch Sol 131-Daten! ("Ghosting")
+System.out.println(readings[5]);  // Alte Daten: -47,0
 ```
 
-**Why it happens:**
-- Arrays don't auto-clear when you stop using them
-- Old values remain until explicitly overwritten
-- Partial updates leave old data
+**Warum es passiert:**
+- Arrays löschen sich nicht automatisch, wenn du aufhörst sie zu verwenden
+- Alte Werte bleiben, bis sie explizit überschrieben werden
+- Partielle Aktualisierungen hinterlassen alte Daten
 
-**Prevention:**
+**Prävention:**
 ```java
-// ✅ CORRECT: Create fresh array
+// ✅ RICHTIG: Frisches Array erstellen
 readings = new double[7];
 
-// OR: Explicitly clear all elements
+// ODER: Alle Elemente explizit löschen
 for (int i = 0; i < readings.length; i++) {
-    readings[i] = 0.0;
+    readings[i] = 0,0;
 }
 ```
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 12. Exercise Descriptions
+## 12. Übungsbeschreibungen
 
-### Exercise 1: Week-Long Temperature Log
+### Übung 1: Wochenlange Temperaturaufzeichnung
 
-**Sol Range:** 131-137 (7 Sols)
-**Scaffolding:** Heavy (60% provided)
-**Time:** 30-40 minutes
+**Sol-Bereich:** 131-137 (7 Sols)
+**Gerüst:** Stark (60% bereitgestellt)
+**Zeit:** 30-40 Minuten
 
-**Learning Focus:**
-- Array literal initialization
-- Zero-based indexing
-- array.length property
-- Basic for loop traversal
-- Finding min/max
-- Calculating average
+**Lernfokus:**
+- Array-Literal-Initialisierung
+- Nullbasierte Indizierung
+- array.length-Eigenschaft
+- Grundlegender for-Schleifen-Durchlauf
+- Min/Max finden
+- Durchschnitt berechnen
 
-**What you'll do:**
-1. Display all temperatures with Sol numbers
-2. Find coldest temperature
-3. Find warmest temperature
-4. Calculate average temperature
+**Was du tun wirst:**
+1. Alle Temperaturen mit Sol-Nummern anzeigen
+2. Kälteste Temperatur finden
+3. Wärmste Temperatur finden
+4. Durchschnittstemperatur berechnen
 
-**Key takeaways:**
-- First hands-on experience with arrays
-- Understand zero-based indexing
-- Practice array.length (no parentheses!)
-- See accumulator pattern with arrays
+**Wichtige Erkenntnisse:**
+- Erste praktische Erfahrung mit Arrays
+- Nullbasierte Indizierung verstehen
+- array.length üben (keine Klammern!)
+- Akkumulator-Muster mit Arrays sehen
 
-### Exercise 2: Parallel Sensor Data
+### Übung 2: Parallele Sensordaten
 
-**Sol Range:** 138-144 (7 Sols)
-**Scaffolding:** Moderate (40% provided)
-**Time:** 35-45 minutes
+**Sol-Bereich:** 138-144 (7 Sols)
+**Gerüst:** Moderat (40% bereitgestellt)
+**Zeit:** 35-45 Minuten
 
-**Learning Focus:**
-- Parallel arrays concept
-- Loop-based array initialization
-- Enhanced for-each loop introduction
-- Standard for vs for-each decision
-- Synchronized traversal
+**Lernfokus:**
+- Parallele Arrays-Konzept
+- Schleifen-basierte Array-Initialisierung
+- Erweiterte for-each-Schleifen-Einführung
+- Standard-for vs. for-each-Entscheidung
+- Synchronisiertes Durchlaufen
 
-**What you'll do:**
-1. Initialize two parallel arrays (temperature and radiation)
-2. Calculate averages using different loop styles
-3. Find Sol with highest combined reading
-4. Count Sols exceeding both thresholds
+**Was du tun wirst:**
+1. Zwei parallele Arrays initialisieren (Temperatur und Strahlung)
+2. Durchschnitte mit verschiedenen Schleifenstilen berechnen
+3. Sol mit höchstem kombiniertem Wert finden
+4. Sols zählen, die beide Schwellenwerte überschreiten
 
-**Key takeaways:**
-- Understand parallel array synchronization
-- Learn when to use for-each vs standard for
-- Practice multiple accumulator variables
-- Integrate arrays with conditionals
+**Wichtige Erkenntnisse:**
+- Parallele Array-Synchronisation verstehen
+- Lernen, wann for-each vs. Standard-for verwendet wird
+- Mehrere Akkumulator-Variablen üben
+- Arrays mit Bedingungen integrieren
 
-### Exercise 3: Search and Filter Mission Data
+### Übung 3: Missionsdaten suchen und filtern
 
-**Sol Range:** 145-164 (20 Sols)
-**Scaffolding:** Light (20% provided)
-**Time:** 45-60 minutes
+**Sol-Bereich:** 145-164 (20 Sols)
+**Gerüst:** Leicht (20% bereitgestellt)
+**Zeit:** 45-60 Minuten
 
-**Learning Focus:**
-- **Integration exercise** combining Lessons 1-4
-- Linear search with boolean flags
-- Filtered accumulation
-- Multi-criteria analysis
-- Professional report generation
+**Lernfokus:**
+- **Integrationsübung** kombiniert Lektionen 1-4
+- Lineare Suche mit Boolean-Flags
+- Gefilterte Akkumulation
+- Multi-Kriterien-Analyse
+- Professionelle Berichtserstellung
 
-**What you'll do:**
-1. Count readings above/below thresholds
-2. Implement linear search for first occurrence
-3. Calculate filtered average (range: -45 to -40)
-4. Perform multi-criteria analysis
-5. Generate comprehensive diagnostic report
+**Was du tun wirst:**
+1. Messwerte über/unter Schwellenwerten zählen
+2. Lineare Suche für erstes Vorkommen implementieren
+3. Gefilterten Durchschnitt berechnen (Bereich: -45 bis -40)
+4. Multi-Kriterien-Analyse durchführen
+5. Umfassenden Diagnosebericht erstellen
 
-**Key takeaways:**
-- Combine arrays, conditionals, loops, variables
-- Implement search algorithms
-- Practice filtered operations
-- See cumulative skill building
+**Wichtige Erkenntnisse:**
+- Arrays, Bedingungen, Schleifen, Variablen kombinieren
+- Suchalgorithmen implementieren
+- Gefilterte Operationen üben
+- Kumulativen Kompetenzaufbau sehen
 
-### Exercise 4: 2D Grid Analysis (EXTENSION)
+### Übung 4: 2D-Gitter-Analyse (ERWEITERUNG)
 
-**Sol Range:** 165-171 (7 Sols)
-**Scaffolding:** Minimal (10% provided)
-**Time:** 55-70 minutes
+**Sol-Bereich:** 165-171 (7 Sols)
+**Gerüst:** Minimal (10% bereitgestellt)
+**Zeit:** 55-70 Minuten
 
-**Learning Focus:**
-- 2D arrays introduction
-- Nested loops for grid traversal
-- Coordinate-based access [row][col]
-- Complete integration of all lessons
-- Independent problem-solving
+**Lernfokus:**
+- 2D-Arrays-Einführung
+- Verschachtelte Schleifen für Gitter-Durchlauf
+- Koordinatenbasierter Zugriff [zeile][spalte]
+- Vollständige Integration aller Lektionen
+- Unabhängige Problemlösung
 
-**What you'll do:**
-1. Display formatted terrain elevation grid
-2. Find highest elevation with coordinates
-3. Find lowest elevation with coordinates
-4. Calculate average elevation
-5. Count cells exceeding threshold
-6. Generate comprehensive terrain report
+**Was du tun wirst:**
+1. Formatiertes Gelände-Höhen-Gitter anzeigen
+2. Höchste Höhe mit Koordinaten finden
+3. Niedrigste Höhe mit Koordinaten finden
+4. Durchschnittliche Höhe berechnen
+5. Zellen zählen, die Schwellenwert überschreiten
+6. Umfassenden Geländebericht erstellen
 
-**Key takeaways:**
-- Understand 2D array structure
-- Master nested loop patterns
-- Track coordinates (row, col)
-- Apply all learned concepts independently
-- Demonstrate programming mastery
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## 13. Reflection Questions
-
-### After Exercise 1:
-
-1. Why does the array use index 0-6 instead of 1-7 for 7 elements?
-2. What would happen if you tried to access temperatures[7]?
-3. Explain the difference between array.length and String.length()
-4. Why initialize min/max to temperatures[0] instead of 0?
-5. Could you use a while loop instead of for loop? Better or worse?
-
-### After Exercise 2:
-
-1. When would you choose for-each over standard for loop?
-2. How do parallel arrays maintain synchronization?
-3. Why can't you use for-each when you need Sol numbers?
-4. What happens if parallel arrays have different lengths?
-5. Compare for-each (Exercise 2.4) vs standard for (2.5) - which is cleaner?
-
-### After Exercise 3:
-
-1. How did you integrate conditionals with array traversal?
-2. Explain your linear search strategy - why use boolean flag?
-3. How is filtered average different from regular average?
-4. Why initialize accumulators before the loop?
-5. What happens if you forget break in linear search?
-6. Identify where you used concepts from Lessons 1-4
-
-### After Exercise 4:
-
-1. How do nested loops relate to 2D array structure?
-2. Why need both row and column variables?
-3. How is finding max in 2D different from 1D?
-4. What if you used [col][row] instead of [row][col]?
-5. How many total iterations in nested loops? (rows × columns)
-6. Could you use for-each for 2D arrays? What would you lose?
+**Wichtige Erkenntnisse:**
+- 2D-Array-Struktur verstehen
+- Verschachtelte Schleifenmuster beherrschen
+- Koordinaten verfolgen (Zeile, Spalte)
+- Alle gelernten Konzepte unabhängig anwenden
+- Programmier-Meisterschaft demonstrieren
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 14. Additional Challenges
+## 13. Reflexionsfragen
 
-After completing all exercises, try these extensions:
+### Nach Übung 1:
 
-### Challenge 1: Temperature Range Analysis
-Modify Exercise 1 to find the biggest temperature swing (max - min) and report which Sols it occurred between.
+1. Warum verwendet das Array Indizes 0-6 statt 1-7 für 7 Elemente?
+2. Was würde passieren, wenn du versuchst auf temperatures[7] zuzugreifen?
+3. Erkläre den Unterschied zwischen array.length und String.length()
+4. Warum min/max auf temperatures[0] statt 0 initialisieren?
+5. Könntest du eine while-Schleife statt for-Schleife verwenden? Besser oder schlechter?
 
-### Challenge 2: Moving Average
-Implement a 3-day moving average for Exercise 1's data (average of current + 2 previous Sols).
+### Nach Übung 2:
 
-### Challenge 3: Parallel Array Correlation
-In Exercise 2, calculate the correlation between temperature and radiation - do they tend to move together?
+1. Wann würdest du for-each über Standard-for-Schleife wählen?
+2. Wie bewahren parallele Arrays Synchronisation?
+3. Warum kannst du for-each nicht verwenden, wenn du Sol-Nummern brauchst?
+4. Was passiert, wenn parallele Arrays unterschiedliche Längen haben?
+5. Vergleiche for-each (Übung 2.4) vs. Standard-for (2.5) - was ist sauberer?
 
-### Challenge 4: Advanced Search
-Extend Exercise 3's search to find ALL occurrences (not just first), storing indices in a results array.
+### Nach Übung 3:
 
-### Challenge 5: 3D Grid
-Extend Exercise 4 to a 3D array (depth × rows × columns) representing multi-layer terrain scanning. Find max in 3D space.
+1. Wie hast du Bedingungen mit Array-Durchlauf integriert?
+2. Erkläre deine lineare Such-Strategie - warum Boolean-Flag verwenden?
+3. Wie unterscheidet sich gefilterter Durchschnitt von regulärem Durchschnitt?
+4. Warum Akkumulatoren vor der Schleife initialisieren?
+5. Was passiert, wenn du break in linearer Suche vergisst?
+6. Identifiziere, wo du Konzepte aus Lektionen 1-4 verwendet hast
 
-### Challenge 6: Array Sorting
-Implement selection sort or bubble sort on a temperature array (research these algorithms online).
+### Nach Übung 4:
 
-### Challenge 7: Median Finding
-Calculate the median (middle value) of sorted temperature data. Handle both odd and even array lengths.
-
-### Challenge 8: Data Validation
-Add input validation: check for duplicate Sol numbers, detect sensor malfunction patterns, identify outliers.
+1. Wie beziehen sich verschachtelte Schleifen auf 2D-Array-Struktur?
+2. Warum sowohl Zeilen- als auch Spaltenvariablen benötigt?
+3. Wie unterscheidet sich Max in 2D vom Finden in 1D?
+4. Was wäre, wenn du [spalte][zeile] statt [zeile][spalte] verwendet hättest?
+5. Wie viele Gesamtiterationen in verschachtelten Schleifen? (Zeilen × Spalten)
+6. Könntest du for-each für 2D-Arrays verwenden? Was würdest du verlieren?
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 15. Sol Numbering Reference
+## 14. Zusätzliche Herausforderungen
 
-### Lesson 4 Mission Timeline
+Nach Abschluss aller Übungen versuche diese Erweiterungen:
 
-**Total Duration:** 41 Sols (Sol 131-171)
+### Herausforderung 1: Temperaturbereich-Analyse
+Modifiziere Übung 1, um den größten Temperaturschwung (max - min) zu finden und melde, zwischen welchen Sols es aufgetreten ist.
 
-| Exercise | Sol Range | Duration | Mission Phase |
+### Herausforderung 2: Gleitender Durchschnitt
+Implementiere einen 3-Tages-gleitenden Durchschnitt für Übung 1s Daten (Durchschnitt von aktuellem + 2 vorherigen Sols).
+
+### Herausforderung 3: Parallele Array-Korrelation
+Berechne in Übung 2 die Korrelation zwischen Temperatur und Strahlung - tendieren sie dazu, sich zusammen zu bewegen?
+
+### Herausforderung 4: Erweiterte Suche
+Erweitere Übung 3s Suche, um ALLE Vorkommen zu finden (nicht nur erstes), speichere Indizes in Ergebnis-Array.
+
+### Herausforderung 5: 3D-Gitter
+Erweitere Übung 4 auf ein 3D-Array (Tiefe × Zeilen × Spalten), das Mehrschicht-Geländescanning repräsentiert. Finde Max im 3D-Raum.
+
+### Herausforderung 6: Array-Sortierung
+Implementiere Auswahlsortierung oder Blasensortierung auf einem Temperatur-Array (recherchiere diese Algorithmen online).
+
+### Herausforderung 7: Median finden
+Berechne den Median (mittlerer Wert) sortierter Temperaturdaten. Behandle sowohl ungerade als auch gerade Array-Längen.
+
+### Herausforderung 8: Datenvalidierung
+Füge Eingabevalidierung hinzu: prüfe auf doppelte Sol-Nummern, erkenne Sensorfehlfunktions-Muster, identifiziere Ausreißer.
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+## 15. Sol-Nummerierungs-Referenz
+
+### Lektion 4 Missions-Zeitlinie
+
+**Gesamtdauer:** 41 Sols (Sol 131-171)
+
+| Übung | Sol-Bereich | Dauer | Missionsphase |
 |----------|-----------|----------|---------------|
-| Exercise 1 | 131-137 | 7 Sols | Week-long temperature analysis |
-| Exercise 2 | 138-144 | 7 Sols | Parallel sensor monitoring |
-| Exercise 3 | 145-164 | 20 Sols | Extended mission data search |
-| Exercise 4 | 165-171 | 7 Sols | Geological grid survey |
+| Übung 1 | 131-137 | 7 Sols | Wochenlange Temperaturanalyse |
+| Übung 2 | 138-144 | 7 Sols | Parallele Sensorüberwachung |
+| Übung 3 | 145-164 | 20 Sols | Erweiterte Missionsdatensuche |
+| Übung 4 | 165-171 | 7 Sols | Geologische Gitteruntersuchung |
 
-### Cumulative Mission Progress
+### Kumulativer Missionsfortschritt
 
-| Lesson | Sol Range | Duration | Topic |
+| Lektion | Sol-Bereich | Dauer | Thema |
 |--------|-----------|----------|-------|
-| Lesson 1 | 1-30 | 30 Sols | Variables and Sensor Data |
-| Lesson 2 | 31-60 | 30 Sols | Conditionals and Decisions |
-| Lesson 3 | 90-130 | 41 Sols | Loops and Iteration |
-| **Lesson 4** | **131-171** | **41 Sols** | **Arrays and Collections** |
-| Lesson 5 | 172+ | TBD | ArrayList and Dynamic Collections |
+| Lektion 1 | 1-30 | 30 Sols | Variablen und Sensordaten |
+| Lektion 2 | 31-60 | 30 Sols | Bedingungen und Entscheidungen |
+| Lektion 3 | 90-130 | 41 Sols | Schleifen und Iteration |
+| **Lektion 4** | **131-171** | **41 Sols** | **Arrays und Sammlungen** |
+| Lektion 5 | 172+ | TBD | ArrayList und dynamische Sammlungen |
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## 16. Glossary of Array Terms
+## 16. Glossar der Array-Begriffe
 
-**Array:** A container holding fixed number of values of single type
+**Array:** Ein Container, der eine feste Anzahl von Werten eines einzigen Typs enthält
 
-**Element:** Individual value stored in array
+**Element:** Einzelner Wert im Array gespeichert
 
-**Index:** Position number used to access element (0-based)
+**Index:** Positionsnummer zum Zugriff auf Element (nullbasiert)
 
-**Zero-Based Indexing:** First element at index 0, not 1
+**Nullbasierte Indizierung:** Erstes Element bei Index 0, nicht 1
 
-**Length:** Number of elements in array (property: array.length)
+**Länge:** Anzahl der Elemente im Array (Eigenschaft: array.length)
 
-**Bounds:** Valid index range: 0 to length-1
+**Grenzen:** Gültiger Indexbereich: 0 bis length-1
 
-**Traversal:** Visiting each element in array
+**Durchlauf:** Jedes Element im Array besuchen
 
-**For-Each Loop:** Enhanced loop accessing values without indices
+**For-Each-Schleife:** Erweiterte Schleife, die auf Werte ohne Indizes zugreift
 
-**Parallel Arrays:** Multiple arrays where same index = related data
+**Parallele Arrays:** Mehrere Arrays, wobei gleicher Index = verwandte Daten
 
-**2D Array:** Array of arrays, creating grid structure
+**2D-Array:** Array von Arrays, erstellt Gitterstruktur
 
-**Row:** Horizontal sequence in 2D array (first dimension)
+**Zeile:** Horizontale Sequenz in 2D-Array (erste Dimension)
 
-**Column:** Vertical sequence in 2D array (second dimension)
+**Spalte:** Vertikale Sequenz in 2D-Array (zweite Dimension)
 
-**Accumulator:** Variable that accumulates values through loop
+**Akkumulator:** Variable, die Werte durch Schleife akkumuliert
 
-**Linear Search:** Sequential search through array elements
+**Lineare Suche:** Sequenzielle Suche durch Array-Elemente
 
-**Sentinel Value:** Special value marking "no data" or end
+**Sentinel-Wert:** Spezieller Wert, der "keine Daten" oder Ende markiert
 
-**ArrayIndexOutOfBoundsException:** Error from accessing invalid index
+**ArrayIndexOutOfBoundsException:** Fehler durch Zugriff auf ungültigen Index
 
-**Fixed-Size:** Array size cannot change after creation
+**Feste Größe:** Array-Größe kann nach Erstellung nicht geändert werden
 
-**Default Values:** Automatic initialization (0, false, null)
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## Conclusion
-
-You've completed Lesson 4! You now understand:
-
-✅ Array declaration and initialization (3 patterns)
-✅ Zero-based indexing and valid ranges
-✅ Array traversal (for and for-each)
-✅ Common operations (min, max, average, search, count)
-✅ Parallel arrays for related data
-✅ 2D arrays for grid-based data
-✅ Integration with Lessons 1-3
-✅ 7 common pitfalls and prevention
-
-**Next:** Lesson 5 will introduce **ArrayList** - dynamic arrays that can grow and shrink!
-
-The limitation of fixed-size arrays will motivate why ArrayList is useful.
+**Standardwerte:** Automatische Initialisierung (0, false, null)
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-**[SOL 171] LESSON 4 COMPLETE - ARRAY MASTERY ACHIEVED!**
+## Fazit
+
+Du hast Lektion 4 abgeschlossen! Du verstehst jetzt:
+
+✅ Array-Deklaration und -Initialisierung (3 Muster)
+✅ Nullbasierte Indizierung und gültige Bereiche
+✅ Array-Durchlauf (for und for-each)
+✅ Häufige Operationen (min, max, Durchschnitt, suchen, zählen)
+✅ Parallele Arrays für verwandte Daten
+✅ 2D-Arrays für gitterbasierte Daten
+✅ Integration mit Lektionen 1-3
+✅ 7 häufige Fallstricke und Prävention
+
+**Nächstes:** Lektion 5 wird **ArrayList** einführen - dynamische Arrays, die wachsen und schrumpfen können!
+
+Die Einschränkung fester Größe von Arrays wird motivieren, warum ArrayList nützlich ist.
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+**[SOL 171] LEKTION 4 ABGESCHLOSSEN - ARRAY-MEISTERSCHAFT ERREICHT!**
 
     ___
    |[_]|
   /|   |\
  (_|___|_)
 
-**Total Lesson Content:** ~3,000 lines
-**Exercises Completed:** 4
-**Concepts Mastered:** 13 learning objectives
-**Integration Achieved:** All previous lessons combined
+**Gesamter Lektionsinhalt:** ~3.000 Zeilen
+**Abgeschlossene Übungen:** 4
+**Gemeisterte Konzepte:** 13 Lernziele
+**Erreichte Integration:** Alle vorherigen Lektionen kombiniert
 
-Continue your Mars mission programming journey!
+Setze deine Mars-Missions-Programmierreise fort!
 
 ================================================================================
-                         END OF LESSON 4: ARRAYS
+                         ENDE VON LEKTION 4: ARRAYS
 ================================================================================

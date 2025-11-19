@@ -1,14 +1,14 @@
 /**
- * Exercise 3: Life Support System Manager
+ * Übung 3: Life Support System Manager
  * Sol 189-203 (15 Sols)
  *
- * Learning Focus:
- * - Breaking complex systems into multiple methods
- * - Methods calling other methods (composition)
+ * Lernfokus:
+ * - Breaking complex systems into multiple Methoden
+ * - Methods calling other Methoden (composition)
  * - Coordinating multiple subsystems
  * - Integration with conditionals and loops from previous lessons
  *
- * Time Estimate: 45-60 minutes
+ * Time Estimate: 45-60 Minuten
  * Scaffolding Level: Light (20% provided)
  *
  * Mars Mission Programming Academy
@@ -68,16 +68,16 @@ public class Exercise03 {
      * - Enables simple conditional logic in caller
      * - Separates checking from action
      *
-     * HINT: Use conditional with && operator (Lesson 2: Conditionals)
+     * HINWEIS: Use conditional with && operator (Lesson 2: Conditionals)
      * Safe if: oxygenPercent >= MIN_OXYGEN_PERCENT && oxygenPercent <= MAX_OXYGEN_PERCENT
      *
      * @param oxygenPercent Current oxygen percentage
-     * @return true if safe (between MIN and MAX), false otherwise
+     * @return wahr if safe (between MIN and MAX), falsch otherwise
      */
     public boolean checkOxygenLevel(double oxygenPercent) {
-        // TODO: Return true if oxygen level is in safe range, false otherwise
+        // ZU ERLEDIGEN: Gib zurück wahr if oxygen level is in safe range, falsch otherwise
 
-        return false;  // Replace with correct logic
+        return falsch;  // Replace with correct logic
     }
 
     /**
@@ -88,16 +88,16 @@ public class Exercise03 {
      * - Can test each system separately
      * - Consistent pattern across all checks
      *
-     * HINT: Follow same pattern as checkOxygenLevel()
+     * HINWEIS: Follow same pattern as checkOxygenLevel()
      * Safe if temperature is between MIN_TEMP_CELSIUS and MAX_TEMP_CELSIUS
      *
      * @param tempCelsius Current temperature in Celsius
-     * @return true if safe, false otherwise
+     * @return wahr if safe, falsch otherwise
      */
     public boolean checkTemperature(double tempCelsius) {
-        // TODO: Return true if temperature is in safe range, false otherwise
+        // ZU ERLEDIGEN: Gib zurück wahr if temperature is in safe range, falsch otherwise
 
-        return false;  // Replace with correct logic
+        return falsch;  // Replace with correct logic
     }
 
     /**
@@ -108,41 +108,41 @@ public class Exercise03 {
      * - Clear separation of concerns
      * - Each method has one job
      *
-     * HINT: Apply the established pattern
+     * HINWEIS: Apply the established pattern
      * Safe if pressure is between MIN_PRESSURE_KPA and MAX_PRESSURE_KPA
      *
      * @param pressureKPa Current pressure in kilopascals
-     * @return true if safe, false otherwise
+     * @return wahr if safe, falsch otherwise
      */
     public boolean checkPressure(double pressureKPa) {
-        // TODO: Return true if pressure is in safe range, false otherwise
+        // ZU ERLEDIGEN: Gib zurück wahr if pressure is in safe range, falsch otherwise
 
-        return false;  // Replace with correct logic
+        return falsch;  // Replace with correct logic
     }
 
     /**
      * TODO 3.4: Check if CO2 level is safe
      *
-     * NOTE: Different logic - CO2 is safe if BELOW maximum (not between two values)
+     * HINWEIS: Different logic - CO2 is safe if BELOW maximum (not between two values)
      *
      * WHY consistent return type:
-     * - All check methods return boolean
+     * - All check Methoden return boolean
      * - Predictable behavior
      * - Easy to use in coordinator method
      *
-     * HINT: Safe if co2PPM < MAX_CO2_PPM
+     * HINWEIS: Safe if co2PPM < MAX_CO2_PPM
      *
      * @param co2PPM Current CO2 level in parts per million
-     * @return true if safe (below maximum), false otherwise
+     * @return wahr if safe (below maximum), falsch otherwise
      */
     public boolean checkCO2Level(double co2PPM) {
-        // TODO: Return true if CO2 is below maximum safe level, false otherwise
+        // ZU ERLEDIGEN: Gib zurück wahr if CO2 is below maximum safe level, falsch otherwise
 
-        return false;  // Replace with correct logic
+        return falsch;  // Replace with correct logic
     }
 
     /**
-     * TODO 3.5: Calculate overall system health score
+     * TODO 3.5: Berechne overall system health score
      *
      * WHY this method:
      * - Aggregates individual checks into single metric
@@ -155,8 +155,8 @@ public class Exercise03 {
      * - 3 safe = 75 points
      * - 2 safe = 50 points, etc.
      *
-     * HINT: Use conditionals to count how many systems are safe, multiply by 25
-     * OR use arithmetic: treat true as 1, false as 0
+     * HINWEIS: Use conditionals to count how many systems are safe, multiply by 25
+     * OR use arithmetic: treat wahr as 1, falsch as 0
      *
      * @param oxygenSafe Is oxygen level safe?
      * @param tempSafe Is temperature safe?
@@ -166,7 +166,7 @@ public class Exercise03 {
      */
     public int calculateSystemHealth(boolean oxygenSafe, boolean tempSafe,
                                      boolean pressureSafe, boolean co2Safe) {
-        // TODO: Calculate and return health score (0-100)
+        // ZU ERLEDIGEN: Berechne and return health score (0-100)
         // Each safe system = 25 points
 
         return 0;  // Replace with correct calculation
@@ -180,95 +180,95 @@ public class Exercise03 {
      * - Enables clear conditional logic
      * - Threshold-based determination
      *
-     * HINT: Emergency if healthScore < EMERGENCY_THRESHOLD (75)
+     * HINWEIS: Emergency if healthScore < EMERGENCY_THRESHOLD (75)
      *
      * @param healthScore Current system health score (0-100)
-     * @return true if emergency (health < 75), false otherwise
+     * @return wahr if emergency (health < 75), falsch otherwise
      */
     public boolean isEmergencyStatus(int healthScore) {
-        // TODO: Return true if health score indicates emergency, false otherwise
+        // ZU ERLEDIGEN: Gib zurück wahr if health score indicates emergency, falsch otherwise
 
-        return false;  // Replace with correct logic
+        return falsch;  // Replace with correct logic
     }
 
     /**
-     * TODO 3.7: Display status for one system
+     * TODO 3.7: Zeige an status for one system
      *
      * WHY void method:
      * - This method displays, doesn't calculate
-     * - Follows "Display = print" principle
+     * - Follows "Zeige an = print" principle
      *
      * OUTPUT FORMAT:
      * If safe: [OXYGEN] Status: SAFE ✓
      * If unsafe: [OXYGEN] Status: UNSAFE ✗
      *
-     * HINT: Use conditional to choose which message to print
+     * HINWEIS: Use conditional to choose which message to print
      *
      * @param systemName Name of system (e.g., "OXYGEN", "TEMPERATURE")
      * @param isSafe Is the system safe?
      */
     public void displaySystemStatus(String systemName, boolean isSafe) {
-        // TODO: Print system status with visual indicator
+        // ZU ERLEDIGEN: Drucke system status with visual indicator
         // Use if-else to print SAFE ✓ or UNSAFE ✗
 
     }
 
     /**
-     * TODO 3.8: Generate complete life support report
+     * TODO 3.8: Generate vollständig life support report
      *
-     * This is the MAIN COORDINATOR method that demonstrates METHOD COMPOSITION.
-     * It should call ALL the helper methods you implemented above!
+     * This is the MAIN COORDINATOR method that demonstriert METHOD COMPOSITION.
+     * It should call ALL the helper Methoden you implemented above!
      *
      * SUGGESTED STRUCTURE:
      *
-     * Step 1: Define current sensor readings (use these sample values):
+     * Step 1: Define current Sensorwerte (use these sample values):
      *   - Current oxygen: 21.2%
-     *   - Current temperature: 22.5°C
+     *   - Current Temperatur: 22.5°C
      *   - Current pressure: 98.7 kPa
      *   - Current CO2: 4200.0 PPM
      *
-     * Step 2: Check each system (call check methods, store results)
-     *   - Call checkOxygenLevel(), store result
-     *   - Call checkTemperature(), store result
-     *   - Call checkPressure(), store result
-     *   - Call checkCO2Level(), store result
+     * Step 2: Check each system (call check Methoden, store Ergebniss)
+     *   - Call checkOxygenLevel(), store Ergebnis
+     *   - Call checkTemperature(), store Ergebnis
+     *   - Call checkPressure(), store Ergebnis
+     *   - Call checkCO2Level(), store Ergebnis
      *
-     * Step 3: Calculate overall health
-     *   - Call calculateSystemHealth() with all four boolean results
+     * Step 3: Berechne overall health
+     *   - Call calculateSystemHealth() with all four boolean Ergebniss
      *
-     * Step 4: Display each system status
+     * Step 4: Zeige an each system status
      *   - Call displaySystemStatus() for each of the four systems
      *
      * Step 5: Check for emergency
      *   - Call isEmergencyStatus() with health score
      *
-     * Step 6: Display overall status
-     *   - Print health score
-     *   - Print emergency or normal status message
+     * Step 6: Zeige an overall status
+     *   - Drucke health score
+     *   - Drucke emergency or normal status message
      *
      * WHY this design:
-     * - Main method delegates to helpers (separation of concerns)
+     * - Hauptmethode delegates to helpers (separation of concerns)
      * - Each helper has one clear responsibility
      * - Easy to test each component independently
-     * - Demonstrates "one method, one job" principle
+     * - Demonstriert "one method, one job" principle
      */
     public void generateLifeSupportReport() {
-        // TODO: Implement complete life support report following structure above
+        // ZU ERLEDIGEN: Implementiere vollständig life support report following structure above
 
         System.out.println("Life Support Systems Analysis:");
         System.out.println("--------------------------------");
 
-        // TODO: Step 1 - Define sensor readings
+        // ZU ERLEDIGEN: Step 1 - Define Sensorwerte
 
-        // TODO: Step 2 - Check each system
+        // ZU ERLEDIGEN: Step 2 - Check each system
 
-        // TODO: Step 3 - Calculate overall health
+        // ZU ERLEDIGEN: Step 3 - Berechne overall health
 
-        // TODO: Step 4 - Display each system status
+        // ZU ERLEDIGEN: Step 4 - Zeige an each system status
 
-        // TODO: Step 5 - Check for emergency
+        // ZU ERLEDIGEN: Step 5 - Check for emergency
 
-        // TODO: Step 6 - Display overall status
+        // ZU ERLEDIGEN: Step 6 - Zeige an overall status
 
     }
 
@@ -277,25 +277,25 @@ public class Exercise03 {
     // ======================================================================
     //
     // This exercise integrates concepts from previous lessons:
-    // - Lesson 1 (Variables): Store sensor readings and check results
+    // - Lesson 1 (Variables): Store Sensorwerte and check Ergebniss
     // - Lesson 2 (Conditionals): Safety range checks, decision logic
     // - Lesson 5 (Methods): Modular design, method composition
     //
-    // This demonstrates how methods organize complex logic into manageable pieces!
+    // Dies demonstriert how Methoden organize complex logic into manageable pieces!
     //
     // ======================================================================
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
-    // 1. Why create separate check methods for each system instead of one big method?
+    // 1. Why create separate check Methoden for each system instead of one big method?
     //    Think about: testing, clarity, maintainability
     //
     // 2. How does returning boolean values make the code more readable?
-    //    Think about: true/false vs. numeric codes, conditional logic
+    //    Think about: wahr/false vs. numeric codes, conditional logic
     //
-    // 3. What would you need to modify if adding a new system (e.g., humidity)?
+    // 3. What would du brauchst to modify if adding a new system (e.g., humidity)?
     //    Think about: how modular design makes changes easier
     //
     // ======================================================================

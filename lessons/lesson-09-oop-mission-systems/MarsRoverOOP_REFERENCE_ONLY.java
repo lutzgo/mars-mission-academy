@@ -1,26 +1,26 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 9: Object-Oriented Programming (Building Mission Systems)
+ * Lektion 9: Objektorientierte Programmierung (Aufbau von Missionssystemen)
  * COMPREHENSIVE REFERENCE IMPLEMENTATION
  *
- * PURPOSE: Demonstrate all OOP concepts in one cohesive file
+ * PURPOSE: Demonstrate all OOP-Konzepte in one cohesive file
  * =========================================================
  * This file serves as a complete reference showing:
- * - Classes and Objects
- * - Encapsulation with getters/setters
- * - Inheritance with extends and super
- * - Polymorphism with abstract classes
- * - Polymorphic collections and runtime dispatch
+ * - Klassen und Objekte
+ * - Encapsulation mit getters/setters
+ * - Inheritance mit extends und super
+ * - Polymorphism mit abstract classes
+ * - Polymorphic collections und runtime dispatch
  * - Best practices for OOP design
  *
  * DO NOT MODIFY THIS FILE
- * This is a reference implementation for study and comparison
+ * Dies ist a reference implementation for study und comparison
  *
  * CONTENTS:
  * =========
  * Part 1: MissionEquipment Hierarchy (Rovers, Drills, SolarPanels)
  * Part 2: Life Support System (Alternative hierarchy example)
- * Part 3: Testing and demonstrations
+ * Part 3: Testing und demonstrations
  */
 
 public class MarsRoverOOP_REFERENCE_ONLY {
@@ -30,21 +30,21 @@ public class MarsRoverOOP_REFERENCE_ONLY {
     // ============================================================================
 
     /**
-     * MissionEquipment - Abstract base class for all mission equipment
+     * MissionEquipment - Abstract Basisklasse for all mission equipment
      *
-     * ENCAPSULATION: Fields are protected (accessible by subclasses)
-     * ABSTRACTION: performMaintenanceCheck() is abstract (subclasses must implement)
-     * POLYMORPHISM: This base class type enables polymorphic collections
+     * ENCAPSULATION: Fields sind protected (accessible by Unterklassees)
+     * ABSTRACTION: performMaintenanceCheck() ist abstract (Unterklassees muss implement)
+     * POLYMORPHISM: This Basisklasse type enables polymorphic collections
      */
     public static abstract class MissionEquipment {
 
-        // Protected fields - accessible by subclasses
+        // Protected Felds - accessible by Unterklassees
         protected String equipmentID;
         protected int energyLevel;          // 0-100%
         protected String operationalStatus;  // ACTIVE, STANDBY, MAINTENANCE
 
         /**
-         * Constructor - Initialize common fields
+         * Constructor - Initialize common Felds
          */
         public MissionEquipment(String id, int energy, String status) {
             this.equipmentID = id;
@@ -52,10 +52,10 @@ public class MarsRoverOOP_REFERENCE_ONLY {
             this.operationalStatus = status;
         }
 
-        // Concrete methods (have implementation, inherited by all subclasses)
+        // Concrete methods (have implementation, inherited by all Unterklassees)
         public void displayStatus() {
             System.out.println("  Equipment ID: " + equipmentID);
-            System.out.println("  Energy Level: " + energyLevel + "%");
+            System.out.println("  Energielevel: " + energyLevel + "%");
             System.out.println("  Status: " + operationalStatus);
         }
 
@@ -66,16 +66,16 @@ public class MarsRoverOOP_REFERENCE_ONLY {
         public String getEquipmentID() { return equipmentID; }
         public String getStatus() { return operationalStatus; }
 
-        // Abstract method - subclasses MUST implement
+        // Abstract method - Unterklassees MUST implement
         public abstract void performMaintenanceCheck();
     }
 
 
     /**
-     * Rover - Subclass for mobile exploration vehicles
+     * Rover - Unterklasse for mobile exploration vehicles
      *
      * INHERITANCE: Extends MissionEquipment (IS-A relationship)
-     * SPECIALIZATION: Adds terrain navigation and scanning capabilities
+     * SPECIALIZATION: Adds terrain navigation und scanning capabilities
      */
     public static class Rover extends MissionEquipment {
 
@@ -84,10 +84,10 @@ public class MarsRoverOOP_REFERENCE_ONLY {
         private String navigationSystem;
 
         /**
-         * Constructor with super() chaining
+         * Constructor mit super() chaining
          */
         public Rover(String id, int energy, String status, String terrain, int speed, String navSys) {
-            super(id, energy, status);  // Initialize base class fields
+            super(id, energy, status);  // Initialize Basisklasse Felds
             this.terrainType = terrain;
             this.speedKph = speed;
             this.navigationSystem = navSys;
@@ -110,21 +110,21 @@ public class MarsRoverOOP_REFERENCE_ONLY {
                 System.out.println("  ERROR: Insufficient energy for scan.");
                 return;
             }
-            System.out.println("  Performing terrain scan with " + navigationSystem + "...");
+            System.out.println("  Performing terrain scan mit " + navigationSystem + "...");
             energyLevel -= 5;
             System.out.println("  Scan complete. Energy: " + energyLevel + "%");
         }
 
-        // Override base class method to add specialized information
+        // Override Basisklasse method zu add specialized information
         @Override
         public void displayStatus() {
-            super.displayStatus();  // Call base class version first
+            super.displayStatus();  // Call Basisklasse version first
             System.out.println("  Terrain Type: " + terrainType);
             System.out.println("  Speed: " + speedKph + " kph");
             System.out.println("  Navigation: " + navigationSystem);
         }
 
-        // Implement abstract method from base class
+        // Implementierung abstract method von Basisklasse
         @Override
         public void performMaintenanceCheck() {
             System.out.println("Maintenance check for " + equipmentID + " (Rover):");
@@ -139,7 +139,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
 
 
     /**
-     * Drill - Subclass for core sample extraction
+     * Drill - Unterklasse for core sample extraction
      */
     public static class Drill extends MissionEquipment {
 
@@ -162,7 +162,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
                 return;
             }
             int actualDepth = Math.min(targetDepth, drillDepth);
-            System.out.println("  Drilling to " + actualDepth + "m (hardness: " + rockHardness + "/10)...");
+            System.out.println("  Drilling zu " + actualDepth + "m (hardness: " + rockHardness + "/10)...");
             energyLevel -= 30;
             System.out.println("  Drilling complete. Energy: " + energyLevel + "%");
         }
@@ -204,7 +204,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
 
 
     /**
-     * SolarPanel - Subclass for energy generation
+     * SolarPanel - Unterklasse for energy generation
      */
     public static class SolarPanel extends MissionEquipment {
 
@@ -225,12 +225,12 @@ public class MarsRoverOOP_REFERENCE_ONLY {
             System.out.println("  Generating " + energyGenerated + "% energy...");
             energyLevel += energyGenerated;
             if (energyLevel > 100) { energyLevel = 100; }
-            System.out.println("  New energy level: " + energyLevel + "%");
+            System.out.println("  Neues Energielevel: " + energyLevel + "%");
             return energyGenerated;
         }
 
         public void adjust(String newOrientation) {
-            System.out.println("  Adjusting from " + orientation + " to " + newOrientation);
+            System.out.println("  Adjusting von " + orientation + " zu " + newOrientation);
             this.orientation = newOrientation;
         }
 
@@ -257,9 +257,9 @@ public class MarsRoverOOP_REFERENCE_ONLY {
      * MissionControl - Polymorphic fleet manager
      *
      * POLYMORPHISM KEY CONCEPT:
-     * - fleet array is type MissionEquipment[] (base class)
-     * - Can hold ANY subclass: Rover, Drill, SolarPanel
-     * - Method calls dispatch to correct subclass at RUNTIME
+     * - fleet array ist type MissionEquipment[] (Basisklasse)
+     * - Can hold ANY Unterklasse: Rover, Drill, SolarPanel
+     * - Method calls dispatch zu correct Unterklasse bei RUNTIME
      */
     public static class MissionControl {
 
@@ -273,10 +273,10 @@ public class MarsRoverOOP_REFERENCE_ONLY {
             this.fleetSize = 0;
         }
 
-        // Polymorphic parameter - accepts ANY MissionEquipment subclass
+        // Polymorphic parameter - accepts ANY MissionEquipment Unterklasse
         public void addEquipment(MissionEquipment equipment) {
             if (fleetSize >= capacity) {
-                System.out.println("  ERROR: Fleet at capacity.");
+                System.out.println("  ERROR: Fleet bei capacity.");
                 return;
             }
             fleet[fleetSize] = equipment;
@@ -304,17 +304,17 @@ public class MarsRoverOOP_REFERENCE_ONLY {
             System.out.println("  - Removed: " + equipmentID);
         }
 
-        // POLYMORPHIC METHOD: Calls overridden displayStatus() on each equipment
+        // POLYMORPHIC METHOD: Calls overridden displayStatus() auf each equipment
         public void statusReportAll() {
             System.out.println("\nSTATUS REPORT:");
             System.out.println("================================================");
             for (int i = 0; i < fleetSize; i++) {
                 System.out.println("\n" + fleet[i].getEquipmentID() + ":");
-                fleet[i].displayStatus();  // Runtime dispatch to correct subclass!
+                fleet[i].displayStatus();  // Runtime dispatch zu correct Unterklasse!
             }
         }
 
-        // POLYMORPHIC METHOD: Calls abstract method implementation on each equipment
+        // POLYMORPHIC METHOD: Calls abstract method implementation auf each equipment
         public void maintenanceCheckAll() {
             System.out.println("\nMAINTENANCE CHECK:");
             System.out.println("================================================");
@@ -339,9 +339,9 @@ public class MarsRoverOOP_REFERENCE_ONLY {
     // ============================================================================
 
     /**
-     * LifeSupportUnit - Abstract base class for life support components
+     * LifeSupportUnit - Abstract Basisklasse for life support components
      *
-     * This demonstrates that OOP patterns apply to ANY domain!
+     * This demonstriert that OOP patterns apply zu ANY domain!
      */
     public static abstract class LifeSupportUnit {
 
@@ -371,7 +371,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
         }
         public String getUnitID() { return unitID; }
 
-        // Abstract method - each component has unique emergency response
+        // Abstract method - each component hat unique emergency response
         public abstract void performEmergencyProtocol();
     }
 
@@ -397,7 +397,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
                 System.out.println("  ERROR: Insufficient power for oxygen generation.");
                 return;
             }
-            System.out.println("  Generating oxygen at " + productionRate + " L/min...");
+            System.out.println("  Generating oxygen bei " + productionRate + " L/min...");
             System.out.println("  Purity: " + purityLevel + "%");
             powerLevel -= 5;
         }
@@ -412,7 +412,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
         @Override
         public void performEmergencyProtocol() {
             System.out.println("EMERGENCY: OxygenGenerator " + unitID);
-            System.out.println("  → Increasing production to 150%");
+            System.out.println("  → Increasing production zu 150%");
             System.out.println("  → Priority oxygen allocation activated");
             alertLevel = 2;
         }
@@ -420,7 +420,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
 
 
     /**
-     * WaterRecycler - Recycles and purifies water
+     * WaterRecycler - Recycles und purifies water
      */
     public static class WaterRecycler extends LifeSupportUnit {
 
@@ -440,7 +440,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
                 System.out.println("  ERROR: Insufficient power for water recycling.");
                 return;
             }
-            System.out.println("  Recycling water at " + recoveryRate + "% efficiency...");
+            System.out.println("  Recycling water bei " + recoveryRate + "% efficiency...");
             System.out.println("  Water quality: " + waterQuality + "/100");
             powerLevel -= 3;
         }
@@ -490,7 +490,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
                 currentTemp += (currentTemp < targetTemp) ? 0.5 : -0.5;
                 powerLevel -= 2;
             } else {
-                System.out.println("  Temperature stable at " + currentTemp + "°C");
+                System.out.println("  Temperature stable bei " + currentTemp + "°C");
             }
         }
 
@@ -506,7 +506,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
         public void performEmergencyProtocol() {
             System.out.println("EMERGENCY: TemperatureRegulator " + unitID);
             System.out.println("  → Maintaining stable temperature");
-            System.out.println("  → Switching to backup power");
+            System.out.println("  → Switching zu backup power");
             alertLevel = 2;
         }
     }
@@ -529,7 +529,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
 
         public void addUnit(LifeSupportUnit unit) {
             if (unitCount >= capacity) {
-                System.out.println("  ERROR: System at capacity.");
+                System.out.println("  ERROR: System bei capacity.");
                 return;
             }
             units[unitCount] = unit;
@@ -558,7 +558,7 @@ public class MarsRoverOOP_REFERENCE_ONLY {
 
 
     // ============================================================================
-    // PART 3: TESTING AND DEMONSTRATIONS
+    // PART 3: TESTS UND DEMONSTRATIONEN
     // ============================================================================
 
     public static void demonstrateMissionEquipment() {
@@ -607,11 +607,11 @@ public class MarsRoverOOP_REFERENCE_ONLY {
         System.out.println("\n\n=================================================================");
         System.out.println("KEY OOP CONCEPTS DEMONSTRATED:");
         System.out.println("=================================================================");
-        System.out.println("1. ENCAPSULATION: Private/protected fields, public methods");
+        System.out.println("1. ENCAPSULATION: Private/protected Felds, public methods");
         System.out.println("2. INHERITANCE: extends keyword, super() chaining, IS-A relationships");
-        System.out.println("3. POLYMORPHISM: Base class arrays, runtime method dispatch");
-        System.out.println("4. ABSTRACTION: Abstract classes and methods");
-        System.out.println("5. EXTENSIBILITY: Easy to add new equipment/component types");
+        System.out.println("3. POLYMORPHISM: Basisklasse arrays, runtime method dispatch");
+        System.out.println("4. ABSTRACTION: Abstract classes und methods");
+        System.out.println("5. EXTENSIBILITY: Easy zu add new equipment/component types");
         System.out.println("=================================================================\n");
     }
 }

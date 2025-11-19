@@ -1,15 +1,15 @@
 /**
- * Exercise 3: Algorithm Selection and Integration
+ * Übung 3: Algorithm Selection and Integration
  * Sol 234-248 (15 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Conditional algorithm selection (if sorted use binary, else use linear)
  * - Comparing performance characteristics
  * - Understanding when to use which algorithm
  * - Why index-based returns are most flexible
- * - Integration with Lesson 2 (conditionals) and Lesson 5 (methods)
+ * - Integration with Lesson 2 (conditionals) and Lesson 5 (Methoden)
  *
- * Time Estimate: 45-60 minutes
+ * Time Estimate: 45-60 Minuten
  * Scaffolding Level: Light (20% provided)
  *
  * Mars Mission Programming Academy
@@ -43,39 +43,39 @@ public class Exercise03 {
         // Test TODO 3.1: Search sorted IDs using binary search
         System.out.println("[SOL 237] Test 1: Search by Equipment ID (sorted data)");
         int targetID = 1067;
-        int result1 = mission.searchByEquipmentID(sortedEquipmentIDs, targetID);
+        int Ergebnis1 = mission.searchByEquipmentID(sortedEquipmentIDs, targetID);
         System.out.println("  Searching for ID: " + targetID);
-        if (result1 != -1) {
-            System.out.println("  Result: Found at index " + result1);
-            System.out.println("  Equipment ID: " + sortedEquipmentIDs[result1]);
+        if (Ergebnis1 != -1) {
+            System.out.println("  Ergebnis: Found at index " + Ergebnis1);
+            System.out.println("  Equipment ID: " + sortedEquipmentIDs[Ergebnis1]);
         } else {
-            System.out.println("  Result: Not found");
+            System.out.println("  Ergebnis: Not found");
         }
         System.out.println();
 
         // Test TODO 3.2: Search unsorted codes using linear search
         System.out.println("[SOL 240] Test 2: Search by Equipment Code (unsorted data)");
         int targetCode = 6789;
-        int result2 = mission.searchByEquipmentCode(unsortedEquipmentCodes, targetCode);
+        int Ergebnis2 = mission.searchByEquipmentCode(unsortedEquipmentCodes, targetCode);
         System.out.println("  Searching for Code: " + targetCode);
-        if (result2 != -1) {
-            System.out.println("  Result: Found at index " + result2);
-            System.out.println("  Equipment Code: " + unsortedEquipmentCodes[result2]);
+        if (Ergebnis2 != -1) {
+            System.out.println("  Ergebnis: Found at index " + Ergebnis2);
+            System.out.println("  Equipment Code: " + unsortedEquipmentCodes[Ergebnis2]);
         } else {
-            System.out.println("  Result: Not found");
+            System.out.println("  Ergebnis: Not found");
         }
         System.out.println();
 
         // Test TODO 3.3: Smart search with conditional logic
         System.out.println("[SOL 243] Test 3: Smart Search (automatic algorithm selection)");
         System.out.println("  Test 3a: Search sorted IDs");
-        int result3a = mission.smartSearch(sortedEquipmentIDs, 1156, true);
-        System.out.println("  Result: " + (result3a != -1 ? "Found at index " + result3a : "Not found"));
+        int Ergebnis3a = mission.smartSearch(sortedEquipmentIDs, 1156, wahr);
+        System.out.println("  Ergebnis: " + (Ergebnis3a != -1 ? "Found at index " + Ergebnis3a : "Not found"));
         System.out.println();
 
         System.out.println("  Test 3b: Search unsorted codes");
-        int result3b = mission.smartSearch(unsortedEquipmentCodes, 3421, false);
-        System.out.println("  Result: " + (result3b != -1 ? "Found at index " + result3b : "Not found"));
+        int Ergebnis3b = mission.smartSearch(unsortedEquipmentCodes, 3421, falsch);
+        System.out.println("  Ergebnis: " + (Ergebnis3b != -1 ? "Found at index " + Ergebnis3b : "Not found"));
         System.out.println();
 
         // TODO 3.4: Demonstrate index return flexibility
@@ -86,7 +86,7 @@ public class Exercise03 {
         System.out.println("[SOL 248] EQUIPMENT TRACKING COMPLETE");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 3 Complete ===");
+        System.out.println("\n=== Übung 3 Complete ===");
     }
 
     // ======================================================================
@@ -100,25 +100,25 @@ public class Exercise03 {
      * is the best choice.
      *
      * IMPLEMENTATION:
-     * - Use binary search algorithm (from Exercise 2)
+     * - Use binary search algorithm (from Übung 2)
      * - low = 0, high = array.length - 1
      * - while (low <= high): calculate mid, compare, update boundaries
-     * - Return index if found, -1 if not found
+     * - Gib zurück index if found, -1 if not found
      *
      * WHY binary search:
      * - IDs are SORTED
      * - Binary search is much faster for sorted data
      * - Takes advantage of the sorted property
      *
-     * @param sortedIDs Array of equipment IDs (SORTED)
+     * @param sortedIDs Array von equipment IDs (SORTED)
      * @param targetID ID to find
      * @return Index where ID is found, or -1 if not found
      */
     public int searchByEquipmentID(int[] sortedIDs, int targetID) {
         System.out.println("  Algorithm: BINARY SEARCH (data is sorted)");
 
-        // TODO: Implement binary search here
-        // Copy your implementation from Exercise 2
+        // ZU ERLEDIGEN: Implementiere binary search here
+        // Copy your Implementierung from Übung 2
 
         return -1;  // Placeholder
     }
@@ -130,25 +130,25 @@ public class Exercise03 {
      * is the only option.
      *
      * IMPLEMENTATION:
-     * - Use linear search algorithm (from Exercise 1)
+     * - Use linear search algorithm (from Übung 1)
      * - for (int i = 0; i < array.length; i++)
      * - if (array[i] == target) return i
-     * - Return -1 if not found
+     * - Gib zurück -1 if not found
      *
      * WHY linear search:
      * - Codes are UNSORTED
      * - Binary search won't work on unsorted data
      * - Must check each element sequentially
      *
-     * @param unsortedCodes Array of equipment codes (UNSORTED)
+     * @param unsortedCodes Array von equipment codes (UNSORTED)
      * @param targetCode Code to find
      * @return Index where code is found, or -1 if not found
      */
     public int searchByEquipmentCode(int[] unsortedCodes, int targetCode) {
         System.out.println("  Algorithm: LINEAR SEARCH (data is unsorted)");
 
-        // TODO: Implement linear search here
-        // Copy your implementation from Exercise 1
+        // ZU ERLEDIGEN: Implementiere linear search here
+        // Copy your Implementierung from Übung 1
 
         return -1;  // Placeholder
     }
@@ -177,8 +177,8 @@ public class Exercise03 {
      *
      * INTEGRATION:
      * - Uses conditionals from Lesson 2
-     * - Uses methods/algorithms from Lesson 5/6
-     * - Demonstrates decision-making in programming
+     * - Uses Methoden/algorithms from Lesson 5/6
+     * - Demonstriert decision-making in programming
      *
      * @param array Array to search
      * @param target Value to find
@@ -186,8 +186,8 @@ public class Exercise03 {
      * @return Index where value is found, or -1 if not found
      */
     public int smartSearch(int[] array, int target, boolean isSorted) {
-        // TODO: Implement conditional algorithm selection
-        // HINT: if (isSorted) {
+        // ZU ERLEDIGEN: Implementiere conditional algorithm selection
+        // HINWEIS: if (isSorted) {
         //           System.out.println("  Algorithm: BINARY SEARCH (data is sorted)");
         //           // binary search logic here
         //       } else {
@@ -214,8 +214,8 @@ public class Exercise03 {
      * IMPLEMENTATION:
      * 1. Pick a target value (e.g., 1089)
      * 2. Search for it and get the index
-     * 3. If found, demonstrate what you can do with the index:
-     *    - Print the position
+     * 3. If found, demonstrate what du kannst do with the index:
+     *    - Drucke the position
      *    - Access the value at that position
      *    - Access previous element (if not at start)
      *    - Access next element (if not at end)
@@ -226,30 +226,30 @@ public class Exercise03 {
     public void demonstrateIndexFlexibility(int[] sortedIDs) {
         System.out.println("================================================");
 
-        // TODO: Pick a target that exists in the array
+        // ZU ERLEDIGEN: Pick a target that exists in the array
         // int target = 1089;
 
-        // TODO: Search for it using binary search
+        // ZU ERLEDIGEN: Search for it using binary search
         // int index = searchByEquipmentID(sortedIDs, target);
 
-        // TODO: If found (index != -1), demonstrate flexibility:
+        // ZU ERLEDIGEN: If found (index != -1), demonstrate flexibility:
         // System.out.println("Found Equipment ID " + target + " at index " + index);
         // System.out.println("\nWhat we can do with the INDEX:");
         // System.out.println("  1. Know the POSITION: index " + index);
         // System.out.println("  2. Access the VALUE: sortedIDs[" + index + "] = " + sortedIDs[index]);
-        // System.out.println("  3. Check EXISTENCE: index != -1 is true");
+        // System.out.println("  3. Check EXISTENCE: index != -1 is wahr");
 
-        // TODO: If not at start, show previous element
+        // ZU ERLEDIGEN: If not at start, show previous element
         // if (index > 0) {
         //     System.out.println("  4. Access PREVIOUS: sortedIDs[" + (index-1) + "] = " + sortedIDs[index-1]);
         // }
 
-        // TODO: If not at end, show next element
+        // ZU ERLEDIGEN: If not at end, show next element
         // if (index < sortedIDs.length - 1) {
         //     System.out.println("  5. Access NEXT: sortedIDs[" + (index+1) + "] = " + sortedIDs[index+1]);
         // }
 
-        // TODO: Compare with other return patterns
+        // ZU ERLEDIGEN: Compare with other return patterns
         // System.out.println("\nComparison with other return patterns:");
         // System.out.println("  - Boolean return: Would only tell us 'true' (exists)");
         // System.out.println("    → Can't access the item or know its position");
@@ -278,21 +278,21 @@ public class Exercise03 {
     }
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
     // 1. When would you choose linear search over binary search?
     //    Think about: What are the requirements and trade-offs for each?
     //
     // 2. What are the "setup costs" for binary search?
-    //    Think about: What must be true about the data first?
+    //    Think about: What must be wahr about the data first?
     //
     // 3. Why is index-based return more flexible than boolean or value?
     //    Think about: What additional information does an index provide?
     //
     // 4. How does this exercise integrate concepts from previous lessons?
     //    Think about: Lesson 1 (variables), 2 (conditionals), 3 (loops),
-    //                 4 (arrays), 5 (methods)
+    //                 4 (arrays), 5 (Methoden)
     //
     // 5. If you search the same unsorted dataset 100 times, would it be
     //    worth sorting it first to use binary search?

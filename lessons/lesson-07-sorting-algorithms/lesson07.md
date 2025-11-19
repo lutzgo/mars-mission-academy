@@ -1,239 +1,239 @@
-# Lesson 7: Sorting Algorithms - Comprehensive Tutorial
+# Lektion 7: Sortieralgorithmen - Umfassendes Tutorial
 
 ================================================================================
-     MARS MISSION PROGRAMMING ACADEMY - LESSON 07: SORTING ALGORITHMS
-                         TASK PRIORITIZATION & DATA ORGANIZATION
+     MARS-MISSIONS-PROGRAMMIERAKADEMIE - LEKTION 07: SORTIERALGORITHMEN
+                         AUFGABENPRIORISIERUNG & DATENORGANISATION
 ================================================================================
         [o==o]              SOL 254-305 (52 SOLS)
-                      Priority Management | Efficient Ordering
+                      Prioritätsverwaltung | Effiziente Sortierung
 ================================================================================
 
-## Mission Brief: Prioritizing Mission Tasks
+## Missionsauftrag: Priorisierung von Missionsaufgaben
 
-**Mission Context:**
+**Missionskontext:**
 
-Welcome to Sol 254 of your Mars Mission Programming journey. You've mastered variables, conditionals, loops, arrays, methods, and searching algorithms. Now you face a critical operational challenge: **organizing unsorted mission data**.
+Willkommen auf Sol 254 deiner Reise durch die Mars-Missions-Programmierakademie. Du hast bereits Variablen, Bedingungen, Schleifen, Arrays, Methoden und Suchalgorithmen gemeistert. Jetzt stellst du dich einer kritischen operativen Herausforderung: **unsortierte Missionsdaten organisieren**.
 
-Your Mars habitat generates thousands of data points daily:
-- Task priorities that need ordering by urgency
-- Supply inventories that must be organized by ID for quick retrieval
-- Sensor readings that require sorting before binary search lookup
-- Mission timeline events that need chronological arrangement
+Dein Mars-Habitat generiert täglich tausende Datenpunkte:
+- Aufgabenproritäten, die nach Dringlichkeit geordnet werden müssen
+- Versorgungsbestände, die zur schnellen Suche nach ID organisiert werden müssen
+- Sensormessungen, die vor der binären Suche sortiert werden müssen
+- Missionszeitplainereignisse, die chronologisch geordnet werden müssen
 
-**The Challenge:**
+**Die Herausforderung:**
 
-Unsorted data is chaos. Mission Control can't efficiently find the most urgent task. Supply teams waste time searching through unorganized crates. Sensor analysis fails when data isn't prepared for binary search.
+Unsortierte Daten sind Chaos. Die Missionsleitzentrale kann die dringendste Aufgabe nicht effizient finden. Wartungsteams verschwenden Zeit beim Durchsuchen von unorganisierten Behältern. Die Sensoranalyse schlägt fehl, wenn Daten nicht für die binäre Suche vorbereitet sind.
 
-**Your Mission:**
+**Deine Mission:**
 
-Learn three foundational sorting algorithms to bring order to chaos:
-1. **Bubble Sort**: Master the mechanics of pairwise comparison and swapping
-2. **Selection Sort**: Understand how to find minima and build sorted boundaries
-3. **Insertion Sort**: Learn incremental sorting with element shifting
+Lerne drei grundlegende Sortieralgorithmen, um Ordnung ins Chaos zu bringen:
+1. **Blasensortieren**: Beherrsche die Mechanik des paarweisen Vergleichs und Austauschs
+2. **Auswahlsortieren**: Verstehe, wie man Minima findet und sortierte Grenzen aufbaut
+3. **Einfügesortieren**: Lerne inkrementelle Sortierung mit Elementverschiebung
 
-By Sol 305, you'll have complete control over data organization, enabling efficient operations and preparing datasets for the fast binary search techniques you mastered in Lesson 6.
+Nach Sol 305 hast du vollständige Kontrolle über die Datenorganisation, was effiziente Operationen ermöglicht und Datensätze für die schnellen binären Suchtechniken vorbereitet, die du in Lektion 6 gemeistert hast.
 
 ---
 
-## Table of Contents
+## Inhaltsverzeichnis
 
-1. [Core Concepts](#core-concepts)
-2. [What is Sorting?](#what-is-sorting)
-3. [In-Place vs Copy-Based Sorting](#in-place-vs-copy-based-sorting)
-4. [Comparison-Based Sorting Overview](#comparison-based-sorting-overview)
-5. [Bubble Sort](#bubble-sort)
-6. [Selection Sort](#selection-sort)
-7. [Insertion Sort](#insertion-sort)
-8. [Conceptual Complexity Discussion](#conceptual-complexity-discussion)
-9. [Algorithm Comparison](#algorithm-comparison)
-10. [Integration with Searching](#integration-with-searching)
-11. [Common Pitfalls](#common-pitfalls)
-12. [Helper Methods](#helper-methods)
-13. [In-Place Sorting Approach](#in-place-sorting-approach)
-14. [Step-by-Step Algorithm Traces](#step-by-step-algorithm-traces)
-15. [Forward References](#forward-references)
-16. [Testing Strategies](#testing-strategies)
-17. [Glossary](#glossary)
-18. [Integration with Previous Lessons](#integration-with-previous-lessons)
-19. [Mars Mission Scenarios](#mars-mission-scenarios)
+1. [Kernkonzepte](#kernkonzepte)
+2. [Was ist Sortieren?](#was-ist-sortieren)
+3. [Sortieren in-place vs. Kopie-basiertes Sortieren](#sortieren-in-place-vs-kopie-basiertes-sortieren)
+4. [Übersicht vergleichsbasiertes Sortieren](#übersicht-vergleichsbasiertes-sortieren)
+5. [Blasensortieren](#blasensortieren)
+6. [Auswahlsortieren](#auswahlsortieren)
+7. [Einfügesortieren](#einfügesortieren)
+8. [Diskussion zur konzeptionellen Komplexität](#diskussion-zur-konzeptionellen-komplexität)
+9. [Algorithmusvergleich](#algorithmusvergleich)
+10. [Integration mit Suche](#integration-mit-suche)
+11. [Häufige Fehler](#häufige-fehler)
+12. [Hilfsmethoden](#hilfsmethoden)
+13. [Sortieren in-place Ansatz](#sortieren-in-place-ansatz)
+14. [Schritt-für-Schritt-Algorithmus-Traces](#schritt-für-schritt-algorithmus-traces)
+15. [Vorausblicke](#vorausblicke)
+16. [Teststrategie](#teststrategie)
+17. [Glossar](#glossar)
+18. [Integration mit vorherigen Lektionen](#integration-mit-vorherigen-lektionen)
+19. [Mars-Missionsszenarien](#mars-missionsszenarien)
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Core Concepts
+## Kernkonzepte
 
-### What is Sorting?
+### Was ist Sortieren?
 
 <!-- PLACEHOLDER: Detailed explanation of sorting concept -->
-- Definition: Arranging data in a specific order (ascending or descending)
-- Purpose: Enable efficient searching, improve data readability, organize by priority
-- Real-world examples: Alphabetical lists, chronological timelines, priority queues
-- Mars mission context: Organize tasks, inventory, sensor data, timelines
+- Definition: Anordnung von Daten in einer bestimmten Reihenfolge (aufsteigend oder absteigend)
+- Zweck: Effiziente Suche ermöglichen, Datenlesbarkeit verbessern, nach Priorität organisieren
+- Beispiele aus der Praxis: Alphabetische Listen, chronologische Zeitrahmen, Prioritätswarteschlangen
+- Missionskontext: Aufgaben, Bestand, Sensordaten, Zeitpläne organisieren
 
-**Key Points:**
-- Sorting transforms unsorted data into ordered data
-- Multiple algorithms exist with different trade-offs
-- Choice depends on data characteristics and requirements
-- Sorted data enables binary search (Lesson 6 connection)
+**Wichtige Punkte:**
+- Sortierung transformiert unsortierte Daten in geordnete Daten
+- Es existieren mehrere Algorithmen mit unterschiedlichen Vor- und Nachteilen
+- Die Auswahl hängt von Datencharakteristiken und Anforderungen ab
+- Sortierte Daten ermöglichen binäre Suche (Verbindung zu Lektion 6)
 
 
-[ASCII Diagram Description: Before and after sorting transformation showing unsorted array becoming ordered array.]
+[ASCII-Diagrammbeschreibung: Sortierungstransformation vor und nach mit unsortiertem Array, das zu geordnetem Array wird.]
 
-Before Sorting (Chaotic):
+Vor dem Sortieren (Chaotisch):
   [ 64 | 34 | 25 | 12 | 22 | 90 ]
-   Mission priorities logged as discovered - no order
+   Aufgabenprioritäten wie entdeckt protokolliert - keine Ordnung
 
                     |
-                    | SORTING
+                    | SORTIEREN
                     v
 
-After Sorting (Organized):
+Nach dem Sortieren (Organisiert):
   [ 12 | 22 | 25 | 34 | 64 | 90 ]
-   Priorities ordered - most urgent to least urgent
+   Prioritäten geordnet - am dringendsten bis am wenigsten dringend
 
-**Caption:** Sorting brings order to data, enabling efficient mission operations.
+**Beschriftung:** Sortieren bringt Ordnung in Daten und ermöglicht effiziente Missionsoperationen.
 
 ---
 
-### In-Place vs Copy-Based Sorting
+### Sortieren in-place vs. Kopie-basiertes Sortieren
 
 <!-- PLACEHOLDER: Explanation of in-place modification vs copying -->
 
-**In-Place Sorting (Used in this lesson):**
-- Modifies the original array directly
-- No additional array created
-- Memory efficient
-- Original data is lost (rearranged)
-- Method signature: `public void sortMethod(int[] array)`
+**Sortieren in-place (in dieser Lektion verwendet):**
+- Ändert das ursprüngliche Array direkt
+- Kein zusätzliches Array erzeugt
+- Speichereffizient
+- Ursprüngliche Daten gehen verloren (werden umgeordnet)
+- Methodensignatur: `public void sortMethod(int[] array)`
 
-**Copy-Based Sorting (Not used in this lesson):**
-- Creates a new sorted array
-- Preserves original array unchanged
-- Uses more memory
-- Method signature: `public int[] sortMethod(int[] array)`
+**Kopie-basiertes Sortieren (nicht in dieser Lektion verwendet):**
+- Erzeugt ein neues sortiertes Array
+- Erhält das ursprüngliche Array unverändert
+- Verwendet mehr Speicher
+- Methodensignatur: `public int[] sortMethod(int[] array)`
 
-**Educational Remark:**
-Real-world systems sometimes make copies of arrays to preserve the original data. For learning purposes, we focus on in-place sorting to understand the fundamental algorithms. In production code, you might use `Arrays.copyOf()` to create a copy before sorting if you need to keep the original.
+**Pädagogischer Hinweis:**
+Echte Systeme kopieren Arrays manchmal, um die ursprünglichen Daten zu bewahren. Zu Lernzwecken konzentrieren wir uns auf das Sortieren in-place, um die grundlegenden Algorithmen zu verstehen. In Produktionscode könnten Sie `Arrays.copyOf()` verwenden, um eine Kopie vor dem Sortieren zu erstellen, falls Sie das Original behalten möchten.
 
 ---
 
-### Comparison-Based Sorting Overview
+### Übersicht vergleichsbasiertes Sortieren
 
 <!-- PLACEHOLDER: Overview of comparison-based algorithms -->
 
-**What is Comparison-Based Sorting?**
-- Algorithms that order elements by comparing them with each other
-- Use comparison operators: `>`, `<`, `>=`, `<=`, `==`
-- All three algorithms in this lesson are comparison-based
-- Works with any data type that supports comparison
+**Was ist vergleichsbasiertes Sortieren?**
+- Algorithmen, die Elemente durch gegenseitige Vergleiche ordnen
+- Verwenden Vergleichsoperatoren: `>`, `<`, `>=`, `<=`, `==`
+- Alle drei Algorithmen in dieser Lektion sind vergleichsbasiert
+- Funktioniert mit jedem Datentyp, der Vergleiche unterstützt
 
-**General Pattern:**
-1. Compare two elements
-2. Determine if they're in correct order
-3. Take action (swap, shift, or move to next comparison)
-4. Repeat until entire array is sorted
+**Allgemeines Muster:**
+1. Vergleiche zwei Elemente
+2. Bestimme, ob sie in der richtigen Reihenfolge sind
+3. Führe eine Aktion durch (tauschen, verschieben oder zum nächsten Vergleich gehen)
+4. Wiederhole, bis das gesamte Array sortiert ist
 
-**Three Algorithms, Three Approaches:**
-- **Bubble Sort**: Compare adjacent pairs, swap if out of order
-- **Selection Sort**: Find minimum, place in correct position
-- **Insertion Sort**: Insert each element into sorted portion
+**Drei Algorithmen, drei Ansätze:**
+- **Blasensortieren**: Vergleiche benachbarte Paare, tausche wenn falsch geordnet
+- **Auswahlsortieren**: Finde Minimum, platziere an richtiger Position
+- **Einfügesortieren**: Füge jedes Element in sortierten Bereich ein
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Bubble Sort
+## Blasensortieren
 
-### Algorithm Explanation
+### Algorithmuserklärung
 
-**Core Mechanism:** Pairwise comparison and swapping
+**Kernmechanismus:** Paarweise Vergleich und Tausch
 
-**How it Works:**
-1. Compare adjacent elements (array[j] and array[j+1])
-2. If they're out of order, swap them
-3. Repeat for all adjacent pairs
-4. After one complete pass, largest element "bubbles" to the end
-5. Repeat passes until array is sorted
+**So funktioniert es:**
+1. Vergleiche benachbarte Elemente (array[j] und array[j+1])
+2. Wenn sie falsch geordnet sind, tausche sie
+3. Wiederhole für alle benachbarten Paare
+4. Nach einem vollständigen Durchgang wird das größte Element zum "Blase" zum Ende
+5. Wiederhole Durchgänge, bis Array sortiert ist
 
-**Why "Bubble"?**
-Larger values gradually "bubble up" toward the end of the array with each pass, like bubbles rising in water.
+**Warum „Blase"?**
+Größere Werte "sprudeln" mit jedem Durchgang allmählich zum Ende des Arrays auf, wie Blasen, die im Wasser aufsteigen.
 
-**Visual Concept:**
+**Visuelles Konzept:**
 ```
-Pass 1: [42, 89, 61, 105, 73, 58]
-         ↓   ↓
-        Compare each adjacent pair, swap if out of order
-        Result: Largest (105) bubbles to end
+Durchgang 1: [42, 89, 61, 105, 73, 58]
+              ↓   ↓
+             Vergleiche jedes benachbarte Paar, tausche wenn falsch geordnet
+             Ergebnis: Größtes (105) sprudelt zum Ende
 
-Pass 2: [42, 61, 73, 58, 89, 105]
-        Continue until fully sorted
+Durchgang 2: [42, 61, 73, 58, 89, 105]
+             Weiterführen bis vollständig sortiert
 ```
 
 
-[ASCII Diagram Description: Bubble sort step-by-step showing one complete pass with adjacent element comparisons and swaps, largest element bubbling to end.]
+[ASCII-Diagrammbeschreibung: Blasensortieren Schritt-für-Schritt mit einem vollständigen Durchgang mit benachbarten Elementvergleichen und Tauschvorgängen, größtes Element sprudelt zum Ende.]
 
-Initial Array:    [ 64 | 34 | 25 | 12 | 22 ]
+Anfangsarray:    [ 64 | 34 | 25 | 12 | 22 ]
 
-Pass 1 - Step 1:  [ 64 | 34 | 25 | 12 | 22 ]
+Durchgang 1 - Schritt 1:  [ 64 | 34 | 25 | 12 | 22 ]
                     ^^   ^^
-Compare 64 > 34, SWAP
+Vergleiche 64 > 34, TAUSCH
 
-Pass 1 - Step 2:  [ 34 | 64 | 25 | 12 | 22 ]
+Durchgang 1 - Schritt 2:  [ 34 | 64 | 25 | 12 | 22 ]
                          ^^   ^^
-Compare 64 > 25, SWAP
+Vergleiche 64 > 25, TAUSCH
 
-Pass 1 - Step 3:  [ 34 | 25 | 64 | 12 | 22 ]
+Durchgang 1 - Schritt 3:  [ 34 | 25 | 64 | 12 | 22 ]
                               ^^   ^^
-Compare 64 > 12, SWAP
+Vergleiche 64 > 12, TAUSCH
 
-Pass 1 - Step 4:  [ 34 | 25 | 12 | 64 | 22 ]
+Durchgang 1 - Schritt 4:  [ 34 | 25 | 12 | 64 | 22 ]
                                    ^^   ^^
-Compare 64 > 22, SWAP
+Vergleiche 64 > 22, TAUSCH
 
-Pass 1 - Step 5:  [ 34 | 25 | 12 | 22 | 64 ]
+Durchgang 1 - Schritt 5:  [ 34 | 25 | 12 | 22 | 64 ]
                                         ^^
-Result: Largest element (64) has "bubbled" to the end!
+Ergebnis: Das größte Element (64) ist zum Ende "gesprudelt"!
 
-**Caption:** Each pass bubbles the largest unsorted element to its final position through adjacent comparisons.
+**Beschriftung:** Jeder Durchgang sprudelt das größte unsortierte Element durch benachbarte Vergleiche zu seiner endgültigen Position.
 
-### Step-by-Step Trace
+### Schritt-für-Schritt-Trace
 
 <!-- PLACEHOLDER: Complete Bubble Sort trace with intermediate states -->
 
-**Initial Array:** `[42, 89, 61, 105, 73, 58]`
+**Anfangsarray:** `[42, 89, 61, 105, 73, 58]`
 
-**Pass 1:**
-- Compare 42 and 89: In order, no swap → `[42, 89, 61, 105, 73, 58]`
-- Compare 89 and 61: Out of order, swap → `[42, 61, 89, 105, 73, 58]`
-- Compare 89 and 105: In order, no swap → `[42, 61, 89, 105, 73, 58]`
-- Compare 105 and 73: Out of order, swap → `[42, 61, 89, 73, 105, 58]`
-- Compare 105 and 58: Out of order, swap → `[42, 61, 89, 73, 58, 105]`
-- **Result after Pass 1:** `[42, 61, 89, 73, 58, 105]` - Largest element (105) in position
+**Durchgang 1:**
+- Vergleiche 42 und 89: Richtig geordnet, kein Tausch → `[42, 89, 61, 105, 73, 58]`
+- Vergleiche 89 und 61: Falsch geordnet, Tausch → `[42, 61, 89, 105, 73, 58]`
+- Vergleiche 89 und 105: Richtig geordnet, kein Tausch → `[42, 61, 89, 105, 73, 58]`
+- Vergleiche 105 und 73: Falsch geordnet, Tausch → `[42, 61, 89, 73, 105, 58]`
+- Vergleiche 105 und 58: Falsch geordnet, Tausch → `[42, 61, 89, 73, 58, 105]`
+- **Ergebnis nach Durchgang 1:** `[42, 61, 89, 73, 58, 105]` - Größtes Element (105) an Position
 
-**Pass 2:**
-- Similar process, second-largest (89) bubbles to position
-- **Result after Pass 2:** `[42, 61, 73, 58, 89, 105]`
+**Durchgang 2:**
+- Ähnlicher Prozess, zweitgrößtes (89) sprudelt an Position
+- **Ergebnis nach Durchgang 2:** `[42, 61, 73, 58, 89, 105]`
 
-**Continue until sorted...**
+**Weiterführen bis sortiert...**
 
-**Final Sorted Array:** `[42, 58, 61, 73, 89, 105]`
+**Finales sortiertes Array:** `[42, 58, 61, 73, 89, 105]`
 
-### Code Example
+### Codebeispiel
 
 <!-- PLACEHOLDER: Bubble Sort code with WHY-focused comments -->
 
 ```java
 public void bubbleSort(int[] array) {
-    // Outer loop: Number of passes through array
-    // WHY: Each pass bubbles one element to its correct position
+    // Äußere Schleife: Anzahl der Durchgänge durch Array
+    // WARUM: Jeder Durchgang sprudelt ein Element an seine richtige Position
     for (int i = 0; i < array.length - 1; i++) {
 
-        // Inner loop: Pairwise comparisons for this pass
-        // WHY: We compare adjacent elements and swap if out of order
-        // Note: length - i - 1 because last i elements are already sorted
+        // Innere Schleife: Paarweise Vergleiche für diesen Durchgang
+        // WARUM: Wir vergleichen benachbarte Elemente und tauschen falls falsch geordnet
+        // Hinweis: length - i - 1 weil die letzten i Elemente bereits sortiert sind
         for (int j = 0; j < array.length - i - 1; j++) {
 
-            // Compare adjacent elements
-            // WHY: Ascending order means left should be ≤ right
+            // Vergleiche benachbarte Elemente
+            // WARUM: Aufsteigende Reihenfolge bedeutet links sollte ≤ rechts sein
             if (array[j] > array[j + 1]) {
-                // Elements out of order, swap them
+                // Elemente falsch geordnet, tausche sie
                 swap(array, j, j + 1);
             }
         }
@@ -241,573 +241,573 @@ public void bubbleSort(int[] array) {
 }
 ```
 
-### Conceptual Complexity
+### Konzeptionelle Komplexität
 
-**Intuitive Understanding:**
-"Bubble Sort checks every pair again and again, so it's slow for big lists."
+**Intuitive Verständnis:**
+„Blasensortieren prüft jedes Paar immer wieder, daher ist es langsam für große Listen."
 
-**Why Quadratic Growth?**
-- Outer loop runs n-1 times (number of passes)
-- Inner loop runs up to n-1 comparisons per pass
-- Total comparisons: roughly n × n = n² (quadratic)
+**Warum quadratisches Wachstum?**
+- Äußere Schleife läuft n-1 mal (Anzahl der Durchgänge)
+- Innere Schleife führt bis zu n-1 Vergleiche pro Durchgang durch
+- Gesamte Vergleiche: ungefähr n × n = n² (quadratisch)
 
-**Practical Implications:**
-- Small arrays (< 50 elements): Performance is fine
-- Large arrays (1000+ elements): Becomes noticeably slow
-- Doubling data size roughly quadruples the work
+**Praktische Auswirkungen:**
+- Kleine Arrays (< 50 Elemente): Leistung ist ausreichend
+- Große Arrays (1000+ Elemente): Wird merklich langsam
+- Verdopplung der Datengröße vervierfacht ungefähr die Arbeit
 
-### When to Use Bubble Sort
+### Wann man Blasensortieren verwendet
 
-**Good For:**
-- Teaching swapping mechanics (educational value)
-- Very small datasets where simplicity matters
-- Nearly-sorted data with optimization (early termination)
+**Geeignet für:**
+- Unterricht der Tausch-Mechanik (pädagogischer Wert)
+- Sehr kleine Datensätze, wo Einfachheit zählt
+- Fast sortierte Daten mit Optimierung (frühzeitige Beendigung)
 
-**Not Good For:**
-- Large datasets (too slow)
-- Production systems (better algorithms available)
-- Performance-critical applications
+**Nicht geeignet für:**
+- Große Datensätze (zu langsam)
+- Produktionssysteme (bessere Algorithmen verfügbar)
+- Leistungskritische Anwendungen
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Selection Sort
+## Auswahlsortieren
 
-### Algorithm Explanation
+### Algorithmuserklärung
 
-**Core Mechanism:** Finding minimum element and placing it in position
+**Kernmechanismus:** Finden des Minimumelements und Platzierung an Position
 
-**How it Works:**
-1. Divide array into sorted and unsorted portions (initially sorted portion is empty)
-2. Find minimum element in unsorted portion
-3. Swap minimum with first element of unsorted portion
-4. Grow sorted portion by one, shrink unsorted portion by one
-5. Repeat until entire array is sorted
+**So funktioniert es:**
+1. Teile Array in sortierte und unsortierte Portionen (anfangs ist sortierte Portion leer)
+2. Finde Minimumelement in unsortierter Portion
+3. Tausche Minimum mit erstem Element der unsortierten Portion
+4. Vergrößere sortierte Portion um eins, verkleinere unsortierte Portion um eins
+5. Wiederhole bis gesamtes Array sortiert ist
 
-**Why "Selection"?**
-You repeatedly **select** the minimum element from the unsorted portion and place it at the boundary.
+**Warum „Auswahl"?**
+Du wählst wiederholt das Minimumelement aus der unsortierten Portion aus und platzierst es an der Grenze.
 
-**Visual Concept:**
+**Visuelles Konzept:**
 ```
-Initial: [305, 102, 458, 201, 389, 156]
-          ↑                            (sorted boundary)
+Anfangs: [305, 102, 458, 201, 389, 156]
+          ↑                            (sortierte Grenze)
 
-Pass 1: Find min (102), swap with first
-        [102 | 305, 458, 201, 389, 156]
-             ↑                         (boundary moved)
+Durchgang 1: Finde min (102), tausche mit erstem
+             [102 | 305, 458, 201, 389, 156]
+                  ↑                         (Grenze verschoben)
 
-Pass 2: Find min in unsorted (156), swap
-        [102, 156 | 458, 201, 389, 305]
-                  ↑                    (boundary moved)
+Durchgang 2: Finde min in unsortierten (156), tausche
+             [102, 156 | 458, 201, 389, 305]
+                       ↑                    (Grenze verschoben)
 
-Continue until sorted...
+Weiterführen bis sortiert...
 ```
 
 
-[ASCII Diagram Description: Selection sort visualization showing finding minimum in unsorted portion and growing sorted boundary through multiple passes.]
+[ASCII-Diagrammbeschreibung: Auswahlsortieren-Visualisierung zeigt das Finden des Minimums in unsortierten Portion und das Vergrößern sortierter Grenze durch mehrere Durchgänge.]
 
-Initial Array:    [ 305 | 102 | 458 | 201 | 389 | 156 ]
+Anfangsarray:    [ 305 | 102 | 458 | 201 | 389 | 156 ]
                     ^       ^
                     |       |
-Sorted: [ ]        Find minimum (102)
-Unsorted: All elements
+Sortiert: [ ]      Finde Minimum (102)
+Unsortiert: Alle Elemente
 
-Pass 1 Complete:  [ 102 | 305 | 458 | 201 | 389 | 156 ]
+Durchgang 1 fertig:  [ 102 | 305 | 458 | 201 | 389 | 156 ]
                     ^^^^
-Sorted: [102]      Minimum swapped to front
-Unsorted: Rest
+Sortiert: [102]    Minimum an den Anfang getauscht
+Unsortiert: Rest
 
-Pass 2 - Finding:  [ 102 | 305 | 458 | 201 | 389 | 156 ]
+Durchgang 2 - Suchen:  [ 102 | 305 | 458 | 201 | 389 | 156 ]
                            ^                       ^^^^
-                           |         Minimum is 156 -->
-Sorted: [102]      Scan unsorted portion
-Unsorted: [305, 458, 201, 389, 156]
+                           |         Minimum ist 156 -->
+Sortiert: [102]    Durchsuche unsortierten Bereich
+Unsortiert: [305, 458, 201, 389, 156]
 
-Pass 2 Complete:  [ 102 | 156 | 458 | 201 | 389 | 305 ]
+Durchgang 2 fertig:  [ 102 | 156 | 458 | 201 | 389 | 305 ]
                     ^^^^^^^^^^
-Sorted: [102, 156]     Minimum swapped to boundary
-Unsorted: Rest
+Sortiert: [102, 156]     Minimum zur Grenze getauscht
+Unsortiert: Rest
 
-Pass 3 Complete:  [ 102 | 156 | 201 | 458 | 389 | 305 ]
+Durchgang 3 fertig:  [ 102 | 156 | 201 | 458 | 389 | 305 ]
                     ^^^^^^^^^^^^^^^^^^^^
-Sorted portion grows    Unsorted shrinks
+Sortierter Bereich wächst    Unsortierter schrumpft
 
-**Caption:** Selection Sort builds a sorted region by repeatedly selecting the minimum from the unsorted portion.
+**Beschriftung:** Auswahlsortieren baut einen sortierten Bereich auf, indem wiederholt das Minimum aus der unsortierten Portion ausgewählt wird.
 
-### Step-by-Step Trace
+### Schritt-für-Schritt-Trace
 
 <!-- PLACEHOLDER: Complete Selection Sort trace showing sorted boundary growth -->
 
-**Initial Array:** `[305, 102, 458, 201, 389, 156]`
+**Anfangsarray:** `[305, 102, 458, 201, 389, 156]`
 
-**Pass 1:**
-- Sorted portion: `[]` (empty)
-- Unsorted portion: `[305, 102, 458, 201, 389, 156]`
-- Find minimum: 102 at index 1
-- Swap with first unsorted (index 0)
-- **Result:** `[102, 305, 458, 201, 389, 156]` (sorted: 1 element)
+**Durchgang 1:**
+- Sortierte Portion: `[]` (leer)
+- Unsortierte Portion: `[305, 102, 458, 201, 389, 156]`
+- Finde Minimum: 102 bei Index 1
+- Tausche mit erstem unsortierten (Index 0)
+- **Ergebnis:** `[102, 305, 458, 201, 389, 156]` (sortiert: 1 Element)
 
-**Pass 2:**
-- Sorted portion: `[102]`
-- Unsorted portion: `[305, 458, 201, 389, 156]`
-- Find minimum: 156 at index 5
-- Swap with first unsorted (index 1)
-- **Result:** `[102, 156, 458, 201, 389, 305]` (sorted: 2 elements)
+**Durchgang 2:**
+- Sortierte Portion: `[102]`
+- Unsortierte Portion: `[305, 458, 201, 389, 156]`
+- Finde Minimum: 156 bei Index 5
+- Tausche mit erstem unsortierten (Index 1)
+- **Ergebnis:** `[102, 156, 458, 201, 389, 305]` (sortiert: 2 Elemente)
 
-**Continue until sorted...**
+**Weiterführen bis sortiert...**
 
-**Final Sorted Array:** `[102, 156, 201, 305, 389, 458]`
+**Finales sortiertes Array:** `[102, 156, 201, 305, 389, 458]`
 
-### Code Example
+### Codebeispiel
 
 <!-- PLACEHOLDER: Selection Sort code with WHY-focused comments -->
 
 ```java
 public void selectionSort(int[] array) {
-    // Outer loop: Establish sorted boundary
-    // WHY: Each iteration grows the sorted portion by one element
+    // Äußere Schleife: Etabliere sortierte Grenze
+    // WARUM: Jede Iteration vergrößert die sortierte Portion um ein Element
     for (int i = 0; i < array.length - 1; i++) {
 
-        // Assume first unsorted element is minimum
+        // Nimm an, dass das erste unsortierte Element das Minimum ist
         int minIndex = i;
 
-        // Inner loop: Find actual minimum in unsorted portion
-        // WHY: We need to find the smallest element to place at boundary
+        // Innere Schleife: Finde tatsächliches Minimum in unsortierter Portion
+        // WARUM: Wir müssen das kleinste Element finden, um es an der Grenze zu platzieren
         for (int j = i + 1; j < array.length; j++) {
             if (array[j] < array[minIndex]) {
-                minIndex = j;  // Found new minimum
+                minIndex = j;  // Neues Minimum gefunden
             }
         }
 
-        // Swap minimum with first unsorted element
-        // WHY: This grows the sorted portion and maintains order
-        if (minIndex != i) {  // Only swap if necessary
+        // Tausche Minimum mit erstem unsortierten Element
+        // WARUM: Dies vergrößert die sortierte Portion und bewahrt die Reihenfolge
+        if (minIndex != i) {  // Tausche nur wenn nötig
             swap(array, i, minIndex);
         }
     }
 }
 ```
 
-### Conceptual Complexity
+### Konzeptionelle Komplexität
 
-**Intuitive Understanding:**
-"Selection Sort searches the entire unsorted portion each pass to find the minimum."
+**Intuitive Verständnis:**
+„Auswahlsortieren durchsucht in jedem Durchgang die gesamte unsortierte Portion, um das Minimum zu finden."
 
-**Why Quadratic Growth?**
-- Outer loop runs n-1 times (growing sorted boundary)
-- Inner loop searches unsorted portion (n, n-1, n-2, ... comparisons)
-- Total comparisons: roughly n × n = n² (quadratic)
+**Warum quadratisches Wachstum?**
+- Äußere Schleife läuft n-1 mal (wächst sortierte Grenze)
+- Innere Schleife durchsucht unsortierte Portion (n, n-1, n-2, ... Vergleiche)
+- Gesamte Vergleiche: ungefähr n × n = n² (quadratisch)
 
-**Practical Implications:**
-- Fewer swaps than Bubble Sort (one per pass)
-- Same number of comparisons (still quadratic)
-- Useful when swaps are expensive operations
+**Praktische Auswirkungen:**
+- Weniger Tauschvorgänge als Blasensortieren (einer pro Durchgang)
+- Gleiche Anzahl von Vergleichen (immer noch quadratisch)
+- Nützlich wenn Tauschvorgänge teuer sind
 
-### When to Use Selection Sort
+### Wann man Auswahlsortieren verwendet
 
-**Good For:**
-- Minimizing number of swaps (one per pass)
-- Small datasets
-- Scenarios where writes are expensive (swaps cost more than comparisons)
+**Geeignet für:**
+- Minimierung der Anzahl von Tauschvorgängen (einer pro Durchgang)
+- Kleine Datensätze
+- Szenarien, wo Schreibvorgänge teuer sind (Tausch kostet mehr als Vergleich)
 
-**Not Good For:**
-- Large datasets (quadratic growth)
-- Scenarios where comparison is expensive
-- Nearly-sorted data (doesn't benefit like Insertion Sort)
+**Nicht geeignet für:**
+- Große Datensätze (quadratisches Wachstum)
+- Szenarien, wo Vergleich teuer ist
+- Fast sortierte Daten (profitiert nicht wie Einfügesortieren)
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Insertion Sort
+## Einfügesortieren
 
-### Algorithm Explanation
+### Algorithmuserklärung
 
-**Core Mechanism:** Incremental sorting by inserting elements into sorted portion
+**Kernmechanismus:** Inkrementelle Sortierung durch Einfügen von Elementen in sortierten Bereich
 
-**How it Works:**
-1. Start with first element as "sorted portion" (trivially sorted)
-2. Take next element from unsorted portion
-3. Shift elements in sorted portion right to make room
-4. Insert element into correct position
-5. Repeat until all elements inserted
+**So funktioniert es:**
+1. Starte mit erstem Element als „sortierter Bereich" (trivial sortiert)
+2. Nimm nächstes Element aus unsortiertem Bereich
+3. Verschiebe Elemente im sortierten Bereich nach rechts, um Platz zu schaffen
+4. Füge Element an richtige Position ein
+5. Wiederhole, bis alle Elemente eingefügt sind
 
-**Why "Insertion"?**
-You repeatedly **insert** each element into its correct position within the already-sorted portion.
+**Warum „Einfügen"?**
+Du fügst wiederholt jedes Element an seiner richtigen Position innerhalb des bereits sortierten Bereichs ein.
 
-**Visual Concept:**
+**Visuelles Konzept:**
 ```
-Initial: [42.5, 38.1, 45.2, 39.8, 43.6, 40.2]
+Anfangs: [42,5, 38,1, 45,2, 39,8, 43,6, 40,2]
           ↑
-          Sorted portion (1 element)
+          Sortierter Bereich (1 Element)
 
-Insert 38.1: Shift 42.5 right, insert 38.1
-             [38.1, 42.5 | 45.2, 39.8, 43.6, 40.2]
-                         ↑
-                         Sorted portion (2 elements)
+Füge 38,1 ein: Verschiebe 42,5 nach rechts, füge 38,1 ein
+               [38,1, 42,5 | 45,2, 39,8, 43,6, 40,2]
+                           ↑
+                           Sortierter Bereich (2 Elemente)
 
-Insert 45.2: Already in position (no shift needed)
-             [38.1, 42.5, 45.2 | 39.8, 43.6, 40.2]
-                                ↑
-                                Sorted portion (3 elements)
+Füge 45,2 ein: Bereits an Position (keine Verschiebung nötig)
+               [38,1, 42,5, 45,2 | 39,8, 43,6, 40,2]
+                                  ↑
+                                  Sortierter Bereich (3 Elemente)
 
-Continue until all inserted...
+Weiterführen bis alle eingefügt...
 ```
 
 
-[ASCII Diagram Description: Insertion sort process showing element being inserted into sorted portion with elements shifting to make space.]
+[ASCII-Diagrammbeschreibung: Einfügesortier-Prozess zeigt Element wird in sortierten Bereich eingefügt mit Elementen, die verschieben, um Platz zu schaffen.]
 
-Initial Array:    [ 42 | 38 | 45 | 39 | 43 ]
+Anfangsarray:    [ 42 | 38 | 45 | 39 | 43 ]
                     ^^
-Sorted: [42]       Start: First element is sorted
-Unsorted: Rest
+Sortiert: [42]    Start: Erstes Element ist sortiert
+Unsortiert: Rest
 
-Insert 38:        [ 42 | 38 | 45 | 39 | 43 ]
+Füge 38 ein:      [ 42 | 38 | 45 | 39 | 43 ]
                     ^^   ^^
                     |     |
-                    Take 38 from unsorted portion
+                    Nimm 38 aus unsortiertem Bereich
 
-Shifting:         [ 42 | 42 | 45 | 39 | 43 ]
+Verschiebung:     [ 42 | 42 | 45 | 39 | 43 ]
                     ^^   ^^
-                    |    Shift 42 right
+                    |    Verschiebe 42 nach rechts
                     |
-Insert 38 here -> [ 38 | 42 | 45 | 39 | 43 ]
+Füge 38 hier ein -> [ 38 | 42 | 45 | 39 | 43 ]
                     ^^^^^^^^^^
-Sorted: [38, 42]   38 inserted into correct position
+Sortiert: [38, 42]   38 an richtige Position eingefügt
 
-Insert 45:        [ 38 | 42 | 45 | 39 | 43 ]
+Füge 45 ein:      [ 38 | 42 | 45 | 39 | 43 ]
                     ^^^^^^^^^^   ^^
-                    Already sorted - 45 > 42, no shift needed
-Sorted: [38, 42, 45]
+                    Bereits sortiert - 45 > 42, keine Verschiebung nötig
+Sortiert: [38, 42, 45]
 
-Insert 39:        [ 38 | 42 | 45 | 39 | 43 ]
+Füge 39 ein:      [ 38 | 42 | 45 | 39 | 43 ]
                     ^^^^^^^^^^   ^^
-Shift 45 and 42 right, insert 39
-Result:           [ 38 | 39 | 42 | 45 | 43 ]
+Verschiebe 45 und 42 nach rechts, füge 39 ein
+Ergebnis:         [ 38 | 39 | 42 | 45 | 43 ]
                     ^^^^^^^^^^^^^^
-Sorted: [38, 39, 42, 45]
+Sortiert: [38, 39, 42, 45]
 
-**Caption:** Insertion Sort grows the sorted portion by inserting each element into its correct position, shifting others to make space.
+**Beschriftung:** Einfügesortieren vergrößert den sortierten Bereich, indem jedes Element an seiner richtigen Position eingefügt wird, andere verschieben, um Platz zu schaffen.
 
-### Step-by-Step Trace
+### Schritt-für-Schritt-Trace
 
 <!-- PLACEHOLDER: Complete Insertion Sort trace showing insertions -->
 
-**Initial Array:** `[42.5, 38.1, 45.2, 39.8, 43.6, 40.2]`
+**Anfangsarray:** `[42,5, 38,1, 45,2, 39,8, 43,6, 40,2]`
 
 **Start:**
-- Sorted portion: `[42.5]` (first element, trivially sorted)
-- Unsorted portion: `[38.1, 45.2, 39.8, 43.6, 40.2]`
+- Sortierte Portion: `[42,5]` (erstes Element, trivial sortiert)
+- Unsortierte Portion: `[38,1, 45,2, 39,8, 43,6, 40,2]`
 
-**Insert 38.1:**
-- Compare with 42.5: 38.1 < 42.5, so shift 42.5 right
-- Insert 38.1 at beginning
-- **Result:** `[38.1, 42.5, 45.2, 39.8, 43.6, 40.2]`
+**Füge 38,1 ein:**
+- Vergleiche mit 42,5: 38,1 < 42,5, also verschiebe 42,5 nach rechts
+- Füge 38,1 am Anfang ein
+- **Ergebnis:** `[38,1, 42,5, 45,2, 39,8, 43,6, 40,2]`
 
-**Insert 45.2:**
-- Compare with 42.5: 45.2 > 42.5, already in position
-- No shifts needed
-- **Result:** `[38.1, 42.5, 45.2, 39.8, 43.6, 40.2]`
+**Füge 45,2 ein:**
+- Vergleiche mit 42,5: 45,2 > 42,5, bereits an Position
+- Keine Verschiebungen nötig
+- **Ergebnis:** `[38,1, 42,5, 45,2, 39,8, 43,6, 40,2]`
 
-**Insert 39.8:**
-- Compare with 45.2: 39.8 < 45.2, shift 45.2 right
-- Compare with 42.5: 39.8 < 42.5, shift 42.5 right
-- Compare with 38.1: 39.8 > 38.1, insert after 38.1
-- **Result:** `[38.1, 39.8, 42.5, 45.2, 43.6, 40.2]`
+**Füge 39,8 ein:**
+- Vergleiche mit 45,2: 39,8 < 45,2, verschiebe 45,2 nach rechts
+- Vergleiche mit 42,5: 39,8 < 42,5, verschiebe 42,5 nach rechts
+- Vergleiche mit 38,1: 39,8 > 38,1, füge nach 38,1 ein
+- **Ergebnis:** `[38,1, 39,8, 42,5, 45,2, 43,6, 40,2]`
 
-**Continue until all inserted...**
+**Weiterführen bis alle eingefügt...**
 
-**Final Sorted Array:** `[38.1, 39.8, 40.2, 42.5, 43.6, 45.2]`
+**Finales sortiertes Array:** `[38,1, 39,8, 40,2, 42,5, 43,6, 45,2]`
 
-### Code Example
+### Codebeispiel
 
 <!-- PLACEHOLDER: Insertion Sort code with WHY-focused comments -->
 
 ```java
 public void insertionSort(int[] array) {
-    // Outer loop: Take each element from unsorted portion
-    // WHY: We build sorted portion incrementally, one element at a time
+    // Äußere Schleife: Nimm jedes Element aus unsortierter Portion
+    // WARUM: Wir bauen sortierte Portion inkrementell auf, ein Element auf einmal
     for (int i = 1; i < array.length; i++) {
 
-        // Save current element to insert
+        // Speichere aktuelles Element zum Einfügen
         int currentValue = array[i];
         int j = i - 1;
 
-        // Inner loop: Shift elements right to make room
-        // WHY: We need to move larger elements right until we find correct position
+        // Innere Schleife: Verschiebe Elemente nach rechts, um Platz zu schaffen
+        // WARUM: Wir müssen größere Elemente nach rechts verschieben, bis wir richtige Position finden
         while (j >= 0 && array[j] > currentValue) {
-            array[j + 1] = array[j];  // Shift right
+            array[j + 1] = array[j];  // Verschiebe nach rechts
             j--;
         }
 
-        // Insert current value into correct position
-        // WHY: j+1 is the spot we just made room for
+        // Füge aktuellen Wert an richtige Position ein
+        // WARUM: j+1 ist der Platz, den wir gerade freigegeben haben
         array[j + 1] = currentValue;
     }
 }
 ```
 
-### Efficiency on Partially-Sorted Data
+### Effizienz bei teilweise sortierten Daten
 
-**Key Insight:**
-Insertion Sort's inner loop only runs as long as shifting is needed. On nearly-sorted data, most elements are already close to position, so the inner loop terminates quickly.
+**Wichtige Erkenntnis:**
+Die innere Schleife des Einfügesortierens läuft nur so lange, wie Verschiebungen nötig sind. Bei fast sortierten Daten befinden sich die meisten Elemente bereits in der Nähe ihrer Position, sodass die innere Schleife schnell beendet wird.
 
-**Example:**
-- Nearly sorted: `[10, 20, 25, 30, 22, 40]` → Only 22 needs shifting
-- Reverse sorted: `[40, 30, 20, 10]` → Every element needs maximum shifting
+**Beispiel:**
+- Fast sortiert: `[10, 20, 25, 30, 22, 40]` → Nur 22 muss verschoben werden
+- Rückwärts sortiert: `[40, 30, 20, 10]` → Jedes Element braucht maximale Verschiebung
 
-**When to Use:**
-- Data is already partially sorted
-- Online sorting (data arrives one element at a time)
-- Small datasets where simplicity and adaptability matter
+**Wann zu verwenden:**
+- Daten sind bereits teilweise sortiert
+- Online-Sortierung (Daten kommen ein Element nach dem anderen an)
+- Kleine Datensätze, wo Einfachheit und Anpassungsfähigkeit zählen
 
-### Conceptual Complexity
+### Konzeptionelle Komplexität
 
-**Intuitive Understanding:**
-"Insertion Sort shifts elements until the correct position is found for each insertion."
+**Intuitive Verständnis:**
+„Einfügesortieren verschiebt Elemente, bis die richtige Position für jedes Einfügen gefunden wird."
 
-**Why Quadratic Growth?**
-- Outer loop runs n-1 times (inserting each element)
-- Inner loop shifts up to i elements per insertion
-- Worst case: roughly n × n = n² (quadratic)
-- Best case (already sorted): Only n comparisons (no shifts)
+**Warum quadratisches Wachstum?**
+- Äußere Schleife läuft n-1 mal (fügt jedes Element ein)
+- Innere Schleife verschiebt bis zu i Elemente pro Einfügung
+- Schlechtester Fall: ungefähr n × n = n² (quadratisch)
+- Bester Fall (bereits sortiert): Nur n Vergleiche (keine Verschiebungen)
 
-**Practical Implications:**
-- Adaptive: Performance improves on nearly-sorted data
-- Best of the three for partially-sorted data
-- Still quadratic in worst case
+**Praktische Auswirkungen:**
+- Anpassungsfähig: Leistung verbessert sich bei fast sortierten Daten
+- Das beste der drei für teilweise sortierte Daten
+- Immer noch quadratisch im schlimmsten Fall
 
-### When to Use Insertion Sort
+### Wann man Einfügesortieren verwendet
 
-**Good For:**
-- Nearly-sorted data (adaptive performance)
-- Small datasets
-- Online sorting (elements arrive one at a time)
-- Stable sort requirement (preserves order of equal elements)
+**Geeignet für:**
+- Fast sortierte Daten (anpassungsfähige Leistung)
+- Kleine Datensätze
+- Online-Sortierung (Elemente kommen nacheinander an)
+- Stabile Sortieranforderung (bewahrt die Reihenfolge gleicher Elemente)
 
-**Not Good For:**
-- Reverse-sorted data (worst case)
-- Large completely-unsorted datasets
-- When consistent performance needed regardless of input order
+**Nicht geeignet für:**
+- Rückwärts sortierte Daten (schlimmster Fall)
+- Große komplett unsortierte Datensätze
+- Wenn konsistente Leistung unabhängig von Eingabereihenfolge nötig ist
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Conceptual Complexity Discussion
+## Diskussion zur konzeptionellen Komplexität
 
 <!-- PLACEHOLDER: Intuitive explanation of quadratic growth -->
 
-### Why Do Nested Loops Lead to Quadratic Growth?
+### Warum führen verschachtelte Schleifen zu quadratischem Wachstum?
 
-**Visual Understanding:**
+**Visuelles Verständnis:**
 
-Think of sorting as checking combinations:
-- With 4 elements, you might check up to 4 × 4 = 16 combinations
-- With 8 elements, you might check up to 8 × 8 = 64 combinations
-- Doubling elements roughly quadruples the work
+Stelle dir Sortierung als Überprüfung von Kombinationen vor:
+- Mit 4 Elementen könnten Sie bis zu 4 × 4 = 16 Kombinationen prüfen
+- Mit 8 Elementen könnten Sie bis zu 8 × 8 = 64 Kombinationen prüfen
+- Verdopplung der Elemente vervierfacht ungefähr die Arbeit
 
-**Nested Loop Structure:**
+**Verschachtelte Schleifenstruktur:**
 ```java
-for (int i = 0; i < n; i++) {           // Runs n times
-    for (int j = 0; j < n; j++) {       // Runs n times per outer loop
-        // Some operation
+for (int i = 0; i < n; i++) {           // Läuft n mal
+    for (int j = 0; j < n; j++) {       // Läuft n mal pro äußerer Schleife
+        // Irgendwelche Operationen
     }
 }
-// Total operations: n × n = n² (quadratic)
+// Gesamtoperationen: n × n = n² (quadratisch)
 ```
 
-### Introducing "Quadratic" as Vocabulary
+### Einführung von „Quadratisch" als Vokabular
 
-**Casual Introduction:**
+**Ungezwungene Einführung:**
 
-We call this "quadratic growth" because the work grows roughly like the square of the input size. If you have twice as much data, you do about four times as much work (2² = 4). Three times the data means about nine times the work (3² = 9).
+Wir nennen dies „quadratisches Wachstum", weil die Arbeit ungefähr wie das Quadrat der Eingabegröße wächst. Wenn Sie doppelt so viele Daten haben, erledigen Sie etwa vier Mal so viel Arbeit (2² = 4). Dreimal so viele Daten bedeuten etwa neun Mal so viel Arbeit (3² = 9).
 
-**No Formal Math:**
-- We're not doing mathematical proofs or formal Big-O notation
-- Focus is on intuitive understanding: "Why are nested loops slow?"
-- The word "quadratic" is just vocabulary to describe the pattern
+**Keine formale Mathematik:**
+- Wir führen keine mathematischen Beweise oder formale Big-O-Notation durch
+- Der Fokus liegt auf intuitivem Verständnis: „Warum sind verschachtelte Schleifen langsam?"
+- Das Wort „quadratisch" ist einfach Vokabular, um das Muster zu beschreiben
 
-**Practical Implications:**
+**Praktische Auswirkungen:**
 
-| Array Size | Approximate Comparisons |
+| Arraygröße | Ungefähre Vergleiche |
 |------------|------------------------|
-| 10 elements | ~100 comparisons |
-| 100 elements | ~10,000 comparisons |
-| 1,000 elements | ~1,000,000 comparisons |
+| 10 Elemente | ~100 Vergleiche |
+| 100 Elemente | ~10.000 Vergleiche |
+| 1.000 Elemente | ~1.000.000 Vergleiche |
 
-Notice how the work explodes as data grows!
+Beachte, wie die Arbeit explodiert, wenn Daten wachsen!
 
-### Small vs Large Datasets
+### Kleine vs. große Datensätze
 
-**Small Arrays (< 50 elements):**
-- Performance difference between algorithms is negligible
-- Simplicity and code clarity matter more
-- Any of the three algorithms work fine
+**Kleine Arrays (< 50 Elemente):**
+- Leistungsunterschiede zwischen Algorithmen sind vernachlässigbar
+- Einfachheit und Code-Klarheit zählen mehr
+- Jeder der drei Algorithmen funktioniert gut
 
-**Large Arrays (1000+ elements):**
-- Quadratic algorithms become noticeably slow
-- More efficient algorithms needed (Merge Sort, Quick Sort in Lesson 8)
-- The "right" algorithm matters for performance
+**Große Arrays (1000+ Elemente):**
+- Quadratische Algorithmen werden merklich langsam
+- Effizientere Algorithmen nötig (Merge Sort, Quick Sort in Lektion 8)
+- Der „richtige" Algorithmus zählt für die Leistung
 
-### Preview: More Efficient Algorithms
+### Vorschau: Effizientere Algorithmen
 
-**Looking Ahead to Lesson 8:**
+**Blick auf Lektion 8 voraus:**
 
-The sorting algorithms in this lesson are quadratic because they use nested loops. More advanced algorithms like Merge Sort and Quick Sort use **divide-and-conquer** strategies with recursion to achieve better performance (conceptually closer to "n log n" rather than "n²").
+Die Sortieralgorithmen in dieser Lektion sind quadratisch, weil sie verschachtelte Schleifen verwenden. Fortgeschrittenere Algorithmen wie Merge Sort und Quick Sort verwenden **Teile-und-Herrsche**-Strategien mit Rekursion, um bessere Leistung zu erreichen (konzeptionell näher bei „n log n" als bei „n²").
 
-**Why Learn Quadratic Sorts First?**
-- Build intuition for swapping, comparing, and shifting
-- Understand problem before learning optimization
-- Simpler to trace and understand
-- Foundation for appreciating why advanced algorithms matter
+**Warum zuerst quadratische Sortierer lernen?**
+- Aufbau von Intuition für Tausch, Vergleich und Verschiebung
+- Verstehe das Problem, bevor du Optimierung lernst
+- Einfacher zu verfolgen und zu verstehen
+- Grundlage für das Verständnis, warum fortgeschrittene Algorithmen wichtig sind
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Algorithm Comparison
+## Algorithmusvergleich
 
 <!-- PLACEHOLDER: Side-by-side comparison of all three algorithms -->
 
 
-[ASCII Diagram Description: Comparison table showing characteristics of bubble sort, selection sort, and insertion sort including time complexity, stability, and best use cases.]
+[ASCII-Diagrammbeschreibung: Vergleichstabelle zeigt Charakteristiken von Blasensortieren, Auswahlsortieren und Einfügesortieren einschließlich Zeitkomplexität, Stabilität und beste Anwendungsfälle.]
 
 +==============================================================================+
-|                   SORTING ALGORITHM COMPARISON TABLE                         |
+|                   SORTIERALGORITHMEN VERGLEICHSTABELLE                       |
 +==============================================================================+
-| Characteristic     | Bubble Sort    | Selection Sort | Insertion Sort    |
+| Charakteristik     | Blasensort.    | Auswahlsort.   | Einfügesort.      |
 +------------------------------------------------------------------------------+
-| Core Mechanism     | Pairwise swap  | Find minimum   | Insert into       |
-|                    | adjacent elems | place at front | sorted portion    |
+| Kernmechanismus    | Paarweise      | Finde Minimum  | Füge in           |
+|                    | Tausch benach. | platziere vorne| sortierten       |
 +------------------------------------------------------------------------------+
-| Comparisons        | ~n²            | ~n²            | ~n² (best: n)     |
+| Vergleiche         | ~n²            | ~n²            | ~n² (best: n)     |
 +------------------------------------------------------------------------------+
-| Swaps/Shifts       | Many (up to n²)| Few (n-1 swaps)| Many (up to n²)   |
+| Tausch/Verschieb.  | Viele (bis n²) | Wenig (n-1 T.) | Viele (bis n²)    |
 +------------------------------------------------------------------------------+
-| Best Case          | Quadratic      | Quadratic      | Linear (sorted)   |
+| Bester Fall        | Quadratisch    | Quadratisch    | Linear (sortiert) |
 +------------------------------------------------------------------------------+
-| Worst Case         | Quadratic      | Quadratic      | Quadratic         |
+| Schlechtester Fall | Quadratisch    | Quadratisch    | Quadratisch       |
 +------------------------------------------------------------------------------+
-| Partially-Sorted   | No benefit     | No benefit     | SIGNIFICANT       |
-| Data Advantage     |                |                | BENEFIT           |
+| Teilweise Sortiert | Kein Vorteil   | Kein Vorteil   | BEDEUTENDER       |
+| Datenvorteil       |                |                | VORTEIL           |
 +------------------------------------------------------------------------------+
-| Memory Usage       | In-place (O(1))| In-place (O(1))| In-place (O(1))   |
+| Speichernutzung    | In-place (O(1))| In-place (O(1))| In-place (O(1))   |
 +------------------------------------------------------------------------------+
-| Stable?            | Yes*           | No             | Yes               |
-|                    | (*if careful)  |                |                   |
+| Stabil?            | Ja*            | Nein           | Ja                |
+|                    | (*wenn sorgf.) |                |                   |
 +------------------------------------------------------------------------------+
-| When to Use        | Teaching only  | Minimize swaps | Nearly-sorted     |
-|                    |                |                | data              |
+| Wann verwenden     | Nur Unterr.    | Min. Tausch    | Fast-sortierte    |
+|                    |                |                | Daten             |
 +------------------------------------------------------------------------------+
-| Large Datasets     | NOT recommended| NOT recommended| NOT recommended   |
-| (1000+ elements)   |                |                |                   |
+| Große Datensätze   | NICHT empf.    | NICHT empf.    | NICHT empf.       |
+| (1000+ Elemente)   |                |                |                   |
 +==============================================================================+
 
-**STABILITY EXPLANATION:**
-Stable = preserves relative order of equal elements
-Example: [(5, "A"), (3, "B"), (5, "C")] remains [(3, "B"), (5, "A"), (5, "C")]
-         Notice "A" still before "C" (both have value 5)
+**STABILITÄTSERKLÄRUNG:**
+Stabil = bewahrt relative Reihenfolge gleicher Elemente
+Beispiel: [(5, "A"), (3, "B"), (5, "C")] bleibt [(3, "B"), (5, "A"), (5, "C")]
+         Beachte: "A" vor "C" (beide haben Wert 5)
 
-**Caption:** Choose your algorithm based on data characteristics and performance needs.
+**Beschriftung:** Wähle deinen Algorithmus basierend auf Datencharakteristiken und Leistungsanforderungen.
 
-### Characteristics Detail
+### Details zu Charakteristiken
 
-**Number of Comparisons:**
-- All three algorithms compare roughly n² element pairs in worst case
-- Insertion Sort adapts: only n comparisons if data already sorted
+**Anzahl der Vergleiche:**
+- Alle drei Algorithmen vergleichen ungefähr n² Elementpaare im schlimmsten Fall
+- Einfügesortieren passt sich an: nur n Vergleiche wenn Daten bereits sortiert
 
-**Number of Swaps:**
-- Bubble Sort: Many swaps (every out-of-order pair)
-- Selection Sort: Minimal swaps (one per pass, exactly n-1 total)
-- Insertion Sort: Many shifts (similar to swaps, but implemented differently)
+**Anzahl der Tauschvorgänge:**
+- Blasensortieren: Viele Tauschvorgänge (jedes falsch geordnete Paar)
+- Auswahlsortieren: Minimale Tauschvorgänge (einer pro Durchgang, genau n-1 total)
+- Einfügesortieren: Viele Verschiebungen (ähnlich Tausch, aber anders implementiert)
 
-**Best/Worst Case Behaviors:**
-- **Bubble Sort**: Always roughly quadratic (can optimize with early termination flag)
-- **Selection Sort**: Always searches entire unsorted portion (no best case)
-- **Insertion Sort**: Best case is linear (already sorted), worst is quadratic (reverse sorted)
+**Bester/schlechtester Fall Verhalten:**
+- **Blasensortieren**: Immer ungefähr quadratisch (kann mit Flagge optimiert werden)
+- **Auswahlsortieren**: Durchsucht immer gesamte unsortierte Portion (kein bester Fall)
+- **Einfügesortieren**: Bester Fall ist linear (bereits sortiert), schlimmster ist quadratisch (rückwärts sortiert)
 
-### When to Choose Each Algorithm
+### Wann wählt man jeden Algorithmus
 
-**Choose Bubble Sort when:**
-- Teaching swapping mechanics to beginners
-- Code simplicity is paramount (very small datasets)
-- Never in production (better alternatives always exist)
+**Wähle Blasensortieren wenn:**
+- Du Anfängern die Tausch-Mechanik unterrichtest
+- Code-Einfachheit paramount (sehr kleine Datensätze)
+- Niemals in Produktion (bessere Alternativen existieren immer)
 
-**Choose Selection Sort when:**
-- Swaps are expensive (writing to array costs more than reading)
-- You want predictable number of swaps (exactly n-1)
-- Dataset is small and consistency matters more than speed
+**Wähle Auswahlsortieren wenn:**
+- Tauschvorgänge sind teuer (Schreiben kostet mehr als Lesen)
+- Du eine vorhersagbare Anzahl von Tauschvorgängen willst (genau n-1)
+- Datensatz ist klein und Konsistenz zählt mehr als Geschwindigkeit
 
-**Choose Insertion Sort when:**
-- Data is partially sorted or nearly sorted
-- Online sorting (elements arrive one at a time)
-- Small datasets where adaptability is beneficial
-- Stable sort is required
+**Wähle Einfügesortieren wenn:**
+- Daten sind teilweise sortiert oder fast sortiert
+- Online-Sortierung (Elemente kommen nacheinander an)
+- Kleine Datensätze wo Anpassungsfähigkeit hilfreich ist
+- Stabile Sortierung ist erforderlich
 
-**Choose None of These (Use Lesson 8 algorithms) when:**
-- Dataset is large (1000+ elements)
-- Performance is critical
-- Data is completely unsorted and large
-- Production system requires efficiency
+**Wähle keine dieser (verwende Lektion 8 Algorithmen) wenn:**
+- Datensatz ist groß (1000+ Elemente)
+- Leistung ist kritisch
+- Daten sind komplett unsortiert und groß
+- Produktionssystem braucht Effizienz
 
-### Practical Considerations
+### Praktische Überlegungen
 
-**For Learning:**
-- Implement all three to understand different approaches
-- Compare behaviors on same data
-- Trace each to see different mechanics
+**Zum Lernen:**
+- Implementiere alle drei, um verschiedene Ansätze zu verstehen
+- Vergleiche Verhalten auf gleichen Daten
+- Verfolge jeden, um unterschiedliche Mechaniken zu sehen
 
-**For Real Applications:**
-- Small data (< 50 elements): Use any simple algorithm or built-in sort
-- Medium data (50-1000 elements): Consider data characteristics
-- Large data (1000+ elements): Use advanced algorithms (Lesson 8) or library methods
+**Für echte Anwendungen:**
+- Kleine Daten (< 50 Elemente): Verwende jeden einfachen Algorithmus oder eingebautes Sortieren
+- Mittlere Daten (50-1000 Elemente): Berücksichtige Datencharakteristiken
+- Große Daten (1000+ Elemente): Verwende fortgeschrittene Algorithmen (Lektion 8) oder Bibliotheksmethoden
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Integration with Searching
+## Integration mit Suche
 
 <!-- PLACEHOLDER: Sort-then-search workflow explanation -->
 
-### Sort-Then-Search Workflow
+### Sortiere-Dann-Suche Workflow
 
-**The Problem:**
-Binary search (Lesson 6) is much faster than linear search, but it requires sorted data. How do we get sorted data?
+**Das Problem:**
+Binäre Suche (Lektion 6) ist viel schneller als lineare Suche, aber sie benötigt sortierte Daten. Wie bekommen wir sortierte Daten?
 
-**The Solution:**
-Sort first, then search. The sorting cost is a one-time setup that enables many fast searches.
+**Die Lösung:**
+Sortiere zuerst, dann suche. Die Sortierkosten sind ein einmaliges Setup, das viele schnelle Suchen ermöglicht.
 
-### Why Sorting Enables Binary Search
+### Warum Sortieren binäre Suche ermöglicht
 
-**Unsorted Data:**
-- Must use linear search (check every element)
-- Time grows linearly with data size
-- No shortcuts possible
+**Unsortierte Daten:**
+- Muss lineare Suche verwenden (prüfe jedes Element)
+- Zeit wächst linear mit Datengröße
+- Keine Abkürzungen möglich
 
-**Sorted Data:**
-- Can use binary search (eliminate half each step)
-- Time grows logarithmically with data size
-- Much faster for repeated searches
+**Sortierte Daten:**
+- Kann binäre Suche verwenden (halbiere Bereich bei jedem Schritt)
+- Zeit wächst logarithmisch mit Datengröße
+- Viel schneller für wiederholte Suchen
 
-**Cost-Benefit Analysis:**
-- One-time sort: Quadratic cost (n² operations)
-- Multiple binary searches: Logarithmic cost each (log n operations)
-- If searching multiple times: Sorting cost is amortized
+**Kosten-Nutzen-Analyse:**
+- Einmalige Sortierung: Quadratische Kosten (n² Operationen)
+- Mehrfache binäre Suchen: Logarithmische Kosten jeweils (log n Operationen)
+- Wenn mehrfach gesucht: Sortierkosten werden amortisiert
 
-### Code Example from Exercise 3
+### Codebeispiel aus Übung 3
 
 <!-- PLACEHOLDER: Integration code example -->
 
 ```java
 public void sortThenSearch(int[] array, int target) {
-    // Step 1: Sort the data (one-time cost)
+    // Schritt 1: Sortiere die Daten (einmalige Kosten)
     insertionSort(array);
-    System.out.println("Data sorted - ready for fast searching");
+    System.out.println("Daten sortiert - bereit für schnelle Suche");
 
-    // Step 2: Binary search (fast, repeatable)
+    // Schritt 2: Binäre Suche (schnell, wiederholbar)
     int index = binarySearch(array, target);
 
     if (index != -1) {
-        System.out.println("Found " + target + " at index " + index);
+        System.out.println("Gefunden " + target + " bei Index " + index);
     } else {
-        System.out.println(target + " not found");
+        System.out.println(target + " nicht gefunden");
     }
 }
 
-// Binary search from Lesson 6
+// Binäre Suche aus Lektion 6
 public int binarySearch(int[] array, int target) {
     int low = 0;
     int high = array.length - 1;
@@ -816,274 +816,274 @@ public int binarySearch(int[] array, int target) {
         int mid = (low + high) / 2;
 
         if (array[mid] == target) {
-            return mid;  // Found
+            return mid;  // Gefunden
         } else if (array[mid] < target) {
-            low = mid + 1;  // Search upper half
+            low = mid + 1;  // Durchsuche obere Hälfte
         } else {
-            high = mid - 1;  // Search lower half
+            high = mid - 1;  // Durchsuche untere Hälfte
         }
     }
 
-    return -1;  // Not found
+    return -1;  // Nicht gefunden
 }
 ```
 
-### Performance Benefit Demonstration
+### Demonstratie der Leistungsvorteile
 
-**Scenario:** Array of 1000 sensor readings, searching for 50 different values
+**Szenario:** Array von 1000 Sensormessungen, Suche nach 50 verschiedenen Werten
 
-**Approach 1: Linear Search on Unsorted Data**
-- Each search: ~500 comparisons average (half the array)
-- Total: 50 × 500 = 25,000 comparisons
+**Ansatz 1: Lineare Suche auf unsortierten Daten**
+- Jede Suche: ~500 Vergleiche durchschnittlich (Hälfte des Arrays)
+- Gesamt: 50 × 500 = 25.000 Vergleiche
 
-**Approach 2: Sort Once, Then Binary Search**
-- Sort: ~1,000,000 comparisons (quadratic, one-time)
-- Each search: ~10 comparisons (log₂ 1000 ≈ 10)
-- Total: 1,000,000 + (50 × 10) = 1,000,500 comparisons
+**Ansatz 2: Sortiere einmal, dann binäre Suche**
+- Sortierung: ~1.000.000 Vergleiche (quadratisch, einmalig)
+- Jede Suche: ~10 Vergleiche (log₂ 1000 ≈ 10)
+- Gesamt: 1.000.000 + (50 × 10) = 1.000.500 Vergleiche
 
-**Wait, that's worse!**
+**Warte, das ist schlimmer!**
 
-True for only 50 searches. But if you search 100 times:
-- Linear: 50,000 comparisons
-- Sort-then-Binary: 1,001,000 comparisons (still worse)
+Wahr für nur 50 Suchen. Aber wenn du 100 mal suchst:
+- Linear: 50.000 Vergleiche
+- Sortiere-Dann-Binär: 1.001.000 Vergleiche (immer noch schlimmer)
 
-**Break-even point:** Around 2000 searches
-- Linear: 1,000,000 comparisons
-- Sort-then-Binary: 1,020,000 comparisons (about the same)
+**Breakeven-Punkt:** Ungefähr 2000 Suchen
+- Linear: 1.000.000 Vergleiche
+- Sortiere-Dann-Binär: 1.020.000 Vergleiche (ungefähr gleich)
 
-**For 10,000 searches:**
-- Linear: 5,000,000 comparisons
-- Sort-then-Binary: 1,100,000 comparisons (much better!)
+**Für 10.000 Suchen:**
+- Linear: 5.000.000 Vergleiche
+- Sortiere-Dann-Binär: 1.100.000 Vergleiche (viel besser!)
 
-**Key Insight:**
-If you search many times, sorting once is worth it. If you search only a few times, linear search might be better.
+**Wichtige Erkenntnis:**
+Wenn du oft suchst, lohnt sich einmaliges Sortieren. Wenn du nur wenige Male suchst, könnte lineare Suche besser sein.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Common Pitfalls
+## Häufige Fehler
 
 <!-- PLACEHOLDER: All 7 pitfalls with WRONG/CORRECT examples -->
 
-### Pitfall 1: Off-by-One Errors in Loop Boundaries
+### Fehler 1: Off-by-One Fehler in Schleifengrenzen
 
-**Problem:** Incorrect loop bounds cause ArrayIndexOutOfBoundsException or missed elements.
+**Problem:** Falsche Schleifengrenzen verursachen ArrayIndexOutOfBoundsException oder verpasste Elemente.
 
-**Example (WRONG):**
+**Beispiel (FALSCH):**
 ```java
-// Bubble Sort inner loop
-for (int j = 0; j <= array.length - i; j++) {  // WRONG! Should be < not <=
-    if (array[j] > array[j + 1]) {  // Will access array[length] on last iteration!
+// Blasensortieren innere Schleife
+for (int j = 0; j <= array.length - i; j++) {  // FALSCH! Sollte < nicht <= sein
+    if (array[j] > array[j + 1]) {  // Wird array[length] bei letzter Iteration zugreifen!
         swap(array, j, j + 1);
     }
 }
 ```
 
-**Why This Fails:**
-When j reaches `array.length - i`, the comparison `array[j + 1]` tries to access `array[array.length]`, which is out of bounds (last valid index is `array.length - 1`).
+**Warum dies fehlschlägt:**
+Wenn j `array.length - i` erreicht, versucht der Vergleich `array[j + 1]` auf `array[array.length]` zuzugreifen, das außerhalb der Grenzen liegt (letzter gültiger Index ist `array.length - 1`).
 
-**Solution:**
+**Lösung:**
 ```java
-// Correct boundary
-for (int j = 0; j < array.length - i - 1; j++) {  // Notice: < not <=, and -1 for j+1 access
+// Korrekte Grenze
+for (int j = 0; j < array.length - i - 1; j++) {  // Beachte: < nicht <=, und -1 für j+1 Zugriff
     if (array[j] > array[j + 1]) {
         swap(array, j, j + 1);
     }
 }
 ```
 
-**Prevention Strategies:**
-- Remember: `array.length - 1` is last valid index
-- When comparing `array[j]` and `array[j+1]`, loop must stop at `array.length - 2`
-- Test with small arrays (length 2-3) to catch boundary issues quickly
-- Use clear comments: "// Inner loop stops at length - i - 1 to avoid j+1 out of bounds"
+**Präventionsstrategien:**
+- Merke: `array.length - 1` ist letzter gültiger Index
+- Wenn `array[j]` und `array[j+1]` verglichen werden, muss Schleife bei `array.length - 2` stoppen
+- Teste mit kleinen Arrays (Länge 2-3), um Grenzenfehler schnell zu fangen
+- Nutze klare Kommentare: "// Innere Schleife stoppt bei length - i - 1, um j+1 außerhalb zu vermeiden"
 
 ---
 
-### Pitfall 2: Missing or Incorrect Swaps
+### Fehler 2: Fehlende oder falsche Tauschvorgänge
 
-**Problem:** Forgetting temp variable or wrong swap order corrupts data.
+**Problem:** Temp-Variable vergessen oder falsche Reihenfolge verdirbt Daten.
 
-**Example (WRONG):**
+**Beispiel (FALSCH):**
 ```java
-// Attempting swap without temp variable
-array[i] = array[j];  // WRONG! array[i]'s original value is lost
-array[j] = array[i];  // Now both have array[j]'s value!
+// Versuche Tausch ohne Temp-Variable
+array[i] = array[j];  // FALSCH! Ursprünglicher Wert von array[i] geht verloren
+array[j] = array[i];  // Jetzt haben beide den Wert von array[j]!
 ```
 
-**Why This Fails:**
-After the first assignment, array[i] now contains array[j]'s value. The second assignment copies that value back to array[j], so both indices end up with the same value. The original array[i] value is lost forever.
+**Warum dies fehlschlägt:**
+Nach der ersten Zuweisung enthält array[i] jetzt array[j]'s Wert. Die zweite Zuweisung kopiert diesen Wert zurück zu array[j], also haben beide Indizes den gleichen Wert. Der ursprüngliche array[i] Wert ist für immer verloren.
 
-**Solution:**
+**Lösung:**
 ```java
-// Correct three-step swap
-int temp = array[i];    // Save array[i] before it's overwritten
-array[i] = array[j];    // Overwrite array[i] with array[j]
-array[j] = temp;        // Restore original array[i] to array[j]
+// Korrekter dreistufiger Tausch
+int temp = array[i];    // Speichere array[i], bevor es überschrieben wird
+array[i] = array[j];    // Überschreibe array[i] mit array[j]
+array[j] = temp;        // Stelle ursprünglichen array[i] zu array[j] wieder her
 ```
 
-**Prevention Strategies:**
-- Always use temp variable for swapping
-- Create reusable swap helper method: `swap(int[] array, int i, int j)`
-- Test swap method independently before using in sort
-- Think of temp as a "holding space" while values trade places
+**Präventionsstrategien:**
+- Verwende immer Temp-Variable zum Tauschen
+- Erstelle wiederverwendbare Tausch-Hilfsmethode: `swap(int[] array, int i, int j)`
+- Teste Tausch-Methode unabhängig, bevor sie in Sortierung verwendet wird
+- Denke an Temp als "Halteraum", während Werte ihre Plätze tauschen
 
 ---
 
-### Pitfall 3: Comparing Wrong Indices
+### Fehler 3: Vergleich falscher Indizes
 
-**Problem:** Comparing wrong elements or using wrong variables in comparison.
+**Problem:** Falsche Elemente vergleichen oder falsche Variablen im Vergleich verwenden.
 
-**Example (WRONG - Selection Sort):**
+**Beispiel (FALSCH - Auswahlsortieren):**
 ```java
 int minIndex = i;
 for (int j = i + 1; j < array.length; j++) {
-    if (array[j] < array[i]) {  // WRONG! Should compare with array[minIndex]
+    if (array[j] < array[i]) {  // FALSCH! Sollte mit array[minIndex] vergleichen
         minIndex = j;
     }
 }
 ```
 
-**Why This Fails:**
-You're comparing with `array[i]` (which stays constant) instead of `array[minIndex]` (which should track the current minimum found so far). This means you might miss the actual minimum if it's found early in the unsorted portion.
+**Warum dies fehlschlägt:**
+Du vergleichst mit `array[i]` (das konstant bleibt), anstatt mit `array[minIndex]` (das das aktuell gefundene Minimum verfolgen sollte). Dies bedeutet, du könntest das eigentliche Minimum verpassen, wenn es früh in der unsortierten Portion gefunden wird.
 
-**Solution:**
+**Lösung:**
 ```java
 int minIndex = i;
 for (int j = i + 1; j < array.length; j++) {
-    if (array[j] < array[minIndex]) {  // CORRECT! Compare with current minimum
+    if (array[j] < array[minIndex]) {  // KORREKT! Vergleiche mit aktuellem Minimum
         minIndex = j;
     }
 }
 ```
 
-**Prevention Strategies:**
-- Track indices (minIndex) separately from values (array[minIndex])
-- Use clear variable names: `minIndex`, `currentIndex`, `compareIndex`
-- Always compare with the tracked index variable, not the loop counter
-- Add comment: "// Compare with current minimum, not just starting point"
+**Präventionsstrategien:**
+- Verfolge Indizes (minIndex) getrennt von Werten (array[minIndex])
+- Nutze klare Variablennamen: `minIndex`, `currentIndex`, `compareIndex`
+- Vergleiche immer mit der verfolgten Index-Variable, nicht mit der Schleifenzähler
+- Füge Kommentar hinzu: "// Vergleiche mit aktuellem Minimum, nicht nur Startpunkt"
 
 ---
 
-### Pitfall 4: Misunderstanding Nested Loops
+### Fehler 4: Missverständnis verschachtelter Schleifen
 
-**Problem:** Confusion about outer vs inner loop purpose leads to incorrect implementation.
+**Problem:** Verwirrtheit über Zweck äußerer vs. innerer Schleife führt zu falscher Implementierung.
 
-**Example (WRONG - Bubble Sort):**
+**Beispiel (FALSCH - Blasensortieren):**
 ```java
-// Outer and inner loops swapped roles!
+// Äußere und innere Schleifen haben Rollen getauscht!
 for (int i = 0; i < array.length - 1; i++) {
-    for (int j = 0; j < array.length; j++) {  // WRONG! Should depend on i
-        if (array[i] > array[j]) {  // Wrong comparison pattern
+    for (int j = 0; j < array.length; j++) {  // FALSCH! Sollte von i abhängen
+        if (array[i] > array[j]) {  // Falsches Vergleichsmuster
             swap(array, i, j);
         }
     }
 }
 ```
 
-**Why This Fails:**
-The inner loop doesn't depend on the outer loop variable (i), so it's comparing the same elements repeatedly. Also comparing `array[i]` with `array[j]` compares non-adjacent elements, breaking Bubble Sort's pairwise comparison pattern.
+**Warum dies fehlschlägt:**
+Die innere Schleife hängt nicht von der äußeren Schleifenvariable (i) ab, also vergleicht sie immer wieder die gleichen Elemente. Außerdem vergleicht `array[i]` mit `array[j]` nicht-benachbarte Elemente, was Blasensortierers paarweises Vergleichsmuster bricht.
 
-**Solution (Bubble Sort):**
+**Lösung (Blasensortieren):**
 ```java
-// Outer loop: Number of passes
+// Äußere Schleife: Anzahl der Durchgänge
 for (int i = 0; i < array.length - 1; i++) {
-    // Inner loop: Pairwise comparisons, range depends on i
+    // Innere Schleife: Paarweise Vergleiche, Bereich hängt von i ab
     for (int j = 0; j < array.length - i - 1; j++) {
-        if (array[j] > array[j + 1]) {  // Compare adjacent elements
+        if (array[j] > array[j + 1]) {  // Vergleiche benachbarte Elemente
             swap(array, j, j + 1);
         }
     }
 }
 ```
 
-**Prevention Strategies:**
-- Understand role of each loop:
-  - **Outer loop:** Controls number of passes/iterations through the array
-  - **Inner loop:** Performs comparisons/swaps within each pass
-- Trace algorithm by hand first (on paper, with small array)
-- Comment each loop's purpose clearly
-- Inner loop bounds should typically depend on outer loop variable
+**Präventionsstrategien:**
+- Verstehe Rolle jeder Schleife:
+  - **Äußere Schleife:** Steuert Anzahl der Durchgänge/Iterationen durchs Array
+  - **Innere Schleife:** Führt Vergleiche/Tauschvorgänge innerhalb jedes Durchgangs durch
+- Verfolge Algorithmus zuerst von Hand (auf Papier, mit kleinem Array)
+- Kommentiere Zweck jeder Schleife klar
+- Grenzen der inneren Schleife sollten typisch von äußerer Schleifenvariable abhängen
 
 ---
 
-### Pitfall 5: Accidental Data Corruption
+### Fehler 5: Versehentliche Datenverschmutzung
 
-**Problem:** Incorrect assignment or comparison corrupts array during sorting.
+**Problem:** Falsche Zuweisung oder Vergleich verdirbt Array während Sortierung.
 
-**Example (WRONG):**
+**Beispiel (FALSCH):**
 ```java
 for (int j = 0; j < array.length - 1; j++) {
-    if (array[j] = array[j + 1]) {  // WRONG! Assignment (=) instead of comparison (==)
-        // This overwrites array[j] with array[j+1] value!
+    if (array[j] = array[j + 1]) {  // FALSCH! Zuweisung (=) statt Vergleich (==)
+        // Dies überschreibt array[j] mit array[j+1] Wert!
     }
 }
 ```
 
-**Why This Fails:**
-Using single `=` (assignment) instead of `==` or `>` (comparison) changes the array value in the condition itself. Every iteration corrupts data by overwriting array[j].
+**Warum dies fehlschlägt:**
+Einzelnes `=` (Zuweisung) statt `==` oder `>` (Vergleich) ändert den Array-Wert in der Bedingung selbst. Jede Iteration verdirbt Daten durch Überschreiben von array[j].
 
-**Solution:**
+**Lösung:**
 ```java
 for (int j = 0; j < array.length - 1; j++) {
-    if (array[j] > array[j + 1]) {  // CORRECT! Comparison operator
+    if (array[j] > array[j + 1]) {  // KORREKT! Vergleichsoperator
         swap(array, j, j + 1);
     }
 }
 ```
 
-**Prevention Strategies:**
-- Use comparison operators: `>`, `<`, `==`, `>=`, `<=`
-- NEVER use assignment `=` in conditions
-- Java compilers sometimes warn about this (pay attention to warnings)
-- Print array state between passes to detect corruption early
-- Test with known input to verify output correctness
+**Präventionsstrategien:**
+- Verwende Vergleichsoperatoren: `>`, `<`, `==`, `>=`, `<=`
+- VERWENDE NIEMALS Zuweisung `=` in Bedingungen
+- Java Compiler warnen manchmal davor (beachte Warnungen)
+- Drucke Array-Zustand zwischen Durchgängen, um Verschmutzung früh zu erkennen
+- Teste mit bekannten Eingaben, um Ausgabekorrektheit zu überprüfen
 
 ---
 
-### Pitfall 6: Reversing Order Unintentionally
+### Fehler 6: Unbeabsichtigte Umkehrung der Reihenfolge
 
-**Problem:** Using wrong comparison operator sorts in opposite direction.
+**Problem:** Falscher Vergleichsoperator sortiert in entgegengesetzter Richtung.
 
-**Example (WRONG - wants ascending, gets descending):**
+**Beispiel (FALSCH - will aufsteigend, bekommt absteigend):**
 ```java
-// Trying to sort ascending, but using wrong operator
-if (array[j] < array[j + 1]) {  // WRONG! This sorts DESCENDING
+// Versuche aufsteigend zu sortieren, aber verwende falschen Operator
+if (array[j] < array[j + 1]) {  // FALSCH! Dies sortiert ABSTEIGEND
     swap(array, j, j + 1);
 }
 ```
 
-**Why This Fails:**
-You're swapping when left < right, which moves smaller values toward the end. This produces descending order, not ascending.
+**Warum dies fehlschlägt:**
+Du tauschst wenn links < rechts, was kleinere Werte zum Ende bewegt. Dies erzeugt absteigend, nicht aufsteigend.
 
-**Solution:**
+**Lösung:**
 ```java
-// Correct for ascending order
-if (array[j] > array[j + 1]) {  // Swap if left > right (ascending)
+// Korrekt für aufsteigend
+if (array[j] > array[j + 1]) {  // Tausche wenn links > rechts (aufsteigend)
     swap(array, j, j + 1);
 }
 ```
 
-**Logic Explanation:**
-- **Ascending (small to large):** Swap when left > right (move larger values right)
-- **Descending (large to small):** Swap when left < right (move smaller values right)
+**Logikerklärung:**
+- **Aufsteigend (klein zu groß):** Tausche wenn links > rechts (bewege größere Werte rechts)
+- **Absteigend (groß zu klein):** Tausche wenn links < rechts (bewege kleinere Werte rechts)
 
-**Prevention Strategies:**
-- Test with known arrays to verify sort direction
-- Use clear comments: "// Swap if out of order (ascending)"
-- Remember: "Greater than moves greater values right" (ascending)
-- Trace first pass by hand to verify direction
+**Präventionsstrategien:**
+- Teste mit bekannten Arrays, um Sortierrichtung zu überprüfen
+- Nutze klare Kommentare: "// Tausche wenn falsch geordnet (aufsteigend)"
+- Merke: "Größer als bewegt größere Werte nach rechts" (aufsteigend)
+- Verfolge ersten Durchgang von Hand, um Richtung zu überprüfen
 
 ---
 
-### Pitfall 7: Failing to Reset Comparison Indexes Per Outer Loop
+### Fehler 7: Fehler beim Zurücksetzen von Vergleichsindizes pro äußerer Schleife
 
-**Problem:** Not reinitializing tracking variables for each pass.
+**Problem:** Verfolgungsvariablen nicht für jeden Durchgang neu initialisieren.
 
-**Example (WRONG - Selection Sort):**
+**Beispiel (FALSCH - Auswahlsortieren):**
 ```java
-int minIndex = 0;  // WRONG! Declared outside outer loop
+int minIndex = 0;  // FALSCH! Außerhalb äußerer Schleife deklariert
 for (int i = 0; i < array.length - 1; i++) {
-    // minIndex not reset - will use stale value from previous pass!
+    // minIndex nicht zurückgesetzt - wird alten Wert von vorherigem Durchgang verwenden!
     for (int j = i + 1; j < array.length; j++) {
         if (array[j] < array[minIndex]) {
             minIndex = j;
@@ -1093,13 +1093,13 @@ for (int i = 0; i < array.length - 1; i++) {
 }
 ```
 
-**Why This Fails:**
-After the first pass, minIndex retains its value from the previous iteration. In subsequent passes, comparisons use this stale index instead of starting fresh with the current sorted boundary (i).
+**Warum dies fehlschlägt:**
+Nach dem ersten Durchgang behält minIndex seinen Wert von der vorherigen Iteration. In nachfolgenden Durchgängen verwenden Vergleiche diesen alten Index, anstatt mit der aktuellen sortierten Grenze (i) von vorne zu beginnen.
 
-**Solution:**
+**Lösung:**
 ```java
 for (int i = 0; i < array.length - 1; i++) {
-    int minIndex = i;  // CORRECT! Reset for each pass
+    int minIndex = i;  // KORREKT! Für jeden Durchgang zurückgesetzt
     for (int j = i + 1; j < array.length; j++) {
         if (array[j] < array[minIndex]) {
             minIndex = j;
@@ -1109,51 +1109,51 @@ for (int i = 0; i < array.length - 1; i++) {
 }
 ```
 
-**Prevention Strategies:**
-- Declare tracking variables inside outer loop (proper scope)
-- Reset to appropriate starting value each pass
-- For Selection Sort: `minIndex = i` (start of unsorted portion)
-- For Insertion Sort: `currentValue = array[i]` (element being inserted)
-- Understand variable scope: outer loop variables reset each iteration
+**Präventionsstrategien:**
+- Deklariere Verfolgungsvariablen innerhalb äußerer Schleife (richtige Gültigkeitsbereich)
+- Setze zu angemessenem Startwert für jeden Durchgang zurück
+- Für Auswahlsortieren: `minIndex = i` (Anfang unsortierter Portion)
+- Für Einfügesortieren: `currentValue = array[i]` (einzufügendes Element)
+- Verstehe Variablengültigkeitsbereich: äußere Schleifenvariablen werden bei jeder Iteration zurückgesetzt
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Helper Methods
+## Hilfsmethoden
 
 <!-- PLACEHOLDER: Swap and display method explanations -->
 
-### Swap Method
+### Tausch-Methode
 
-**Purpose:** Exchange two array elements by index
+**Zweck:** Tausche zwei Array-Elemente nach Index
 
-**Implementation:**
+**Implementierung:**
 ```java
 public void swap(int[] array, int i, int j) {
-    // Three-step swap using temp variable
-    int temp = array[i];    // Save first value
-    array[i] = array[j];    // Overwrite first with second
-    array[j] = temp;        // Restore first value to second position
+    // Dreistufiger Tausch mit Temp-Variable
+    int temp = array[i];    // Speichere ersten Wert
+    array[i] = array[j];    // Überschreibe ersten mit zweitem
+    array[j] = temp;        // Stelle ersten Wert an zweiter Position wieder her
 }
 ```
 
-**Why Use a Helper Method?**
-- Reusability: Used in Bubble Sort and Selection Sort
-- Clarity: Intent is clear from method name
-- Reduces errors: Implement once, use many times
-- Easier testing: Can test swap independently
+**Warum eine Hilfsmethode verwenden?**
+- Wiederverwendbarkeit: Verwendet in Blasensortieren und Auswahlsortieren
+- Klarheit: Absicht ist klar vom Methodennamen
+- Reduziert Fehler: Implementiere einmal, verwende oft
+- Einfacheres Testen: Kann Tausch unabhängig testen
 
-**Usage Example:**
+**Verwendungsbeispiel:**
 ```java
 int[] data = {5, 2, 8};
-swap(data, 0, 2);  // Swap first and last
-// Result: {8, 2, 5}
+swap(data, 0, 2);  // Tausche ersten und letzten
+// Ergebnis: {8, 2, 5}
 ```
 
-### Display Array Method
+### Anzeige Array-Methode
 
-**Purpose:** Print array contents for debugging and tracing
+**Zweck:** Drucke Array-Inhalte zum Debuggen und Verfolgen
 
-**Basic Implementation:**
+**Basis-Implementierung:**
 ```java
 public void displayArray(int[] array) {
     System.out.print("[");
@@ -1167,7 +1167,7 @@ public void displayArray(int[] array) {
 }
 ```
 
-**Labeled Version:**
+**Version mit Beschriftung:**
 ```java
 public void displayArrayWithLabel(int[] array, String label) {
     System.out.print(label + ": ");
@@ -1175,739 +1175,739 @@ public void displayArrayWithLabel(int[] array, String label) {
 }
 ```
 
-**Usage Example:**
+**Verwendungsbeispiel:**
 ```java
 int[] data = {42, 58, 61, 73};
-displayArrayWithLabel(data, "After pass 3");
-// Output: After pass 3: [42, 58, 61, 73]
+displayArrayWithLabel(data, "Nach Durchgang 3");
+// Ausgabe: Nach Durchgang 3: [42, 58, 61, 73]
 ```
 
-### Reusable Patterns
+### Wiederverwendbare Muster
 
-**Pattern: Helper Methods for Common Operations**
-- Break complex operations into small, reusable methods
-- Each helper does one thing well
-- Main algorithm becomes more readable
-- Easier to test and debug
+**Muster: Hilfsmethoden für häufige Operationen**
+- Zerlege komplexe Operationen in kleine, wiederverwendbare Methoden
+- Jede Hilfsmethode tut eine Sache gut
+- Hauptalgorithmus wird lesbarer
+- Einfacher zu testen und zu debuggen
 
-**Other Possible Helpers:**
-- `isSorted(int[] array)` - Check if array is sorted
-- `findMin(int[] array, int startIndex)` - Find minimum in range
-- `shiftRight(int[] array, int startIndex, int endIndex)` - Shift elements for insertion
+**Weitere mögliche Helfer:**
+- `isSorted(int[] array)` - Überprüfe ob Array sortiert ist
+- `findMin(int[] array, int startIndex)` - Finde Minimum in Bereich
+- `shiftRight(int[] array, int startIndex, int endIndex)` - Verschiebe Elemente zum Einfügen
 
 ---
 
-## In-Place Sorting Approach
+## Sortieren in-place Ansatz
 
 <!-- PLACEHOLDER: Void methods and in-place modification explanation -->
 
-### What is In-Place Sorting?
+### Was ist Sortieren in-place?
 
 **Definition:**
-In-place sorting means the algorithm modifies the original array directly without creating a copy. The sorted result overwrites the original unsorted data.
+Sortieren in-place bedeutet, dass der Algorithmus das ursprüngliche Array direkt ändert, ohne eine Kopie zu erstellen. Das sortierte Ergebnis überschreibt die ursprünglichen unsortierten Daten.
 
-**Method Signature Pattern:**
+**Methodensignatur-Muster:**
 ```java
 public void sortMethod(int[] array) {
-    // Modify array directly
-    // No return statement - array parameter is changed
+    // Ändere Array direkt
+    // Keine Rückgabeanweisung - Array-Parameter wird geändert
 }
 ```
 
-**Key Characteristics:**
-- Return type is `void` (no return value)
-- Array parameter is modified during execution
-- No new array is created
-- Memory efficient (no extra space needed)
-- Original data is lost (rearranged in place)
+**Wichtige Charakteristiken:**
+- Rückgabetyp ist `void` (kein Rückgabewert)
+- Array-Parameter wird während Ausführung geändert
+- Kein neues Array erzeugt
+- Speichereffizient (kein zusätzlicher Platz nötig)
+- Ursprüngliche Daten gehen verloren (werden umgeordnet)
 
-### Why In-Place for Learning?
+### Warum Sortieren in-place zum Lernen?
 
-**Educational Benefits:**
-- Focus on fundamental algorithm mechanics
-- Understand direct array manipulation
-- Simpler to trace (one array, not two)
-- Matches how most textbooks teach sorting
+**Pädagogische Vorteile:**
+- Konzentriere dich auf fundamentale Algorithmus-Mechanik
+- Verstehe direkte Array-Manipulation
+- Einfacher zu verfolgen (ein Array, nicht zwei)
+- Entspricht wie die meisten Lehrbücher Sortierung unterrichten
 
-**Real-World Context:**
-Production systems sometimes need to preserve original data. In those cases, you'd copy the array first:
+**Kontext aus der Praxis:**
+Produktionssysteme müssen manchmal ursprüngliche Daten bewahren. In diesen Fällen würdest du zuerst das Array kopieren:
 
 ```java
-// Production pattern: Preserve original
+// Produktionsmuster: Bewahre Original
 int[] originalData = {5, 2, 8, 1};
 int[] sortedData = Arrays.copyOf(originalData, originalData.length);
-bubbleSort(sortedData);  // Sort the copy
+bubbleSort(sortedData);  // Sortiere die Kopie
 
-// Now originalData is unchanged, sortedData is sorted
+// Jetzt bleibt originalData unverändert, sortedData ist sortiert
 ```
 
-### Void Return Type Implications
+### Auswirkungen des Void-Rückgabetyps
 
-**Usage Pattern:**
+**Verwendungsmuster:**
 ```java
 int[] taskPriorities = {42, 89, 61, 105, 73, 58};
-System.out.println("Before: " + Arrays.toString(taskPriorities));
+System.out.println("Vorher: " + Arrays.toString(taskPriorities));
 
-bubbleSort(taskPriorities);  // No return value
+bubbleSort(taskPriorities);  // Kein Rückgabewert
 
-System.out.println("After: " + Arrays.toString(taskPriorities));
-// Array has been modified in place
+System.out.println("Nachher: " + Arrays.toString(taskPriorities));
+// Array wurde in-place geändert
 ```
 
-**Contrast with Copy-Based (Not Used in This Lesson):**
+**Gegenüber Kopie-basiert (nicht in dieser Lektion verwendet):**
 ```java
-// Copy-based approach (NOT used in this lesson)
-int[] sortedArray = bubbleSort(originalArray);  // Returns new array
-// originalArray unchanged, sortedArray is sorted
+// Kopie-basierter Ansatz (NICHT in dieser Lektion verwendet)
+int[] sortedArray = bubbleSort(originalArray);  // Gibt neues Array zurück
+// originalArray unverändert, sortedArray ist sortiert
 ```
 
-### Memory Efficiency
+### Speichereffizienz
 
-**In-Place Advantage:**
-- Space complexity: O(1) - only a few variables (i, j, temp)
-- No matter how large the array, extra memory is constant
-- Important for embedded systems, Mars rovers, memory-constrained environments
+**Vorteil Sortieren in-place:**
+- Raumkomplexität: O(1) - nur wenige Variablen (i, j, temp)
+- Egal wie groß das Array, zusätzlicher Speicher ist konstant
+- Wichtig für eingebettete Systeme, Mars-Rover, speicherbeschränkte Umgebungen
 
-**Trade-Off:**
-- Original data is lost
-- If you need both unsorted and sorted versions, must copy first
+**Kompromiss:**
+- Ursprüngliche Daten gehen verloren
+- Wenn du unsortierte und sortierte Versionen brauchst, muss zuerst kopiert werden
 
 ---
 
-## Step-by-Step Algorithm Traces
+## Schritt-für-Schritt-Algorithmus-Traces
 
 <!-- PLACEHOLDER: Complete traces for at least Bubble Sort -->
 
-### Complete Bubble Sort Trace
+### Kompletter Blasensortier-Trace
 
-**Mission Scenario:** Task priorities needing organization
+**Missionszenario:** Aufgabenprioritäten brauchen Organisation
 
-**Initial Array:** `[42, 89, 61, 105, 73, 58]`
+**Anfangsarray:** `[42, 89, 61, 105, 73, 58]`
 
-**[SOL 254] TASK PRIORITY SORTING - Bubble Sort**
+**[SOL 254] AUFGABENPRIORITÄT SORTIERUNG - Blasensortieren**
 ```
-Original task urgencies: [42, 89, 61, 105, 73, 58]
-```
-
-**[SOL 256] Pass 1 - Bubbling largest element to end**
-
-Compare and swap phase:
-1. Compare 42 and 89: 42 < 89, no swap → `[42, 89, 61, 105, 73, 58]`
-2. Compare 89 and 61: 89 > 61, SWAP → `[42, 61, 89, 105, 73, 58]`
-3. Compare 89 and 105: 89 < 105, no swap → `[42, 61, 89, 105, 73, 58]`
-4. Compare 105 and 73: 105 > 73, SWAP → `[42, 61, 89, 73, 105, 58]`
-5. Compare 105 and 58: 105 > 58, SWAP → `[42, 61, 89, 73, 58, 105]`
-
-```
-[SOL 256] After pass 1: [42, 61, 89, 73, 58, 105]
-Result: Largest element (105) has "bubbled" to the end
+Ursprüngliche Aufgabendringlichkeiten: [42, 89, 61, 105, 73, 58]
 ```
 
-**[SOL 258] Pass 2 - Bubbling second-largest to position**
+**[SOL 256] Durchgang 1 - Sprudele größtes Element zum Ende**
 
-Compare and swap phase (stop before last element - already sorted):
-1. Compare 42 and 61: 42 < 61, no swap → `[42, 61, 89, 73, 58, 105]`
-2. Compare 61 and 89: 61 < 89, no swap → `[42, 61, 89, 73, 58, 105]`
-3. Compare 89 and 73: 89 > 73, SWAP → `[42, 61, 73, 89, 58, 105]`
-4. Compare 89 and 58: 89 > 58, SWAP → `[42, 61, 73, 58, 89, 105]`
-
-```
-[SOL 258] After pass 2: [42, 61, 73, 58, 89, 105]
-Result: Second-largest element (89) in position
-```
-
-**[SOL 260] Pass 3**
-
-Compare and swap phase:
-1. Compare 42 and 61: 42 < 61, no swap → `[42, 61, 73, 58, 89, 105]`
-2. Compare 61 and 73: 61 < 73, no swap → `[42, 61, 73, 58, 89, 105]`
-3. Compare 73 and 58: 73 > 58, SWAP → `[42, 61, 58, 73, 89, 105]`
+Vergleich und Tausch-Phase:
+1. Vergleiche 42 und 89: 42 < 89, kein Tausch → `[42, 89, 61, 105, 73, 58]`
+2. Vergleiche 89 und 61: 89 > 61, TAUSCH → `[42, 61, 89, 105, 73, 58]`
+3. Vergleiche 89 und 105: 89 < 105, kein Tausch → `[42, 61, 89, 105, 73, 58]`
+4. Vergleiche 105 und 73: 105 > 73, TAUSCH → `[42, 61, 89, 73, 105, 58]`
+5. Vergleiche 105 und 58: 105 > 58, TAUSCH → `[42, 61, 89, 73, 58, 105]`
 
 ```
-[SOL 260] After pass 3: [42, 61, 58, 73, 89, 105]
+[SOL 256] Nach Durchgang 1: [42, 61, 89, 73, 58, 105]
+Ergebnis: Größtes Element (105) ist zum Ende "gesprudelt"
 ```
 
-**[SOL 262] Pass 4**
+**[SOL 258] Durchgang 2 - Sprudele zweitgrößtes zur Position**
 
-Compare and swap phase:
-1. Compare 42 and 61: 42 < 61, no swap → `[42, 61, 58, 73, 89, 105]`
-2. Compare 61 and 58: 61 > 58, SWAP → `[42, 58, 61, 73, 89, 105]`
-
-```
-[SOL 262] After pass 4: [42, 58, 61, 73, 89, 105]
-```
-
-**[SOL 264] Pass 5**
-
-Compare and swap phase:
-1. Compare 42 and 58: 42 < 58, no swap → `[42, 58, 61, 73, 89, 105]`
+Vergleich und Tausch-Phase (stoppe vor letztem Element - bereits sortiert):
+1. Vergleiche 42 und 61: 42 < 61, kein Tausch → `[42, 61, 89, 73, 58, 105]`
+2. Vergleiche 61 und 89: 61 < 89, kein Tausch → `[42, 61, 89, 73, 58, 105]`
+3. Vergleiche 89 und 73: 89 > 73, TAUSCH → `[42, 61, 73, 89, 58, 105]`
+4. Vergleiche 89 und 58: 89 > 58, TAUSCH → `[42, 61, 73, 58, 89, 105]`
 
 ```
-[SOL 264] After pass 5: [42, 58, 61, 73, 89, 105]
-No swaps needed - array is now sorted!
+[SOL 258] Nach Durchgang 2: [42, 61, 73, 58, 89, 105]
+Ergebnis: Zweitgrößtes Element (89) an Position
 ```
 
-**Final Result:**
+**[SOL 260] Durchgang 3**
+
+Vergleich und Tausch-Phase:
+1. Vergleiche 42 und 61: 42 < 61, kein Tausch → `[42, 61, 73, 58, 89, 105]`
+2. Vergleiche 61 und 73: 61 < 73, kein Tausch → `[42, 61, 73, 58, 89, 105]`
+3. Vergleiche 73 und 58: 73 > 58, TAUSCH → `[42, 61, 58, 73, 89, 105]`
+
 ```
-Sorted task urgencies: [42, 58, 61, 73, 89, 105]
+[SOL 260] Nach Durchgang 3: [42, 61, 58, 73, 89, 105]
+```
+
+**[SOL 262] Durchgang 4**
+
+Vergleich und Tausch-Phase:
+1. Vergleiche 42 und 61: 42 < 61, kein Tausch → `[42, 61, 58, 73, 89, 105]`
+2. Vergleiche 61 und 58: 61 > 58, TAUSCH → `[42, 58, 61, 73, 89, 105]`
+
+```
+[SOL 262] Nach Durchgang 4: [42, 58, 61, 73, 89, 105]
+```
+
+**[SOL 264] Durchgang 5**
+
+Vergleich und Tausch-Phase:
+1. Vergleiche 42 und 58: 42 < 58, kein Tausch → `[42, 58, 61, 73, 89, 105]`
+
+```
+[SOL 264] Nach Durchgang 5: [42, 58, 61, 73, 89, 105]
+Keine Tauschvorgänge nötig - Array ist jetzt sortiert!
+```
+
+**Finales Ergebnis:**
+```
+Sortierte Aufgabendringlichkeiten: [42, 58, 61, 73, 89, 105]
 ================================================
-[SOL 277] MISSION STATUS: Priority sorting complete
+[SOL 277] MISSIONSSTATUS: Prioritätssortierung fertig
 ```
 
-**Key Observations:**
-- After each pass, one more element reaches its final position (from the end)
-- Number of comparisons decreases each pass (sorted portion grows)
-- Total passes: n-1 (5 passes for 6 elements)
-- Visual pattern: Largest values "bubble" toward the end like bubbles rising in water
+**Wichtige Beobachtungen:**
+- Nach jedem Durchgang erreicht ein weiteres Element seine endgültige Position (vom Ende)
+- Anzahl der Vergleiche sinkt bei jedem Durchgang (sortierter Bereich wächst)
+- Gesamte Durchgänge: n-1 (5 Durchgänge für 6 Elemente)
+- Visuelles Muster: Größte Werte "sprudeln" zum Ende wie Blasen, die im Wasser aufsteigen
 
 ---
 
-## Forward References
+## Vorausblicke
 
 <!-- PLACEHOLDER: Preview of Lesson 8 and stability -->
 
-### Preview: More Advanced Sorting Algorithms (Lesson 8)
+### Vorschau: Fortgeschrittenere Sortieralgorithmen (Lektion 8)
 
-**Limitations of Current Algorithms:**
+**Einschränkungen aktueller Algorithmen:**
 
-The three algorithms you've learned (Bubble, Selection, Insertion) all have quadratic growth - roughly n² operations for n elements. This is fine for small datasets but becomes slow for large data.
+Die drei Algorithmen, die du gelernt hast (Blasen, Auswahl, Einfügen), haben alle quadratisches Wachstum - ungefähr n² Operationen für n Elemente. Das ist gut für kleine Datensätze, wird aber bei großen Daten langsam.
 
-**What's Coming in Lesson 8:**
+**Was in Lektion 8 kommt:**
 
-More advanced algorithms use **recursion** and **divide-and-conquer** strategies:
+Fortgeschrittenere Algorithmen verwenden **Rekursion** und **Teile-und-Herrsche**-Strategien:
 
 1. **Merge Sort**
-   - Divides array into halves recursively
-   - Merges sorted halves back together
-   - Conceptual complexity: "n log n" (much better than n²)
-   - Always consistent performance
+   - Teilt Array rekursiv in Hälften
+   - Verschmilzt sortierte Hälften wieder zusammen
+   - Konzeptionelle Komplexität: „n log n" (viel besser als n²)
+   - Immer konsistente Leistung
 
 2. **Quick Sort**
-   - Chooses a pivot element
-   - Partitions array around pivot
-   - Recursively sorts partitions
-   - Conceptual complexity: "n log n" average case
-   - Often fastest in practice
+   - Wählt ein Pivot-Element
+   - Partitioniert Array um Pivot
+   - Sortiert Partitionen rekursiv
+   - Konzeptionelle Komplexität: „n log n" durchschnittlicher Fall
+   - Oft schnellster in der Praxis
 
-**Why Learn Iterative Sorts First?**
-- Build intuition for comparisons, swaps, and shifting
-- Understand the problem before learning optimization
-- Simpler to trace and debug
-- Foundation for appreciating why recursion matters
+**Warum zuerst iterative Sortierer lernen?**
+- Aufbau von Intuition für Vergleiche, Tauschvorgänge und Verschiebungen
+- Verstehe das Problem, bevor du Optimierung lernst
+- Einfacher zu verfolgen und zu debuggen
+- Grundlage für das Verständnis, warum Rekursion wichtig ist
 
-**Looking Ahead:**
-After Lesson 8, you'll be able to choose the right sorting algorithm for any scenario - from simple iterative sorts for small data to efficient recursive sorts for large datasets.
+**Blick voraus:**
+Nach Lektion 8 kannst du den richtigen Sortieralgorithmus für jedes Szenario wählen - von einfachen iterativen Sortierer für kleine Daten bis zu effizienten rekursiven Sortierer für große Datensätze.
 
-### Brief Stability Definition
+### Kurze Stabilitätsdefinition
 
-**What is a Stable Sort?**
+**Was ist eine stabile Sortierung?**
 
-A stable sort preserves the relative order of elements with equal values.
+Eine stabile Sortierung bewahrt die relative Reihenfolge von Elementen mit gleichen Werten.
 
-**Example:**
+**Beispiel:**
 ```
-Original data (sorted by ID, then by name):
+Ursprüngliche Daten (sortiert nach ID, dann nach Name):
   [(ID: 5, Name: "Alice"), (ID: 3, Name: "Bob"), (ID: 5, Name: "Charlie")]
 
-After sorting by ID with STABLE sort:
+Nach Sortierung nach ID mit STABILER Sortierung:
   [(ID: 3, Name: "Bob"), (ID: 5, Name: "Alice"), (ID: 5, Name: "Charlie")]
-  Notice: Alice still before Charlie (both have ID 5)
+  Beachte: Alice vor Charlie (beide haben ID 5)
 
-After sorting by ID with UNSTABLE sort:
+Nach Sortierung nach ID mit INSTABILER Sortierung:
   [(ID: 3, Name: "Bob"), (ID: 5, Name: "Charlie"), (ID: 5, Name: "Alice")]
-  Alice and Charlie may be reversed (order not preserved)
+  Alice und Charlie können vertauscht werden (Reihenfolge nicht bewahrt)
 ```
 
-**Which Algorithms are Stable?**
-- **Bubble Sort**: Stable (if you don't swap equal elements)
-- **Selection Sort**: Unstable (typical implementation)
-- **Insertion Sort**: Stable (inserts preserve order)
+**Welche Algorithmen sind stabil?**
+- **Blasensortieren**: Stabil (wenn du gleiche Elemente nicht tauschst)
+- **Auswahlsortieren**: Instabil (typische Implementierung)
+- **Einfügesortieren**: Stabil (Einfügungen bewahren Reihenfolge)
 
-**Why Does Stability Matter?**
-When sorting by multiple criteria (primary and secondary sort keys), stability ensures secondary ordering is preserved after primary sort. This is important for database queries and multi-field sorting.
+**Warum ist Stabilität wichtig?**
+Beim Sortieren nach mehreren Kriterien (Primär- und Sekundärschlüsseln) stellt Stabilität sicher, dass die sekundäre Reihenfolge nach Primärsortierung bewahrt bleibt. Das ist wichtig für Datenbankabfragen und Multi-Feld-Sortierung.
 
-**Note:** Stability is not critical for this lesson's exercises (we're sorting integers), but it's good vocabulary to know for future learning.
+**Hinweis:** Stabilität ist nicht kritisch für diese Lektion's Übungen (wir sortieren Ganzzahlen), aber es ist gutes Vokabular zum Lernen für die Zukunft.
 
 ---
 
-## Testing Strategies
+## Teststrategie
 
 <!-- PLACEHOLDER: Test case categories and approaches -->
 
-### Test Case Categories
+### Testfall-Kategorien
 
-**1. Unsorted Arrays (Default Case):**
+**1. Unsortierte Arrays (Standard-Fall):**
 ```java
 int[] unsorted = {42, 89, 61, 105, 73, 58};
 bubbleSort(unsorted);
-// Expected: [42, 58, 61, 73, 89, 105]
+// Erwartet: [42, 58, 61, 73, 89, 105]
 ```
-Tests normal sorting behavior on random data.
+Teste normales Sortierverhalten auf zufälligen Daten.
 
-**2. Reverse-Sorted Arrays (Worst Case):**
+**2. Rückwärts-Sortierte Arrays (Schlechtester Fall):**
 ```java
 int[] reverseSorted = {100, 80, 60, 40, 20, 10};
 selectionSort(reverseSorted);
-// Expected: [10, 20, 40, 60, 80, 100]
+// Erwartet: [10, 20, 40, 60, 80, 100]
 ```
-Tests worst-case scenario - maximum swaps/shifts needed.
+Teste schlimmsten Fall - maximale Tauschvorgänge/Verschiebungen nötig.
 
-**3. Already-Sorted Arrays (Best Case):**
+**3. Bereits Sortierte Arrays (Bester Fall):**
 ```java
 int[] alreadySorted = {10, 20, 30, 40, 50};
 insertionSort(alreadySorted);
-// Expected: [10, 20, 30, 40, 50] (unchanged)
+// Erwartet: [10, 20, 30, 40, 50] (unverändert)
 ```
-Tests best-case behavior - Insertion Sort should be very fast.
+Teste bestes Fall-Verhalten - Einfügesortieren sollte sehr schnell sein.
 
-**4. Partially-Sorted Arrays:**
+**4. Teilweise Sortierte Arrays:**
 ```java
 int[] partiallySorted = {10, 20, 15, 30, 25, 40};
 insertionSort(partiallySorted);
-// Expected: [10, 15, 20, 25, 30, 40]
+// Erwartet: [10, 15, 20, 25, 30, 40]
 ```
-Tests adaptive behavior - Insertion Sort should outperform others.
+Teste anpassungsfähiges Verhalten - Einfügesortieren sollte andere übertrumpfen.
 
-**5. Arrays with Duplicates:**
+**5. Arrays mit Duplikaten:**
 ```java
 int[] withDuplicates = {5, 2, 8, 2, 9, 2};
 bubbleSort(withDuplicates);
-// Expected: [2, 2, 2, 5, 8, 9]
+// Erwartet: [2, 2, 2, 5, 8, 9]
 ```
-Tests handling of equal elements (stability consideration).
+Teste Umgang mit gleichen Elementen (Stabilitätsbetrachtung).
 
-**6. Small Arrays (Boundary Testing):**
+**6. Kleine Arrays (Grenzwert-Testung):**
 ```java
 int[] twoElements = {5, 2};
 selectionSort(twoElements);
-// Expected: [2, 5]
+// Erwartet: [2, 5]
 
 int[] oneElement = {42};
 bubbleSort(oneElement);
-// Expected: [42] (unchanged)
+// Erwartet: [42] (unverändert)
 
 int[] empty = {};
 insertionSort(empty);
-// Expected: [] (no error)
+// Erwartet: [] (kein Fehler)
 ```
-Tests edge cases and boundary conditions.
+Teste Grenzfälle und Grenzbedingungen.
 
-### Testing Strategy
+### Teststrategie
 
-**During Development (2-8 focused tests):**
-- Test basic sorting correctness (unsorted → sorted)
-- Test one edge case (empty or single element)
-- Test worst case (reverse sorted)
-- Test helper methods independently (swap)
+**Während Entwicklung (2-8 fokussierte Tests):**
+- Teste grundlegende Sortierkorrektheit (unsortiert → sortiert)
+- Teste einen Grenzfall (leer oder einzelnes Element)
+- Teste schlechtesten Fall (rückwärts sortiert)
+- Teste Hilfsmethoden unabhängig (Tausch)
 
-**Quality Assurance (up to 10 additional tests):**
-- Test remaining edge cases
-- Test all three algorithms on same data (comparison)
-- Test integration (sort-then-search)
-- Verify no off-by-one errors (boundary testing)
+**Qualitätssicherung (bis zu 10 zusätzliche Tests):**
+- Teste verbleibende Grenzfälle
+- Teste alle drei Algorithmen auf gleichen Daten (Vergleich)
+- Teste Integration (Sortiere-Dann-Suche)
+- Überprüfe keine Off-by-One Fehler (Grenzwert-Testung)
 
-**Total Tests:** 18-42 tests maximum (focused on critical behaviors)
+**Gesamttests:** 18-42 Tests maximal (fokussiert auf kritisches Verhalten)
 
-### How to Test in BlueJ
+### Wie man in BlueJ testet
 
-**Manual Testing:**
-1. Create object on object bench: `new Exercise01()`
-2. Right-click object, select sorting method
-3. Provide test array as parameter
-4. Observe terminal output
+**Manuelle Testung:**
+1. Erstelle Objekt auf Objektbereich: `new Exercise01()`
+2. Rechtsklick auf Objekt, wähle Sortier-Methode
+3. Gebe Test-Array als Parameter
+4. Beobachte Terminal-Ausgabe
 
-**Trace Testing:**
-- Add print statements after each pass
-- Verify array state matches expected intermediate states
-- Confirm final result is correctly sorted
+**Verfolgungstestung:**
+- Füge print-Anweisungen nach jedem Durchgang hinzu
+- Überprüfe ob Array-Zustand mit erwarteten Zwischenzuständen passt
+- Bestätige finales Ergebnis ist korrekt sortiert
 
-**Comparison Testing:**
-- Sort same array with all three algorithms
-- Verify all produce same final result
-- Observe different intermediate states (different mechanics)
+**Vergleichstestung:**
+- Sortiere gleiches Array mit allen drei Algorithmen
+- Überprüfe alle erzeugen gleiches Endergebnis
+- Beobachte unterschiedliche Zwischenzustände (unterschiedliche Mechaniken)
 
 ---
 
-## Glossary
+## Glossar
 
 <!-- PLACEHOLDER: Key terms and definitions -->
 
-### Algorithm Terms
+### Algorithmus-Begriffe
 
-**In-Place Sorting:**
-Sorting that modifies the original array directly without creating a copy. Uses minimal extra memory (only a few variables).
+**Sortieren in-place:**
+Sortierung, die das ursprüngliche Array direkt modifiziert, ohne eine Kopie zu erstellen. Verwendet minimalen zusätzlichen Speicher (nur wenige Variablen).
 
-**Comparison-Based Sorting:**
-Algorithms that order elements by comparing them with comparison operators (`>`, `<`, etc.). All three algorithms in this lesson are comparison-based.
+**Vergleichsbasiertes Sortieren:**
+Algorithmen, die Elemente durch Vergleichsoperatoren ordnen (`>`, `<`, etc.). Alle drei Algorithmen in dieser Lektion sind vergleichsbasiert.
 
-**Stable Sort:**
-A sort that preserves the relative order of elements with equal values. Bubble Sort and Insertion Sort are stable; Selection Sort is typically unstable.
+**Stabile Sortierung:**
+Eine Sortierung, die die relative Reihenfolge von Elementen mit gleichen Werten bewahrt. Blasensortieren und Einfügesortieren sind stabil; Auswahlsortieren ist typischerweise instabil.
 
-**Pass / Iteration:**
-One complete traversal through the array. Most sorting algorithms require multiple passes to fully sort the data.
+**Durchgang / Iteration:**
+Eine vollständige Durchquerung des Arrays. Die meisten Sortieralgorithmen benötigen mehrere Durchgänge, um die Daten vollständig zu sortieren.
 
-**Sorted Boundary:**
-The dividing line between the sorted and unsorted portions of the array. Grows with each pass in Selection Sort.
+**Sortierte Grenze:**
+Die Trennlinie zwischen den sortierten und unsortierten Teilen des Arrays. Wächst bei jedem Durchgang beim Auswahlsortieren.
 
-### Complexity Terms
+### Komplexitätsbegriffe
 
-**Quadratic Growth:**
-When the amount of work grows roughly like the square of the input size (n²). Nested loops typically lead to quadratic growth.
+**Quadratisches Wachstum:**
+Wenn die Menge der Arbeit ungefähr wie das Quadrat der Eingabegröße wächst (n²). Verschachtelte Schleifen führen typischerweise zu quadratischem Wachstum.
 
-**Conceptual Complexity:**
-An intuitive understanding of how an algorithm's performance grows with input size, without formal mathematical notation.
+**Konzeptionelle Komplexität:**
+Ein intuitives Verständnis, wie die Leistung eines Algorithmus mit der Eingabegröße wächst, ohne formale mathematische Notation.
 
-### Sorting Mechanics
+### Sortier-Mechaniken
 
-**Pairwise Comparison:**
-Comparing two adjacent elements to determine if they're in order. Core mechanism of Bubble Sort.
+**Paarweise Vergleich:**
+Vergleich zweier benachbarter Elemente, um festzustellen, ob sie geordnet sind. Kernmechanismus des Blasensortierens.
 
-**Swapping:**
-Exchanging the positions of two array elements. Requires a temp variable to preserve values during the exchange.
+**Tausch:**
+Austausch der Positionen zweier Array-Elemente. Benötigt eine Temp-Variable, um Werte beim Austausch zu bewahren.
 
-**Shifting:**
-Moving elements one position to the right (or left) to make room for insertion. Core mechanism of Insertion Sort.
+**Verschiebung:**
+Bewegung von Elementen um eine Position nach rechts (oder links), um Platz für Einfügung zu schaffen. Kernmechanismus des Einfügesortierens.
 
-**Nested Loops:**
-A loop inside another loop. Creates quadratic behavior because inner loop runs multiple times per outer loop iteration.
+**Verschachtelte Schleifen:**
+Eine Schleife innerhalb einer anderen Schleife. Erzeugt quadratisches Verhalten, da innere Schleife pro äußerer Iteration mehrfach läuft.
 
-### Array Operations
+### Array-Operationen
 
-**Temp Variable:**
-A temporary storage location used to preserve a value during swapping. Example: `int temp = a;`
+**Temp-Variable:**
+Eine temporäre Speicherstelle, um einen Wert während Tausch zu bewahren. Beispiel: `int temp = a;`
 
 **Index:**
-The numeric position of an element in an array. First element is at index 0.
+Die numerische Position eines Elements in einem Array. Erstes Element ist bei Index 0.
 
-**Boundary Condition:**
-The limits of a loop or array access (e.g., `i < array.length - 1`) that prevent out-of-bounds errors.
+**Grenzbedingung:**
+Die Grenzen einer Schleife oder Array-Zugriff (z.B. `i < array.length - 1`), die Out-of-Bounds Fehler verhindern.
 
-### Performance Terms
+### Leistungsbegriffe
 
-**Best Case:**
-Input that causes algorithm to perform optimally. For Insertion Sort: already-sorted array.
+**Bester Fall:**
+Eingabe, die Algorithm optimal arbeiten lässt. Für Einfügesortieren: bereits sortiertes Array.
 
-**Worst Case:**
-Input that causes algorithm to perform poorly. For most sorts: reverse-sorted array.
+**Schlechtester Fall:**
+Eingabe, die Algorithm schlecht arbeiten lässt. Für die meisten Sortierer: rückwärts sortiertes Array.
 
-**Adaptive:**
-An algorithm whose performance improves on partially-sorted data. Insertion Sort is adaptive.
+**Anpassungsfähig:**
+Ein Algorithmus, dessen Leistung bei teilweise sortierten Daten verbessert. Einfügesortieren ist anpassungsfähig.
 
 ---
 
-## Integration with Previous Lessons
+## Integration mit vorherigen Lektionen
 
 <!-- PLACEHOLDER: Connections to Lessons 1-6 -->
 
-### From Lesson 1: Variables and Data Types
+### Aus Lektion 1: Variablen und Datentypen
 
-**Temp Variables for Swapping:**
+**Temp-Variablen zum Tauschen:**
 ```java
-int temp = array[i];    // Lesson 1: Variable declaration and assignment
+int temp = array[i];    // Lektion 1: Variablendeklaration und Zuweisung
 array[i] = array[j];
 array[j] = temp;
 ```
-The swap pattern requires understanding variable storage and assignment from Lesson 1.
+Das Tausch-Muster benötigt Verständnis von Variablenspeicherung und Zuweisung aus Lektion 1.
 
-**Index Variables:**
+**Index-Variablen:**
 ```java
-int i = 0;           // Outer loop counter
-int j = i + 1;       // Inner loop counter
-int minIndex = i;    // Tracking variable
+int i = 0;           // Äußere Schleife Zähler
+int j = i + 1;       // Innere Schleife Zähler
+int minIndex = i;    // Verfolgungsvariable
 ```
-All sorting algorithms use multiple integer variables to track positions and indices.
+Alle Sortieralgorithmen verwenden mehrere Integer-Variablen, um Positionen und Indizes zu verfolgen.
 
-### From Lesson 2: Conditionals and Decision Making
+### Aus Lektion 2: Bedingungen und Entscheidungsfindung
 
-**Comparison Operators:**
+**Vergleichsoperatoren:**
 ```java
-if (array[j] > array[j + 1]) {  // Compare for order
+if (array[j] > array[j + 1]) {  // Vergleiche für Ordnung
     swap(array, j, j + 1);
 }
 
-if (array[j] < array[minIndex]) {  // Find minimum
+if (array[j] < array[minIndex]) {  // Finde Minimum
     minIndex = j;
 }
 ```
-Every sorting algorithm relies heavily on conditionals and comparison operators from Lesson 2.
+Jeder Sortieralgorithmus verlässt sich stark auf Bedingungen und Vergleichsoperatoren aus Lektion 2.
 
-**Algorithm Selection (Exercise 3-4):**
-Choosing which sort to use based on data characteristics applies decision-making logic.
+**Algorithmus-Auswahl (Übung 3-4):**
+Die Wahl, welches Sortieren basierend auf Datencharakteristiken zu verwenden, wendet Entscheidungslogik an.
 
-### From Lesson 3: Loops and Repetition
+### Aus Lektion 3: Schleifen und Wiederholung
 
-**Nested Loop Structures:**
+**Verschachtelte Schleifenstrukturen:**
 ```java
-for (int i = 0; i < array.length - 1; i++) {      // Outer: passes
-    for (int j = 0; j < array.length - i - 1; j++) {  // Inner: comparisons
-        // Sorting operations
+for (int i = 0; i < array.length - 1; i++) {      // Äußere: Durchgänge
+    for (int j = 0; j < array.length - i - 1; j++) {  // Innere: Vergleiche
+        // Sortieroperationen
     }
 }
 ```
-All three algorithms use nested loops - the defining pattern from Lesson 3.
+Alle drei Algorithmen verwenden verschachtelte Schleifen - das definierende Muster aus Lektion 3.
 
-**While Loops (Insertion Sort):**
+**While-Schleifen (Einfügesortieren):**
 ```java
 while (j >= 0 && array[j] > currentValue) {
     array[j + 1] = array[j];
     j--;
 }
 ```
-Insertion Sort's shifting mechanism uses while loops from Lesson 3.
+Einfügesortierers Verschiebungsmechanismus verwendet While-Schleifen aus Lektion 3.
 
-### From Lesson 4: Arrays and Data Collections
+### Aus Lektion 4: Arrays und Datensammlungen
 
-**Array Manipulation:**
+**Array-Manipulation:**
 ```java
-array[j] = array[j + 1];        // Element access and assignment
-int length = array.length;       // Array length property
-int[] data = {5, 2, 8, 1};      // Array initialization
+array[j] = array[j + 1];        // Elementzugriff und Zuweisung
+int length = array.length;       // Array-Längeneigenschaft
+int[] data = {5, 2, 8, 1};      // Array-Initialisierung
 ```
-Sorting is fundamentally about manipulating array elements - core skill from Lesson 4.
+Sortierung ist grundlegend das Manipulieren von Array-Elementen - Kernfähigkeit aus Lektion 4.
 
-**Array Traversal Patterns:**
-Sequential traversal, indexed access, and boundary checking all come from Lesson 4.
+**Array-Durchquerungs-Muster:**
+Sequenzieller Durchgang, indizierter Zugriff und Grenzprüfung kommen alle aus Lektion 4.
 
-### From Lesson 5: Methods and Modular Programming
+### Aus Lektion 5: Methoden und Modulare Programmierung
 
-**Sorting as Methods:**
+**Sortieren als Methoden:**
 ```java
-public void bubbleSort(int[] array) {     // Method with array parameter
-    // Implementation
+public void bubbleSort(int[] array) {     // Methode mit Array-Parameter
+    // Implementierung
 }
 
-public void swap(int[] array, int i, int j) {  // Helper method
-    // Implementation
+public void swap(int[] array, int i, int j) {  // Hilfsmethode
+    // Implementierung
 }
 ```
-Each sort is a reusable method. Helper methods (swap, display) apply modular design from Lesson 5.
+Jedes Sortieren ist eine wiederverwendbare Methode. Hilfsmethoden (Tausch, Anzeige) wenden modulare Gestaltung aus Lektion 5 an.
 
-**Void Return Types:**
-In-place sorting uses void methods - the sorted array is a side effect, not a return value.
+**Void-Rückgabetypen:**
+Sortieren in-place verwendet void-Methoden - das sortierte Array ist eine Nebenwirkung, kein Rückgabewert.
 
-### From Lesson 6: Searching Algorithms
+### Aus Lektion 6: Suchalgorithmen
 
-**Binary Search Integration:**
+**Binäre Such-Integration:**
 ```java
-insertionSort(sensorData);           // Sort first (Lesson 7)
-int index = binarySearch(sensorData, 43.6);  // Then search (Lesson 6)
+insertionSort(sensorData);           // Sortiere zuerst (Lektion 7)
+int index = binarySearch(sensorData, 43.6);  // Dann suche (Lektion 6)
 ```
-Exercise 3 demonstrates the sort-then-search workflow, combining Lessons 6 and 7.
+Übung 3 zeigt den Sortiere-Dann-Suche Workflow, der Lektionen 6 und 7 kombiniert.
 
-**Index-Based Returns:**
-Both searching and sorting track element positions using indices.
+**Index-basierte Rückgaben:**
+Sowohl Suche als auch Sortierung verfolgen Elementpositionen mit Indizes.
 
 ---
 
-## Mars Mission Scenarios
+## Mars-Missionsszenarien
 
 <!-- PLACEHOLDER: Context for each exercise -->
 
-### Exercise 1: Task Priority Sorting
+### Übung 1: Aufgabenpriorität Sortieren
 
-**Mission Context:**
+**Missionskontext:**
 
-Mission Control receives dozens of maintenance tasks daily, each with an urgency rating from 1-100. Higher ratings mean more urgent. Currently, tasks are logged chronologically as they're discovered, creating an unsorted list.
+Die Missionsleitzentrale erhält täglich dutzende Wartungsaufgaben, jede mit einer Dringlichkeitsbewertung von 1-100. Höhere Bewertungen bedeuten dringender. Derzeit werden Aufgaben chronologisch protokolliert, wie sie entdeckt werden, was eine unsortierte Liste erzeugt.
 
-**The Problem:**
+**Das Problem:**
 
-When maintenance crews start their shift, they need to tackle the most urgent tasks first. Searching through an unsorted list wastes valuable time and risks overlooking critical issues.
+Wenn Wartungsteams ihre Schicht beginnen, müssen sie zuerst die dringendsten Aufgaben angehen. Das Durchsuchen einer unsortierten Liste kostet wertvolleListe Zeit und riskiert kritische Probleme zu übersehen.
 
-**Your Solution:**
+**Deine Lösung:**
 
-Implement Bubble Sort to organize task priorities in ascending order. While Bubble Sort isn't the most efficient algorithm, it's perfect for understanding the fundamental swapping mechanics you'll use throughout your sorting journey.
+Implementiere Blasensortieren, um Aufgabenprioritäten in aufsteigender Ordnung zu organisieren. Während Blasensortieren nicht der effizienteste Algorithmus ist, ist es perfekt zum Verständnis der grundlegenden Tausch-Mechanik, die du auf deiner Sortier-Reise verwenden wirst.
 
-**Mission Output Example:**
+**Missionsausgabe-Beispiel:**
 ```
-[SOL 254] TASK PRIORITY SORTING - Bubble Sort
+[SOL 254] AUFGABENPRIORITÄT SORTIERUNG - Blasensortieren
 ================================================
-Original task urgencies: [42, 89, 61, 105, 73, 58]
+Ursprüngliche Aufgabendringlichkeiten: [42, 89, 61, 105, 73, 58]
 ...
-Sorted task urgencies: [42, 58, 61, 73, 89, 105]
+Sortierte Aufgabendringlichkeiten: [42, 58, 61, 73, 89, 105]
 ================================================
-[SOL 277] MISSION STATUS: Priority sorting complete
+[SOL 277] MISSIONSSTATUS: Prioritätssortierung fertig
 ```
 
-### Exercise 2: Supply Inventory Organization
+### Übung 2: Versorgungsbestandsverwaltung
 
-**Mission Context:**
+**Missionskontext:**
 
-The Mars habitat stores hundreds of supply crates, each with a unique ID number. Supplies arrive in shipments and are stacked in whatever space is available, resulting in a disorganized inventory. Finding a specific crate requires searching through the entire warehouse.
+Das Mars-Habitat lagert hunderte Versorgungskisten, jede mit einer eindeutigen ID-Nummer. Lieferungen kommen in Sendungen an und werden in jedem verfügbaren Platz gestapelt, was zu einem unorganisierten Bestand führt. Eine spezifische Kiste zu finden, benötigt die Durchsuchung des gesamten Lagers.
 
-**The Problem:**
+**Das Problem:**
 
-During emergencies, every second counts. Medical supplies, repair parts, and emergency equipment must be located immediately. A disorganized inventory is a safety hazard.
+Während Notfällen zählt jede Sekunde. Medizinische Versorgung, Ersatzteile und Notfallausrüstung müssen sofort gefunden werden. Ein unorganisierter Bestand ist eine Sicherheitsgefahr.
 
-**Your Solution:**
+**Deine Lösung:**
 
-Implement Selection Sort to organize supply crates by ID number. Selection Sort minimizes the number of physical crate movements (swaps) - important when moving heavy supply crates!
+Implementiere Auswahlsortieren, um Versorgungskisten nach ID-Nummer zu organisieren. Auswahlsortieren minimiert die Anzahl von physischen Kastenbewegungen (Tauschvorgänge) - wichtig beim Bewegen schwerer Versorgungskisten!
 
-**Mission Output Example:**
+**Missionsausgabe-Beispiel:**
 ```
-[SOL 278] SUPPLY INVENTORY SORTING - Selection Sort
+[SOL 278] VERSORGUNGSBESTANDSVERWALTUNG - Auswahlsortieren
 ================================================
-Original supply IDs: [305, 102, 458, 201, 389, 156]
+Ursprüngliche Versorgungskisten-IDs: [305, 102, 458, 201, 389, 156]
 ...
-Sorted supply IDs: [102, 156, 201, 305, 389, 458]
+Sortierte Versorgungskisten-IDs: [102, 156, 201, 305, 389, 458]
 ================================================
-[SOL 293] MISSION STATUS: Inventory organized
+[SOL 293] MISSIONSSTATUS: Bestand organisiert
 ```
 
-### Exercise 3: Sensor Data Organization for Searching
+### Übung 3: Sensor-Datenorganisation zum Suchen
 
-**Mission Context:**
+**Missionskontext:**
 
-Mars habitat sensors record thousands of readings daily: temperature, pressure, radiation, air quality. Analysis software needs to quickly search for specific readings or values exceeding safety thresholds. However, sensors log data chronologically (unsorted), making binary search impossible.
+Mars-Habitat Sensoren registrieren täglich tausende Messwerte: Temperatur, Druck, Strahlung, Luftqualität. Analyse-Software muss schnell nach spezifischen Messwerten oder Werten, die Sicherheitsschwellen übersteigen, suchen. Jedoch protokollieren Sensoren Daten chronologisch (unsortiert), was binäre Suche unmöglich macht.
 
-**The Problem:**
+**Das Problem:**
 
-Linear search is too slow for real-time monitoring of thousands of readings. Binary search is fast but requires sorted data. The habitat's analysis system is stuck with slow searches.
+Lineare Suche ist zu langsam für Echtzeit-Überwachung von tausenden Messwerten. Binäre Suche ist schnell, benötigt aber sortierte Daten. Das Habitat's Analyse-System steckt mit langsamen Suchen fest.
 
-**Your Solution:**
+**Deine Lösung:**
 
-Implement Insertion Sort to prepare sensor data for binary search. Insertion Sort is efficient on the nearly-sorted data streams common in sensor readings. Then demonstrate the sort-then-search workflow that combines Lesson 7 sorting with Lesson 6 searching.
+Implementiere Einfügesortieren, um Sensor-Daten für binäre Suche vorzubereiten. Einfügesortieren ist effizient bei den fast-sortierten Datenströmen, die bei Sensormessungen häufig sind. Dann zeige den Sortiere-Dann-Suche Workflow, der Lektion 7 Sortieren mit Lektion 6 Suchen kombiniert.
 
-**Mission Output Example:**
+**Missionsausgabe-Beispiel:**
 ```
-[SOL 294] SENSOR DATA SORTING - Insertion Sort
+[SOL 294] SENSOR-DATENSORTIERUNG - Einfügesortieren
 ================================================
-Original sensor readings: [42.5, 38.1, 45.2, 39.8, 43.6, 40.2]
+Ursprüngliche Sensormesswerte: [42,5, 38,1, 45,2, 39,8, 43,6, 40,2]
 ...
-Sorted sensor readings: [38.1, 39.8, 40.2, 42.5, 43.6, 45.2]
+Sortierte Sensormesswerte: [38,1, 39,8, 40,2, 42,5, 43,6, 45,2]
 
-[SOL 297] INTEGRATION: SORT-THEN-SEARCH DEMO
+[SOL 297] INTEGRATION: SORTIERE-DANN-SUCHE DEMO
 ================================================
-Searching for reading 43.6 using binary search...
-Found at index 4: 43.6
+Suche nach Messwert 43,6 mit binärer Suche...
+Gefunden bei Index 4: 43,6
 
-WHY sorting matters:
-- Unsorted data: Must use linear search (slow)
-- Sorted data: Can use binary search (fast)
+WARUM Sortierung zählt:
+- Unsortierte Daten: Muss lineare Suche verwenden (langsam)
+- Sortierte Daten: Kann binäre Suche verwenden (schnell)
 ================================================
-[SOL 301] MISSION STATUS: Sensor data organized and searchable
+[SOL 301] MISSIONSSTATUS: Sensordaten organisiert und durchsuchbar
 ```
 
-### Exercise 4: Mission Timeline Optimization
+### Übung 4: Missionszeitplan-Optimierung
 
-**Mission Context:**
+**Missionskontext:**
 
-Mission Control maintains a comprehensive timeline of all scheduled events: maintenance windows, crew meetings, supply deliveries, experiments, system diagnostics. Events are logged as they're scheduled, resulting in a chronologically chaotic timeline. Events have both Sol numbers and specific times of day.
+Die Missionsleitzentrale verwaltet einen umfassenden Zeitplan aller geplanten Ereignisse: Wartungsfenster, Crew-Meetings, Lieferungen, Experimente, Systemdiagnose. Ereignisse werden protokolliert, wie sie geplant werden, was einen chronologisch chaotischen Zeitplan ergibt. Ereignisse haben sowohl Sol-Nummern als auch spezifische Tageszeiten.
 
-**The Problem:**
+**Das Problem:**
 
-Crew members need to view the daily schedule in chronological order. Scientists need to find gaps for scheduling new experiments. Mission Control needs to avoid scheduling conflicts. The current unordered timeline makes all of this difficult.
+Crew-Mitglieder müssen den täglichen Zeitplan in chronologischer Ordnung sehen. Wissenschaftler müssen Lücken für neue Experimente finden. Die Missionsleitzentrale muss Planungskonflikte vermeiden. Der aktuelle ungeordnete Zeitplan macht all das schwierig.
 
-**Your Solution:**
+**Deine Lösung:**
 
-This is an open-ended challenge. You must:
-1. Analyze the timeline data structure
-2. Choose which sorting algorithm to use (justify your choice!)
-3. Implement chronological sorting
-4. Handle multi-field sorting if needed (Sol number, then time of day)
+Dies ist eine offene Herausforderung. Du musst:
+1. Die Zeitplan-Datenstruktur analysieren
+2. Wählen, welcher Sortieralgorithmus zu verwenden ist (begründe deine Wahl!)
+3. Chronologisches Sortieren implementieren
+4. Multi-Feld-Sortierung handhaben, falls nötig (Sol-Nummer, dann Tageszeit)
 
-**Mission Output Example:**
+**Missionsausgabe-Beispiel:**
 ```
-[SOL 302] MISSION TIMELINE OPTIMIZATION
+[SOL 302] MISSIONSZEITPLAN-OPTIMIERUNG
 ================================================
-Mission events (unsorted):
-  [SOL 256 14:30] Rover maintenance scheduled
-  [SOL 254 08:00] Supply delivery expected
-  [SOL 256 09:15] Solar panel inspection
-  [SOL 255 16:45] Crew meeting - mission review
-  [SOL 254 20:00] System diagnostics
+Missionsereignisse (unsortiert):
+  [SOL 256 14:30] Rover-Wartung geplant
+  [SOL 254 08:00] Lieferung erwartet
+  [SOL 256 09:15] Sonnenkollektor-Inspektion
+  [SOL 255 16:45] Crew-Meeting - Missionsüberblick
+  [SOL 254 20:00] Systemdiagnose
 
-[SOL 303] SORTING TIMELINE...
-Algorithm chosen: Insertion Sort
-Reason: Timeline data likely partially ordered as events are logged
+[SOL 303] ZEITPLAN SORTIEREN...
+Algorithmus gewählt: Einfügesortieren
+Grund: Zeitplandaten wahrscheinlich teilweise geordnet, wenn Ereignisse protokolliert werden
 
-Sorted mission timeline:
-  [SOL 254 08:00] Supply delivery expected
-  [SOL 254 20:00] System diagnostics
-  [SOL 255 16:45] Crew meeting - mission review
-  [SOL 256 09:15] Solar panel inspection
-  [SOL 256 14:30] Rover maintenance scheduled
+Sortierter Missionszeitplan:
+  [SOL 254 08:00] Lieferung erwartet
+  [SOL 254 20:00] Systemdiagnose
+  [SOL 255 16:45] Crew-Meeting - Missionsüberblick
+  [SOL 256 09:15] Sonnenkollektor-Inspektion
+  [SOL 256 14:30] Rover-Wartung geplant
 
 ================================================
-[SOL 305] MISSION STATUS: Timeline optimized and ready
+[SOL 305] MISSIONSSTATUS: Zeitplan optimiert und bereit
 ```
 
-## External Visualizer Links
+## Externe Visualizer-Links
 
-To enhance your understanding of sorting algorithms, explore these interactive online visualizers:
+Um dein Verständnis von Sortieralgorithmen zu verbessern, erkunde diese interaktiven Online-Visualizer:
 
-### 1. Sort Visualizer by Fenil Sonani
+### 1. Sort Visualizer von Fenil Sonani
 
 **URL:** https://sortvisualizer.fenilsonani.com/
 
-**Features:**
-- Interactive controls with speed adjustment
-- Step-by-step mode to trace algorithm execution
-- Visual animations for Bubble Sort, Selection Sort, Insertion Sort, and more
-- Array size customization
+**Funktionen:**
+- Interaktive Steuerung mit Geschwindigkeitsanpassung
+- Schritt-für-Schritt-Modus, um Algorithmus-Ausführung zu verfolgen
+- Visuelle Animationen für Blasensortieren, Auswahlsortieren, Einfügesortieren und mehr
+- Array-Größen-Anpassung
 
-**Best for:** Real-time observation of how elements move during sorting
+**Beste für:** Echtzeit-Beobachtung, wie Elemente während Sortierung bewegt werden
 
 ### 2. Sort Visualizer (Alternative)
 
 **URL:** https://www.sortvisualizer.com/
 
-**Features:**
-- Side-by-side algorithm comparison
-- Audio feedback synchronized with sort operations
-- Multiple dataset options (random, nearly sorted, reversed)
-- Performance metrics display
+**Funktionen:**
+- Nebeneinander-Algorithmus-Vergleich
+- Audio-Feedback, das mit Sortieroperationen synchronisiert wird
+- Mehrere Datensatz-Optionen (zufällig, fast sortiert, rückwärts)
+- Leistungs-Metriken-Anzeige
 
-**Best for:** Comparing different algorithms on identical data
+**Beste für:** Vergleich verschiedener Algorithmen auf identischen Daten
 
-### 3. Toptal Sorting Algorithms Animations
+### 3. Toptal Sortieralgorithmen Animationen
 
 **URL:** https://www.toptal.com/developers/sorting-algorithms
 
-**Features:**
-- Algorithm complexity information (intuitive, not formal)
-- Multiple data types and sizes
-- Performance analysis tools
-- Animation speed controls
+**Funktionen:**
+- Algorithmus-Komplexitäts-Information (intuitiv, nicht formal)
+- Mehrere Datentypen und Größen
+- Leistungs-Analyse-Tools
+- Animations-Geschwindigkeit-Steuerung
 
-**Best for:** Understanding algorithm efficiency differences
+**Beste für:** Verständnis von Algorithmus-Effizienz-Unterschieden
 
-### How to Use These Visualizers
+### Wie man diese Visualizer verwendet
 
-1. **Test Each Algorithm:** Run Bubble Sort, Selection Sort, and Insertion Sort on the same dataset
-2. **Try Different Data:** Observe behavior on random, nearly-sorted, and reverse-sorted arrays
-3. **Count Operations:** Notice how many comparisons and swaps each algorithm makes
-4. **Identify Patterns:** Watch which algorithm performs best on partially-sorted data (Insertion Sort!)
-5. **Trace Execution:** Use step-by-step mode to match what you see with your hand-traced algorithms
+1. **Teste jeden Algorithmus:** Führe Blasensortieren, Auswahlsortieren und Einfügesortieren auf gleichen Datensätzen durch
+2. **Probiere verschiedene Daten:** Beobachte Verhalten auf zufälligen, fast-sortierten und rückwärts-sortierten Arrays
+3. **Zähle Operationen:** Beachte wie viele Vergleiche und Tauschvorgänge jeder Algorithmus macht
+4. **Erkenne Muster:** Beobachte, welcher Algorithmus beste Leistung auf teilweise-sortierten Daten zeigt (Einfügesortieren!)
+5. **Verfolge Ausführung:** Verwende Schritt-für-Schritt-Modus, um das zu vergleichen, was du mit von Hand verfolgten Algorithmen siehst
 
-These visualizers complement the textual traces in this lesson and help build intuitive understanding of algorithm mechanics.
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
-## Summary
-
-You've completed the comprehensive tutorial for Lesson 7: Sorting Algorithms. You now understand:
-
-- **Three sorting algorithms:** Bubble Sort (pairwise swapping), Selection Sort (minimum finding), Insertion Sort (incremental insertion)
-- **Conceptual complexity:** Why nested loops lead to quadratic growth (roughly n² operations)
-- **Algorithm mechanics:** Swapping with temp variables, tracking indices, shifting elements
-- **When to use each:** Bubble (teaching), Selection (minimize swaps), Insertion (nearly-sorted data)
-- **Seven common pitfalls:** From off-by-one errors to reset failures
-- **Integration with searching:** Sort-then-binary-search workflow
-- **In-place sorting:** Modifying arrays directly with void methods
-
-**Next Steps:**
-1. Complete Exercises 1-4 in order
-2. Test your implementations thoroughly
-3. Trace algorithms by hand to build intuition
-4. Experiment with external visualizers
-5. Prepare for Lesson 8: Recursive Algorithms (Merge Sort and Quick Sort)
-
-**[SOL 305] MISSION BRIEF COMPLETE - Ready to begin exercises!**
+Diese Visualizer ergänzen die textuellen Traces in dieser Lektion und helfen, intuitives Verständnis von Algorithmus-Mechaniken aufzubauen.
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-**Mars Mission Programming Academy**
-*Lesson 7: Sorting Algorithms - Comprehensive Tutorial*
-*Sol 254-305 - Organizing Mission Data*
+## Zusammenfassung
+
+Du hast das umfassende Tutorial für Lektion 7: Sortieralgorithmen abgeschlossen. Du verstehst jetzt:
+
+- **Drei Sortieralgorithmen:** Blasensortieren (paarweise Tausch), Auswahlsortieren (Minimum-Suche), Einfügesortieren (inkrementelle Einfügung)
+- **Konzeptionelle Komplexität:** Warum verschachtelte Schleifen zu quadratischem Wachstum führen (ungefähr n² Operationen)
+- **Algorithmus-Mechaniken:** Tausch mit Temp-Variablen, Verfolgung von Indizes, Verschiebung von Elementen
+- **Wann man jeden verwendet:** Blasen (Unterricht), Auswahl (minimale Tauschvorgänge), Einfügen (fast-sortierte Daten)
+- **Sieben häufige Fehler:** Von Off-by-One Fehlern bis zu Zurücksetzen-Fehlern
+- **Integration mit Suche:** Sortiere-Dann-Binäre-Suche Workflow
+- **Sortieren in-place:** Direkte Modifizierung von Arrays mit void-Methoden
+
+**Nächste Schritte:**
+1. Absolviere Übungen 1-4 in Reihenfolge
+2. Teste deine Implementierungen gründlich
+3. Verfolge Algorithmen von Hand, um Intuition aufzubauen
+4. Experimentiere mit externen Visualizern
+5. Bereite dich auf Lektion 8 vor: Rekursive Algorithmen (Merge Sort und Quick Sort)
+
+**[SOL 305] MISSIONSAUFTRAG FERTIG - Bereit, mit Übungen zu beginnen!**
+
+/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
+
+**Mars-Missions-Programmierakademie**
+*Lektion 7: Sortieralgorithmen - Umfassendes Tutorial*
+*Sol 254-305 - Organisieren von Missionsdaten*
 
 ================================================================================

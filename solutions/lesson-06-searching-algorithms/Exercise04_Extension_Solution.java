@@ -1,9 +1,9 @@
 /**
- * Exercise 4 SOLUTION: Multi-Array Search Tool - Extension Challenge
+ * Übung 4 SOLUTION: Multi-Array Search Tool - Extension Challenge
  * Sol 249-253 (5 Sols)
  *
  * This is ONE POSSIBLE SOLUTION with WHY-focused comments.
- * There are many valid approaches - this demonstrates one way.
+ * There are many valid approaches - this demonstriert one way.
  *
  * Mars Mission Programming Academy
  * Lesson 6: Searching Algorithms
@@ -11,17 +11,17 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise04_Extension_Solution {
+public class Exercise04_Extension_Lösung {
 
     public static void main(String[] args) {
         System.out.println("=== ENVIRONMENTAL MONITORING SYSTEM ===\n");
 
-        Exercise04_Extension_Solution mission = new Exercise04_Extension_Solution();
+        Exercise04_Extension_Lösung mission = new Exercise04_Extension_Lösung();
 
         // Environmental data (chronologically sorted by Sol number)
-        // Sol 0-29: 30 days of Mars base environmental readings
+        // Sol 0-29: 30 Tage of Mars base environmental Messwerte
 
-        // Temperature readings in Celsius (chronologically sorted)
+        // Temperature Messwerte in Celsius (chronologically sorted)
         double[] temperatures = {
             -35.2, -32.8, -38.5, -30.1, -25.7, -28.3, -33.9, -31.4, -29.6, -27.2,
             -26.8, -24.5, -22.3, -20.1, -18.7, -21.4, -23.6, -25.9, -28.1, -30.5,
@@ -45,21 +45,21 @@ public class Exercise04_Extension_Solution {
         System.out.println("[SOL 249] ENVIRONMENTAL DATA OVERVIEW");
         System.out.println("================================================");
         System.out.println("Monitoring 30 Sols of environmental data:");
-        System.out.println("  - Temperature readings (Celsius)");
+        System.out.println("  - Temperature Messwerte (Celsius)");
         System.out.println("  - Radiation levels (mSv/h)");
         System.out.println("  - Power consumption (kWh)");
         System.out.println("All data chronologically sorted by Sol number");
         System.out.println("================================================\n");
 
-        // TODO 4.1: Find first temperature above threshold
+        // TODO 4.1: Finde first temperature above threshold
         mission.findFirstTemperatureAbove(temperatures, -20.0);
         System.out.println();
 
-        // TODO 4.2: Find all radiation spikes
+        // TODO 4.2: Finde all radiation spikes
         mission.findAllRadiationSpikes(radiation, 0.5);
         System.out.println();
 
-        // TODO 4.3: Find low power Sols
+        // TODO 4.3: Finde low power Sols
         mission.findLowPowerSols(powerConsumption, 600.0);
         System.out.println();
 
@@ -73,21 +73,21 @@ public class Exercise04_Extension_Solution {
         System.out.println("[SOL 253] ENVIRONMENTAL MONITORING COMPLETE");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 4 Extension Challenge Complete ===");
+        System.out.println("\n=== Übung 4 Extension Challenge Complete ===");
     }
 
     /**
-     * TODO 4.1 SOLUTION: Find first Sol with temperature above threshold
+     * TODO 4.1 SOLUTION: Finde first Sol with temperature above threshold
      *
      * WHY linear search:
      * - Data is chronologically sorted (by Sol), not by temperature
      * - We're searching by temperature VALUE, not Sol number
-     * - Must check each reading sequentially
+     * - Must check each Messwert sequentially
      * - Binary search won't work here (not sorted by search criteria)
      *
      * Design decisions:
-     * - Return Sol number (index) for position information
-     * - Display result within method for clear output
+     * - Gib zurück Sol number (index) for position information
+     * - Zeige an Ergebnis within method for clear output
      * - Show actual temperature for context
      *
      * Alternative approaches:
@@ -95,43 +95,43 @@ public class Exercise04_Extension_Solution {
      * - Could return temperature value
      * - This approach balances information and clarity
      *
-     * @param temps Array of temperature readings
+     * @param temps Array von temperature Messwerte
      * @param threshold Temperature threshold to exceed
      * @return Sol number (index) where temperature first exceeds threshold, or -1
      */
     public int findFirstTemperatureAbove(double[] temps, double threshold) {
-        System.out.println("[SOL 250] TEMPERATURE ANALYSIS");
-        System.out.println("Searching for first temperature above " + threshold + " degrees C...");
+        System.out.println("[SOL 250] TEMPERATURANALYSE");
+        System.out.println("Suche for first temperature above " + threshold + " Grad C...");
 
         // WHY linear search: Searching by value, not by chronological order
         for (int sol = 0; sol < temps.length; sol++) {
             // WHY > threshold: Looking for temperatures ABOVE (exceeding) threshold
             if (temps[sol] > threshold) {
-                System.out.println("  Result: First occurrence at Sol " + sol);
-                System.out.println("  Temperature: " + temps[sol] + " degrees C");
+                System.out.println("  Ergebnis: First occurrence at Sol " + sol);
+                System.out.println("  Temperatur: " + temps[sol] + " Grad C");
                 System.out.println("  Status: Favorable conditions detected");
                 return sol;
             }
         }
 
         // WHY return -1 after loop: No Sol exceeded threshold
-        System.out.println("  Result: No Sols exceeded " + threshold + " degrees C");
+        System.out.println("  Ergebnis: No Sols exceeded " + threshold + " Grad C");
         System.out.println("  Status: All Sols below threshold");
         return -1;
     }
 
     /**
-     * TODO 4.2 SOLUTION: Find ALL Sols with radiation spikes above threshold
+     * TODO 4.2 SOLUTION: Finde ALL Sols with radiation spikes above threshold
      *
      * WHY this approach:
      * - Combines searching with filtering (Lesson 4 pattern)
      * - Need ALL matches, not just first (can't stop early)
      * - Must check every element in array
-     * - Count spikes for summary information
+     * - Zähle spikes for summary information
      *
      * Design decisions:
-     * - Void return: display results within method
-     * - Count spikes for statistical summary
+     * - Void return: display Ergebniss within method
+     * - Zähle spikes for statistical summary
      * - Show each spike with Sol number and value
      * - Provide actionable information for mission planning
      *
@@ -143,18 +143,18 @@ public class Exercise04_Extension_Solution {
      * Integration:
      * - Uses loop traversal from Lesson 3
      * - Uses conditional filtering from Lesson 2
-     * - Uses array access from Lesson 4
+     * - Uses Array-Zugriff from Lesson 4
      * - Combines with search concept from Lesson 6
      *
-     * @param rad Array of radiation readings
+     * @param rad Array von radiation Messwerte
      * @param threshold Radiation threshold for "spike"
      */
     public void findAllRadiationSpikes(double[] rad, double threshold) {
         System.out.println("[SOL 251] RADIATION ANALYSIS");
-        System.out.println("Searching for ALL radiation spikes above " + threshold + " mSv/h...");
+        System.out.println("Suche for ALL radiation spikes above " + threshold + " mSv/h...");
 
         // WHY counter: Track number of spikes for summary
-        int spikeCount = 0;
+        int spikeZähle = 0;
 
         // WHY check all elements: Need ALL matches, not just first
         for (int sol = 0; sol < rad.length; sol++) {
@@ -166,25 +166,25 @@ public class Exercise04_Extension_Solution {
         }
 
         // WHY summary: Provide overview for mission planning
-        System.out.println("  Summary: " + spikeCount + " radiation spike(s) detected");
-        if (spikeCount > 0) {
-            System.out.println("  Recommendation: Limit outdoor activities on spike days");
+        System.out.println("  Summary: " + spikeZähle + " radiation spike(s) detected");
+        if (spikeZähle > 0) {
+            System.out.println("  Recommendation: Limit outdoor activities on spike Tage");
         } else {
             System.out.println("  Status: All radiation levels within safe range");
         }
     }
 
     /**
-     * TODO 4.3 SOLUTION: Find Sols with low power consumption
+     * TODO 4.3 SOLUTION: Finde Sols with low power consumption
      *
-     * WHY similar to 4.2:
+     * WHY ähnlich wie 4.2:
      * - Same pattern as radiation spikes
      * - Looking for values BELOW threshold (instead of above)
-     * - Need all matches for complete analysis
+     * - Need all matches for vollständig Analyse
      *
      * Design decisions:
      * - Show all low-power Sols for investigation
-     * - Count occurrences for trend analysis
+     * - Zähle occurrences for trend Analyse
      * - Provide recommendations based on findings
      *
      * Real-world application:
@@ -192,16 +192,16 @@ public class Exercise04_Extension_Solution {
      * - Or could indicate successful efficiency
      * - Context determines interpretation
      *
-     * @param power Array of power consumption readings
+     * @param power Array von power consumption Messwerte
      * @param threshold Minimum acceptable power level
      */
     public void findLowPowerSols(double[] power, double threshold) {
         System.out.println("[SOL 252] POWER CONSUMPTION ANALYSIS");
-        System.out.println("Searching for Sols with power below " + threshold + " kWh...");
+        System.out.println("Suche for Sols with power below " + threshold + " kWh...");
 
-        int lowPowerCount = 0;
+        int lowPowerZähle = 0;
 
-        // WHY check all: Need complete picture of power trends
+        // WHY check all: Need vollständig picture of power trends
         for (int sol = 0; sol < power.length; sol++) {
             // WHY < threshold: Looking for power BELOW minimum
             if (power[sol] < threshold) {
@@ -210,8 +210,8 @@ public class Exercise04_Extension_Solution {
             }
         }
 
-        System.out.println("  Summary: " + lowPowerCount + " low-power Sol(s) detected");
-        if (lowPowerCount > 0) {
+        System.out.println("  Summary: " + lowPowerZähle + " low-power Sol(s) detected");
+        if (lowPowerZähle > 0) {
             System.out.println("  Recommendation: Investigate power systems for inefficiencies");
         } else {
             System.out.println("  Status: All power levels meet minimum threshold");
@@ -224,18 +224,18 @@ public class Exercise04_Extension_Solution {
      * WHY comprehensive approach:
      * - Combines all individual searches
      * - Provides holistic view of environmental conditions
-     * - Includes statistical analysis beyond simple searching
+     * - Includes statistical Analyse beyond simple searching
      * - Makes actionable recommendations
      *
      * Design decisions:
-     * - Reuse previous methods where applicable
-     * - Add additional analysis (averages, extremes)
+     * - Reuse previous Methoden where applicable
+     * - Add additional Analyse (averages, extremes)
      * - Structured report format
      * - Mission-focused recommendations
      *
-     * Additional analysis beyond searching:
-     * - Calculate averages (accumulator pattern from Lesson 4)
-     * - Find minimum and maximum values
+     * Additional Analyse beyond searching:
+     * - Berechne averages (accumulator pattern from Lesson 4)
+     * - Finde minimum and maximum values
      * - Identify trends and patterns
      * - Correlate findings across arrays
      *
@@ -247,8 +247,8 @@ public class Exercise04_Extension_Solution {
         System.out.println("\n[SOL 253] COMPREHENSIVE ENVIRONMENTAL REPORT");
         System.out.println("================================================");
 
-        // TEMPERATURE ANALYSIS
-        System.out.println("\nTemperature Analysis:");
+        // TEMPERATURANALYSE
+        System.out.println("\nTemperaturanalyse:");
 
         // WHY find extremes: Important for mission planning
         double coldest = temps[0];
@@ -283,7 +283,7 @@ public class Exercise04_Extension_Solution {
         double highestRad = 0;
         int highestRadSol = 0;
         double radSum = 0;
-        int spikeCount = 0;
+        int spikeZähle = 0;
         double spikeThreshold = 0.5;
 
         for (int sol = 0; sol < rad.length; sol++) {
@@ -300,8 +300,8 @@ public class Exercise04_Extension_Solution {
 
         double radAverage = radSum / rad.length;
 
-        System.out.println("  Total radiation spikes (>" + spikeThreshold + " mSv/h): " + spikeCount + " Sols");
-        System.out.println("  Highest reading: Sol " + highestRadSol + " (" + highestRad + " mSv/h)");
+        System.out.println("  Total radiation spikes (>" + spikeThreshold + " mSv/h): " + spikeZähle + " Sols");
+        System.out.println("  Highest Messwert: Sol " + highestRadSol + " (" + highestRad + " mSv/h)");
         System.out.println("  Average radiation: " + String.format("%.2f", radAverage) + " mSv/h");
 
         // POWER ANALYSIS
@@ -310,7 +310,7 @@ public class Exercise04_Extension_Solution {
         double highestPower = power[0];
         int highestPowerSol = 0;
         double powerSum = 0;
-        int lowPowerCount = 0;
+        int lowPowerZähle = 0;
         double powerThreshold = 600.0;
 
         for (int sol = 0; sol < power.length; sol++) {
@@ -328,7 +328,7 @@ public class Exercise04_Extension_Solution {
         double powerAverage = powerSum / power.length;
 
         System.out.println("  Average consumption: " + String.format("%.0f", powerAverage) + " kWh");
-        System.out.println("  Low power events (<" + powerThreshold + " kWh): " + lowPowerCount + " Sols");
+        System.out.println("  Low power events (<" + powerThreshold + " kWh): " + lowPowerZähle + " Sols");
         System.out.println("  Highest consumption: Sol " + highestPowerSol + " (" + String.format("%.0f", highestPower) + " kWh)");
 
         // OVERALL ASSESSMENT
@@ -360,10 +360,10 @@ public class Exercise04_Extension_Solution {
         // RECOMMENDATIONS
         System.out.println("\nRecommendations:");
         System.out.println("  - Schedule EVA missions during warmer periods (Sols " + (warmestSol-2) + "-" + (warmestSol+2) + ")");
-        if (spikeCount > 0) {
-            System.out.println("  - Avoid outdoor activities on high radiation days");
+        if (spikeZähle > 0) {
+            System.out.println("  - Avoid outdoor activities on high radiation Tage");
         }
-        if (lowPowerCount > 5) {
+        if (lowPowerZähle > 5) {
             System.out.println("  - Investigate power systems for potential inefficiencies");
         }
         System.out.println("  - Continue monitoring all environmental parameters");
@@ -372,29 +372,29 @@ public class Exercise04_Extension_Solution {
     }
 
     /**
-     * TODO 4.5 SOLUTION: Extension challenge - Find optimal Sols for EVA
+     * TODO 4.5 SOLUTION: Extension challenge - Finde optimal Sols for EVA
      *
      * WHY coordinated search:
      * - Must check ALL THREE conditions simultaneously
      * - A Sol is optimal only if ALL conditions are met
-     * - Demonstrates complex multi-criteria filtering
+     * - Demonstriert complex multi-criteria filtering
      *
      * Safe ranges:
-     * - Temperature: -30 C to -20 C (not too cold, not approaching thaw)
+     * - Temperatur: -30 C to -20 C (not too cold, not approaching thaw)
      * - Radiation: below 0.4 mSv/h (safe for extended exposure)
      * - Power: above 600 kWh (sufficient for life support + EVA)
      *
      * Design decisions:
      * - Loop through all Sols once
      * - Check all three conditions with && logic
-     * - Display each optimal Sol with all values
+     * - Zeige an each optimal Sol with all values
      * - Provide summary and best recommendations
      *
      * Integration - synthesizes ALL lessons:
-     * - Variables (Lesson 1): boolean flags, thresholds
+     * - Variables (Lesson 1): Boolean-Flags, thresholds
      * - Conditionals (Lesson 2): multi-criteria with &&
      * - Loops (Lesson 3): iteration through arrays
-     * - Arrays (Lesson 4): parallel array access
+     * - Arrays (Lesson 4): parallel Array-Zugriff
      * - Methods (Lesson 5): encapsulation
      * - Searching (Lesson 6): finding specific conditions
      *
@@ -407,7 +407,7 @@ public class Exercise04_Extension_Solution {
         System.out.println("Safe ranges: Temp [-30, -20] C, Rad <0.4 mSv/h, Power >600 kWh");
         System.out.println("================================================");
 
-        int optimalCount = 0;
+        int optimalZähle = 0;
 
         // WHY single loop: Efficient - check all arrays in one pass
         for (int sol = 0; sol < temps.length; sol++) {
@@ -416,7 +416,7 @@ public class Exercise04_Extension_Solution {
             boolean radOK = rad[sol] < 0.4;
             boolean powerOK = power[sol] > 600.0;
 
-            // WHY AND logic: ALL conditions must be true
+            // WHY AND logic: ALL conditions must be wahr
             if (tempOK && radOK && powerOK) {
                 System.out.println("  Sol " + sol + ": OPTIMAL");
                 System.out.println("    Temp=" + String.format("%.1f", temps[sol]) + " C, " +
@@ -429,7 +429,7 @@ public class Exercise04_Extension_Solution {
         System.out.println("\nSummary:");
         System.out.println("  Total optimal Sols identified: " + optimalCount);
 
-        if (optimalCount > 0) {
+        if (optimalZähle > 0) {
             System.out.println("  Recommendation: Schedule extended EVA missions on optimal Sols");
             System.out.println("  These Sols provide the best safety margin for outdoor activities");
         } else {
@@ -444,7 +444,7 @@ public class Exercise04_Extension_Solution {
      * Helper to format output consistently.
      *
      * WHY utility method: Consistent formatting across all output
-     * WHY String.format: Clean numeric formatting for readability
+     * WHY String.Format: Clean numeric formatting for readability
      */
     public void displaySol(int solNumber, String eventType, double value, String unit) {
         System.out.println("  Sol " + solNumber + ": " + eventType + " = " + String.format("%.2f", value) + " " + unit);

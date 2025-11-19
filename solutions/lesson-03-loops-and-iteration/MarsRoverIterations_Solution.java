@@ -6,13 +6,13 @@
  * ===================================================================
  *
  * This reference implementation demonstrates all loop concepts covered
- * in Lesson 3. Study this code to see working examples of:
+ * in Lektion 3. Study this code to see working examples of:
  *
  * 1. while loops (countdown sequences)
  * 2. for loops (known iteration counts)
  * 3. do-while loops (syntax introduction only)
  * 4. Nested loops (multi-dimensional operations)
- * 5. Integration with variables (Lesson 1) and conditionals (Lesson 2)
+ * 5. Integration with variables (Lektion 1) and conditionals (Lektion 2)
  * 6. Accumulator patterns for data aggregation
  *
  * Mission Context: This program demonstrates various repetitive operations
@@ -36,18 +36,18 @@ public class MarsRoverIterations_REFERENCE_ONLY {
 
         System.out.println("================================================");
         System.out.println("MARS ROVER ITERATIONS - REFERENCE IMPLEMENTATION");
-        System.out.println("Demonstrating Loop Concepts (Lesson 3)");
+        System.out.println("Demonstrating Loop Concepts (Lektion 3)");
         System.out.println("================================================\n");
 
         // ===============================================================
-        // SECTION 1: WHILE LOOPS - System Initialization Countdown
+        // ABSCHNITT 1: WHILE LOOPS - System Initialization Countdown
         // ===============================================================
         // Demonstrates: while loop with countdown pattern
         // Use Case: When you need condition-based iteration
         // Common Pitfall: Forgetting to modify loop control variable
         //                 (countdown-- is critical!)
 
-        System.out.println("[SOL 90] SECTION 1: WHILE LOOP DEMONSTRATION");
+        System.out.println("[SOL 90] ABSCHNITT 1: WHILE LOOP DEMONSTRATION");
         System.out.println("================================================");
         System.out.println("[SOL 90] PRIMARY SYSTEMS COUNTDOWN:\n");
 
@@ -79,17 +79,17 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // SECTION 2: FOR LOOPS - Multi-Sol Sensor Data Processing
+        // ABSCHNITT 2: FOR LOOPS - Multi-Sol-Sensordatenverarbeitung
         // ===============================================================
         // Demonstrates: for loop with accumulator pattern
         // Use Case: When you know exact number of iterations needed
         // Common Pitfall: Off-by-one errors (< vs <=)
 
-        System.out.println("[SOL 92] SECTION 2: FOR LOOP DEMONSTRATION");
+        System.out.println("[SOL 92] ABSCHNITT 2: FOR LOOP DEMONSTRATION");
         System.out.println("================================================");
-        System.out.println("Processing temperature data from Sol 92 to Sol 101...\n");
+        System.out.println("Verarbeite Temperaturdaten von Sol 92 to Sol 101...\n");
 
-        // Initialize accumulators BEFORE the loop
+        // Initialisiere Akkumulatoren BEFORE the loop
         // Why initialize to 0? So we start with empty accumulation
         double temperatureTotal = 0.0;
         int readingsCount = 0;
@@ -97,12 +97,12 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         // for loop has three parts:
         // 1. Initialization: int sol = 92 (starting value)
         // 2. Condition: sol <= 101 (continue while true)
-        // 3. Increment: sol++ (after each iteration)
+        // 3. Erhöhe: sol++ (after each iteration)
         //
-        // Note: sol <= 101 includes Sol 101 (10 total Sols)
-        //       sol < 101 would stop at Sol 100 (only 9 Sols) - off-by-one error!
+        // Note: sol <= 101 schließt Sol 101 ein (10 total Sols)
+        //       sol < 101 würde bei Sol 100 stoppen (nur 9 Sols) - Off-by-One-Fehler!
         for (int sol = 92; sol <= 101; sol++) {
-            // Simulate temperature reading for this Sol
+            // Simuliere Temperaturlesung for this Sol
             double temperature = -45.0 + (sol % 5);
 
             // Display per-iteration progress
@@ -119,14 +119,14 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         double averageTemperature = temperatureTotal / readingsCount;
 
         System.out.println("\n================================================");
-        System.out.println("[SOL 101] STATUS: Data processing complete");
-        System.out.println("Total readings processed: " + readingsCount);
-        System.out.println("Total accumulated temperature: " + temperatureTotal + " °C");
-        System.out.println("Average temperature: " + averageTemperature + " °C");
+        System.out.println("[SOL 101] STATUS: Datenverarbeitung abgeschlossen");
+        System.out.println("Gesamtlesevorgänge verarbeitet: " + readingsCount);
+        System.out.println("Gesamtakkumulierte Temperatur: " + temperatureTotal + " °C");
+        System.out.println("Durchschnittstemperatur: " + averageTemperature + " °C");
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // SECTION 3: DO-WHILE LOOPS - Syntax Introduction
+        // ABSCHNITT 3: DO-WHILE LOOPS - Syntax Introduction
         // ===============================================================
         // Demonstrates: do-while loop syntax
         // Use Case: When loop must execute at least once
@@ -135,7 +135,7 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         // NOTE: Students should understand syntax but won't implement
         //       in exercises. Included for awareness only.
 
-        System.out.println("[SOL 103] SECTION 3: DO-WHILE LOOP (SYNTAX ONLY)");
+        System.out.println("[SOL 103] ABSCHNITT 3: DO-WHILE LOOP (SYNTAX ONLY)");
         System.out.println("================================================");
         System.out.println("Communication link retry sequence:\n");
 
@@ -152,13 +152,13 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // SECTION 4: FOR LOOPS + CONDITIONALS - Data Pattern Analysis
+        // ABSCHNITT 4: FOR LOOPS + CONDITIONALS - Data Pattern Analysis
         // ===============================================================
-        // Demonstrates: Integration of loops (Lesson 3) with conditionals (Lesson 2)
+        // Demonstrates: Integration of loops (Lektion 3) with conditionals (Lektion 2)
         // Use Case: Analyzing data patterns with multiple categories
         // Common Pitfall: Not initializing all counters before loop
 
-        System.out.println("[SOL 105] SECTION 4: FOR LOOP + CONDITIONAL LOGIC");
+        System.out.println("[SOL 105] ABSCHNITT 4: FOR LOOP + CONDITIONAL LOGIC");
         System.out.println("================================================");
         System.out.println("Analyzing 20 Sols of sensor data (Sol 105-124)...\n");
 
@@ -176,7 +176,7 @@ public class MarsRoverIterations_REFERENCE_ONLY {
             int battery = 30 + (sol % 40);
             double radiation = 0.15 + (sol % 8) * 0.03;
 
-            // Classify this Sol based on conditions (integrating Lesson 2!)
+            // Classify this Sol based on conditions (integrating Lektion 2!)
             String status;
             if (temperature < -60) {
                 extremeColdCount++;
@@ -216,14 +216,14 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // SECTION 5: NESTED LOOPS - Grid Scanning
+        // ABSCHNITT 5: NESTED LOOPS - Grid Scanning
         // ===============================================================
         // Demonstrates: Nested loop structure and execution order
         // Use Case: Multi-dimensional operations (rows and columns)
         // Common Pitfall: Using same variable name for both loops (scope issue)
         // Key Concept: Inner loop completes fully for each outer loop iteration
 
-        System.out.println("[SOL 126] SECTION 5: NESTED LOOPS - GRID SCANNING");
+        System.out.println("[SOL 126] ABSCHNITT 5: NESTED LOOPS - GRID SCANNING");
         System.out.println("================================================");
         System.out.println("Geological grid survey: 4 rows x 5 columns\n");
 
@@ -263,12 +263,12 @@ public class MarsRoverIterations_REFERENCE_ONLY {
         System.out.println("================================================\n\n");
 
         // ===============================================================
-        // SECTION 6: NESTED LOOPS - Multi-Day Multi-Sensor Collection
+        // ABSCHNITT 6: NESTED LOOPS - Multi-Day Multi-Sensor Collection
         // ===============================================================
         // Demonstrates: Nested loops with conditional logic
         // Use Case: Collecting multiple sensor readings per Sol over multiple Sols
 
-        System.out.println("[SOL 127] SECTION 6: MULTI-DAY DATA COLLECTION");
+        System.out.println("[SOL 127] ABSCHNITT 6: MULTI-DAY DATA COLLECTION");
         System.out.println("================================================");
         System.out.println("Collecting 3 sensor readings per Sol for 4 Sols (Sol 127-130)...\n");
 
@@ -340,11 +340,11 @@ public class MarsRoverIterations_REFERENCE_ONLY {
  * 1. WHILE LOOPS
  *    - Use when condition-based iteration needed
  *    - Check condition BEFORE each iteration
- *    - Must modify control variable to avoid infinite loops
+ *    - Must modify control variable um Endlosschleifen zu vermeiden
  *
  * 2. FOR LOOPS
  *    - Use when you know exact number of iterations
- *    - Three parts: initialization; condition; increment
+ *    - Three parts: Initialisierung; Bedingung; Erhöhung
  *    - Natural choice for counting through ranges
  *
  * 3. DO-WHILE LOOPS

@@ -1,16 +1,16 @@
 /**
- * Mars Rover Methods - SOLUTION - Complete Teaching Reference
+ * Mars Rover Methods - LÖSUNG - Complete Teaching Reference
  *
- * This file demonstrates all method concepts for Lesson 5: Methods and Modular Programming.
- * Study this file carefully before attempting the exercises!
+ * Diese Datei demonstriert all method concepts for Lesson 5: Methods and Modular Programming.
+ * Study this file carefully before attempting der Übungen!
  *
  * Topics Covered:
- * - Void methods without parameters
- * - Void methods with parameters
+ * - Void Methoden without parameters
+ * - Void Methoden with parameters
  * - Methods with return values (no parameters)
  * - Methods with parameters and return values
- * - Methods calling other methods (composition)
- * - Integration with arrays, loops, and conditionals
+ * - Methods calling other Methoden (composition)
+ * - Integration mit Arrays, loops, and conditionals
  *
  * Mars Mission Programming Academy
  * Lesson 5: Methods and Modular Programming
@@ -18,14 +18,14 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class MarsRoverMethods_Solution {
+public class MarsRoverMethods_Lösung {
 
     // ======================================================================
-    // SECTION 1: VOID METHODS WITHOUT PARAMETERS
+    // ABSCHNITT 1: VOID METHODS WITHOUT PARAMETERS
     // ======================================================================
 
     /**
-     * Example: Display mission banner
+     * Beispiel: Zeige an mission banner
      *
      * WHY this method exists:
      * - Encapsulates repeated banner display into reusable code
@@ -41,7 +41,7 @@ public class MarsRoverMethods_Solution {
     }
 
     /**
-     * Example: Display separator line
+     * Beispiel: Zeige an separator line
      *
      * WHY this method exists:
      * - Creates consistent visual separation in output
@@ -53,16 +53,16 @@ public class MarsRoverMethods_Solution {
     }
 
     // ======================================================================
-    // SECTION 2: VOID METHODS WITH PARAMETERS
+    // ABSCHNITT 2: VOID METHODS WITH PARAMETERS
     // ======================================================================
 
     /**
-     * Example: Display Sol status with customizable values
+     * Beispiel: Zeige an Sol status with customizable values
      *
      * WHY parameters are needed:
      * - Allows same method to display different Sol numbers and messages
      * - More flexible than hard-coding values
-     * - Demonstrates how parameters customize method behavior
+     * - Demonstriert how parameters customize method behavior
      *
      * @param solNumber The Sol (Martian day) number
      * @param status The status message to display
@@ -72,15 +72,15 @@ public class MarsRoverMethods_Solution {
     }
 
     /**
-     * Example: Display sensor reading with name, value, and unit
+     * Beispiel: Zeige an sensor Messwert with name, value, and unit
      *
      * WHY multiple parameters:
      * - Different sensor types need different names and units
-     * - Value varies each reading
+     * - Value varies each Messwert
      * - One method handles all sensor types
      *
      * @param sensorName Name of the sensor (e.g., "Temperature")
-     * @param value The numeric reading
+     * @param value The numeric Messwert
      * @param unit The unit of measurement (e.g., "°C")
      */
     public void displaySensorReading(String sensorName, double value, String unit) {
@@ -89,29 +89,29 @@ public class MarsRoverMethods_Solution {
     }
 
     // ======================================================================
-    // SECTION 3: METHODS WITH RETURN VALUES (NO PARAMETERS)
+    // ABSCHNITT 3: METHODS WITH RETURN VALUES (NO PARAMETERS)
     // ======================================================================
 
     /**
-     * Example: Get current mission Sol number
+     * Beispiel: Get current mission Sol number
      *
      * WHY return instead of print:
      * - Caller can use the value in calculations or decisions
      * - More flexible than just displaying the value
      * - Separates data retrieval from data presentation
      *
-     * @return The current Sol number (172 in this example)
+     * @return The current Sol number (172 in this Beispiel)
      */
     public int getCurrentSol() {
         return 172;  // Current mission day
     }
 
     /**
-     * Example: Get average temperature from internal calculation
+     * Beispiel: Get average temperature from internal calculation
      *
      * WHY return a value:
-     * - Result can be stored, displayed, or used in other calculations
-     * - Follows "Calculate = return, Display = print" principle
+     * - Ergebnis can be stored, displayed, or used in other calculations
+     * - Follows "Berechne = return, Zeige an = print" principle
      * - Makes the method reusable in different contexts
      *
      * @return The average temperature in Celsius
@@ -122,47 +122,47 @@ public class MarsRoverMethods_Solution {
     }
 
     // ======================================================================
-    // SECTION 4: METHODS WITH PARAMETERS AND RETURN VALUES
+    // ABSCHNITT 4: METHODS WITH PARAMETERS AND RETURN VALUES
     // ======================================================================
 
     /**
-     * Example: Calculate distance traveled
+     * Beispiel: Berechne distance traveled
      *
      * WHY return instead of print:
-     * - Result can be used in further calculations (fuel efficiency, speed, etc.)
+     * - Ergebnis can be used in further calculations (fuel efficiency, speed, etc.)
      * - Separates calculation logic from display logic
-     * - Caller decides what to do with the result
+     * - Caller decides what to do with the Ergebnis
      *
      * WHY parameters are needed:
-     * - Method works with any odometer readings, not just hardcoded values
-     * - Demonstrates flexibility and reusability
+     * - Method works with any odometer Messwerte, not just hardcoded values
+     * - Demonstriert flexibility and reusability
      *
-     * @param startOdometer Starting odometer reading in meters
-     * @param endOdometer Ending odometer reading in meters
-     * @return Distance traveled in meters
+     * @param startOdometer Starting odometer Messwert in Meter
+     * @param endOdometer Ending odometer Messwert in Meter
+     * @return Distance traveled in Meter
      */
     public double calculateDistance(double startOdometer, double endOdometer) {
         return endOdometer - startOdometer;
     }
 
     /**
-     * Example: Calculate average speed
+     * Beispiel: Berechne average speed
      *
      * WHY this design:
-     * - Takes inputs (distance, time) and computes result
+     * - Takes inputs (distance, time) and computes Ergebnis
      * - Returns value for flexibility (can be stored, displayed, or reused)
      * - Most versatile method type: parameters AND return value
      *
-     * @param distance Distance traveled in meters
+     * @param distance Distance traveled in Meter
      * @param timeHours Time elapsed in hours
-     * @return Average speed in meters per hour
+     * @return Average speed in Meter per hour
      */
     public double calculateSpeed(double distance, double timeHours) {
         return distance / timeHours;
     }
 
     /**
-     * Example: Check if temperature is within safe range
+     * Beispiel: Check if temperature is within safe range
      *
      * WHY boolean return:
      * - Enables simple conditional logic in caller
@@ -170,38 +170,38 @@ public class MarsRoverMethods_Solution {
      * - Separates checking from action (caller decides what to do)
      *
      * @param tempCelsius Temperature in Celsius
-     * @return true if temperature is safe, false otherwise
+     * @return wahr if temperature is safe, falsch otherwise
      */
     public boolean isTemperatureSafe(double tempCelsius) {
         return (tempCelsius >= -50.0 && tempCelsius <= 0.0);
     }
 
     // ======================================================================
-    // SECTION 5: METHODS CALLING OTHER METHODS (COMPOSITION)
+    // ABSCHNITT 5: METHODS CALLING OTHER METHODS (COMPOSITION)
     // ======================================================================
 
     /**
-     * Example: Generate complete mission report
+     * Beispiel: Generate vollständig mission report
      *
      * WHY method composition:
      * - Breaks complex task into smaller, manageable pieces
      * - Each helper method has one clear job
      * - Easier to test, understand, and maintain
-     * - Demonstrates "one method, one job" principle
+     * - Demonstriert "one method, one job" principle
      *
-     * This method coordinates all the helper methods to create a comprehensive report.
+     * This method coordinates all the helper Methoden to create a comprehensive report.
      */
     public void generateMissionReport() {
-        // Step 1: Display banner (void method, no parameters)
+        // Step 1: Zeige an banner (void method, no parameters)
         displayMissionBanner();
         displaySeparator();
 
-        // Step 2: Get current data (methods with return values)
+        // Step 2: Get current data (Methoden with return values)
         int sol = getCurrentSol();
         double temp = getAverageTemperature();
         boolean tempSafe = isTemperatureSafe(temp);
 
-        // Step 3: Display status information (void methods with parameters)
+        // Step 3: Zeige an status information (void Methoden with parameters)
         displaySolStatus(sol, "NOMINAL");
         displaySensorReading("Temperature", temp, "°C");
 
@@ -216,18 +216,18 @@ public class MarsRoverMethods_Solution {
     }
 
     // ======================================================================
-    // SECTION 6: METHODS PROCESSING ARRAYS
+    // ABSCHNITT 6: METHODS PROCESSING ARRAYS
     // ======================================================================
 
     /**
-     * Example: Calculate average from array
+     * Beispiel: Berechne average from array
      *
-     * WHY this demonstrates integration:
-     * - Combines arrays (Lesson 4) with methods (Lesson 5)
+     * WHY this demonstriert integration:
+     * - Combines arrays (Lesson 4) with Methoden (Lesson 5)
      * - Uses loops (Lesson 3) inside method
-     * - Returns calculated result for flexibility
+     * - Returns calculated Ergebnis for flexibility
      *
-     * @param data Array of values to average
+     * @param data Array von values to average
      * @return The average value, or 0.0 if array is empty
      */
     public double calculateArrayAverage(double[] data) {
@@ -238,7 +238,7 @@ public class MarsRoverMethods_Solution {
 
         // Accumulator pattern from Lesson 3
         double sum = 0.0;
-        for (double value : data) {  // Enhanced for-each loop
+        for (double value : data) {  // Erweiterte For-Each-Schleife
             sum += value;
         }
 
@@ -246,14 +246,14 @@ public class MarsRoverMethods_Solution {
     }
 
     /**
-     * Example: Find maximum value in array
+     * Beispiel: Finde maximum value in array
      *
      * WHY separate method:
      * - Reusable for different data sets
      * - Isolates one specific calculation
      * - Can be tested independently
      *
-     * @param data Array of values to search
+     * @param data Array von values to search
      * @return The maximum value, or NEGATIVE_INFINITY if array is empty
      */
     public double findMaximum(double[] data) {
@@ -262,7 +262,7 @@ public class MarsRoverMethods_Solution {
             return Double.NEGATIVE_INFINITY;
         }
 
-        // Find max pattern from Lesson 4
+        // Finde max pattern from Lesson 4
         double max = data[0];
         for (int i = 1; i < data.length; i++) {
             if (data[i] > max) {
@@ -274,7 +274,7 @@ public class MarsRoverMethods_Solution {
     }
 
     /**
-     * Example: Count values above threshold
+     * Beispiel: Zähle values above threshold
      *
      * WHY this integration matters:
      * - Arrays (Lesson 4): Process collection of data
@@ -282,9 +282,9 @@ public class MarsRoverMethods_Solution {
      * - Conditionals (Lesson 2): Filter based on criteria
      * - Methods (Lesson 5): Organize logic modularly
      *
-     * @param data Array of values to examine
+     * @param data Array von values to examine
      * @param threshold The minimum value to count
-     * @return Count of values above threshold
+     * @return Zähle of values above threshold
      */
     public int countAboveThreshold(double[] data, double threshold) {
         int count = 0;
@@ -299,34 +299,34 @@ public class MarsRoverMethods_Solution {
     }
 
     // ======================================================================
-    // SECTION 7: COMPLETE INTEGRATION EXAMPLE
+    // ABSCHNITT 7: COMPLETE INTEGRATION EXAMPLE
     // ======================================================================
 
     /**
-     * Example: Analyze temperature data comprehensively
+     * Beispiel: Analyze Temperaturdaten comprehensively
      *
-     * WHY this demonstrates full integration:
+     * WHY this demonstriert full integration:
      * - Uses arrays to store data (Lesson 4)
      * - Uses loops to process data (Lesson 3)
      * - Uses conditionals to make decisions (Lesson 2)
-     * - Uses variables to store results (Lesson 1)
-     * - Uses methods to organize logic (Lesson 5)
+     * - Uses variables to store Ergebniss (Lesson 1)
+     * - Uses Methoden to organize logic (Lesson 5)
      *
-     * This method shows how all lessons work together!
+     * Diese Methode zeigt how all lessons work together!
      */
     public void analyzeTemperatureData() {
         // Sample data array (Lesson 4: Arrays)
         double[] temperatures = {-42.5, -38.9, -45.1, -40.3, -43.2};
 
-        System.out.println("TEMPERATURE ANALYSIS - Sol 172-176");
+        System.out.println("TEMPERATURANALYSE - Sol 172-176");
         displaySeparator();
 
-        // Calculate statistics using helper methods
+        // Berechne statistics using helper Methoden
         double avg = calculateArrayAverage(temperatures);
         double max = findMaximum(temperatures);
-        int warmCount = countAboveThreshold(temperatures, -44.0);
+        int warmZähle = countAboveThreshold(temperatures, -44.0);
 
-        // Display results (Lesson 1: Variables, used to store calculated values)
+        // Zeige an Ergebniss (Lesson 1: Variables, used to store calculated values)
         System.out.println("Average: " + String.format("%.1f", avg) + " °C");
         System.out.println("Warmest: " + max + " °C");
         System.out.println("Readings warmer than -44°C: " + warmCount);
@@ -342,30 +342,30 @@ public class MarsRoverMethods_Solution {
     }
 
     // ======================================================================
-    // SECTION 8: TESTING METHODS (for BlueJ object bench)
+    // ABSCHNITT 8: TESTING METHODS (for BlueJ object bench)
     // ======================================================================
 
     /**
      * Demonstration method for BlueJ interactive testing
      *
      * HOW TO USE IN BLUEJ:
-     * 1. Right-click this class → "new MarsRoverMethods_Solution()"
+     * 1. Right-click this class → "new MarsRoverMethods_Lösung()"
      * 2. Right-click the red object on object bench
      * 3. Select "demonstrateAllConcepts()"
      * 4. Observe output in Terminal window
-     * 5. Try calling individual methods with different parameters!
+     * 5. Try calling individual Methoden with different parameters!
      *
-     * This method shows all method types in action.
+     * Diese Methode zeigt all method types in action.
      */
     public void demonstrateAllConcepts() {
         System.out.println("\n=== DEMONSTRATING ALL METHOD CONCEPTS ===\n");
 
-        // Void methods (no parameters)
+        // Void Methoden (no parameters)
         System.out.println("1. VOID METHODS WITHOUT PARAMETERS:");
         displayMissionBanner();
         System.out.println();
 
-        // Void methods (with parameters)
+        // Void Methoden (with parameters)
         System.out.println("2. VOID METHODS WITH PARAMETERS:");
         displaySolStatus(172, "ALL SYSTEMS OPERATIONAL");
         displaySeparator();
@@ -383,17 +383,17 @@ public class MarsRoverMethods_Solution {
         System.out.println("4. METHODS WITH PARAMETERS AND RETURN VALUES:");
         double distance = calculateDistance(1000.0, 1250.5);
         double speed = calculateSpeed(distance, 2.5);
-        System.out.println("Distance: " + distance + " meters");
+        System.out.println("Distance: " + distance + " Meter");
         System.out.println("Speed: " + String.format("%.2f", speed) + " m/h");
         displaySeparator();
         System.out.println();
 
-        // Methods calling methods (composition)
+        // Methods calling Methoden (composition)
         System.out.println("5. METHOD COMPOSITION (METHODS CALLING METHODS):");
         generateMissionReport();
         System.out.println();
 
-        // Array processing with methods
+        // Array verarbeite with Methoden
         System.out.println("6. ARRAY PROCESSING WITH METHODS:");
         analyzeTemperatureData();
 

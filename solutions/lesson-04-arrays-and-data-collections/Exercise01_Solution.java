@@ -1,61 +1,61 @@
 /**
- * Exercise 1: Week-Long Temperature Log - SOLUTION
+ * Übung 1: Week-Long Temperature Log - LÖSUNG
  *
- * This solution demonstrates one correct approach to implementing basic array
- * operations. Your solution may vary slightly in variable names or formatting
+ * Diese Lösung demonstriert one correct approach to implementing basic array
+ * operations. Your Lösung may vary slightly in variable names or formatting
  * while still being completely correct.
  *
- * Key Concepts Demonstrated:
+ * Schlüsselkonzepte Demonstrated:
  * - Array literal initialization
- * - Array traversal with for loop
+ * - Array traversal with For-Schleife
  * - array.length property usage (no parentheses)
  * - Finding minimum and maximum values
  * - Calculating average with accumulator pattern
- * - Zero-based indexing
+ * - Null-basierte Indizierung
  *
- * @author Mars Mission Programming Academy - Solution
+ * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
-public class Exercise01_Solution {
+public class Exercise01_Lösung {
 
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION HEADER
+        // ABSCHNITT 1: MISSIONS-HEADER
         // ===================================================================
 
-        System.out.println("[SOL 131] TEMPERATURE ANALYSIS - Week of Sol 131-137");
+        System.out.println("[SOL 131] TEMPERATURANALYSE - Week of Sol 131-137");
         System.out.println("================================================");
 
         // ===================================================================
-        // SECTION 2: ARRAY INITIALIZATION
+        // ABSCHNITT 2: ARRAY INITIALIZATION
         // ===================================================================
 
         double[] temperatures = {-42.5, -38.7, -45.2, -40.1, -43.8, -39.5, -41.2};
 
-        System.out.println("[SOL 131] Processing " + temperatures.length + " days of temperature data...");
+        System.out.println("[SOL 131] Verarbeite " + temperatures.length + " Tage of Temperaturdaten...");
         System.out.println();
 
         // ===================================================================
-        // SECTION 3: DISPLAY ALL TEMPERATURES
+        // ABSCHNITT 3: DISPLAY ALL TEMPERATURES
         // ===================================================================
 
         System.out.println("[SOL 131] Daily Temperatures:");
 
-        // [Exercise 1.1] Display all temperatures using for loop
-        // WHY: Standard for loop gives us index (i) to calculate Sol number
+        // [Übung 1.1] Zeige an all temperatures using For-Schleife
+        // WARUM: Standard For-Schleife gives us index (i) um zu berechnen Sol number
         // Sol number = 131 + i because Sol 131 is at index 0
         for (int i = 0; i < temperatures.length; i++) {
-            System.out.println("[SOL " + (131 + i) + "] Temperature: " + temperatures[i] + " °C");
+            System.out.println("[SOL " + (131 + i) + "] Temperatur: " + temperatures[i] + " °C");
         }
 
         System.out.println();
 
         // ===================================================================
-        // SECTION 4: FIND COLDEST TEMPERATURE
+        // ABSCHNITT 4: FIND COLDEST TEMPERATURE
         // ===================================================================
 
-        // [Exercise 1.2] Find coldest temperature
+        // [Übung 1.2] Finde coldest temperature
         // WHY initialize to temperatures[0]? Ensures coldest is an actual array value
         // COMMON MISTAKE: Initializing to 0 wouldn't work - all Mars temps are negative!
         double coldestTemp = temperatures[0];
@@ -67,16 +67,16 @@ public class Exercise01_Solution {
             }
         }
 
-        // [Exercise 1.3] Display coldest temperature
-        System.out.println("Coldest temperature: " + coldestTemp + " °C");
+        // [Übung 1.3] Zeige an coldest temperature
+        System.out.println("Coldest Temperatur: " + coldestTemp + " °C");
 
         // ===================================================================
-        // SECTION 5: FIND WARMEST TEMPERATURE
+        // ABSCHNITT 5: FIND WARMEST TEMPERATURE
         // ===================================================================
 
-        // [Exercise 1.4] Find warmest temperature
-        // WHY: Same pattern as coldest, but use > instead of <
-        // This demonstrates the flexibility of min/max pattern
+        // [Übung 1.4] Finde warmest temperature
+        // WARUM: Same pattern as coldest, but use > instead of <
+        // Dies demonstriert the flexibility of min/max pattern
         double warmestTemp = temperatures[0];
 
         for (int i = 1; i < temperatures.length; i++) {
@@ -85,16 +85,16 @@ public class Exercise01_Solution {
             }
         }
 
-        // [Exercise 1.5] Display warmest temperature
-        System.out.println("Warmest temperature: " + warmestTemp + " °C");
+        // [Übung 1.5] Zeige an warmest temperature
+        System.out.println("Warmest Temperatur: " + warmestTemp + " °C");
 
         // ===================================================================
-        // SECTION 6: CALCULATE AVERAGE TEMPERATURE
+        // ABSCHNITT 6: CALCULATE AVERAGE TEMPERATURE
         // ===================================================================
 
-        // [Exercise 1.6] Calculate average temperature
-        // WHY: This reuses the ACCUMULATOR PATTERN from Lesson 3!
-        // Pattern: Initialize → Accumulate in Loop → Use After Loop
+        // [Übung 1.6] Berechne average temperature
+        // WARUM: This reuses the ACCUMULATOR PATTERN from Lesson 3!
+        // Pattern: Initialisiere → Accumulate in Loop → Use After Loop
         double totalTemperature = 0.0;
 
         for (int i = 0; i < temperatures.length; i++) {
@@ -105,16 +105,16 @@ public class Exercise01_Solution {
         // WHY use .length not .length()? Arrays use property, Strings use method!
         double averageTemp = totalTemperature / temperatures.length;
 
-        // [Exercise 1.7] Display average temperature
+        // [Übung 1.7] Zeige an average temperature
         // Using String.format for cleaner decimal display (1 decimal place)
-        System.out.println("Average temperature: " + String.format("%.1f", averageTemp) + " °C");
+        System.out.println("Average Temperatur: " + String.format("%.1f", averageTemp) + " °C");
 
         // ===================================================================
-        // SECTION 7: MISSION SUMMARY
+        // ABSCHNITT 7: MISSION SUMMARY
         // ===================================================================
 
         System.out.println("================================================");
-        System.out.println("[SOL 137] MISSION STATUS: Temperature analysis complete");
+        System.out.println("[SOL 137] MISSIONSSTATUS: Temperature Analyse vollständig");
     }
 }
 
@@ -125,7 +125,7 @@ public class Exercise01_Solution {
  * Algorithm Traces:
  * -----------------
  *
- * Finding Coldest Temperature:
+ * Finding Coldest Temperatur:
  * 1. coldestTemp = temperatures[0] = -42.5 (start)
  * 2. Check temperatures[1] = -38.7 → NOT < -42.5 → no change
  * 3. Check temperatures[2] = -45.2 → IS < -42.5 → coldestTemp = -45.2
@@ -146,14 +146,14 @@ public class Exercise01_Solution {
  * 8. Add temperatures[6]: -249.8 + (-41.2) = -291.0
  * Average: -291.0 / 7 = -41.57... ≈ -41.6 °C ✓
  *
- * Common Mistakes Avoided:
+ * Häufige Fehler Avoided:
  * ------------------------
  * ✅ Used i < temperatures.length (NOT i <= temperatures.length)
  *    - i <= would cause ArrayIndexOutOfBoundsException at temperatures[7]
  *
- * ✅ Initialized min/max to temperatures[0] (NOT to 0)
+ * ✅ Initialisiered min/max to temperatures[0] (NOT to 0)
  *    - Initializing to 0 would fail for all-negative data
- *    - Starting with first element guarantees a valid comparison
+ *    - Starting with erstes Element guarantees a valid comparison
  *
  * ✅ Used .length without parentheses (NOT .length())
  *    - Arrays use property: temperatures.length
@@ -164,7 +164,7 @@ public class Exercise01_Solution {
  *
  * ✅ Used temperatures.length instead of hardcoded 7
  *    - More flexible - works if array size changes
- *    - Demonstrates proper array programming
+ *    - Demonstriert proper array programming
  *
  * Integration with Previous Lessons:
  * ----------------------------------
@@ -174,22 +174,22 @@ public class Exercise01_Solution {
  *
  * LESSON 2 (Conditionals):
  *   - Comparison operators: < for coldest, > for warmest
- *   - If statements to update min/max values
+ *   - If-Anweisungs to update min/max values
  *
  * LESSON 3 (Loops):
- *   - For loops for array traversal
+ *   - For-Schleifes for Array-Durchlauf
  *   - Accumulator pattern for calculating average
- *   - Loop control: initialization, condition, increment
+ *   - Schleifenkontrolle: initialization, condition, increment
  *
  * LESSON 4 (Arrays):
  *   - Array declaration and initialization
  *   - Index-based access: temperatures[i]
  *   - array.length property
- *   - Zero-based indexing
+ *   - Null-basierte Indizierung
  *
  * Alternative Approaches:
  * -----------------------
- * Could use for-each loop for average calculation:
+ * Could use For-Each-Schleife for average calculation:
  *   for (double temp : temperatures) {
  *       totalTemperature += temp;
  *   }
@@ -199,7 +199,7 @@ public class Exercise01_Solution {
  *   int coldestIndex = 0;
  *   // Then report: "Coldest on Sol " + (131 + coldestIndex)
  *
- * Why This Solution Works:
+ * Why This Lösung Works:
  * ------------------------
  * 1. Follows established patterns from previous lessons
  * 2. Uses proper array syntax and conventions
@@ -211,7 +211,7 @@ public class Exercise01_Solution {
  * ----------------------------------
  * ✓ Objective 1: Array declaration and initialization (literal form)
  * ✓ Objective 2: Element access with proper bounds checking
- * ✓ Objective 3: Array traversal with standard for loop
+ * ✓ Objective 3: Array traversal with standard For-Schleife
  * ✓ Objective 4: Correct use of array.length property
  * ✓ Objective 5: Common operations (min, max, average)
  * ✓ Objective 6: Accumulator pattern applied to arrays

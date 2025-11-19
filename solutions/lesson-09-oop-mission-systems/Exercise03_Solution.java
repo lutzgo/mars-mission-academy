@@ -1,13 +1,13 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 9: Object-Oriented Programming (Building Mission Systems)
+ * Lektion 9: Objektorientierte Programmierung (Aufbau von Missionsystemen)
  * Exercise 3: Fleet Management System - Polymorphism
  *
  * Mission Brief: Managing Diverse Equipment Through Polymorphic Design
- * Sol Range: 394-404 (11 Sols)
- * Scaffolding Level: 20% provided
+ * Sol-Bereich: 394-404 (11 Sols)
+ * Gerüstbau-Ebene: 20% provided
  *
- * LEARNING OBJECTIVES:
+ * LERNZIELE:
  * - Understand polymorphism and runtime method resolution
  * - Create abstract classes and abstract methods
  * - Implement polymorphic collections (MissionEquipment[] array)
@@ -15,7 +15,7 @@
  * - Build MissionControl class that manages diverse equipment uniformly
  * - Understand benefits of polymorphism for extensibility
  *
- * MISSION CONTEXT:
+ * MISSIONSHINTERGRUND:
  * Mission Control needs to manage a diverse fleet of equipment (Rovers, Drills,
  * SolarPanels) without knowing specific types. Polymorphism allows treating all
  * equipment uniformly through a common base class interface, while each type
@@ -555,7 +555,7 @@ public class Exercise03 {
     }
 
 
-    // ==================== TESTING AND DEMONSTRATIONS ====================
+    // ==================== TESTS UND DEMONSTRATIONEN ====================
 
     /**
      * Test polymorphic fleet management
@@ -570,10 +570,10 @@ public class Exercise03 {
 
         // Create diverse equipment
         System.out.println("[SOL 396] Adding equipment to fleet:");
-        Rover spirit = new Rover("ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS+IMU");
-        Drill deepCore = new Drill("DRL-002", 80, "ACTIVE", 50, 7, 10);
-        SolarPanel solarWing = new SolarPanel("SOL-003", 100, "ACTIVE", 25.0, 92.0, "South");
-        Rover opportunity = new Rover("ROV-004", 92, "ACTIVE", "Sandy", 18, "GPS+LIDAR");
+        Rover spirit = new Rover("ROV-001", 100, "AKTIV", "Rocky", 15, "GPS+IMU");
+        Drill deepCore = new Drill("DRL-002", 80, "AKTIV", 50, 7, 10);
+        SolarPanel solarWing = new SolarPanel("SOL-003", 100, "AKTIV", 25.0, 92.0, "South");
+        Rover opportunity = new Rover("ROV-004", 92, "AKTIV", "Sandy", 18, "GPS+LIDAR");
 
         // Add to fleet - POLYMORPHIC CALLS!
         missionControl.addEquipment(spirit);      // Rover IS-A MissionEquipment
@@ -597,7 +597,7 @@ public class Exercise03 {
         System.out.println("\n[SOL 404] POLYMORPHISM DEMONSTRATION:");
         System.out.println("================================================");
 
-        System.out.println("KEY CONCEPTS:");
+        System.out.println("WICHTIGE KONZEPTE:");
         System.out.println("  1. MissionControl doesn't know specific equipment types");
         System.out.println("     - Works with MissionEquipment references only");
         System.out.println("     - Type-agnostic fleet management");
@@ -635,7 +635,7 @@ public class Exercise03 {
         System.out.println("================================================");
 
         System.out.println("Attempting to instantiate abstract class:");
-        System.out.println("  Code: MissionEquipment generic = new MissionEquipment(\"GEN\", 100, \"ACTIVE\");");
+        System.out.println("  Code: MissionEquipment generic = new MissionEquipment(\"GEN\", 100, \"AKTIV\");");
         System.out.println("  Result: COMPILER ERROR!");
         System.out.println("  Error message: 'MissionEquipment is abstract; cannot be instantiated'");
         System.out.println();
@@ -647,13 +647,13 @@ public class Exercise03 {
         System.out.println();
 
         // Uncomment to see compiler error:
-        // MissionEquipment generic = new MissionEquipment("GEN", 100, "ACTIVE");
+        // MissionEquipment generic = new MissionEquipment("GEN", 100, "AKTIV");
 
         System.out.println("  ✓ Abstract classes serve as blueprints, not instantiable objects");
     }
 
     /**
-     * TODO 3.10: BlueJ Object Bench Testing Instructions
+     * TODO 3.10: BlueJ Object Bench Test-Anleitung
      *
      * POLYMORPHISM TESTING WORKFLOW:
      * =============================
@@ -661,9 +661,9 @@ public class Exercise03 {
      * 2. Create MissionControl:
      *    Right-click MissionControl → new MissionControl(10)
      * 3. Create equipment instances:
-     *    - new Rover("ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS")
-     *    - new Drill("DRL-001", 80, "ACTIVE", 50, 7, 10)
-     *    - new SolarPanel("SOL-001", 100, "ACTIVE", 25.0, 92.0, "South")
+     *    - new Rover("ROV-001", 100, "AKTIV", "Rocky", 15, "GPS")
+     *    - new Drill("DRL-001", 80, "AKTIV", 50, 7, 10)
+     *    - new SolarPanel("SOL-001", 100, "AKTIV", 25.0, 92.0, "South")
      * 4. Add equipment to MissionControl:
      *    - Right-click missionControl object
      *    - Invoke addEquipment(equipment)
@@ -683,7 +683,7 @@ public class Exercise03 {
      */
 
     /**
-     * Main method - Run all tests
+     * Main-Methode - Führe alle Tests aus
      */
     public static void main(String[] args) {
         // Test 1: Polymorphic fleet management
@@ -695,11 +695,11 @@ public class Exercise03 {
         // Test 3: Demonstrate polymorphism principles
         demonstratePolymorphismPrinciples();
 
-        // Final mission status
+        // Endgültiger Missionsstatus
         System.out.println("\n\n================================================");
         System.out.println("[SOL 404] MISSION STATUS: Fleet management operational");
         System.out.println("================================================");
-        System.out.println("\nKEY LEARNINGS:");
+        System.out.println("\nWICHTIGE ERKENNTNISSE:");
         System.out.println("  1. Abstract classes cannot be instantiated directly");
         System.out.println("  2. Abstract methods force subclasses to provide implementations");
         System.out.println("  3. Polymorphic collections hold base class references to subclass objects");

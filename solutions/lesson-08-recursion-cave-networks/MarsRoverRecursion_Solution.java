@@ -2,10 +2,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Mars Rover Recursion - Comprehensive Solution Reference
- * Sol 306-358 (52 Sols complete)
+ * Mars Rover Recursion - Comprehensive Lösung Reference
+ * Sol 306-358 (52 Sols vollständig)
  *
- * This file combines ALL recursive patterns from Lesson 8:
+ * This file kombiniert ALL recursive patterns from Lesson 8:
  * - Basic recursion (factorial, Fibonacci)
  * - Recursive traversal (depth-first cave exploration)
  * - Merge Sort (divide-and-conquer sorting)
@@ -20,7 +20,7 @@ import java.util.List;
  * @author Mars Mission Programming Academy
  * @version 1.0 - COMPREHENSIVE SOLUTION
  */
-public class MarsRoverRecursion_Solution {
+public class MarsRoverRecursion_Lösung {
 
     // Tracking variables for visualizations
     private static int callDepth = 0;
@@ -34,7 +34,7 @@ public class MarsRoverRecursion_Solution {
         System.out.println("  Sol 306-358: All Recursive Algorithms Mastered");
         System.out.println("======================================================\n");
 
-        MarsRoverRecursion_Solution mission = new MarsRoverRecursion_Solution();
+        MarsRoverRecursion_Lösung mission = new MarsRoverRecursion_Lösung();
 
         // Demonstrate all four exercise areas
         mission.demonstrateBasicRecursion();
@@ -50,15 +50,15 @@ public class MarsRoverRecursion_Solution {
     }
 
     // ======================================================================
-    // SECTION 1: BASIC RECURSION (Exercise 1)
+    // ABSCHNITT 1: BASIC RECURSION (Übung 1)
     // ======================================================================
 
     /**
-     * Demonstrates basic recursive patterns: factorial and Fibonacci
+     * Demonstriert basic recursive patterns: factorial and Fibonacci
      */
     public void demonstrateBasicRecursion() {
         System.out.println("========================================");
-        System.out.println("SECTION 1: BASIC RECURSION");
+        System.out.println("ABSCHNITT 1: BASIC RECURSION");
         System.out.println("========================================\n");
 
         System.out.println("[SOL 306-327] Basic Recursion Fundamentals");
@@ -66,14 +66,14 @@ public class MarsRoverRecursion_Solution {
 
         // Factorial demonstration
         System.out.println("\n1. FACTORIAL (Single recursive call):");
-        System.out.println("Calculating 5! (5 factorial)...");
+        System.out.println("Berechne 5! (5 factorial)...");
         callDepth = 0;
-        int factResult = factorial(5);
-        System.out.println("\nResult: 5! = " + factResult);
+        int factErgebnis = factorial(5);
+        System.out.println("\nErgebnis: 5! = " + factErgebnis);
 
         // Fibonacci demonstration
         System.out.println("\n2. FIBONACCI (Multiple recursive calls):");
-        System.out.println("Calculating Fibonacci sequence positions 0-7...");
+        System.out.println("Berechne Fibonacci sequence positions 0-7...");
         System.out.print("Sequence: ");
         for (int i = 0; i <= 7; i++) {
             System.out.print(fibonacci(i));
@@ -101,10 +101,10 @@ public class MarsRoverRecursion_Solution {
             return 1;
         }
 
-        int result = depth * factorial(depth - 1);
+        int Ergebnis = depth * factorial(depth - 1);
         callDepth--;
-        displayCallStack("factorial(" + depth + ") = " + result, callDepth, "RETURNING");
-        return result;
+        displayCallStack("factorial(" + depth + ") = " + Ergebnis, callDepth, "RETURNING");
+        return Ergebnis;
     }
 
     /**
@@ -132,7 +132,7 @@ public class MarsRoverRecursion_Solution {
     }
 
     // ======================================================================
-    // SECTION 2: RECURSIVE TRAVERSAL (Exercise 2)
+    // ABSCHNITT 2: RECURSIVE TRAVERSAL (Übung 2)
     // ======================================================================
 
     /**
@@ -165,11 +165,11 @@ public class MarsRoverRecursion_Solution {
     }
 
     /**
-     * Demonstrates depth-first traversal and common recursion pitfalls
+     * Demonstriert depth-first traversal and common recursion pitfalls
      */
     public void demonstrateRecursiveTraversal() {
         System.out.println("\n========================================");
-        System.out.println("SECTION 2: RECURSIVE TRAVERSAL");
+        System.out.println("ABSCHNITT 2: RECURSIVE TRAVERSAL");
         System.out.println("========================================\n");
 
         System.out.println("[SOL 328-341] Depth-First Cave Exploration");
@@ -183,7 +183,7 @@ public class MarsRoverRecursion_Solution {
         maxDepthReached = 0;
         exploreCave(root, 0, visited);
 
-        System.out.println("\nExploration Results:");
+        System.out.println("\nExploration Ergebniss:");
         System.out.println("- Chambers visited: " + visited);
         System.out.println("- Maximum depth: " + maxDepthReached);
         System.out.println("- Total chambers: " + visited.size());
@@ -240,15 +240,15 @@ public class MarsRoverRecursion_Solution {
     }
 
     // ======================================================================
-    // SECTION 3: MERGE SORT (Exercise 3)
+    // ABSCHNITT 3: MERGE SORT (Übung 3)
     // ======================================================================
 
     /**
-     * Demonstrates Merge Sort divide-and-conquer algorithm
+     * Demonstriert Merge Sort divide-and-conquer algorithm
      */
     public void demonstrateMergeSort() {
         System.out.println("\n========================================");
-        System.out.println("SECTION 3: MERGE SORT");
+        System.out.println("ABSCHNITT 3: MERGE SORT");
         System.out.println("========================================\n");
 
         System.out.println("[SOL 342-351] Divide-and-Conquer Sorting");
@@ -270,7 +270,7 @@ public class MarsRoverRecursion_Solution {
         System.out.println("\nIntegration: Binary search on sorted array");
         int target = 273;
         int index = binarySearch(samples, target);
-        System.out.println("Searching for " + target + ": Found at index " + index);
+        System.out.println("Suche for " + target + ": Found at index " + index);
 
         System.out.println("\nKEY INSIGHTS:");
         System.out.println("- Divide: Split array in half repeatedly (log n levels)");
@@ -282,7 +282,7 @@ public class MarsRoverRecursion_Solution {
     }
 
     /**
-     * Merge Sort implementation
+     * Merge Sort Implementierung
      */
     public void mergeSort(int[] array, int left, int right) {
         if (left >= right) {
@@ -305,7 +305,7 @@ public class MarsRoverRecursion_Solution {
     }
 
     /**
-     * Merge helper (combines two sorted subarrays)
+     * Merge helper (kombiniert two sorted subarrays)
      */
     private void merge(int[] array, int left, int mid, int right) {
         int leftSize = mid - left + 1;
@@ -362,15 +362,15 @@ public class MarsRoverRecursion_Solution {
     }
 
     // ======================================================================
-    // SECTION 4: QUICK SORT (Exercise 4)
+    // ABSCHNITT 4: QUICK SORT (Übung 4)
     // ======================================================================
 
     /**
-     * Demonstrates Quick Sort pivot-based partitioning
+     * Demonstriert Quick Sort pivot-based partitioning
      */
     public void demonstrateQuickSort() {
         System.out.println("\n========================================");
-        System.out.println("SECTION 4: QUICK SORT");
+        System.out.println("ABSCHNITT 4: QUICK SORT");
         System.out.println("========================================\n");
 
         System.out.println("[SOL 352-358] Pivot-Based Partitioning");
@@ -399,7 +399,7 @@ public class MarsRoverRecursion_Solution {
     }
 
     /**
-     * Quick Sort implementation
+     * Quick Sort Implementierung
      */
     public void quickSort(int[] array, int low, int high) {
         if (low >= high) {
@@ -456,7 +456,7 @@ public class MarsRoverRecursion_Solution {
     }
 
     // ======================================================================
-    // SECTION 5: ALGORITHM COMPARISON
+    // ABSCHNITT 5: ALGORITHM COMPARISON
     // ======================================================================
 
     /**
@@ -464,7 +464,7 @@ public class MarsRoverRecursion_Solution {
      */
     public void demonstrateComparison() {
         System.out.println("\n========================================");
-        System.out.println("SECTION 5: ALGORITHM COMPARISON");
+        System.out.println("ABSCHNITT 5: ALGORITHM COMPARISON");
         System.out.println("========================================\n");
 
         System.out.println("SORTING ALGORITHMS COMPARISON");
@@ -543,7 +543,7 @@ public class MarsRoverRecursion_Solution {
     // ======================================================================
 
     /**
-     * Display full array
+     * Zeige an full array
      */
     public void displayArray(int[] array) {
         System.out.print("[");
@@ -555,7 +555,7 @@ public class MarsRoverRecursion_Solution {
     }
 
     /**
-     * Display subarray
+     * Zeige an subarray
      */
     private void displaySubarray(int[] array, int left, int right) {
         System.out.print("[");
@@ -590,12 +590,12 @@ public class MarsRoverRecursion_Solution {
 
     private void testBasicRecursion() {
         System.out.println("Testing Basic Recursion...");
-        assert factorial(0) == 1 : "factorial(0) failed";
-        assert factorial(1) == 1 : "factorial(1) failed";
-        assert factorial(5) == 120 : "factorial(5) failed";
-        assert fibonacci(0) == 0 : "fibonacci(0) failed";
-        assert fibonacci(1) == 1 : "fibonacci(1) failed";
-        assert fibonacci(7) == 13 : "fibonacci(7) failed";
+        assert factorial(0) == 1 : "factorial(0) fehlgeschlagen";
+        assert factorial(1) == 1 : "factorial(1) fehlgeschlagen";
+        assert factorial(5) == 120 : "factorial(5) fehlgeschlagen";
+        assert fibonacci(0) == 0 : "fibonacci(0) fehlgeschlagen";
+        assert fibonacci(1) == 1 : "fibonacci(1) fehlgeschlagen";
+        assert fibonacci(7) == 13 : "fibonacci(7) fehlgeschlagen";
         System.out.println("✓ Basic recursion tests passed");
     }
 
@@ -637,16 +637,16 @@ public class MarsRoverRecursion_Solution {
 
     private boolean checkSorted(int[] array) {
         for (int i = 0; i < array.length - 1; i++) {
-            if (array[i] > array[i + 1]) return false;
+            if (array[i] > array[i + 1]) return falsch;
         }
-        return true;
+        return wahr;
     }
 
     // ======================================================================
     // COMPREHENSIVE SOLUTION NOTES
     // ======================================================================
     //
-    // This file demonstrates ALL major recursive patterns in one place:
+    // Diese Datei demonstriert ALL major recursive patterns in one place:
     //
     // 1. BASIC RECURSION PATTERNS:
     //    - Linear recursion (factorial): One call per level
@@ -663,7 +663,7 @@ public class MarsRoverRecursion_Solution {
     // 3. DIVIDE-AND-CONQUER (Merge Sort):
     //    - Divide problem into subproblems
     //    - Solve recursively
-    //    - Combine solutions
+    //    - Combine Lösungs
     //    - Time: O(n log n), Space: O(n)
     //    - Stable, predictable performance
     //
@@ -680,7 +680,7 @@ public class MarsRoverRecursion_Solution {
     // Base Cases:
     //   - ALWAYS required to prevent infinite recursion
     //   - Define smallest solvable subproblem
-    //   - Example: array of 0-1 elements, empty tree, etc.
+    //   - Beispiel: array of 0-1 elements, empty tree, etc.
     //
     // Recursive Cases:
     //   - Must move toward base case
@@ -696,7 +696,7 @@ public class MarsRoverRecursion_Solution {
     // State Management:
     //   - Local variables: Separate for each call
     //   - Parameters: Passed down through recursion
-    //   - Return values: Combined as calls return
+    //   - Gib zurück values: Combined as calls return
     //   - Accumulation: Pass collection through all calls
     //
     // Performance Considerations:
@@ -713,7 +713,7 @@ public class MarsRoverRecursion_Solution {
     //   ✓ Backtracking problems
     //
     // When to Use Iteration:
-    //   ✓ Simple linear processing
+    //   ✓ Simple linear verarbeite
     //   ✓ Very deep recursion (stack overflow risk)
     //   ✓ Tail-recursive in languages without optimization
     //   ✓ Performance-critical with recursion overhead
@@ -722,14 +722,14 @@ public class MarsRoverRecursion_Solution {
     // ===============================
     //
     // Lesson 9 (OOP):
-    //   - Recursive methods in object context
+    //   - Recursive Methoden in object context
     //   - Recursion on object trees
     //   - Design patterns using recursion
     //
     // Lesson 10 (Data Structures):
     //   - Binary tree traversal (pre/in/post-order)
     //   - Graph algorithms (DFS, BFS)
-    //   - Formal Big O notation introduction
+    //   - Formal Big O notation Einführung
     //   - Advanced recursive data structures
     //
     // PRODUCTION CODE CONSIDERATIONS:

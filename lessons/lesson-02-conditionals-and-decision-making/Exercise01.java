@@ -1,29 +1,31 @@
 /**
- * Exercise 1: Basic Conditionals and Safety Checks
+ * Übung 1: Grundlegende Bedingungen und Sicherheitsprüfungen
  *
- * PROGRESSION: This is Exercise 1 of 4. Complete this exercise first before
- *              moving to Exercise02.java.
+ * PROGRESSION: Dies ist Übung 1 von 4. Führen Sie diese Übung zuerst aus,
+ *              bevor Sie zu Exercise02.java übergehen.
  *
- * Mission Context: As a Mars mission safety engineer, you must implement
- * automated safety checks that monitor critical sensor readings. The rover
- * needs to detect when temperature, battery, or radiation levels cross
- * safety thresholds and issue appropriate warnings automatically.
+ * Missionskontext: Als Mars-Missionen-Sicherheitsingenieur müssen Sie
+ * automatisierte Sicherheitsprüfungen implementieren, die kritische Sensordaten
+ * überwachen. Der Rover muss erkennen, wenn Temperatur-, Batterie- oder
+ * Strahlungswerte Sicherheitsschwellen überschreiten und automatisch
+ * entsprechende Warnungen ausgeben.
  *
- * Task: Implement basic if statements to check sensor readings against safety
- * thresholds. Each condition should trigger an appropriate warning message.
+ * Aufgabe: Implementieren Sie grundlegende if-Anweisungen, um Sensordaten
+ * gegen Sicherheitsschwellen zu überprüfen. Jede Bedingung sollte eine
+ * entsprechende Warnmeldung auslösen.
  *
- * ⚠️ CRITICAL: Watch out for = vs ==
- * - = is ASSIGNMENT (battery = 50 stores a value)
- * - == is COMPARISON (battery == 50 checks if equal)
- * - Using = in a condition is a common mistake that causes errors!
+ * ⚠️ KRITISCH: Achten Sie auf = vs ==
+ * - = ist ZUWEISUNG (battery = 50 speichert einen Wert)
+ * - == ist VERGLEICH (battery == 50 prüft auf Gleichheit)
+ * - Die Verwendung von = in einer Bedingung ist ein häufiger Fehler!
  *
- * Learning Focus:
- * - Basic if statement syntax
- * - Single-condition decisions
- * - Comparison operators (<, >, <=, >=, ==, !=)
- * - Understanding = vs == pitfall
+ * Lernfokus:
+ * - Grundlegende if-Anweisung Syntax
+ * - Einzelne Bedingungen und Entscheidungen
+ * - Vergleichsoperatoren (<, >, <=, >=, ==, !=)
+ * - Verständnis der Fallstricke = vs ==
  *
- * Estimated Time: 15-20 minutes
+ * Geschätzte Zeit: 15-20 Minuten
  *
  * @author Mars Mission Programming Academy
  * @version 1.0
@@ -32,112 +34,113 @@ public class Exercise01 {
 
     public static void main(String[] args) {
 
-        System.out.println("[SOL 52] SAFETY CHECK INITIATED");
+        System.out.println("[SOL 52] SICHERHEITSPRÜFUNG EINGELEITET");
         System.out.println("==================================================");
 
 
         // ===================================================================
-        // SECTION 1: SENSOR READINGS
+        // ABSCHNITT 1: SENSORDATEN
         // ===================================================================
-        // These sensor variables are the same types you worked with in
-        // Lesson 1. Now you'll use them to make safety decisions.
+        // Diese Sensordaten sind die gleichen Typen, die Sie in
+        // Lektion 1 verwendet haben. Jetzt verwenden Sie sie, um
+        // Sicherheitsentscheidungen zu treffen.
 
-        double temperature = -65.3;    // Celsius (extremely cold!)
-        int battery = 8;               // Percentage (critically low!)
-        double radiation = 0.35;       // mSv/day (elevated levels!)
+        double temperature = -65.3;    // Celsius (extrem kalt!)
+        int battery = 8;               // Prozentanteil (kritisch niedrig!)
+        double radiation = 0.35;       // mSv/Tag (erhöhte Werte!)
 
-        System.out.println("Sensor Data Loaded:");
-        System.out.println("  Temperature: " + temperature + " C");
-        System.out.println("  Battery: " + battery + "%");
-        System.out.println("  Radiation: " + radiation + " mSv/day");
+        System.out.println("Sensordaten geladen:");
+        System.out.println("  Temperatur: " + temperature + " C");
+        System.out.println("  Batterie: " + battery + "%");
+        System.out.println("  Strahlung: " + radiation + " mSv/Tag");
         System.out.println();
-        System.out.println("Analyzing safety thresholds...");
+        System.out.println("Analysiere Sicherheitsschwellen...");
         System.out.println();
 
 
         // ===================================================================
-        // SECTION 2: TEMPERATURE SAFETY CHECKS
+        // ABSCHNITT 2: TEMPERATUR-SICHERHEITSPRÜFUNGEN
         // ===================================================================
-        // Mars temperatures can range from -125 C to 20 C. Equipment has
-        // operating limits that must be monitored to prevent damage.
+        // Die Mars-Temperaturen können von -125 C bis 20 C reichen. Geräte haben
+        // Betriebsgrenzen, die überwacht werden müssen, um Schäden zu vermeiden.
 
-        // TODO: [Exercise 1.1] Write an if statement to check if temperature < -60
-        // If true, print: "WARNING: Extreme cold detected - Temperature: " + temperature + " C"
-        // Hint: Use the < operator for "less than"
-
-
-
-
-        // TODO: [Exercise 1.2] Write an if statement to check if temperature > 20
-        // If true, print: "WARNING: Unusual heat detected - Temperature: " + temperature + " C"
-        // Hint: Use the > operator for "greater than"
+        // TODO: [Übung 1.1] Schreiben Sie eine if-Anweisung, um zu prüfen, ob Temperatur < -60
+        // Falls wahr, geben Sie aus: "WARNUNG: Extrem kalte Bedingungen erkannt - Temperatur: " + temperature + " C"
+        // Hinweis: Verwenden Sie den < Operator für "kleiner als"
 
 
 
 
-        // ===================================================================
-        // SECTION 3: BATTERY SAFETY CHECKS
-        // ===================================================================
-        // The rover's battery level must stay above critical thresholds.
-        // Below 10% risks losing power before returning to charging station.
-
-        // TODO: [Exercise 1.3] Write an if statement to check if battery < 10
-        // If true, print: "CRITICAL: Low battery - Battery: " + battery + "%"
-        // Hint: Battery is an int, so no decimal point needed in comparison
-
-
-
-
-        // TODO: [Exercise 1.4] Write an if statement to check if battery == 100
-        // If true, print: "STATUS: Battery fully charged - 100%"
-        // IMPORTANT: Use == (two equals signs) for comparison, not = (one equals sign)
-        // Remember: = assigns a value, == checks if equal!
+        // TODO: [Übung 1.2] Schreiben Sie eine if-Anweisung, um zu prüfen, ob Temperatur > 20
+        // Falls wahr, geben Sie aus: "WARNUNG: Ungewöhnliche Hitze erkannt - Temperatur: " + temperature + " C"
+        // Hinweis: Verwenden Sie den > Operator für "größer als"
 
 
 
 
         // ===================================================================
-        // SECTION 4: RADIATION SAFETY CHECKS
+        // ABSCHNITT 3: BATTERIE-SICHERHEITSPRÜFUNGEN
         // ===================================================================
-        // Radiation levels above 0.3 mSv/day require protective protocols
-        // to ensure sensitive electronics aren't damaged.
+        // Der Batteriepegel des Rovers muss über kritischen Schwellen bleiben.
+        // Unter 10% riskiert das Verlieren von Strom vor der Rückkehr zur Ladestation.
 
-        // TODO: [Exercise 1.5] Write an if statement to check if radiation >= 0.3
-        // If true, print: "ALERT: Elevated radiation levels - " + radiation + " mSv/day"
-        // Hint: >= means "greater than or equal to" (includes the boundary value)
+        // TODO: [Übung 1.3] Schreiben Sie eine if-Anweisung, um zu prüfen, ob Batterie < 10
+        // Falls wahr, geben Sie aus: "KRITISCH: Niedrige Batterie - Batterie: " + battery + "%"
+        // Hinweis: Batterie ist ein int, daher ist kein Dezimalzeichen erforderlich
+
+
+
+
+        // TODO: [Übung 1.4] Schreiben Sie eine if-Anweisung, um zu prüfen, ob Batterie == 100
+        // Falls wahr, geben Sie aus: "STATUS: Batterie vollständig geladen - 100%"
+        // WICHTIG: Verwenden Sie == (zwei Gleichheitszeichen) zum Vergleich, nicht = (ein Gleichheitszeichen)
+        // Denken Sie daran: = weist einen Wert zu, == prüft auf Gleichheit!
 
 
 
 
         // ===================================================================
-        // OUTPUT SECTION (PROVIDED - DO NOT MODIFY)
+        // ABSCHNITT 4: STRAHLUNGS-SICHERHEITSPRÜFUNGEN
+        // ===================================================================
+        // Strahlungswerte über 0,3 mSv/Tag erfordern Schutzmaßnahmen
+        // um sicherzustellen, dass empfindliche Elektronik nicht beschädigt wird.
+
+        // TODO: [Übung 1.5] Schreiben Sie eine if-Anweisung, um zu prüfen, ob Strahlung >= 0,3
+        // Falls wahr, geben Sie aus: "WARNUNG: Erhöhte Strahlungswerte - " + radiation + " mSv/Tag"
+        // Hinweis: >= bedeutet "größer als oder gleich" (schließt den Grenzwert ein)
+
+
+
+
+        // ===================================================================
+        // AUSGABEABSCHNITT (BEREITGESTELLT - NICHT ÄNDERN)
         // ===================================================================
         System.out.println();
         System.out.println("==================================================");
-        System.out.println("[SOL 52] SAFETY CHECK COMPLETE");
+        System.out.println("[SOL 52] SICHERHEITSPRÜFUNG ABGESCHLOSSEN");
     }
 }
 
 /*
- * EXPECTED OUTPUT (when all TODOs are completed correctly):
+ * ERWARTETE AUSGABE (wenn alle TODOs korrekt abgeschlossen sind):
  * ==========================================================
- * [SOL 52] SAFETY CHECK INITIATED
+ * [SOL 52] SICHERHEITSPRÜFUNG EINGELEITET
  * ==================================================
- * Sensor Data Loaded:
- *   Temperature: -65.3 C
- *   Battery: 8%
- *   Radiation: 0.35 mSv/day
+ * Sensordaten geladen:
+ *   Temperatur: -65.3 C
+ *   Batterie: 8%
+ *   Strahlung: 0.35 mSv/Tag
  *
- * Analyzing safety thresholds...
+ * Analysiere Sicherheitsschwellen...
  *
- * WARNING: Extreme cold detected - Temperature: -65.3 C
- * CRITICAL: Low battery - Battery: 8%
- * ALERT: Elevated radiation levels - 0.35 mSv/day
+ * WARNUNG: Extrem kalte Bedingungen erkannt - Temperatur: -65.3 C
+ * KRITISCH: Niedrige Batterie - Batterie: 8%
+ * WARNUNG: Erhöhte Strahlungswerte - 0.35 mSv/Tag
  *
  * ==================================================
- * [SOL 52] SAFETY CHECK COMPLETE
+ * [SOL 52] SICHERHEITSPRÜFUNG ABGESCHLOSSEN
  *
- * NOTE: The "Unusual heat" warning won't appear because temperature
- *       is -65.3 (not > 20). The "fully charged" status won't appear
- *       because battery is 8 (not == 100). This is correct!
+ * HINWEIS: Die Warnung "Ungewöhnliche Hitze" wird nicht angezeigt, da die Temperatur
+ *       -65.3 (nicht > 20) beträgt. Der Status "vollständig geladen" wird nicht angezeigt,
+ *       da die Batterie 8 (nicht == 100) beträgt. Das ist korrekt!
  */

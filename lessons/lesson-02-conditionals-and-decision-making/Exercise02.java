@@ -1,30 +1,32 @@
 /**
- * Exercise 2: Power Management with Compound Conditions
+ * Übung 2: Stromverwaltung mit zusammengesetzten Bedingungen
  *
- * PROGRESSION: Complete Exercise01.java before starting this exercise.
- *              This is Exercise 2 of 4.
+ * PROGRESSION: Führen Sie Exercise01.java aus, bevor Sie diese Übung starten.
+ *              Dies ist Übung 2 von 4.
  *
- * Mission Context: The rover's power management system must make intelligent
- * decisions about operational modes based on battery level AND charging status.
- * Your task is to implement the logic that determines whether to enter power
- * conservation mode, continue normal operations, or enable high-energy experiments.
+ * Missionskontext: Das Stromverwaltungssystem des Rovers muss intelligente
+ * Entscheidungen über Betriebsmodi treffen, basierend auf Batteriepegel UND
+ * Ladestatus. Ihre Aufgabe ist es, die Logik zu implementieren, die bestimmt,
+ * ob in den Stromsparenmodus eingetreten wird, der normale Betrieb fortgesetzt
+ * wird oder Hochenergie-Experimente aktiviert werden.
  *
- * Task: Implement if-else statements and compound conditions using the &&
- * (AND) operator to make power management decisions based on multiple factors.
+ * Aufgabe: Implementieren Sie if-else-Anweisungen und zusammengesetzte
+ * Bedingungen mit dem && (UND) Operator, um Stromverwaltungsentscheidungen
+ * basierend auf mehreren Faktoren zu treffen.
  *
- * Learning Focus:
- * - if-else statements for binary decisions
- * - Logical AND operator (&&) for combining conditions
- * - Boolean variables in conditionals
- * - Negation operator (!) for reversing boolean values
+ * Lernfokus:
+ * - if-else-Anweisungen für binäre Entscheidungen
+ * - Logischer UND-Operator (&&) zum Kombinieren von Bedingungen
+ * - Boolesche Variablen in Bedingungen
+ * - Negationsoperator (!) zum Umkehren von booleschen Werten
  *
- * New Concept: && (AND) Operator
- * - BOTH conditions must be true for the combined condition to be true
- * - Example: if (battery < 20 && !isCharging) means
- *   "if battery is low AND rover is NOT charging"
- * - If either condition is false, the whole condition is false
+ * Neues Konzept: && (UND) Operator
+ * - BEIDE Bedingungen müssen wahr sein, damit die kombinierte Bedingung wahr ist
+ * - Beispiel: if (battery < 20 && !isCharging) bedeutet
+ *   "wenn Batterie niedrig ist UND Rover NICHT lädt"
+ * - Falls eine Bedingung falsch ist, ist die gesamte Bedingung falsch
  *
- * Estimated Time: 20-25 minutes
+ * Geschätzte Zeit: 20-25 Minuten
  *
  * @author Mars Mission Programming Academy
  * @version 1.0
@@ -33,43 +35,43 @@ public class Exercise02 {
 
     public static void main(String[] args) {
 
-        System.out.println("[SOL 63] POWER MANAGEMENT SYSTEM");
+        System.out.println("[SOL 63] STROMVERWALTUNGSSYSTEM");
         System.out.println("==================================================");
 
 
         // ===================================================================
-        // SECTION 1: POWER SYSTEM STATUS
+        // ABSCHNITT 1: STROMVERSORGUNGSSTATUS
         // ===================================================================
-        // These variables represent the rover's current power state.
+        // Diese Variablen stellen den aktuellen Stromzustand des Rovers dar.
 
-        int battery = 18;                 // Percentage (low!)
-        boolean isCharging = false;       // Solar panels not charging
+        int battery = 18;                 // Prozentanteil (niedrig!)
+        boolean isCharging = false;       // Solarpanels laden nicht
         double temperature = -35.2;       // Celsius
 
-        System.out.println("Power System Status:");
-        System.out.println("  Battery Level: " + battery + "%");
-        System.out.println("  Charging: " + isCharging);
-        System.out.println("  Temperature: " + temperature + " C");
+        System.out.println("Stromversorgungsstatus:");
+        System.out.println("  Batteriepegel: " + battery + "%");
+        System.out.println("  Wird geladen: " + isCharging);
+        System.out.println("  Temperatur: " + temperature + " C");
         System.out.println();
-        System.out.println("Evaluating operational modes...");
+        System.out.println("Bewerte Betriebsmodi...");
         System.out.println();
 
 
         // ===================================================================
-        // SECTION 2: POWER CONSERVATION LOGIC
+        // ABSCHNITT 2: STROMSPARMODUS-LOGIK
         // ===================================================================
-        // The rover should enter power conservation mode if the battery is
-        // low (< 20%) AND it's not currently charging. If the battery is
-        // sufficient OR it's charging, normal operations can continue.
+        // Der Rover sollte in den Stromsparenmodus eintreten, wenn die Batterie
+        // niedrig ist (< 20%) UND nicht gerade geladen wird. Wenn die Batterie
+        // ausreichend ist ODER gerade geladen wird, kann der normale Betrieb fortgesetzt werden.
 
-        // TODO: [Exercise 2.1] Write an if-else statement:
-        // IF battery < 20 AND !isCharging (both conditions must be true):
-        //   Print: "Decision Log: Battery below 20% and not charging - Entering power conservation mode"
+        // TODO: [Übung 2.1] Schreiben Sie eine if-else-Anweisung:
+        // IF Batterie < 20 UND !isCharging (beide Bedingungen müssen wahr sein):
+        //   Geben Sie aus: "Entscheidungsprotokoll: Batterie unter 20% und wird nicht geladen - Stromsparmodus wird aktiviert"
         // ELSE:
-        //   Print: "Decision Log: Power sufficient for normal operations"
+        //   Geben Sie aus: "Entscheidungsprotokoll: Strom reicht für normale Operationen"
         //
-        // Hint: Use && to combine conditions. Use ! before isCharging to negate it.
-        // The ! operator means NOT, so !isCharging means "not charging"
+        // Hinweis: Verwenden Sie && zum Kombinieren von Bedingungen. Verwenden Sie ! vor isCharging, um es zu negieren.
+        // Der ! Operator bedeutet NICHT, also bedeutet !isCharging "wird nicht geladen"
 
 
 
@@ -78,20 +80,20 @@ public class Exercise02 {
 
 
         // ===================================================================
-        // SECTION 3: HIGH-ENERGY OPERATIONS CHECK
+        // ABSCHNITT 3: HOCHENERGIE-OPERATIONEN PRÜFUNG
         // ===================================================================
-        // High-energy experiments (like drilling or spectrometer analysis)
-        // require BOTH sufficient battery (> 80%) AND safe temperature (> -30 C).
+        // Hochenergie-Experimente (wie Bohren oder Spektrometer-Analyse)
+        // erfordern SOWOHL ausreichende Batterie (> 80%) ALS AUCH sichere Temperatur (> -30 C).
 
-        // TODO: [Exercise 2.2] Write an if-else statement:
-        // IF battery > 80 AND temperature > -30 (both must be true):
-        //   Print: "Decision Log: Conditions optimal for high-energy experiments"
-        //   Print: "  → Experiments AUTHORIZED"
+        // TODO: [Übung 2.2] Schreiben Sie eine if-else-Anweisung:
+        // IF Batterie > 80 UND Temperatur > -30 (beide müssen wahr sein):
+        //   Geben Sie aus: "Entscheidungsprotokoll: Bedingungen optimal für Hochenergie-Experimente"
+        //   Geben Sie aus: "  → Experimente GENEHMIGT"
         // ELSE:
-        //   Print: "Decision Log: Conditions not met for high-energy operations"
-        //   Print: "  → Experiments POSTPONED"
+        //   Geben Sie aus: "Entscheidungsprotokoll: Bedingungen nicht erfüllt für Hochenergie-Operationen"
+        //   Geben Sie aus: "  → Experimente VERSCHOBEN"
         //
-        // Hint: Both conditions must be satisfied for experiments to proceed
+        // Hinweis: Beide Bedingungen müssen erfüllt sein, damit Experimente fortgesetzt werden
 
 
 
@@ -100,21 +102,21 @@ public class Exercise02 {
 
 
         // ===================================================================
-        // SECTION 4: CHARGING STATUS REPORT
+        // ABSCHNITT 4: LADESTATUS-BERICHT
         // ===================================================================
-        // Provide detailed charging status based on battery level and
-        // charging state. This introduces the else-if structure.
+        // Stellen Sie einen detaillierten Ladestatus basierend auf dem Batteriepegel
+        // und dem Ladezustand bereit. Dies führt die else-if-Struktur ein.
 
-        // TODO: [Exercise 2.3] Write an if-else-if-else chain:
-        // IF battery < 100 AND isCharging:
-        //   Print: "Charging Status: Charging in progress - Current: " + battery + "%"
-        // ELSE IF battery == 100:
-        //   Print: "Charging Status: Fully charged - 100%"
+        // TODO: [Übung 2.3] Schreiben Sie eine if-else-if-else-Kette:
+        // IF Batterie < 100 UND isCharging:
+        //   Geben Sie aus: "Ladestatus: Laden läuft - Aktueller Wert: " + battery + "%"
+        // ELSE IF Batterie == 100:
+        //   Geben Sie aus: "Ladestatus: Vollständig geladen - 100%"
         // ELSE:
-        //   Print: "Charging Status: Not charging - Current: " + battery + "%"
+        //   Geben Sie aus: "Ladestatus: Wird nicht geladen - Aktueller Wert: " + battery + "%"
         //
-        // Hint: This creates three exclusive paths. Only ONE will execute.
-        // Notice how else-if allows checking multiple specific conditions.
+        // Hinweis: Dies erzeugt drei exklusive Pfade. NUR EINER wird ausgeführt.
+        // Beachten Sie, wie else-if das Überprüfen mehrerer spezifischer Bedingungen ermöglicht.
 
 
 
@@ -125,44 +127,44 @@ public class Exercise02 {
 
 
         // ===================================================================
-        // OUTPUT SECTION (PROVIDED - DO NOT MODIFY)
+        // AUSGABEABSCHNITT (BEREITGESTELLT - NICHT ÄNDERN)
         // ===================================================================
         System.out.println();
         System.out.println("==================================================");
-        System.out.println("[SOL 63] POWER SYSTEM ANALYSIS COMPLETE");
+        System.out.println("[SOL 63] STROMVERWALTUNGSANALYSE ABGESCHLOSSEN");
 
-        // Summary based on current values
+        // Zusammenfassung basierend auf aktuellen Werten
         if (battery < 20) {
-            System.out.println("SYSTEM MODE: CONSERVATION");
+            System.out.println("SYSTEMMODUS: STROMSPARMODUS");
         } else {
-            System.out.println("SYSTEM MODE: NORMAL");
+            System.out.println("SYSTEMMODUS: NORMAL");
         }
     }
 }
 
 /*
- * EXPECTED OUTPUT (when all TODOs are completed correctly):
+ * ERWARTETE AUSGABE (wenn alle TODOs korrekt abgeschlossen sind):
  * ==========================================================
- * [SOL 63] POWER MANAGEMENT SYSTEM
+ * [SOL 63] STROMVERWALTUNGSSYSTEM
  * ==================================================
- * Power System Status:
- *   Battery Level: 18%
- *   Charging: false
- *   Temperature: -35.2 C
+ * Stromversorgungsstatus:
+ *   Batteriepegel: 18%
+ *   Wird geladen: false
+ *   Temperatur: -35.2 C
  *
- * Evaluating operational modes...
+ * Bewerte Betriebsmodi...
  *
- * Decision Log: Battery below 20% and not charging - Entering power conservation mode
- * Decision Log: Conditions not met for high-energy operations
- *   → Experiments POSTPONED
- * Charging Status: Not charging - Current: 18%
+ * Entscheidungsprotokoll: Batterie unter 20% und wird nicht geladen - Stromsparmodus wird aktiviert
+ * Entscheidungsprotokoll: Bedingungen nicht erfüllt für Hochenergie-Operationen
+ *   → Experimente VERSCHOBEN
+ * Ladestatus: Wird nicht geladen - Aktueller Wert: 18%
  *
  * ==================================================
- * [SOL 63] POWER SYSTEM ANALYSIS COMPLETE
- * SYSTEM MODE: CONSERVATION
+ * [SOL 63] STROMVERWALTUNGSANALYSE ABGESCHLOSSEN
+ * SYSTEMMODUS: STROMSPARMODUS
  *
- * UNDERSTANDING THE OUTPUT:
- * - Conservation mode activated because battery < 20 AND not charging (both true)
- * - Experiments postponed because battery is NOT > 80 (only 18%)
- * - Not charging status shown because battery ≠ 100 and isCharging = false
+ * VERSTÄNDNIS DER AUSGABE:
+ * - Stromsparmodus aktiviert, weil Batterie < 20 UND nicht geladen wird (beide wahr)
+ * - Experimente verschoben, weil Batterie NICHT > 80 (nur 18%)
+ * - Status "wird nicht geladen" angezeigt, weil Batterie ≠ 100 und isCharging = false
  */

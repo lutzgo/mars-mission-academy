@@ -1,32 +1,32 @@
 /**
- * Exercise 2: Parallel Sensor Data
+ * Übung 2: Parallel Sensor Data
  *
- * PROGRESSION: This is Exercise 2 of 4. Complete this after Exercise01.java.
- *              After completing this, move on to Exercise03.java.
+ * FORTSCHRITT: This is Übung 2 of 4. Vervollständige dies nach Exercise01.java.
+ *              Nach Abschluss hiervon, weiter zu Exercise03.java.
  *
- * Mission Context: Sol 138-144 mission phase requires simultaneous monitoring
+ * Missions-Kontext: Sol 138-144 mission phase requires simultaneous monitoring
  * of temperature and radiation levels. Two sensors collect parallel datasets
- * that must be analyzed together to identify Sols with extreme combined readings
+ * that must be analyzed together to identify Sols with extreme combined Messwerte
  * and calculate overall mission statistics.
  *
- * Learning Focus:
- * - Working with multiple related arrays (parallel arrays)
+ * Lernfokus:
+ * - Working with multiple related arrays (parallele Arrays)
  * - Synchronized traversal (same index across arrays)
- * - Enhanced for-each loop introduction
+ * - Erweiterte For-Each-Schleife Einführung
  * - Multiple accumulator variables
- * - Combined data analysis
+ * - Combined data Analyse
  *
- * Estimated Time: 35-45 minutes
+ * Geschätzte Zeit: 35-45 Minuten
  *
  * ===================================================================
  * NEW CONCEPT: ENHANCED FOR-EACH LOOPS
  * ===================================================================
- * Standard for loop:
+ * Standard For-Schleife:
  *   for (int i = 0; i < array.length; i++) {
  *       double value = array[i];
  *   }
  *
- * Enhanced for-each loop:
+ * Erweiterte For-Each-Schleife:
  *   for (double value : array) {
  *       // Use value directly - NO index needed!
  *   }
@@ -34,24 +34,24 @@
  * WHEN TO USE FOR-EACH:
  * - You only need element values (not position/index)
  * - Read-only traversal (not modifying array)
- * - Processing every element (not skipping any)
+ * - Verarbeite every element (not skipping any)
  * - Cleaner, simpler syntax
  *
  * WHEN TO USE STANDARD FOR:
- * - You need the index/position
- * - You need to modify array elements
- * - You need to skip elements
+ * - Du brauchst the index/position
+ * - Du brauchst to modify array elements
+ * - Du brauchst to skip elements
  * - Parallel array synchronization
  *
  * ===================================================================
- * PARALLEL ARRAYS CONCEPT:
+ * PARALLELE ARRAYS CONCEPT:
  * ===================================================================
- * Parallel arrays store related data using the same index:
+ * Parallele Arrays store related data using the same index:
  *   temperatures[0] and radiation[0] both refer to Sol 138
  *   temperatures[1] and radiation[1] both refer to Sol 139
  *   Same index = same time point!
  *
- * IMPORTANT: Both arrays MUST have the same length to stay synchronized!
+ * WICHTIG: Both arrays MUST have the same length to stay synchronized!
  * ===================================================================
  *
  * @author Mars Mission Programming Academy
@@ -60,44 +60,44 @@
 public class Exercise02 {
 
     /**
-     * Main method - Analyze parallel temperature and radiation data.
+     * Hauptmethode - Analyze parallel temperature and radiation data.
      *
      * @param args Command line arguments (not used)
      */
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION HEADER
+        // ABSCHNITT 1: MISSIONS-HEADER
         // ===================================================================
 
-        System.out.println("[SOL 138] PARALLEL SENSOR ANALYSIS - Sol 138-144");
+        System.out.println("[SOL 138] PARALLELSENSOR ANALYSIS - Sol 138-144");
         System.out.println("================================================");
 
         // ===================================================================
-        // SECTION 2: INITIALIZE PARALLEL ARRAYS
+        // ABSCHNITT 2: INITIALIZE PARALLELE ARRAYS
         // ===================================================================
-        // Your task: Create and populate two parallel arrays for sensor data
+        // Deine Aufgabe: Create and populate two parallele Arrays for Sensordaten
 
-        // TODO: [Exercise 2.1] Declare two arrays (both size 7 for 7 Sols)
+        // ZU ERLEDIGEN: [Übung 2.1] Deklariere two arrays (both size 7 for 7 Sols)
         //       ARRAY 1: double[] temperatures = new double[7];
         //       ARRAY 2: double[] radiationLevels = new double[7];
         //
-        //       WHY size 7? One week of data (Sol 138-144 = 7 days)
+        //       WHY size 7? One Woche of data (Sol 138-144 = 7 Tage)
 
 
 
 
-        // TODO: [Exercise 2.2] Populate the temperatures array using a for loop
+        // ZU ERLEDIGEN: [Übung 2.2] Populate the temperatures array using a For-Schleife
         //       Use this formula: temperatures[i] = -45.0 + (i * 1.5);
         //
-        //       This creates readings: -45.0, -43.5, -42.0, -40.5, -39.0, -37.5, -36.0
+        //       This creates Messwerte: -45.0, -43.5, -42.0, -40.5, -39.0, -37.5, -36.0
         //
-        //       PATTERN:
+        //       MUSTER:
         //         for (int i = 0; i < temperatures.length; i++) {
         //             temperatures[i] = -45.0 + (i * 1.5);
         //         }
         //
-        //       WHY use formula? Demonstrates loop-based initialization pattern!
+        //       WHY use formula? Demonstriert loop-based initialization pattern!
 
 
 
@@ -106,12 +106,12 @@ public class Exercise02 {
 
 
 
-        // TODO: [Exercise 2.3] Populate the radiationLevels array using a for loop
+        // ZU ERLEDIGEN: [Übung 2.3] Populate the radiationLevels array using a For-Schleife
         //       Use this formula: radiationLevels[i] = 0.20 + (i * 0.03);
         //
-        //       This creates readings: 0.20, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38
+        //       This creates Messwerte: 0.20, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38
         //
-        //       HINT: Same loop pattern as temperatures
+        //       HINWEIS: Same loop pattern as temperatures
 
 
 
@@ -120,23 +120,23 @@ public class Exercise02 {
 
 
 
-        System.out.println("[SOL 138] Initialized dual sensor arrays:");
-        System.out.println("  Temperature readings: 7 Sols");
-        System.out.println("  Radiation readings: 7 Sols");
+        System.out.println("[SOL 138] Initialisiered dual sensor arrays:");
+        System.out.println("  Temperature Messwerte: 7 Sols");
+        System.out.println("  Radiation Messwerte: 7 Sols");
         System.out.println();
 
         // ===================================================================
-        // SECTION 3: CALCULATE AVERAGE TEMPERATURE (Using FOR-EACH)
+        // ABSCHNITT 3: CALCULATE AVERAGE TEMPERATURE (Using FOR-EACH)
         // ===================================================================
-        // Your task: Calculate average temperature using ENHANCED FOR-EACH loop
-        // This demonstrates when for-each is cleaner than standard for loop
+        // Deine Aufgabe: Berechne average temperature using ENHANCED FOR-EACH loop
+        // Dies demonstriert when for-each is cleaner than standard For-Schleife
 
         System.out.println("[SOL 138] Calculating average temperature...");
 
-        // TODO: [Exercise 2.4] Calculate average temperature using FOR-EACH loop
-        //       STEP 1: Declare totalTemp variable and initialize to 0.0
+        // ZU ERLEDIGEN: [Übung 2.4] Berechne average temperature using FOR-EACH loop
+        //       SCHRITT 1: Deklariere totalTemp variable and initialize to 0.0
         //
-        //       STEP 2: Use FOR-EACH loop to sum all temperatures
+        //       SCHRITT 2: Use FOR-EACH loop to sum all temperatures
         //         Syntax: for (double temp : temperatures) {
         //                     totalTemp += temp;
         //                 }
@@ -144,17 +144,17 @@ public class Exercise02 {
         //       WHY for-each here? We only need values, not indices!
         //       No need for i, no need for temperatures[i], just temp directly!
         //
-        //       STEP 3: Calculate average: totalTemp / temperatures.length
+        //       SCHRITT 3: Berechne average: totalTemp / temperatures.length
         //
-        //       STEP 4: Display result: "Average temperature: " + avgTemp + " °C"
+        //       SCHRITT 4: Zeige an Ergebnis: "Average Temperatur: " + avgTemp + " °C"
         //
-        //       PATTERN:
+        //       MUSTER:
         //         double totalTemp = 0.0;
         //         for (double temp : temperatures) {
         //             totalTemp += temp;
         //         }
         //         double avgTemp = totalTemp / temperatures.length;
-        //         System.out.println("Average temperature: " + avgTemp + " °C");
+        //         System.out.println("Average Temperatur: " + avgTemp + " °C");
 
 
 
@@ -171,20 +171,20 @@ public class Exercise02 {
 
 
         // ===================================================================
-        // SECTION 4: CALCULATE AVERAGE RADIATION (Using STANDARD FOR)
+        // ABSCHNITT 4: CALCULATE AVERAGE RADIATION (Using STANDARD FOR)
         // ===================================================================
-        // Your task: Calculate average radiation using STANDARD for loop
+        // Deine Aufgabe: Berechne average radiation using STANDARD For-Schleife
         // Compare this with the for-each approach above!
 
         System.out.println("[SOL 138] Calculating average radiation...");
 
-        // TODO: [Exercise 2.5] Calculate average radiation using STANDARD for loop
-        //       HINT: Same accumulator pattern, but use standard for loop
-        //       HINT: Loop from i = 0 to i < radiationLevels.length
-        //       HINT: totalRad += radiationLevels[i];
-        //       HINT: Display format: "Average radiation: " + avgRad
+        // ZU ERLEDIGEN: [Übung 2.5] Berechne average radiation using STANDARD For-Schleife
+        //       HINWEIS: Same accumulator pattern, but use standard For-Schleife
+        //       HINWEIS: Schleife von i = 0 to i < radiationLevels.length
+        //       HINWEIS: totalRad += radiationLevels[i];
+        //       HINWEIS: Zeige an Format: "Average radiation: " + avgRad
         //
-        //       PATTERN:
+        //       MUSTER:
         //         double totalRad = 0.0;
         //         for (int i = 0; i < radiationLevels.length; i++) {
         //             totalRad += radiationLevels[i];
@@ -212,32 +212,32 @@ public class Exercise02 {
         System.out.println();
 
         // ===================================================================
-        // SECTION 5: FIND SOL WITH HIGHEST COMBINED READING
+        // ABSCHNITT 5: FIND SOL WITH HIGHEST COMBINED READING
         // ===================================================================
-        // Your task: Find which Sol had highest temperature + radiation combined
-        // This REQUIRES standard for loop (need index for Sol number!)
+        // Deine Aufgabe: Finde which Sol had highest temperature + radiation combined
+        // This REQUIRES standard For-Schleife (need index for Sol number!)
 
-        // TODO: [Exercise 2.6] Find Sol with highest combined sensor reading
-        //       STEP 1: Calculate first combined value as starting point
+        // ZU ERLEDIGEN: [Übung 2.6] Finde Sol with highest combined sensor Messwert
+        //       SCHRITT 1: Berechne first combined value as starting point
         //         double maxCombined = temperatures[0] + radiationLevels[0];
         //         int maxSolIndex = 0;
         //
-        //       STEP 2: Loop from i = 1 to i < temperatures.length
+        //       SCHRITT 2: Schleife von i = 1 to i < temperatures.length
         //
-        //       STEP 3: Calculate current combined value
+        //       SCHRITT 3: Berechne current combined value
         //         double currentCombined = temperatures[i] + radiationLevels[i];
         //
-        //       STEP 4: If currentCombined > maxCombined, update both variables
+        //       SCHRITT 4: If currentCombined > maxCombined, update both variables
         //         maxCombined = currentCombined;
         //         maxSolIndex = i;
         //
-        //       STEP 5: After loop, display results
+        //       SCHRITT 5: After loop, display Ergebniss
         //         Sol number = 138 + maxSolIndex
         //
         //       WHY can't use for-each? We need index to determine Sol number!
-        //       This shows parallel array synchronization: same i for both arrays!
+        //       This zeigt parallel array synchronization: same i for both arrays!
         //
-        //       PATTERN:
+        //       MUSTER:
         //         double maxCombined = temperatures[0] + radiationLevels[0];
         //         int maxSolIndex = 0;
         //
@@ -249,8 +249,8 @@ public class Exercise02 {
         //             }
         //         }
         //
-        //         System.out.println("Sol with highest combined reading: Sol " + (138 + maxSolIndex));
-        //         System.out.println("  Temperature: " + temperatures[maxSolIndex] + " °C");
+        //         System.out.println("Sol with highest combined Messwert: Sol " + (138 + maxSolIndex));
+        //         System.out.println("  Temperatur: " + temperatures[maxSolIndex] + " °C");
         //         System.out.println("  Radiation: " + radiationLevels[maxSolIndex]);
         //         System.out.println("  Combined value: " + maxCombined);
 
@@ -288,28 +288,28 @@ public class Exercise02 {
         System.out.println();
 
         // ===================================================================
-        // SECTION 6: COUNT SOLS EXCEEDING THRESHOLDS
+        // ABSCHNITT 6: COUNT SOLS EXCEEDING THRESHOLDS
         // ===================================================================
-        // Your task: Count how many Sols BOTH sensors exceeded safety thresholds
+        // Deine Aufgabe: Zähle how many Sols BOTH sensors exceeded safety thresholds
         // Temperature > -40°C AND Radiation > 0.30
 
-        // TODO: [Exercise 2.7] Count Sols where BOTH thresholds exceeded
-        //       STEP 1: Declare counter variable: int highReadingCount = 0;
+        // ZU ERLEDIGEN: [Übung 2.7] Zähle Sols where BOTH thresholds exceeded
+        //       SCHRITT 1: Deklariere counter variable: int highReadingZähle = 0;
         //
-        //       STEP 2: Loop through arrays (use standard for - need parallel access)
+        //       SCHRITT 2: Loop through arrays (use standard for - need parallel access)
         //
-        //       STEP 3: Check if BOTH conditions true (use &&)
+        //       SCHRITT 3: Check if BOTH conditions wahr (use &&)
         //         if (temperatures[i] > -40.0 && radiationLevels[i] > 0.30)
         //
-        //       STEP 4: If true, increment counter
+        //       SCHRITT 4: If wahr, increment counter
         //
-        //       STEP 5: Display count after loop
+        //       SCHRITT 5: Zeige an count after loop
         //
         //       WHY standard for? Need to check SAME index in both arrays!
         //       This is parallel array synchronization in action!
         //
-        //       PATTERN:
-        //         int highReadingCount = 0;
+        //       MUSTER:
+        //         int highReadingZähle = 0;
         //         for (int i = 0; i < temperatures.length; i++) {
         //             if (temperatures[i] > -40.0 && radiationLevels[i] > 0.30) {
         //                 highReadingCount++;
@@ -336,57 +336,57 @@ public class Exercise02 {
 
 
         // ===================================================================
-        // SECTION 7: MISSION SUMMARY
+        // ABSCHNITT 7: MISSION SUMMARY
         // ===================================================================
 
         System.out.println("================================================");
-        System.out.println("[SOL 144] MISSION STATUS: Parallel sensor analysis complete");
+        System.out.println("[SOL 144] MISSIONSSTATUS: Parallel sensor Analyse vollständig");
     }
 }
 
 /*
- * EXPECTED OUTPUT (when all TODOs are completed):
+ * ERWARTETE AUSGABE (when all TODOs are completed):
  * ================================================
- * [SOL 138] PARALLEL SENSOR ANALYSIS - Sol 138-144
+ * [SOL 138] PARALLELSENSOR ANALYSIS - Sol 138-144
  * ================================================
- * [SOL 138] Initialized dual sensor arrays:
- *   Temperature readings: 7 Sols
- *   Radiation readings: 7 Sols
+ * [SOL 138] Initialisiered dual sensor arrays:
+ *   Temperature Messwerte: 7 Sols
+ *   Radiation Messwerte: 7 Sols
  *
  * [SOL 138] Calculating average temperature...
- * Average temperature: -41.0 °C
+ * Average Temperatur: -41.0 °C
  * [SOL 138] Calculating average radiation...
  * Average radiation: 0.29
  *
- * Sol with highest combined reading: Sol 144
- *   Temperature: -36.0 °C
+ * Sol with highest combined Messwert: Sol 144
+ *   Temperatur: -36.0 °C
  *   Radiation: 0.38
  *   Combined value: -35.62
  *
  * Sols exceeding safety thresholds: 3
  * ================================================
- * [SOL 144] MISSION STATUS: Parallel sensor analysis complete
+ * [SOL 144] MISSIONSSTATUS: Parallel sensor Analyse vollständig
  *
  *
- * REFLECTION QUESTIONS:
+ * REFLEXIONSFRAGEN:
  * =====================
- * After completing this exercise, think about these questions:
+ * Nach Abschluss hiervon exercise, think about these questions:
  *
- * 1. When would you choose a for-each loop over a standard for loop?
- *    Give two examples from this exercise where each was appropriate.
+ * 1. When would you choose a For-Each-Schleife over a standard For-Schleife?
+ *    Give two Beispiels from this exercise where each was appropriate.
  *
- * 2. How do parallel arrays maintain synchronization between related data?
+ * 2. How do parallele Arrays maintain synchronization between related data?
  *    What would happen if one array had 7 elements and the other had 8?
  *
- * 3. Why can't you use a for-each loop when you need to know the Sol number?
+ * 3. Why can't you use a For-Each-Schleife when du brauchst to know the Sol number?
  *    What information does for-each "hide" from you?
  *
- * 4. In Exercise 2.6, why did we use temperatures[i] + radiationLevels[i]
+ * 4. In Übung 2.6, why did we use temperatures[i] + radiationLevels[i]
  *    with the SAME index 'i' for both arrays? What does this represent?
  *
- * 5. Compare the for-each loop (Exercise 2.4) with the standard for loop
- *    (Exercise 2.5). Which is easier to read? When would you prefer each?
+ * 5. Compare the For-Each-Schleife (Übung 2.4) with the standard For-Schleife
+ *    (Übung 2.5). Which is easier to read? When would you prefer each?
  *
- * 6. Could you solve Exercise 2.7 (counting thresholds) with for-each loops?
+ * 6. Could you solve Übung 2.7 (counting thresholds) with For-Each-Schleifes?
  *    Why or why not? Try to explain the limitation.
  */

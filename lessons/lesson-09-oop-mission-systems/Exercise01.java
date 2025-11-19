@@ -1,97 +1,97 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 9: Object-Oriented Programming (Building Mission Systems)
- * Exercise 1: Rover Sensor Module - Classes & Encapsulation
+ * Lektion 9: Objektorientierte Programmierung (Aufbau von Missionssystemen)
+ * Übung 1: Rover-Sensormodul - Klassen & Kapselung
  *
- * Mission Brief: Designing a Rover Class with Intelligent State Management
- * Sol Range: 359-380 (22 Sols)
- * Scaffolding Level: 60% provided
+ * Missionsbeschreibung: Entwurf einer Rover-Klasse mit intelligentem Zustandsmanagement
+ * Sol-Bereich: 359-380 (22 Sols)
+ * Gerüst-Level: 60% bereitgestellt
  *
- * LEARNING OBJECTIVES:
- * - Define a class with private fields, public methods, and constructors
- * - Understand the difference between classes (blueprints) and objects (instances)
- * - Implement encapsulation using private fields and public getters/setters
- * - Create objects using constructors and invoke methods
- * - Apply validation in setters to protect data integrity
- * - Use BlueJ object bench for interactive object creation and testing
+ * LERNZIELE:
+ * - Definition einer Klasse mit privaten Feldern, öffentlichen Methoden und Konstruktoren
+ * - Verständnis des Unterschieds zwischen Klassen (Bauplänen) und Objekten (Instanzen)
+ * - Implementierung der Kapselung mittels privater Felder und öffentlicher Getter/Setter
+ * - Erstellung von Objekten mittels Konstruktoren und Aufruf von Methoden
+ * - Anwendung von Validierung in Settern zum Schutz der Datenintegrität
+ * - Verwendung der BlueJ-Objektbank für interaktive Objekterstellung und Tests
  *
- * MISSION CONTEXT:
- * Your Mars rover needs a software blueprint that defines its capabilities and state.
- * The Rover class will encapsulate sensor data and provide controlled access through
- * public methods. This protects data integrity and creates a clean interface.
+ * MISSIONSKONTEXT:
+ * Dein Mars-Rover benötigt einen Software-Bauplan, der seine Fähigkeiten und seinen Zustand definiert.
+ * Die Rover-Klasse kapselt Sensordaten und bietet kontrollierten Zugriff über
+ * öffentliche Methoden. Dies schützt die Datenintegrität und schafft eine klare Schnittstelle.
  *
- * KEY CONCEPTS:
- * - Class: A blueprint defining fields (data) and methods (behavior)
- * - Object: A specific instance created from a class
- * - Encapsulation: Hiding internal details, exposing only what's necessary
- * - Constructor: Special method to initialize object fields
- * - this: Keyword referring to the current object instance
+ * SCHLÜSSELKONZEPTE:
+ * - Klasse: Ein Bauplan, der Felder (Daten) und Methoden (Verhalten) definiert
+ * - Objekt: Eine spezifische Instanz, die aus einer Klasse erstellt wurde
+ * - Kapselung: Verbergen interner Details, nur Notwendiges wird offengelegt
+ * - Konstruktor: Spezielle Methode zur Initialisierung von Objektfeldern
+ * - this: Schlüsselwort, das sich auf die aktuelle Objektinstanz bezieht
  *
- * EXPECTED OUTPUT:
- * [SOL 359] ROVER SENSOR MODULE - Classes & Encapsulation
+ * ERWARTETE AUSGABE:
+ * [SOL 359] ROVER-SENSORMODUL - Klassen & Encapsulation
  * ================================================
- * Creating Rover instance: Spirit
+ * Erstelle Rover Instanz: Spirit
  *
- * [SOL 361] Initial Status:
+ * [SOL 361] Anfangsstatus:
  *   Rover ID: Spirit
- *   Energy Level: 100%
- *   Location: Base Camp Alpha
- *   Operational Status: ACTIVE
+ *   Energielevel: 100%
+ *   Standort: Base Camp Alpha
+ *   Betriebsstatus: ACTIVE
  *
- * [SOL 365] Executing move() command...
- *   Moving to Exploration Zone Delta...
- *   Energy consumption: 15%
- *   New energy level: 85%
+ * [SOL 365] Führe aus move() Befehl...
+ *   Bewege zu Exploration Zone Delta...
+ *   Energieverbrauch: 15%
+ *   Neues Energielevel: 85%
  *
- * [SOL 370] Executing recharge() command...
- *   Solar panels deployed...
- *   Energy restored: +20%
- *   New energy level: 100%
+ * [SOL 370] Führe aus recharge() Befehl...
+ *   Solarpaneele ausgefahren...
+ *   Energie wiederhergestellt: +20%
+ *   Neues Energielevel: 100%
  *
- * [SOL 375] ENCAPSULATION TEST:
- *   - Private fields cannot be accessed directly (compiler error)
- *   - Must use getters/setters for controlled access
+ * [SOL 375] KAPSELUNGSTEST:
+ *   - Private Felds können nicht zugegriffen werden directly (compiler error)
+ *   - Must use getters/setters for kontrollierter Zugriff
  *   - Setters validate input (negative energy rejected)
  *
  * ================================================
- * [SOL 380] MISSION STATUS: Rover class designed and tested
+ * [SOL 380] MISSIONSSTATUS: Rover-Klasse entworfen und getestet
  */
 
 public class Exercise01 {
 
     /**
-     * Rover class - Represents a Mars exploration rover with sensor data
+     * Rover-Klasse - Repräsentiert a Mars exploration Rover mit Sensordaten
      *
-     * This class demonstrates the fundamental OOP concepts:
-     * - Encapsulation: Private fields protect data integrity
-     * - Constructor: Initializes object state
-     * - Methods: Provide controlled access and behavior
+     * Diese Klasse demonstriert die grundlegenden OOP-Konzepte:
+     * - Kapselung: Private Felds schützenDatenintegrität
+     * - Konstruktor: Initialisiert Objektzustand
+     * - Methoden: Provide kontrollierter Zugriff und Verhalten
      */
     public static class Rover {
 
         // ==================== FIELDS (Private for Encapsulation) ====================
 
-        // TODO 1.1: Define private fields for rover properties
-        // These fields are PRIVATE - they cannot be accessed directly from outside the class
-        // This protects data integrity and forces controlled access through methods
+        // TODO 1.1: Definiere private Felds for Rover properties
+        // Diese Felder sind PRIVATE - sie können nicht zugegriffen werden direkt von außerhalb der Klasse
+        // Dies schützt die Datenintegrität und erzwingt kontrollierten Zugriff über Methoden
 
-        private String roverId;           // Unique identifier for this rover
-        private int energyLevel;          // Current energy level (0-100%)
-        private String location;          // Current location description
-        private String operationalStatus; // Current operational status (ACTIVE, STANDBY, MAINTENANCE)
+        private String RoverId;           // Eindeutiger Bezeichner für diesen Rover
+        private int energyLevel;          // Aktuelles Energielevel (0-100%)
+        private String location;          // Aktueller Standort Beschreibung
+        private String operationalStatus; // Aktueller Betriebsstatus (ACTIVE, STANDBY, MAINTENANCE)
 
 
         // ==================== CONSTRUCTOR ====================
 
         /**
-         * Constructor - Initializes a new Rover object
+         * Constructor - Initialisiert a new Rover object
          *
-         * TODO 1.2: Implement constructor to initialize all fields
+         * TODO 1.2: Implementierung constructor zu initialize all Felds
          *
-         * A constructor has the same name as the class and no return type.
-         * It's called automatically when you create a new object with 'new Rover(...)'.
+         * A constructor hat the same name as der Klasse und no return type.
+         * It's called automatically when you create a new object mit 'new Rover(...)'.
          *
-         * @param id     Unique rover identifier
+         * @param id     Unique Rover identifier
          * @param energy Initial energy level (0-100)
          * @param loc    Initial location
          * @param status Initial operational status
@@ -99,18 +99,18 @@ public class Exercise01 {
         public Rover(String id, int energy, String loc, String status) {
             // Validate parameters before initializing
             if (id == null || id.isEmpty()) {
-                System.out.println("ERROR: Rover ID cannot be null or empty. Using default.");
+                System.out.println("ERROR: Rover ID kann nicht sein null oder empty. Using default.");
                 this.roverId = "UNKNOWN";
             } else {
                 this.roverId = id;
             }
 
-            // Validate energy level (must be 0-100)
+            // Validate energy level (must sein 0-100)
             if (energy < 0) {
-                System.out.println("ERROR: Energy cannot be negative. Setting to 0.");
+                System.out.println("ERROR: Energy kann nicht sein negative. Setting zu 0.");
                 this.energyLevel = 0;
             } else if (energy > 100) {
-                System.out.println("WARNING: Energy capped at 100%.");
+                System.out.println("WARNING: Energy capped bei 100%.");
                 this.energyLevel = 100;
             } else {
                 this.energyLevel = energy;
@@ -118,7 +118,7 @@ public class Exercise01 {
 
             // Validate location
             if (loc == null || loc.isEmpty()) {
-                System.out.println("ERROR: Location cannot be null. Using default.");
+                System.out.println("ERROR: Location kann nicht sein null. Using default.");
                 this.location = "Unknown Location";
             } else {
                 this.location = loc;
@@ -126,36 +126,36 @@ public class Exercise01 {
 
             // Validate status
             if (status == null || status.isEmpty()) {
-                System.out.println("ERROR: Status cannot be null. Using default.");
+                System.out.println("ERROR: Status kann nicht sein null. Using default.");
                 this.operationalStatus = "UNKNOWN";
             } else {
                 this.operationalStatus = status;
             }
 
-            // NOTE: 'this' keyword refers to the current object instance
-            // It's used to distinguish between field names and parameter names
+            // NOTE: 'this' keyword refers zu the current object Instanz
+            // It's used zu distinguish between Feld names und parameter names
         }
 
 
         // ==================== GETTER METHODS ====================
 
         /**
-         * TODO 1.3: Implement getter methods for all fields
+         * TODO 1.3: Implementierung getter methods for all Felds
          *
-         * Getters provide READ-ONLY access to private fields.
+         * Getters provide READ-ONLY access zu private Felds.
          * They follow the naming convention: get + FieldName (capitalized)
          */
 
         /**
-         * Get the rover's unique identifier
-         * @return The rover ID
+         * Get the Rover's unique identifier
+         * @return The Rover ID
          */
         public String getRoverId() {
-            return roverId;
+            return RoverId;
         }
 
         /**
-         * Get the rover's current energy level
+         * Get the Rover's current energy level
          * @return Energy level (0-100%)
          */
         public int getEnergyLevel() {
@@ -163,15 +163,15 @@ public class Exercise01 {
         }
 
         /**
-         * Get the rover's current location
-         * @return Location description
+         * Get the Rover's current location
+         * @return Location Beschreibung
          */
         public String getLocation() {
             return location;
         }
 
         /**
-         * Get the rover's operational status
+         * Get the Rover's operational status
          * @return Operational status (ACTIVE, STANDBY, etc.)
          */
         public String getOperationalStatus() {
@@ -182,24 +182,24 @@ public class Exercise01 {
         // ==================== SETTER METHODS ====================
 
         /**
-         * TODO 1.4: Implement setter methods with validation
+         * TODO 1.4: Implementierung setter methods mit validation
          *
-         * Setters provide CONTROLLED WRITE access to private fields.
-         * They should validate inputs before modifying fields.
-         * This is a key benefit of encapsulation!
+         * Setters provide CONTROLLED WRITE access zu private Felds.
+         * They sollte validate inputs before modifying Felds.
+         * Dies ist a key benefit of encapsulation!
          */
 
         /**
-         * Set the rover's energy level with validation
-         * @param energy New energy level (must be 0-100)
+         * Set the Rover's energy level mit validation
+         * @param energy Neues Energielevel (must sein 0-100)
          */
         public void setEnergyLevel(int energy) {
             if (energy < 0) {
-                System.out.println("ERROR: Energy cannot be negative. Rejected.");
-                return; // Don't modify the field
+                System.out.println("ERROR: Energy kann nicht sein negative. Rejected.");
+                return; // Don't modify the Feld
             }
             if (energy > 100) {
-                System.out.println("WARNING: Energy capped at 100%.");
+                System.out.println("WARNING: Energy capped bei 100%.");
                 this.energyLevel = 100;
             } else {
                 this.energyLevel = energy;
@@ -207,24 +207,24 @@ public class Exercise01 {
         }
 
         /**
-         * Set the rover's location with validation
-         * @param loc New location description
+         * Set the Rover's location mit validation
+         * @param loc New location Beschreibung
          */
         public void setLocation(String loc) {
             if (loc == null || loc.isEmpty()) {
-                System.out.println("ERROR: Location cannot be null or empty. Rejected.");
+                System.out.println("ERROR: Location kann nicht sein null oder empty. Rejected.");
                 return;
             }
             this.location = loc;
         }
 
         /**
-         * Set the rover's operational status with validation
+         * Set the Rover's operational status mit validation
          * @param status New operational status
          */
         public void setOperationalStatus(String status) {
             if (status == null || status.isEmpty()) {
-                System.out.println("ERROR: Status cannot be null or empty. Rejected.");
+                System.out.println("ERROR: Status kann nicht sein null oder empty. Rejected.");
                 return;
             }
             this.operationalStatus = status;
@@ -234,15 +234,15 @@ public class Exercise01 {
         // ==================== BEHAVIOR METHODS ====================
 
         /**
-         * TODO 1.5: Implement move() method that reduces energy
+         * TODO 1.5: Implementierung move() method that reduces energy
          *
-         * Behavior methods define what the object can DO.
-         * This method moves the rover to a new location and consumes energy.
+         * Behavior methods define what the object kann DO.
+         * Diese Methode moves the Rover zu a new location und consumes energy.
          *
-         * @param destination Where the rover should move to
+         * @param destination Where the Rover sollte move to
          */
         public void move(String destination) {
-            System.out.println("\n[SOL 365] Executing move() command...");
+            System.out.println("\n[SOL 365] Führe aus move() Befehl...");
 
             // Validate destination
             if (destination == null || destination.isEmpty()) {
@@ -250,43 +250,43 @@ public class Exercise01 {
                 return;
             }
 
-            // Check if rover has enough energy
+            // Check if Rover hat enough energy
             if (energyLevel < 15) {
                 System.out.println("ERROR: Insufficient energy for movement. Current: " + energyLevel + "%");
                 return;
             }
 
             // Execute move
-            System.out.println("  Moving to " + destination + "...");
+            System.out.println("  Bewege zu " + destination + "...");
             this.location = destination;
 
             // Consume energy (15% per move)
             this.energyLevel -= 15;
-            System.out.println("  Energy consumption: 15%");
-            System.out.println("  New energy level: " + energyLevel + "%");
+            System.out.println("  Energieverbrauch: 15%");
+            System.out.println("  Neues Energielevel: " + energyLevel + "%");
         }
 
         /**
-         * TODO 1.6: Implement recharge() method that increases energy
+         * TODO 1.6: Implementierung recharge() method that increases energy
          *
-         * This method simulates solar panel recharging.
-         * Energy is capped at 100%.
+         * Diese Methode simulates solar panel recharging.
+         * Energy ist capped bei 100%.
          *
-         * @param amount Amount of energy to restore
+         * @param amount Amount of energy zu restore
          */
         public void recharge(int amount) {
-            System.out.println("\n[SOL 370] Executing recharge() command...");
+            System.out.println("\n[SOL 370] Führe aus recharge() Befehl...");
 
             // Validate amount
             if (amount <= 0) {
-                System.out.println("ERROR: Recharge amount must be positive.");
+                System.out.println("ERROR: Recharge amount muss sein positive.");
                 return;
             }
 
             // Deploy solar panels
-            System.out.println("  Solar panels deployed...");
+            System.out.println("  Solarpaneele ausgefahren...");
 
-            // Increase energy (but cap at 100)
+            // Increase energy (but cap bei 100)
             int previousEnergy = energyLevel;
             energyLevel += amount;
             if (energyLevel > 100) {
@@ -294,39 +294,39 @@ public class Exercise01 {
             }
 
             int actualRecharge = energyLevel - previousEnergy;
-            System.out.println("  Energy restored: +" + actualRecharge + "%");
-            System.out.println("  New energy level: " + energyLevel + "%");
+            System.out.println("  Energie wiederhergestellt: +" + actualRecharge + "%");
+            System.out.println("  Neues Energielevel: " + energyLevel + "%");
         }
 
         /**
-         * TODO 1.7: Implement displayStatus() method showing all rover info
+         * TODO 1.7: Implementierung displayStatus() method showing all Rover info
          *
-         * This method provides a formatted view of the rover's current state.
+         * Diese Methode bietet a formatted view of the Rover's current state.
          */
         public void displayStatus() {
-            System.out.println("  Rover ID: " + roverId);
-            System.out.println("  Energy Level: " + energyLevel + "%");
-            System.out.println("  Location: " + location);
-            System.out.println("  Operational Status: " + operationalStatus);
+            System.out.println("  Rover ID: " + RoverId);
+            System.out.println("  Energielevel: " + energyLevel + "%");
+            System.out.println("  Standort: " + location);
+            System.out.println("  Betriebsstatus: " + operationalStatus);
         }
     }
 
 
-    // ==================== TESTING AND DEMONSTRATIONS ====================
+    // ==================== TESTS UND DEMONSTRATIONEN ====================
 
     /**
-     * Test method demonstrating Rover class functionality
+     * Testmethode demonstrating Rover-Klasse functionality
      */
     public static void testRoverBasics() {
-        System.out.println("[SOL 359] ROVER SENSOR MODULE - Classes & Encapsulation");
+        System.out.println("[SOL 359] ROVER-SENSORMODUL - Klassen & Encapsulation");
         System.out.println("================================================");
 
-        // Create a Rover object (instantiation)
-        System.out.println("Creating Rover instance: Spirit\n");
+        // Erstellung a Rover object (instantiation)
+        System.out.println("Erstelle Rover Instanz: Spirit\n");
         Rover spirit = new Rover("Spirit", 100, "Base Camp Alpha", "ACTIVE");
 
         // Display initial status using getter methods
-        System.out.println("[SOL 361] Initial Status:");
+        System.out.println("[SOL 361] Anfangsstatus:");
         spirit.displayStatus();
 
         // Test move() method
@@ -340,53 +340,53 @@ public class Exercise01 {
     }
 
     /**
-     * Test method demonstrating encapsulation principles
+     * Testmethode demonstrating encapsulation principles
      */
     public static void testEncapsulation() {
-        System.out.println("\n\n[SOL 375] ENCAPSULATION TEST:");
+        System.out.println("\n\n[SOL 375] KAPSELUNGSTEST:");
         System.out.println("================================================");
 
         Rover testRover = new Rover("Test-Rover", 50, "Test Site", "ACTIVE");
 
-        System.out.println("  - Private fields cannot be accessed directly (compiler error)");
+        System.out.println("  - Private Felds können nicht zugegriffen werden directly (compiler error)");
         System.out.println("    Try: testRover.energyLevel = 200; // COMPILER ERROR!");
-        System.out.println("  - Must use getters/setters for controlled access");
+        System.out.println("  - Must use getters/setters for kontrollierter Zugriff");
 
         // Test getter
         System.out.println("    Current energy: " + testRover.getEnergyLevel() + "%");
 
-        // Test setter with valid value
-        System.out.println("\n  - Testing setter with valid value (75):");
+        // Test setter mit valid value
+        System.out.println("\n  - Testing setter mit valid value (75):");
         testRover.setEnergyLevel(75);
         System.out.println("    New energy: " + testRover.getEnergyLevel() + "%");
 
-        // Test setter with invalid value (should reject)
-        System.out.println("\n  - Testing setter with invalid value (-50):");
+        // Test setter mit invalid value (should reject)
+        System.out.println("\n  - Testing setter mit invalid value (-50):");
         testRover.setEnergyLevel(-50);
         System.out.println("    Energy unchanged: " + testRover.getEnergyLevel() + "%");
 
-        System.out.println("\n  ✓ Encapsulation protects data integrity!");
+        System.out.println("\n  ✓ Encapsulation schützt die Datenintegrität!");
     }
 
     /**
-     * Test method for edge cases
+     * Testmethode for edge cases
      */
     public static void testEdgeCases() {
         System.out.println("\n\n[SOL 378] EDGE CASE TESTING:");
         System.out.println("================================================");
 
-        // Test 1: Zero energy rover
-        System.out.println("Test 1: Creating rover with zero energy");
+        // Test 1: Zero energy Rover
+        System.out.println("Test 1: Erstelle Rover mit zero energy");
         Rover lowEnergyRover = new Rover("LowPower", 0, "Remote Site", "STANDBY");
         lowEnergyRover.displayStatus();
-        System.out.println("Attempting to move with zero energy:");
+        System.out.println("Attempting zu move mit zero energy:");
         lowEnergyRover.move("Nearby Location");
 
         // Test 2: Over-cap energy
         System.out.println("\nTest 2: Setting energy over 100%");
         Rover chargedRover = new Rover("Charged", 50, "Base", "ACTIVE");
-        chargedRover.setEnergyLevel(150); // Should cap at 100
-        System.out.println("Energy after setting to 150: " + chargedRover.getEnergyLevel() + "%");
+        chargedRover.setEnergyLevel(150); // Should cap bei 100
+        System.out.println("Energy after setting zu 150: " + chargedRover.getEnergyLevel() + "%");
 
         // Test 3: Invalid location
         System.out.println("\nTest 3: Setting null location");
@@ -401,36 +401,36 @@ public class Exercise01 {
      *
      * BLUEJI OBJECT BENCH WORKFLOW:
      * =============================
-     * 1. Compile this class (Click "Compile" button)
-     * 2. Right-click on Exercise01 class
-     * 3. Select "new Rover(...)" to create an instance
+     * 1. Kompiliere diese Klasse (Klicke "Compile" button)
+     * 2. Rechtsklick auf Exercise01 class
+     * 3. Wähle "new Rover(...)" zu create an Instanz
      * 4. Enter parameters in dialog:
-     *    - roverId: "Spirit"
+     *    - RoverId: "Spirit"
      *    - energy: 100
      *    - loc: "Base Camp"
      *    - status: "ACTIVE"
-     * 5. Object appears on bench with instance name (e.g., "rover1")
-     * 6. Right-click the object on bench
-     * 7. Invoke methods:
+     * 5. Object appears auf bench mit Instanz name (e.g., "rover1")
+     * 6. Rechtsklick the object auf bench
+     * 7. Rufe auf methods:
      *    - displayStatus()
      *    - move("Exploration Zone")
      *    - recharge(20)
      *    - getEnergyLevel()
-     * 8. Right-click object → "Inspect" to view field values
-     * 9. Observe state changes after each method invocation
+     * 8. Rechtsklick object → "Inspect" zu view Feld values
+     * 9. Beobachte state changes after each method invocation
      *
      * EXPERIMENT:
-     * - Create multiple rover objects with different states
-     * - Try to access private fields directly (you can't!)
-     * - Test validation by passing invalid values to setters
-     * - Watch how encapsulation protects data integrity
+     * - Erstellung multiple Rover objects mit different states
+     * - Versuche zu access private Felds directly (you can't!)
+     * - Test validation by passing invalid values zu setters
+     * - Beobachte how encapsulation schützt die Datenintegrität
      */
 
     /**
-     * Main method - Run all tests
+     * Hauptmethode - Führe alle Tests aus
      */
     public static void main(String[] args) {
-        // Test 1: Basic rover functionality
+        // Test 1: Basic Rover functionality
         testRoverBasics();
 
         // Test 2: Encapsulation principles
@@ -441,15 +441,15 @@ public class Exercise01 {
 
         // Final mission status
         System.out.println("\n\n================================================");
-        System.out.println("[SOL 380] MISSION STATUS: Rover class designed and tested");
+        System.out.println("[SOL 380] MISSIONSSTATUS: Rover-Klasse entworfen und getestet");
         System.out.println("================================================");
         System.out.println("\nKEY LEARNINGS:");
-        System.out.println("  1. Classes are blueprints; objects are instances");
-        System.out.println("  2. Private fields protect data integrity");
-        System.out.println("  3. Public methods provide controlled access");
-        System.out.println("  4. Constructors initialize object state");
+        System.out.println("  1. Klassen sind blueprints; objects sind Instanzs");
+        System.out.println("  2. Private Felds schützenDatenintegrität");
+        System.out.println("  3. Public methods provide kontrollierter Zugriff");
+        System.out.println("  4. Constructors initialize Objektzustand");
         System.out.println("  5. Validation in setters prevents invalid states");
-        System.out.println("  6. 'this' keyword refers to current object");
-        System.out.println("\nREADY FOR EXERCISE 2: Inheritance and class hierarchies!");
+        System.out.println("  6. 'this' keyword refers zu current object");
+        System.out.println("\nREADY FOR EXERCISE 2: Inheritance und class hierarchies!");
     }
 }

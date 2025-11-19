@@ -1,11 +1,11 @@
 /**
- * Mars Rover Searching - Reference Implementation
+ * Mars Rover Searching - Reference Implementierung
  * Sol 213-253
  *
- * REFERENCE ONLY: Complete implementation showing all searching concepts.
+ * REFERENCE ONLY: Complete Implementierung showing all searching concepts.
  * Study this file to understand how search algorithms work.
  *
- * Key Concepts Demonstrated:
+ * Schlüsselkonzepte Demonstrated:
  * - Linear search (unsorted data)
  * - Binary search (sorted data)
  * - Three return patterns (index, boolean, value)
@@ -27,13 +27,13 @@ public class MarsRoverSearching_REFERENCE_ONLY {
         MarsRoverSearching_REFERENCE_ONLY mission = new MarsRoverSearching_REFERENCE_ONLY();
         mission.demonstrateAllSearchConcepts();
 
-        System.out.println("\n=== Reference Implementation Complete ===");
+        System.out.println("\n=== Reference Implementierung Complete ===");
     }
 
     /**
      * Comprehensive demonstration of all searching concepts.
      *
-     * WHY this method exists: Educational demonstration of complete functionality
+     * WHY this method exists: Educational demonstration of vollständig functionality
      */
     public void demonstrateAllSearchConcepts() {
         System.out.println("[SOL 213] COMPREHENSIVE SEARCH DEMONSTRATION");
@@ -60,7 +60,7 @@ public class MarsRoverSearching_REFERENCE_ONLY {
     // ======================================================================
 
     /**
-     * Demonstrates linear search on unsorted data.
+     * Demonstriert linear search on unsorted data.
      *
      * WHY linear search: Works on any data, checks each element sequentially
      */
@@ -77,13 +77,13 @@ public class MarsRoverSearching_REFERENCE_ONLY {
 
         // Demonstrate index-based return (primary pattern)
         int target1 = 142;
-        System.out.println("Search Test 1: Find activity code " + target1 + " (index-based)");
+        System.out.println("Search Test 1: Finde activity code " + target1 + " (index-based)");
         int index1 = linearSearchIndex(activityCodes, target1);
         if (index1 != -1) {
-            System.out.println("  Result: Found at index " + index1);
+            System.out.println("  Ergebnis: Found at index " + index1);
             System.out.println("  Note: Returns FIRST occurrence (multiple exist at 2, 4, 7)");
         } else {
-            System.out.println("  Result: Not found");
+            System.out.println("  Ergebnis: Not found");
         }
         System.out.println();
 
@@ -91,14 +91,14 @@ public class MarsRoverSearching_REFERENCE_ONLY {
         int target2 = 789;
         System.out.println("Search Test 2: Check if activity code " + target2 + " exists (boolean)");
         boolean exists = linearSearchBoolean(activityCodes, target2);
-        System.out.println("  Result: " + (exists ? "EXISTS" : "DOES NOT EXIST"));
+        System.out.println("  Ergebnis: " + (exists ? "EXISTS" : "DOES NOT EXIST"));
         System.out.println();
 
         // Demonstrate not found case
         int target3 = 999;
-        System.out.println("Search Test 3: Find activity code " + target3 + " (not in array)");
+        System.out.println("Search Test 3: Finde activity code " + target3 + " (not in array)");
         int index3 = linearSearchIndex(activityCodes, target3);
-        System.out.println("  Result: " + (index3 == -1 ? "NOT FOUND (returned -1)" : "Found at " + index3));
+        System.out.println("  Ergebnis: " + (index3 == -1 ? "NOT FOUND (returned -1)" : "Found at " + index3));
     }
 
     /**
@@ -111,7 +111,7 @@ public class MarsRoverSearching_REFERENCE_ONLY {
      * @return Index of first occurrence, or -1 if not found
      */
     public int linearSearchIndex(int[] array, int target) {
-        // WHY for loop: Check each element from left to right
+        // WHY For-Schleife: Check each element from left to right
         for (int i = 0; i < array.length; i++) {
             // WHY ==: Compare current element with target
             if (array[i] == target) {
@@ -132,19 +132,19 @@ public class MarsRoverSearching_REFERENCE_ONLY {
      *
      * @param array Array to search
      * @param target Value to find
-     * @return true if found, false if not found
+     * @return wahr if found, falsch if not found
      */
     public boolean linearSearchBoolean(int[] array, int target) {
         // WHY same algorithm: Just different return type
         for (int i = 0; i < array.length; i++) {
             if (array[i] == target) {
-                // WHY return true: Found it, existence confirmed
-                return true;
+                // WHY return wahr: Found it, existence confirmed
+                return wahr;
             }
         }
 
-        // WHY return false: Not found
-        return false;
+        // WHY return falsch: Not found
+        return falsch;
     }
 
     // ======================================================================
@@ -152,7 +152,7 @@ public class MarsRoverSearching_REFERENCE_ONLY {
     // ======================================================================
 
     /**
-     * Demonstrates binary search on sorted data.
+     * Demonstriert binary search on sorted data.
      *
      * WHY binary search: Much faster for large sorted datasets
      * CRITICAL: Requires sorted data!
@@ -170,27 +170,27 @@ public class MarsRoverSearching_REFERENCE_ONLY {
 
         // Demonstrate successful search with tracing
         int target1 = 1507;
-        System.out.println("Search Test 1: Find Resource ID " + target1 + " (with trace)");
+        System.out.println("Search Test 1: Finde Resource ID " + target1 + " (with trace)");
         int index1 = binarySearchWithTrace(sortedResourceIDs, target1);
-        System.out.println("  Final Result: " + (index1 != -1 ? "Found at index " + index1 : "Not found"));
+        System.out.println("  Final Ergebnis: " + (index1 != -1 ? "Found at index " + index1 : "Not found"));
         System.out.println();
 
         // Demonstrate not found case
         int target2 = 1999;
-        System.out.println("Search Test 2: Find Resource ID " + target2 + " (not in array)");
+        System.out.println("Search Test 2: Finde Resource ID " + target2 + " (not in array)");
         int index2 = binarySearchWithTrace(sortedResourceIDs, target2);
-        System.out.println("  Final Result: " + (index2 != -1 ? "Found at index " + index2 : "Not found"));
+        System.out.println("  Final Ergebnis: " + (index2 != -1 ? "Found at index " + index2 : "Not found"));
         System.out.println();
 
         // Demonstrate edge cases
-        System.out.println("Search Test 3: Edge case - First element");
+        System.out.println("Search Test 3: Edge case - Erstes Element");
         int index3 = binarySearch(sortedResourceIDs, 1012);
-        System.out.println("  Result: " + (index3 != -1 ? "Found at index " + index3 : "Not found"));
+        System.out.println("  Ergebnis: " + (index3 != -1 ? "Found at index " + index3 : "Not found"));
         System.out.println();
 
         System.out.println("Search Test 4: Edge case - Last element");
         int index4 = binarySearch(sortedResourceIDs, 3001);
-        System.out.println("  Result: " + (index4 != -1 ? "Found at index " + index4 : "Not found"));
+        System.out.println("  Ergebnis: " + (index4 != -1 ? "Found at index " + index4 : "Not found"));
         System.out.println();
 
         // Demonstrate failure on unsorted data
@@ -198,7 +198,7 @@ public class MarsRoverSearching_REFERENCE_ONLY {
     }
 
     /**
-     * Binary search returning index (standard implementation).
+     * Binary search returning index (standard Implementierung).
      *
      * REQUIRES: array must be sorted in ascending order
      * WHY binary search: Eliminates half the possibilities each step
@@ -214,7 +214,7 @@ public class MarsRoverSearching_REFERENCE_ONLY {
 
         // WHY low <= high: Continue while search space is non-empty
         while (low <= high) {
-            // WHY (low + high) / 2: Find middle element
+            // WHY (low + high) / 2: Finde middle element
             // Java integer division automatically truncates
             int mid = (low + high) / 2;
 
@@ -285,13 +285,13 @@ public class MarsRoverSearching_REFERENCE_ONLY {
     }
 
     /**
-     * Demonstrates why binary search fails on unsorted data.
+     * Demonstriert why binary search fails on unsorted data.
      *
      * WHY this demonstration: Critical pitfall #1 - binary search requires sorted data
      */
     public void demonstrateBinarySearchFailure() {
         System.out.println("IMPORTANT DEMONSTRATION: Binary search on UNSORTED data");
-        System.out.println("WARNING: This shows why binary search REQUIRES sorted data!\n");
+        System.out.println("WARNUNG: This zeigt why binary search REQUIRES sorted data!\n");
 
         // WHY unsorted: Deliberately unsorted to show failure
         int[] unsortedData = {1507, 1012, 2403, 1045, 3001, 1203, 2145};
@@ -301,17 +301,17 @@ public class MarsRoverSearching_REFERENCE_ONLY {
         System.out.println();
 
         int target = 1045;
-        System.out.println("Searching for " + target + " (which IS in the array at index 3)");
-        int result = binarySearch(unsortedData, target);
+        System.out.println("Suche for " + target + " (which IS in the array at index 3)");
+        int Ergebnis = binarySearch(unsortedData, target);
 
-        if (result == -1) {
-            System.out.println("  Result: NOT FOUND (returned -1)");
+        if (Ergebnis == -1) {
+            System.out.println("  Ergebnis: NOT FOUND (returned -1)");
             System.out.println("  WHY IT FAILED: Binary search assumes sorted order");
             System.out.println("  The comparison logic breaks down when data is unsorted");
             System.out.println("  LESSON: Always verify data is sorted before using binary search!");
         } else {
-            System.out.println("  Result: Found at index " + result + " (got lucky this time!)");
-            System.out.println("  WARNING: Result is unreliable on unsorted data");
+            System.out.println("  Ergebnis: Found at index " + Ergebnis + " (got lucky this time!)");
+            System.out.println("  WARNUNG: Ergebnis is unreliable on unsorted data");
         }
     }
 
@@ -320,7 +320,7 @@ public class MarsRoverSearching_REFERENCE_ONLY {
     // ======================================================================
 
     /**
-     * Demonstrates choosing between algorithms based on data characteristics.
+     * Demonstriert choosing between algorithms based on data characteristics.
      *
      * WHY conditional selection: Different algorithms for different situations
      */
@@ -344,14 +344,14 @@ public class MarsRoverSearching_REFERENCE_ONLY {
 
         // Demonstrate smart search with sorted data
         System.out.println("Test 1: Search sorted IDs for 1067");
-        int result1 = smartSearch(sortedEquipmentIDs, 1067, true);
-        System.out.println("  Result: " + (result1 != -1 ? "Found at index " + result1 : "Not found"));
+        int Ergebnis1 = smartSearch(sortedEquipmentIDs, 1067, wahr);
+        System.out.println("  Ergebnis: " + (Ergebnis1 != -1 ? "Found at index " + Ergebnis1 : "Not found"));
         System.out.println();
 
         // Demonstrate smart search with unsorted data
         System.out.println("Test 2: Search unsorted codes for 6789");
-        int result2 = smartSearch(unsortedEquipmentCodes, 6789, false);
-        System.out.println("  Result: " + (result2 != -1 ? "Found at index " + result2 : "Not found"));
+        int Ergebnis2 = smartSearch(unsortedEquipmentCodes, 6789, falsch);
+        System.out.println("  Ergebnis: " + (Ergebnis2 != -1 ? "Found at index " + Ergebnis2 : "Not found"));
         System.out.println();
 
         // Demonstrate why index-based returns are most flexible
@@ -380,9 +380,9 @@ public class MarsRoverSearching_REFERENCE_ONLY {
     }
 
     /**
-     * Demonstrates why index-based returns are most flexible.
+     * Demonstriert why index-based returns are most flexible.
      *
-     * WHY index is best: Provides position, allows value access, enables further processing
+     * WHY index is best: Provides position, allows value access, enables further verarbeite
      */
     public void demonstrateIndexFlexibility(int[] equipmentIDs) {
         System.out.println("DEMONSTRATION: Why index-based returns are most flexible\n");
@@ -395,7 +395,7 @@ public class MarsRoverSearching_REFERENCE_ONLY {
             System.out.println("\nWhat we can do with the INDEX:");
             System.out.println("  1. Know the POSITION: index " + index);
             System.out.println("  2. Access the VALUE: equipmentIDs[" + index + "] = " + equipmentIDs[index]);
-            System.out.println("  3. Check if FOUND: index != -1 evaluates to true");
+            System.out.println("  3. Check if FOUND: index != -1 evaluates to wahr");
 
             if (index > 0) {
                 System.out.println("  4. Access PREVIOUS item: equipmentIDs[" + (index-1) + "] = " + equipmentIDs[index-1]);

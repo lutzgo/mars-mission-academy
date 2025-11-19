@@ -1,15 +1,15 @@
 /**
- * Exercise 1: Linear Search Basics
+ * Übung 1: Linear Search Basics
  * Sol 213-220 (7-8 Sols)
  *
- * Learning Focus:
- * - Sequential array traversal with for loops
+ * Lernfokus:
+ * - Sequential Array-Durchlauf with For-Schleifes
  * - Index-based return pattern (return i or -1)
  * - Early termination with break statement
  * - Boolean variant of linear search
  * - Handling "item not found" cases
  *
- * Time Estimate: 30-40 minutes
+ * Time Estimate: 30-40 Minuten
  * Scaffolding Level: Heavy (60% provided)
  *
  * Mars Mission Programming Academy
@@ -37,40 +37,40 @@ public class Exercise01 {
         System.out.println("================================================\n");
 
         // Test TODO 1.1: Basic linear search
-        System.out.println("[SOL 214] Test 1: Find error code 142");
-        int result1 = mission.findActivityCode(activityLog, 142);
-        if (result1 != -1) {
-            System.out.println("  Result: Found at log entry " + result1);
-            System.out.println("  Activity code: " + activityLog[result1]);
+        System.out.println("[SOL 214] Test 1: Finde error code 142");
+        int Ergebnis1 = mission.findActivityCode(activityLog, 142);
+        if (Ergebnis1 != -1) {
+            System.out.println("  Ergebnis: Found at log entry " + Ergebnis1);
+            System.out.println("  Activity code: " + activityLog[Ergebnis1]);
         } else {
-            System.out.println("  Result: Not found in logs");
+            System.out.println("  Ergebnis: Not found in logs");
         }
         System.out.println();
 
         // Test TODO 1.2: Search with early termination demonstration
-        System.out.println("[SOL 216] Test 2: Find code 789 (demonstrating early termination)");
-        int result2 = mission.findActivityCode(activityLog, 789);
-        if (result2 != -1) {
-            System.out.println("  Result: Found at log entry " + result2);
+        System.out.println("[SOL 216] Test 2: Finde code 789 (demonstrating early termination)");
+        int Ergebnis2 = mission.findActivityCode(activityLog, 789);
+        if (Ergebnis2 != -1) {
+            System.out.println("  Ergebnis: Found at log entry " + Ergebnis2);
             System.out.println("  Note: Stopped searching after finding match");
         } else {
-            System.out.println("  Result: Not found in logs");
+            System.out.println("  Ergebnis: Not found in logs");
         }
         System.out.println();
 
         // Test TODO 1.3: Boolean variant
         System.out.println("[SOL 218] Test 3: Check if code 456 exists");
         boolean exists = mission.activityCodeExists(activityLog, 456);
-        System.out.println("  Result: Code 456 " + (exists ? "EXISTS" : "DOES NOT EXIST") + " in logs");
+        System.out.println("  Ergebnis: Code 456 " + (exists ? "EXISTS" : "DOES NOT EXIST") + " in logs");
         System.out.println();
 
         // Test not found case
         System.out.println("[SOL 220] Test 4: Search for non-existent code 999");
-        int result3 = mission.findActivityCode(activityLog, 999);
-        if (result3 != -1) {
-            System.out.println("  Result: Found at log entry " + result3);
+        int Ergebnis3 = mission.findActivityCode(activityLog, 999);
+        if (Ergebnis3 != -1) {
+            System.out.println("  Ergebnis: Found at log entry " + Ergebnis3);
         } else {
-            System.out.println("  Result: Not found in logs (returned -1)");
+            System.out.println("  Ergebnis: Not found in logs (returned -1)");
         }
         System.out.println();
 
@@ -78,7 +78,7 @@ public class Exercise01 {
         System.out.println("[SOL 220] SEARCH ANALYSIS COMPLETE");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 1 Complete ===");
+        System.out.println("\n=== Übung 1 Complete ===");
     }
 
     // ======================================================================
@@ -86,13 +86,13 @@ public class Exercise01 {
     // ======================================================================
 
     /**
-     * TODO 1.1: Implement linear search returning index
+     * TODO 1.1: Implementiere linear search returning index
      *
      * Search the activityLog for the targetCode and return its index.
      * If not found, return -1.
      *
      * STEPS:
-     * 1. Use a for loop to go through each element: for (int i = 0; i < array.length; i++)
+     * 1. Use a For-Schleife to go through each element: for (int i = 0; i < array.length; i++)
      * 2. Inside the loop, check if array[i] == targetCode
      * 3. If match found, return i immediately
      * 4. After the loop (if we get here), return -1 (not found)
@@ -117,13 +117,13 @@ public class Exercise01 {
      * @return Index where code is found, or -1 if not found
      */
     public int findActivityCode(int[] array, int targetCode) {
-        // TODO: Implement linear search here
-        // HINT: Use a for loop: for (int i = 0; i < array.length; i++)
-        // HINT: Check if array[i] == targetCode
-        // HINT: If match, return i
-        // HINT: After loop, return -1
+        // ZU ERLEDIGEN: Implementiere linear search here
+        // HINWEIS: Use a For-Schleife: for (int i = 0; i < array.length; i++)
+        // HINWEIS: Check if array[i] == targetCode
+        // HINWEIS: If match, return i
+        // HINWEIS: After loop, return -1
 
-        return -1;  // Placeholder - replace with your implementation
+        return -1;  // Placeholder - replace with your Implementierung
     }
 
     /**
@@ -138,7 +138,7 @@ public class Exercise01 {
      * WHY early termination matters:
      * - As soon as we find the target, no need to check remaining elements
      * - Saves time, especially if target is near the beginning
-     * - Example: Finding code at index 2 means we don't check indices 3-9
+     * - Beispiel: Finding code at index 2 means we don't check indices 3-9
      *
      * ALTERNATIVE PATTERN (using break):
      * You COULD use a break statement instead:
@@ -153,7 +153,7 @@ public class Exercise01 {
      *
      * But using 'return' directly is simpler and more common.
      *
-     * NOTE: This method should have the same implementation as TODO 1.1.
+     * HINWEIS: This method should have the same Implementierung as TODO 1.1.
      * It's here to help you understand that returning inside the loop
      * IS early termination.
      *
@@ -162,27 +162,27 @@ public class Exercise01 {
      * @return Index where code is found, or -1 if not found
      */
     public int findActivityCodeWithEarlyTermination(int[] array, int targetCode) {
-        // TODO: Implement the same way as TODO 1.1
+        // ZU ERLEDIGEN: Implementiere the same way as TODO 1.1
         // The 'return i' inside the loop IS the early termination!
 
         return -1;  // Placeholder
     }
 
     /**
-     * TODO 1.3: Implement boolean variant of linear search
+     * TODO 1.3: Implementiere boolean variant of linear search
      *
      * This method answers the question: "Does this code exist in the log?"
-     * It returns true if found, false if not found.
+     * It returns wahr if found, falsch if not found.
      *
      * STEPS:
-     * 1. Use same for loop as before
-     * 2. If array[i] == targetCode, return true immediately
-     * 3. After loop, return false (not found)
+     * 1. Use same For-Schleife as before
+     * 2. If array[i] == targetCode, return wahr immediately
+     * 3. After loop, return falsch (not found)
      *
      * WHY boolean return:
      * - Simpler when you only care about existence, not position
      * - Clearer intent: "does it exist?" rather than "where is it?"
-     * - Natural fit for if statements: if (activityCodeExists(...)) { ... }
+     * - Natural fit for If-Anweisungs: if (activityCodeExists(...)) { ... }
      *
      * WHY less flexible than index return:
      * - Doesn't tell you WHERE the code is
@@ -192,22 +192,22 @@ public class Exercise01 {
      * WHEN to use:
      * - Simple existence checks
      * - Validation (checking if value is allowed)
-     * - Boolean conditions in if statements
+     * - Boolean conditions in If-Anweisungs
      *
      * EXPECTED BEHAVIOR:
-     * - activityCodeExists([101, 205, 142, 308], 142) → returns true
-     * - activityCodeExists([101, 205, 142, 308], 999) → returns false
+     * - activityCodeExists([101, 205, 142, 308], 142) → returns wahr
+     * - activityCodeExists([101, 205, 142, 308], 999) → returns falsch
      *
      * @param array The activity log array
      * @param targetCode The code to search for
-     * @return true if code exists, false if not found
+     * @return wahr if code exists, falsch if not found
      */
     public boolean activityCodeExists(int[] array, int targetCode) {
-        // TODO: Implement boolean variant of linear search
-        // HINT: Same algorithm, but return true when found
-        // HINT: Return false after the loop
+        // ZU ERLEDIGEN: Implementiere boolean variant of linear search
+        // HINWEIS: Same algorithm, but return wahr when found
+        // HINWEIS: Gib zurück falsch after the loop
 
-        return false;  // Placeholder
+        return falsch;  // Placeholder
     }
 
     // ======================================================================
@@ -232,7 +232,7 @@ public class Exercise01 {
     }
 
     // ======================================================================
-    // EXPECTED OUTPUT
+    // ERWARTETE AUSGABE
     // ======================================================================
     //
     // === ROVER LOG ANOMALY SEARCH ===
@@ -244,30 +244,30 @@ public class Exercise01 {
     // Total log entries: 10
     // ================================================
     //
-    // [SOL 214] Test 1: Find error code 142
-    //   Result: Found at log entry 2
+    // [SOL 214] Test 1: Finde error code 142
+    //   Ergebnis: Found at log entry 2
     //   Activity code: 142
     //
-    // [SOL 216] Test 2: Find code 789 (demonstrating early termination)
-    //   Result: Found at log entry 6
+    // [SOL 216] Test 2: Finde code 789 (demonstrating early termination)
+    //   Ergebnis: Found at log entry 6
     //   Note: Stopped searching after finding match
     //
     // [SOL 218] Test 3: Check if code 456 exists
-    //   Result: Code 456 EXISTS in logs
+    //   Ergebnis: Code 456 EXISTS in logs
     //
     // [SOL 220] Test 4: Search for non-existent code 999
-    //   Result: Not found in logs (returned -1)
+    //   Ergebnis: Not found in logs (returned -1)
     //
     // ================================================
     // [SOL 220] SEARCH ANALYSIS COMPLETE
     // ================================================
     //
-    // === Exercise 1 Complete ===
+    // === Übung 1 Complete ===
     //
     // ======================================================================
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
     // 1. Why does linear search work on unsorted data?
@@ -287,7 +287,7 @@ public class Exercise01 {
     //    Test with code 142 which appears at indices 2, 5, and 9.
     //
     // 6. How would you find ALL occurrences instead of just the first?
-    //    Think about: Would you need to modify the return strategy? How?
+    //    Think about: Would du brauchst to modify the return strategy? How?
     //
     // ======================================================================
 }

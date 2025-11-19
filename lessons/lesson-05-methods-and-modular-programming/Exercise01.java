@@ -1,14 +1,14 @@
 /**
- * Exercise 1: Mission Control Communications
+ * Übung 1: Mission Control Communications
  * Sol 172-178 (7 Sols)
  *
- * Learning Focus:
- * - Void methods without parameters
- * - Void methods with parameters
+ * Lernfokus:
+ * - Void Methoden without parameters
+ * - Void Methoden with parameters
  * - Method invocation
- * - Organizing actions into named methods
+ * - Organizing actions into named Methoden
  *
- * Time Estimate: 30-40 minutes
+ * Time Estimate: 30-40 Minuten
  * Scaffolding Level: Heavy (60% provided)
  *
  * Mars Mission Programming Academy
@@ -58,17 +58,17 @@ public class Exercise01 {
      *
      * This method should display a mission banner header.
      *
-     * Expected Output:
+     * Expected Ausgabe:
      * [SOL 172] MISSION CONTROL - COMMUNICATIONS SYSTEM
      *
-     * HINT: Use System.out.println() to print the text above
+     * HINWEIS: Use System.out.println() to print the text above
      *
      * WHY void and no parameters:
      * - The banner is always the same, no customization needed
      * - We just want to perform an action (display), not calculate a value
      */
     public void displayMissionBanner() {
-        // TODO: Print the mission banner
+        // ZU ERLEDIGEN: Drucke the mission banner
         // Format: "[SOL 172] MISSION CONTROL - COMMUNICATIONS SYSTEM"
 
     }
@@ -78,10 +78,10 @@ public class Exercise01 {
      *
      * This method should display a separator line for formatting.
      *
-     * Expected Output:
+     * Expected Ausgabe:
      * ================================================
      *
-     * HINT: Print 48 equals signs (=)
+     * HINWEIS: Drucke 48 equals signs (=)
      *
      * WHY this is a separate method:
      * - Used multiple times in the program
@@ -89,8 +89,8 @@ public class Exercise01 {
      * - Easy to change if we want a different separator style
      */
     public void displaySeparator() {
-        // TODO: Print a line of 48 equals signs
-        // Example: "================================================"
+        // ZU ERLEDIGEN: Drucke a line of 48 equals signs
+        // Beispiel: "================================================"
 
     }
 
@@ -99,7 +99,7 @@ public class Exercise01 {
      *
      * This method displays a Sol-specific status message.
      *
-     * Expected Output (example):
+     * Expected Output (Beispiel):
      * [SOL 172] STATUS: COMMUNICATIONS ONLINE
      *
      * WHY parameters are needed:
@@ -110,8 +110,8 @@ public class Exercise01 {
      * @param status The status message (e.g., "COMMUNICATIONS ONLINE")
      */
     public void displaySolStatus(int solNumber, String status) {
-        // TODO: Print status in format: "[SOL " + solNumber + "] STATUS: " + status
-        // Example: [SOL 172] STATUS: COMMUNICATIONS ONLINE
+        // ZU ERLEDIGEN: Drucke status in Format: "[SOL " + solNumber + "] STATUS: " + status
+        // Beispiel: [SOL 172] STATUS: COMMUNICATIONS ONLINE
 
     }
 
@@ -120,37 +120,37 @@ public class Exercise01 {
      *
      * This method displays a sensor alert with name, value, and unit.
      *
-     * Expected Output (example):
-     * [ALERT] Temperature: -42.5 °C
+     * Expected Output (Beispiel):
+     * [ALERT] Temperatur: -42.5 °C
      *
      * WHY three parameters:
      * - Different sensors have different names (Temperature, Battery, etc.)
-     * - Values vary with each reading
+     * - Values vary with each Messwert
      * - Units differ (°C, %, mSv/h)
      * - One method handles all sensor types!
      *
      * @param sensorName Name of the sensor (e.g., "Temperature")
-     * @param value The numeric reading (e.g., -42.5)
+     * @param value The numeric Messwert (e.g., -42.5)
      * @param unit The unit of measurement (e.g., "°C")
      */
     public void displaySensorAlert(String sensorName, double value, String unit) {
-        // TODO: Print alert in format: "[ALERT] " + sensorName + ": " + value + " " + unit
-        // Example: [ALERT] Temperature: -42.5 °C
+        // ZU ERLEDIGEN: Drucke alert in Format: "[ALERT] " + sensorName + ": " + value + " " + unit
+        // Beispiel: [ALERT] Temperatur: -42.5 °C
 
     }
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
-    // 1. Why use methods instead of repeating System.out.println() multiple times?
+    // 1. Why use Methoden instead of repeating System.out.println() multiple times?
     //    Think about: code organization, reusability, maintenance
     //
     // 2. What's the benefit of using parameters in displaySolStatus()?
-    //    Think about: flexibility, how many Sols we need to handle
+    //    Think about: flexibility, how many Sols wir brauchen to handle
     //
     // 3. Could you call displaySeparator() from inside displayMissionBanner()?
-    //    Think about: methods calling other methods
+    //    Think about: Methoden calling other Methoden
     //
     // ======================================================================
 }

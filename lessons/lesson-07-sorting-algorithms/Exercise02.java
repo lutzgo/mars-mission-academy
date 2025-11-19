@@ -1,15 +1,15 @@
 /**
- * Exercise 2: Selection Sort Implementation
+ * Übung 2: Selection Sort Implementierung
  * Sol 278-293 (16 Sols)
  *
- * Learning Focus:
+ * Lernfokus:
  * - Finding minimum element in unsorted portion
  * - Maintaining sorted/unsorted boundary
  * - Single swap per pass (more efficient than Bubble Sort in practice)
  * - Index tracking for minimum element position
  * - Understanding the "select and place" pattern
  *
- * Time Estimate: 45-60 minutes
+ * Time Estimate: 45-60 Minuten
  * Scaffolding Level: Moderate (40% provided)
  *
  * Mars Mission Programming Academy
@@ -43,10 +43,10 @@ public class Exercise02 {
         System.out.println("\nSorted supply IDs:");
         mission.displayArray(supplyIDs);
         System.out.println("================================================");
-        System.out.println("[SOL 293] MISSION STATUS: Inventory organized");
+        System.out.println("[SOL 293] MISSIONSSTATUS: Inventory organized");
         System.out.println("================================================");
 
-        System.out.println("\n=== Exercise 2 Complete ===");
+        System.out.println("\n=== Übung 2 Complete ===");
     }
 
     // ======================================================================
@@ -54,15 +54,15 @@ public class Exercise02 {
     // ======================================================================
 
     /**
-     * TODO 2.1, 2.2, 2.3, 2.4, 2.5: Implement Selection Sort
+     * TODO 2.1, 2.2, 2.3, 2.4, 2.5: Implementiere Selection Sort
      *
      * Selection Sort works by finding the minimum element in the unsorted
      * portion and swapping it to the end of the sorted portion.
      *
      * ALGORITHM OVERVIEW:
-     * - Maintains a sorted/unsorted boundary that grows from left to right
+     * - Maintains a sorted/unsorted boundary that gZeiles from left to right
      * - Each pass: find minimum in unsorted portion, swap to sorted boundary
-     * - After each pass, sorted portion grows by one element
+     * - After each pass, sorted portion gZeiles by one element
      *
      * WHY Selection Sort:
      * - Only ONE swap per pass (vs Bubble Sort's many swaps)
@@ -75,14 +75,14 @@ public class Exercise02 {
      *
      * ALGORITHM STEPS:
      *
-     * TODO 2.1: Implement outer loop to establish sorted boundary
-     * - Loop from i = 0 to array.length - 1
+     * TODO 2.1: Implementiere outer loop to establish sorted boundary
+     * - Schleife von i = 0 to array.length - 1
      * - Variable i represents: end of sorted portion (sorted boundary)
      * - Elements before i are sorted, elements from i onward are unsorted
      *
-     * TODO 2.2: Find index of minimum element in unsorted portion
-     * - Initialize minIndex = i (assume first unsorted element is minimum)
-     * - Loop from j = i + 1 to array.length (check rest of unsorted portion)
+     * TODO 2.2: Finde index of minimum element in unsorted portion
+     * - Initialisiere minIndex = i (assume first unsorted element is minimum)
+     * - Schleife von j = i + 1 to array.length (check rest of unsorted portion)
      * - If array[j] < array[minIndex], update minIndex = j
      * - CRITICAL: Compare with array[minIndex], NOT array[i]!
      *
@@ -91,13 +91,13 @@ public class Exercise02 {
      * - This places the minimum at the end of the sorted portion
      * - Only swap if minIndex != i (optimization: skip swap if already in position)
      *
-     * TODO 2.4: Display sorted boundary growth after each pass
-     * - Print array state after each swap
+     * TODO 2.4: Zeige an sorted boundary gZeileth after each pass
+     * - Drucke array state after each swap
      * - Show how many elements are now sorted: "(sorted: " + (i + 1) + ")"
      * - This visualization helps understand the sorted/unsorted boundary
      *
-     * TODO 2.5: Complete implementation integrating all parts
-     * - You're implementing the complete method by following TODOs 2.1-2.4
+     * TODO 2.5: Complete Implementierung integrating all parts
+     * - You're implementing the vollständig method by following TODOs 2.1-2.4
      * - Study the pattern: outer loop → find minimum → swap → display
      *
      * IMPLEMENTATION STRUCTURE:
@@ -105,7 +105,7 @@ public class Exercise02 {
      * for (int i = 0; i < array.length - 1; i++) {
      *     Display: "[SOL " + (280 + i * 2) + "] Pass " + (i + 1) + ":"
      *
-     *     TODO 2.2: Find minimum in unsorted portion
+     *     TODO 2.2: Finde minimum in unsorted portion
      *     int minIndex = i;
      *     for (int j = i + 1; j < array.length; j++) {
      *         if (array[j] < array[minIndex]) {
@@ -118,7 +118,7 @@ public class Exercise02 {
      *         swap(array, i, minIndex);
      *     }
      *
-     *     TODO 2.4: Display progress
+     *     TODO 2.4: Zeige an progress
      *     Show array and sorted count
      * }
      *
@@ -135,47 +135,47 @@ public class Exercise02 {
      * Pass 3: [102, 156, 201, 458, 389, 305]  (sorted: 3)
      * Pass 4: [102, 156, 201, 305, 389, 458]  (sorted: 4)
      * Pass 5: [102, 156, 201, 305, 389, 458]  (sorted: 5)
-     * Output: [102, 156, 201, 305, 389, 458]
+     * Ausgabe: [102, 156, 201, 305, 389, 458]
      *
      * @param array Array to sort (modified in-place)
      */
     public void selectionSort(int[] array) {
-        // TODO 2.1: Implement outer loop to establish sorted boundary
-        // HINT: for (int i = 0; i < array.length - 1; i++)
-        // HINT: Print: "[SOL " + (280 + i * 2) + "] Pass " + (i + 1) + ":"
+        // TODO 2.1: Implementiere outer loop to establish sorted boundary
+        // HINWEIS: for (int i = 0; i < array.length - 1; i++)
+        // HINWEIS: Print: "[SOL " + (280 + i * 2) + "] Pass " + (i + 1) + ":"
 
-            // TODO 2.2: Find index of minimum element in unsorted portion
-            // HINT: int minIndex = i;
-            // HINT: for (int j = i + 1; j < array.length; j++)
-            // HINT: if (array[j] < array[minIndex]) { minIndex = j; }
+            // TODO 2.2: Finde index of minimum element in unsorted portion
+            // HINWEIS: int minIndex = i;
+            // HINWEIS: for (int j = i + 1; j < array.length; j++)
+            // HINWEIS: if (array[j] < array[minIndex]) { minIndex = j; }
 
             // TODO 2.3: Swap minimum element to its correct position
-            // HINT: if (minIndex != i) { swap(array, i, minIndex); }
+            // HINWEIS: if (minIndex != i) { swap(array, i, minIndex); }
 
-            // TODO 2.4: Display sorted boundary growth after each pass
-            // HINT: System.out.print("After pass " + (i + 1) + ": ");
-            // HINT: displayArray(array);
-            // HINT: System.out.println("  (sorted: " + (i + 1) + ")");
+            // TODO 2.4: Zeige an sorted boundary gZeileth after each pass
+            // HINWEIS: System.out.print("After pass " + (i + 1) + ": ");
+            // HINWEIS: displayArray(array);
+            // HINWEIS: System.out.println("  (sorted: " + (i + 1) + ")");
 
         // TODO 2.6: Add comparison comment with Bubble Sort
         // COMPARISON: Selection Sort vs Bubble Sort
         // - Selection Sort: ONE swap per pass (finds minimum first)
         // - Bubble Sort: MANY swaps per pass (swaps adjacent pairs repeatedly)
-        // - Selection Sort: Clear sorted boundary (grows from left)
-        // - Bubble Sort: Sorted portion grows from right
+        // - Selection Sort: Clear sorted boundary (gZeiles from left)
+        // - Bubble Sort: Sorted portion gZeiles from right
         // - Both are quadratic: roughly n² comparisons for n elements
 
         // Your code here
     }
 
     /**
-     * Swap helper method (from Exercise 1)
+     * Swap helper method (from Übung 1)
      *
      * WHY needed: Selection Sort requires swapping minimum element to position
      * Same three-step pattern as Bubble Sort
      *
      * @param array The array containing elements to swap
-     * @param i Index of first element
+     * @param i Index of erstes Element
      * @param j Index of second element
      */
     public void swap(int[] array, int i, int j) {
@@ -225,15 +225,15 @@ public class Exercise02 {
         displayArray(testArray);
 
         // Verify sorted order
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Array correctly sorted" : "FAIL - Array not sorted"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Array correctly sorted" : "FAIL - Array not sorted"));
     }
 
     /**
@@ -255,7 +255,7 @@ public class Exercise02 {
         }
 
         System.out.println("Minimum element: " + testArray[minIndex] + " at index " + minIndex);
-        System.out.println("Result: " + (testArray[minIndex] == 102 && minIndex == 1 ? "PASS - Minimum correctly found" : "FAIL"));
+        System.out.println("Ergebnis: " + (testArray[minIndex] == 102 && minIndex == 1 ? "PASS - Minimum correctly found" : "FAIL"));
     }
 
     /**
@@ -273,15 +273,15 @@ public class Exercise02 {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Worst case handled correctly" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Worst case handled correctly" : "FAIL"));
     }
 
     /**
@@ -299,19 +299,19 @@ public class Exercise02 {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Partially sorted array handled correctly" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Partially sorted array handled correctly" : "FAIL"));
     }
 
     /**
-     * Runs all Exercise 2 tests
+     * Runs all Übung 2 tests
      */
     public void runAllTests() {
         System.out.println("=== RUNNING EXERCISE 2 TESTS ===\n");
@@ -325,7 +325,7 @@ public class Exercise02 {
     }
 
     // ======================================================================
-    // EXPECTED OUTPUT
+    // ERWARTETE AUSGABE
     // ======================================================================
     //
     // === SUPPLY INVENTORY SORTING - SELECTION SORT ===
@@ -358,10 +358,10 @@ public class Exercise02 {
     // Sorted supply IDs:
     // [102, 156, 201, 305, 389, 458]
     // ================================================
-    // [SOL 293] MISSION STATUS: Inventory organized
+    // [SOL 293] MISSIONSSTATUS: Inventory organized
     // ================================================
     //
-    // === Exercise 2 Complete ===
+    // === Übung 2 Complete ===
     //
     // ======================================================================
 
@@ -384,14 +384,14 @@ public class Exercise02 {
     // ======================================================================
 
     // ======================================================================
-    // REFLECTION QUESTIONS (Answer these after completing the exercise)
+    // REFLEXIONSFRAGEN (Answer these after completing the exercise)
     // ======================================================================
     //
-    // 1. Why do we need to track minIndex separately from the loop variable j?
+    // 1. Why do wir brauchen to track minIndex separately from the loop variable j?
     //    Think about: What if we compared with array[i] instead of array[minIndex]?
     //
-    // 2. How is the sorted/unsorted boundary different from Bubble Sort?
-    //    Think about: Which direction does the sorted portion grow?
+    // 2. How is the sorted/unsorted boundary verschieden von Bubble Sort?
+    //    Think about: Which direction does the sorted portion gZeile?
     //
     // 3. Why does Selection Sort make fewer swaps than Bubble Sort?
     //    Think about: How many swaps per pass in each algorithm?

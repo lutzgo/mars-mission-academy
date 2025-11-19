@@ -1,13 +1,13 @@
 /**
  * Mars Mission Programming Academy
- * Lesson 9: Object-Oriented Programming (Building Mission Systems)
+ * Lektion 9: Objektorientierte Programmierung (Aufbau von Missionsystemen)
  * Exercise 2: MissionEquipment Hierarchy - Inheritance
  *
  * Mission Brief: Creating Specialized Equipment Classes with Shared Features
- * Sol Range: 381-393 (13 Sols)
- * Scaffolding Level: 40% provided
+ * Sol-Bereich: 381-393 (13 Sols)
+ * Gerüstbau-Ebene: 40% provided
  *
- * LEARNING OBJECTIVES:
+ * LERNZIELE:
  * - Create base class (MissionEquipment) with common fields and methods
  * - Create subclasses (Rover, Drill, SolarPanel) using 'extends' keyword
  * - Implement constructor chaining with 'super' keyword
@@ -15,7 +15,7 @@
  * - Understand IS-A relationship (Rover IS-A MissionEquipment)
  * - Use BlueJ class diagram to visualize inheritance relationships
  *
- * MISSION CONTEXT:
+ * MISSIONSHINTERGRUND:
  * All mission equipment shares core properties (ID, energy level, status),
  * but each type has specialized functionality. Inheritance lets us define
  * common features once in a base class, then create specialized versions
@@ -45,7 +45,7 @@
  * [SOL 383] Rover: Spirit
  *   Equipment ID: ROV-001
  *   Energy Level: 100%
- *   Status: ACTIVE
+ *   Status: AKTIV
  *   Terrain Type: Rocky
  *   Speed: 15 kph
  *   Capability: Mobile exploration and scanning
@@ -53,7 +53,7 @@
  * [SOL 386] Drill: DeepCore
  *   Equipment ID: DRL-002
  *   Energy Level: 80%
- *   Status: ACTIVE
+ *   Status: AKTIV
  *   Drill Depth: 50 meters
  *   Sample Capacity: 10 kg
  *   Capability: Core sample extraction
@@ -61,7 +61,7 @@
  * [SOL 389] SolarPanel: SolarWing-Alpha
  *   Equipment ID: SOL-003
  *   Energy Level: 100%
- *   Status: ACTIVE
+ *   Status: AKTIV
  *   Surface Area: 25.0 m²
  *   Efficiency: 92.0%
  *   Capability: Energy generation
@@ -92,7 +92,7 @@ public class Exercise02 {
 
         protected String equipmentID;
         protected int energyLevel;           // 0-100%
-        protected String operationalStatus;  // ACTIVE, STANDBY, MAINTENANCE
+        protected String operationalStatus;  // AKTIV, STANDBY, MAINTENANCE
 
 
         // ==================== CONSTRUCTOR ====================
@@ -101,8 +101,8 @@ public class Exercise02 {
          * Constructor for MissionEquipment base class
          *
          * @param id     Equipment identifier
-         * @param energy Initial energy level (0-100)
-         * @param status Initial operational status
+         * @param energy Initiale Energielevel (0-100)
+         * @param status Initiale Betriebsstatus
          */
         public MissionEquipment(String id, int energy, String status) {
             this.equipmentID = id;
@@ -412,7 +412,7 @@ public class Exercise02 {
                 energyLevel = 100;
             }
 
-            System.out.println("  New energy level: " + energyLevel + "%");
+            System.out.println("  Neuer Energielevel: " + energyLevel + "%");
             return energyGenerated;
         }
 
@@ -447,7 +447,7 @@ public class Exercise02 {
     }
 
 
-    // ==================== TESTING AND DEMONSTRATIONS ====================
+    // ==================== TESTS UND DEMONSTRATIONEN ====================
 
     /**
      * Test inheritance functionality
@@ -459,19 +459,19 @@ public class Exercise02 {
 
         // Create Rover instance
         System.out.println("[SOL 383] Rover: Spirit");
-        Rover spirit = new Rover("ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS+IMU");
+        Rover spirit = new Rover("ROV-001", 100, "AKTIV", "Rocky", 15, "GPS+IMU");
         spirit.displayStatus();
         System.out.println();
 
         // Create Drill instance
         System.out.println("[SOL 386] Drill: DeepCore");
-        Drill deepCore = new Drill("DRL-002", 80, "ACTIVE", 50, 7, 10);
+        Drill deepCore = new Drill("DRL-002", 80, "AKTIV", 50, 7, 10);
         deepCore.displayStatus();
         System.out.println();
 
         // Create SolarPanel instance
         System.out.println("[SOL 389] SolarPanel: SolarWing-Alpha");
-        SolarPanel solarWing = new SolarPanel("SOL-003", 100, "ACTIVE", 25.0, 92.0, "South-facing");
+        SolarPanel solarWing = new SolarPanel("SOL-003", 100, "AKTIV", 25.0, 92.0, "South-facing");
         solarWing.displayStatus();
     }
 
@@ -482,7 +482,7 @@ public class Exercise02 {
         System.out.println("\n\n[SOL 391] INHERITANCE TEST:");
         System.out.println("================================================");
 
-        Rover testRover = new Rover("ROV-TEST", 100, "ACTIVE", "Sandy", 20, "GPS");
+        Rover testRover = new Rover("ROV-TEST", 100, "AKTIV", "Sandy", 20, "GPS");
 
         System.out.println("Testing inherited methods from MissionEquipment:");
         System.out.println("  - getEnergy() [inherited]: " + testRover.getEnergy() + "%");
@@ -491,7 +491,7 @@ public class Exercise02 {
 
         System.out.println("\n  - setEnergy(75) [inherited]");
         testRover.setEnergy(75);
-        System.out.println("    New energy: " + testRover.getEnergy() + "%");
+        System.out.println("    Neue Energie: " + testRover.getEnergy() + "%");
 
         System.out.println("\nTesting Rover-specific methods:");
         System.out.println("  - move() [Rover-specific]:");
@@ -515,14 +515,14 @@ public class Exercise02 {
 
         // Test Drill
         System.out.println("Testing Drill operations:");
-        Drill drill = new Drill("DRL-TEST", 100, "ACTIVE", 75, 8, 15);
+        Drill drill = new Drill("DRL-TEST", 100, "AKTIV", 75, 8, 15);
         drill.drill(60);
         System.out.println();
         drill.extractSample();
 
         // Test SolarPanel
         System.out.println("\n\nTesting SolarPanel operations:");
-        SolarPanel panel = new SolarPanel("SOL-TEST", 50, "ACTIVE", 30.0, 95.0, "East");
+        SolarPanel panel = new SolarPanel("SOL-TEST", 50, "AKTIV", 30.0, 95.0, "East");
         panel.generateEnergy();
         System.out.println();
         panel.adjust("West");
@@ -531,7 +531,7 @@ public class Exercise02 {
     }
 
     /**
-     * TODO 2.7: BlueJ Object Bench Testing Instructions
+     * TODO 2.7: BlueJ Object Bench Test-Anleitung
      *
      * BLUEJI CLASS DIAGRAM:
      * ====================
@@ -544,11 +544,11 @@ public class Exercise02 {
      * OBJECT BENCH WORKFLOW:
      * =====================
      * 1. Right-click Rover → new Rover(...)
-     *    Parameters: "ROV-001", 100, "ACTIVE", "Rocky", 15, "GPS"
+     *    Parameters: "ROV-001", 100, "AKTIV", "Rocky", 15, "GPS"
      * 2. Right-click Drill → new Drill(...)
-     *    Parameters: "DRL-001", 80, "ACTIVE", 50, 7, 10
+     *    Parameters: "DRL-001", 80, "AKTIV", 50, 7, 10
      * 3. Right-click SolarPanel → new SolarPanel(...)
-     *    Parameters: "SOL-001", 100, "ACTIVE", 25.0, 92.0, "South"
+     *    Parameters: "SOL-001", 100, "AKTIV", 25.0, 92.0, "South"
      *
      * TEST INHERITANCE:
      * ================
@@ -559,7 +559,7 @@ public class Exercise02 {
      */
 
     /**
-     * Main method - Run all tests
+     * Main-Methode - Führe alle Tests aus
      */
     public static void main(String[] args) {
         // Test 1: Create equipment hierarchy
@@ -571,11 +571,11 @@ public class Exercise02 {
         // Test 3: Test specialized behaviors
         testSpecializedBehaviors();
 
-        // Final mission status
+        // Endgültiger Missionsstatus
         System.out.println("\n\n================================================");
         System.out.println("[SOL 393] MISSION STATUS: Equipment hierarchy established");
         System.out.println("================================================");
-        System.out.println("\nKEY LEARNINGS:");
+        System.out.println("\nWICHTIGE ERKENNTNISSE:");
         System.out.println("  1. Base class defines common fields and methods");
         System.out.println("  2. Subclasses extend base class with 'extends' keyword");
         System.out.println("  3. Constructor chaining uses 'super()' to initialize base class");

@@ -1,18 +1,18 @@
 /**
- * Mars Rover Sorting - Reference Implementation
+ * Mars Rover Sorting - Reference Implementierung
  * Sol 254-305
  *
- * REFERENCE ONLY: Complete implementation showing all three sorting algorithms.
+ * REFERENCE ONLY: Complete Implementierung showing all three sorting algorithms.
  * Study this file to understand how sorting algorithms work.
  *
- * Key Concepts Demonstrated:
+ * Schlüsselkonzepte Demonstrated:
  * - Bubble Sort (pairwise comparison and swapping)
  * - Selection Sort (finding minimum and positional placement)
  * - Insertion Sort (incremental sorting with shifting)
  * - Swap helper method (three-step temp variable pattern)
  * - In-place sorting (modifying arrays directly)
  * - Algorithm comparison and selection
- * - Integration with previous lessons (arrays, loops, methods)
+ * - Integration with previous lessons (arrays, loops, Methoden)
  *
  * Mars Mission Programming Academy
  * Lesson 7: Sorting Algorithms
@@ -28,13 +28,13 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         MarsRoverSorting_REFERENCE_ONLY mission = new MarsRoverSorting_REFERENCE_ONLY();
         mission.demonstrateAllSortingConcepts();
 
-        System.out.println("\n=== Reference Implementation Complete ===");
+        System.out.println("\n=== Reference Implementierung Complete ===");
     }
 
     /**
      * Comprehensive demonstration of all sorting concepts.
      *
-     * WHY this method exists: Educational demonstration of complete functionality
+     * WHY this method exists: Educational demonstration of vollständig functionality
      * Shows all three sorting algorithms working on different datasets
      */
     public void demonstrateAllSortingConcepts() {
@@ -68,7 +68,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
     // ======================================================================
 
     /**
-     * Demonstrates Bubble Sort on task priority data.
+     * Demonstriert Bubble Sort on task priority data.
      *
      * WHY Bubble Sort: Simple pairwise comparison algorithm
      * Repeatedly "bubbles" largest elements to the end through swapping
@@ -92,11 +92,11 @@ public class MarsRoverSorting_REFERENCE_ONLY {
 
         System.out.println("\nFinal sorted task urgencies:");
         displayArray(taskUrgencies);
-        System.out.println("\n[SOL 277] MISSION STATUS: Priority sorting complete");
+        System.out.println("\n[SOL 277] MISSIONSSTATUS: Priority sorting vollständig");
     }
 
     /**
-     * Bubble Sort implementation with educational trace output.
+     * Bubble Sort Implementierung with educational trace output.
      *
      * WHY Bubble Sort works: Repeatedly compares adjacent elements and swaps
      * if they're out of order. Largest elements "bubble up" to the end.
@@ -114,7 +114,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
 
             // WHY inner loop: Compares and swaps adjacent pairs
             // WHY j < array.length - i - 1:
-            // - Need j+1 access, so stop before last element (array.length - 1)
+            // - Need j+1 access, so stop before letztes Element (array.length - 1)
             // - Already sorted i elements at end, so exclude those (- i)
             // - Final boundary: array.length - i - 1
             for (int j = 0; j < array.length - i - 1; j++) {
@@ -136,7 +136,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
     // ======================================================================
 
     /**
-     * Demonstrates Selection Sort on supply inventory data.
+     * Demonstriert Selection Sort on supply inventory data.
      *
      * WHY Selection Sort: Finds minimum element each pass and places it correctly
      * More efficient than Bubble Sort in practice (fewer swaps)
@@ -159,11 +159,11 @@ public class MarsRoverSorting_REFERENCE_ONLY {
 
         System.out.println("\nFinal sorted supply IDs:");
         displayArray(supplyIDs);
-        System.out.println("\n[SOL 293] MISSION STATUS: Inventory organized");
+        System.out.println("\n[SOL 293] MISSIONSSTATUS: Inventory organized");
     }
 
     /**
-     * Selection Sort implementation with educational trace output.
+     * Selection Sort Implementierung with educational trace output.
      *
      * WHY Selection Sort works: Each pass finds the minimum element in the
      * unsorted portion and places it at the end of the sorted portion.
@@ -174,7 +174,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
      * @param array Array to sort (modified in-place)
      */
     public void selectionSort(int[] array) {
-        // WHY outer loop: Establishes sorted boundary (grows from left)
+        // WHY outer loop: Establishes sorted boundary (gZeiles from left)
         // After each pass, sorted portion contains one more element
         for (int i = 0; i < array.length - 1; i++) {
             System.out.println("[SOL " + (280 + i * 2) + "] Pass " + (i + 1) + ":");
@@ -183,13 +183,13 @@ public class MarsRoverSorting_REFERENCE_ONLY {
             // Assume first unsorted element is minimum, then check rest
             int minIndex = i;
 
-            // WHY inner loop: Find actual minimum in unsorted portion
+            // WHY inner loop: Finde actual minimum in unsorted portion
             // Start at i+1 because already initialized minIndex to i
             for (int j = i + 1; j < array.length; j++) {
                 // WHY compare with array[minIndex]: Track smallest found so far
                 // NOT array[i] - that would miss updates to minIndex!
                 if (array[j] < array[minIndex]) {
-                    minIndex = j;  // Update minimum index
+                    minIndex = j;  // Aktualisiere minimum index
                 }
             }
 
@@ -211,7 +211,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
     // ======================================================================
 
     /**
-     * Demonstrates Insertion Sort on sensor data.
+     * Demonstriert Insertion Sort on Sensordaten.
      *
      * WHY Insertion Sort: Incremental sorting by inserting each element
      * into its correct position in the sorted portion.
@@ -220,25 +220,25 @@ public class MarsRoverSorting_REFERENCE_ONLY {
     public void demonstrateInsertionSort() {
         System.out.println("[SOL 294-301] INSERTION SORT DEMONSTRATION");
         System.out.println("Scenario: Sensor Data Organization\n");
-        System.out.println("Prepare sensor readings for efficient searching\n");
+        System.out.println("Prepare Sensorwerte for efficient searching\n");
 
-        // WHY unsorted: Sensor readings recorded chronologically as measured
+        // WHY unsorted: Sensor Messwerte recorded chronologically as measured
         int[] sensorReadings = {42, 38, 45, 39, 43, 40};
 
-        System.out.println("Original sensor readings:");
+        System.out.println("Original Sensorwerte:");
         displayArray(sensorReadings);
         System.out.println();
 
         // Perform Insertion Sort with trace
         insertionSort(sensorReadings);
 
-        System.out.println("\nFinal sorted sensor readings:");
+        System.out.println("\nFinal sorted Sensorwerte:");
         displayArray(sensorReadings);
-        System.out.println("\n[SOL 301] MISSION STATUS: Sensor data organized");
+        System.out.println("\n[SOL 301] MISSIONSSTATUS: Sensor data organized");
     }
 
     /**
-     * Insertion Sort implementation with educational trace output.
+     * Insertion Sort Implementierung with educational trace output.
      *
      * WHY Insertion Sort works: Like sorting playing cards - pick up each
      * element and insert it into correct position in sorted portion on left.
@@ -253,7 +253,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
     public void insertionSort(int[] array) {
         System.out.println("[SOL 295] INSERTION SORT IN PROGRESS...");
 
-        // WHY start at 1: First element (index 0) is trivially "sorted"
+        // WHY start at 1: Erstes Element (index 0) is trivially "sorted"
         // Each iteration: sorted portion is [0...i-1], insert element at i
         for (int i = 1; i < array.length; i++) {
             // WHY save current value: Need to hold it while shifting elements
@@ -261,7 +261,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
             int currentValue = array[i];
             int j = i - 1;
 
-            // WHY while loop: Shift elements right until find insertion point
+            // WHY While-Schleife: Shift elements right until find insertion point
             // Continue while: 1) haven't reached beginning, AND
             //                 2) elements are larger than currentValue
             while (j >= 0 && array[j] > currentValue) {
@@ -286,7 +286,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
     // ======================================================================
 
     /**
-     * Demonstrates comparison of all three algorithms on different datasets.
+     * Demonstriert comparison of all three algorithms on different datasets.
      *
      * WHY comparison: Different algorithms have different characteristics
      * Shows when each algorithm might be preferable
@@ -305,15 +305,15 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         displayArray(data1Bubble);
 
         bubbleSortQuiet(data1Bubble);
-        System.out.print("  Bubble Sort result: ");
+        System.out.print("  Bubble Sort Ergebnis: ");
         displayArray(data1Bubble);
 
         selectionSortQuiet(data1Selection);
-        System.out.print("  Selection Sort result: ");
+        System.out.print("  Selection Sort Ergebnis: ");
         displayArray(data1Selection);
 
         insertionSortQuiet(data1Insertion);
-        System.out.print("  Insertion Sort result: ");
+        System.out.print("  Insertion Sort Ergebnis: ");
         displayArray(data1Insertion);
         System.out.println();
 
@@ -324,7 +324,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         displayArray(data2);
 
         insertionSortQuiet(data2);
-        System.out.print("  Insertion Sort result: ");
+        System.out.print("  Insertion Sort Ergebnis: ");
         displayArray(data2);
         System.out.println("  Note: Worst case for Insertion Sort (maximum shifts)");
         System.out.println();
@@ -336,7 +336,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         displayArray(data3);
 
         bubbleSortQuiet(data3);
-        System.out.print("  Bubble Sort result: ");
+        System.out.print("  Bubble Sort Ergebnis: ");
         displayArray(data3);
         System.out.println("  Note: No swaps needed, but still checks all pairs");
         System.out.println();
@@ -348,7 +348,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         displayArray(data4);
 
         insertionSortQuiet(data4);
-        System.out.print("  Insertion Sort result: ");
+        System.out.print("  Insertion Sort Ergebnis: ");
         displayArray(data4);
         System.out.println("  Note: Insertion Sort efficient here (few shifts needed)");
         System.out.println();
@@ -361,7 +361,7 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         System.out.println("                  Predictable performance");
         System.out.println("  Insertion Sort: Best for partially-sorted data");
         System.out.println("                  Natural for incremental sorting");
-        System.out.println("\n  All three are quadratic - roughly n² operations");
+        System.out.println("\n  Alle drei are quadratic - roughly n² operations");
         System.out.println("  More advanced algorithms (Merge Sort, Quick Sort) in Lesson 8!");
     }
 
@@ -381,24 +381,24 @@ public class MarsRoverSorting_REFERENCE_ONLY {
      * 3. Copy saved value to array[j] position (array[j] = temp)
      *
      * COMMON MISTAKE: Trying to swap without temp variable loses data!
-     * Example: array[i] = array[j]; array[j] = array[i];
-     * Result: Both positions have array[j]'s value, original array[i] lost!
+     * Beispiel: array[i] = array[j]; array[j] = array[i];
+     * Ergebnis: Both positions have array[j]'s value, original array[i] lost!
      *
      * @param array Array containing elements to swap
-     * @param i Index of first element
+     * @param i Index of erstes Element
      * @param j Index of second element
      */
     public void swap(int[] array, int i, int j) {
-        // Step 1: Save first element in temp variable
+        // Step 1: Save erstes Element in temp variable
         int temp = array[i];
 
         // Step 2: Copy second element to first position
         array[i] = array[j];
 
-        // Step 3: Copy saved first element to second position
+        // Step 3: Copy saved erstes Element to second position
         array[j] = temp;
 
-        // Result: Elements at positions i and j have been exchanged
+        // Ergebnis: Elements at positions i and j have been exchanged
     }
 
     /**
@@ -504,15 +504,15 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         displayArray(testArray);
 
         // Verify sorted order
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Array correctly sorted" : "FAIL - Array not sorted"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Array correctly sorted" : "FAIL - Array not sorted"));
     }
 
     /**
@@ -531,15 +531,15 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         displayArray(testArray);
 
         // Verify still sorted
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Array remains sorted" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Array remains sorted" : "FAIL"));
     }
 
     /**
@@ -558,15 +558,15 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         displayArray(testArray);
 
         // Verify sorted
-        boolean isSorted = true;
+        boolean isSorted = wahr;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = false;
+                isSorted = falsch;
                 break;
             }
         }
 
-        System.out.println("Result: " + (isSorted ? "PASS - Worst case handled correctly" : "FAIL"));
+        System.out.println("Ergebnis: " + (isSorted ? "PASS - Worst case handled correctly" : "FAIL"));
     }
 
     /**
@@ -590,11 +590,11 @@ public class MarsRoverSorting_REFERENCE_ONLY {
 
         // Verify swap
         boolean swapCorrect = (testArray[1] == val3Before && testArray[3] == val1Before);
-        System.out.println("Result: " + (swapCorrect ? "PASS - Elements correctly swapped" : "FAIL"));
+        System.out.println("Ergebnis: " + (swapCorrect ? "PASS - Elements correctly swapped" : "FAIL"));
     }
 
     /**
-     * Runs all reference implementation tests.
+     * Runs all reference Implementierung tests.
      * Call this method to verify all critical behaviors.
      */
     public void runAllTests() {

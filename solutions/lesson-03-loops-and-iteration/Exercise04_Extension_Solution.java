@@ -1,5 +1,5 @@
 /**
- * Exercise 4: Grid Scan and Multi-Dimensional Data Collection - SOLUTION
+ * Übung 4: Grid Scan and Multi-Dimensional Data Collection - LÖSUNG
  *
  * This solution demonstrates nested loops for multi-dimensional operations.
  * Nested loops are essential for processing grid data, multi-day multi-sensor
@@ -13,7 +13,7 @@
  * - Accumulators in nested loop contexts
  * - Integration of all three lessons (variables, conditionals, loops)
  *
- * @author Mars Mission Programming Academy - Solution
+ * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
 public class Exercise04_Extension_Solution {
@@ -21,7 +21,7 @@ public class Exercise04_Extension_Solution {
     public static void main(String[] args) {
 
         // ===================================================================
-        // SECTION 1: MISSION HEADER
+        // ABSCHNITT 1: MISSION HEADER
         // ===================================================================
 
         System.out.println("[SOL 122] GEOLOGICAL SURVEY SYSTEM INITIATED");
@@ -37,22 +37,22 @@ public class Exercise04_Extension_Solution {
         System.out.println("------------------------------------------------");
         System.out.println("Scanning geological grid: 4 rows × 5 columns\n");
 
-        // [Exercise 4.1] Initialize counter for total scans
+        // [Übung 4.1] Initialize counter for total scans
         // WHY: Track how many grid positions we scan
         int totalScans = 0;
 
-        // [Exercise 4.2] Outer loop for rows
+        // [Übung 4.2] Outer loop for rows
         // WHY: Use descriptive name 'row' (not 'i') for clarity
         // This outer loop iterates 4 times (rows 1-4)
         for (int row = 1; row <= 4; row++) {
 
-            // [Exercise 4.3] Inner loop for columns
+            // [Übung 4.3] Inner loop for columns
             // WHY: Must use different variable name from outer loop!
             // Using 'col' (not 'row', not same as outer)
             // This inner loop iterates 5 times (columns 1-5) for EACH row
             for (int col = 1; col <= 5; col++) {
 
-                // [Exercise 4.4] Classify terrain and display scan message
+                // [Übung 4.4] Classify terrain and display scan message
                 // Simulate terrain detection based on position
                 String terrainType;
                 if ((row + col) % 3 == 0) {
@@ -66,7 +66,7 @@ public class Exercise04_Extension_Solution {
                 System.out.println("[SOL 122] Scanning position [" + row + "," + col + "]: " +
                                  terrainType + " terrain detected");
 
-                // [Exercise 4.5] Increment total scans counter
+                // [Übung 4.5] Increment total scans counter
                 // WHY: Each position scanned increases the count
                 // This executes 20 times total (4 rows × 5 columns)
                 totalScans++;
@@ -77,7 +77,7 @@ public class Exercise04_Extension_Solution {
         // End of outer loop (rows)
         // Outer loop has completed all 4 rows
 
-        // [Exercise 4.6] Display grid scan summary
+        // [Übung 4.6] Display grid scan summary
         // Verify nested loop worked correctly
         System.out.println("\n[SOL 122] Grid scan complete.");
         System.out.println("Total positions scanned: " + totalScans);
@@ -92,45 +92,45 @@ public class Exercise04_Extension_Solution {
         System.out.println("------------------------------------------------");
         System.out.println("Collecting 3 sensor readings per Sol for 7 Sols (Sol 123-129)...\n");
 
-        // [Exercise 4.7] Initialize counters for data collection
+        // [Übung 4.7] Initialize counters for data collection
         // WHY: Track total readings and interesting findings across all iterations
         int totalReadings = 0;
         int interestingFindings = 0;
 
-        // [Exercise 4.8] Outer loop for Sols (7 Sols: 123-129)
+        // [Übung 4.8] Outer loop for Sols (7 Sols: 123-129)
         // WHY: Process multiple days of data collection
         for (int sol = 123; sol <= 129; sol++) {
 
             // Display daily header for this Sol
             System.out.println("[SOL " + sol + "] Daily sensor collection:");
 
-            // [Exercise 4.9] Inner loop for sensors (3 sensors per Sol)
+            // [Übung 4.9] Inner loop for sensors (3 sensors per Sol)
             // WHY: Collect from multiple sensors each day
             // Must use different variable name from outer ('sensor', not 'sol')
             for (int sensor = 1; sensor <= 3; sensor++) {
 
-                // [Exercise 4.10] Generate sensor reading
+                // [Übung 4.10] Generate sensor reading
                 // Formula creates varied realistic readings
                 double reading = 25.0 + (sol * sensor % 15);
 
-                // [Exercise 4.11] Apply conditional logic to classify reading
+                // [Übung 4.11] Apply conditional logic to classify reading
                 // WHY: Identify which readings are interesting for follow-up
-                // This integrates Lesson 2 conditionals inside Lesson 3 nested loops!
+                // This integrates Lektion 2 conditionals inside Lektion 3 nested loops!
                 String classification;
                 if (reading > 35.0) {
                     classification = "INTERESTING";
-                    // [Exercise 4.12] Track interesting findings
+                    // [Übung 4.12] Track interesting findings
                     interestingFindings++;
                 } else {
                     classification = "NORMAL";
                 }
 
-                // [Exercise 4.13] Display per-sensor message with indentation
+                // [Übung 4.13] Display per-sensor message with indentation
                 // Two spaces for visual hierarchy (indent under daily header)
                 System.out.println("  [SOL " + sol + "] Sensor " + sensor + ": " +
                                  reading + " (" + classification + ")");
 
-                // [Exercise 4.13] Increment total readings counter
+                // [Übung 4.13] Increment total readings counter
                 // WHY: Track total across all Sols and all sensors
                 // This executes 21 times total (7 Sols × 3 sensors)
                 totalReadings++;
@@ -145,7 +145,7 @@ public class Exercise04_Extension_Solution {
         // All 7 Sols processed
 
         // ===================================================================
-        // SECTION 4: COMPREHENSIVE MISSION REPORT
+        // ABSCHNITT 4: COMPREHENSIVE MISSION REPORT
         // ===================================================================
 
         System.out.println("================================================");
@@ -153,13 +153,13 @@ public class Exercise04_Extension_Solution {
         System.out.println("================================================");
         System.out.println();
 
-        // [Exercise 4.14] Display PART A statistics
+        // [Übung 4.14] Display PART A statistics
         System.out.println("PART A - Grid Survey Results:");
         System.out.println("  Total positions scanned: " + totalScans);
         System.out.println("  Grid dimensions: 4 rows × 5 columns");
         System.out.println();
 
-        // [Exercise 4.15] Display PART B statistics and calculate percentage
+        // [Übung 4.15] Display PART B statistics and calculate percentage
         // Calculate what percentage of readings were interesting
         // WHY: Use (double)totalReadings to force double division
         double interestingPercent = (interestingFindings / (double)totalReadings) * 100;
@@ -172,7 +172,7 @@ public class Exercise04_Extension_Solution {
                          " (" + String.format("%.1f", interestingPercent) + "%)");
         System.out.println();
 
-        // [Exercise 4.16] Generate mission recommendations
+        // [Übung 4.16] Generate mission recommendations
         // Based on data analysis, provide actionable recommendations
         if (interestingPercent > 30.0) {
             System.out.println("RECOMMENDATION: High percentage of interesting findings");
@@ -186,19 +186,19 @@ public class Exercise04_Extension_Solution {
         }
 
         // ===================================================================
-        // SECTION 5: MISSION STATUS
+        // ABSCHNITT 5: MISSION STATUS
         // ===================================================================
 
         System.out.println();
         System.out.println("================================================");
-        System.out.println("[SOL 129] MISSION STATUS: GEOLOGICAL SURVEY COMPLETE");
+        System.out.println("[SOL 129] MISSIONSSTATUS: GEOLOGICAL SURVEY COMPLETE");
         System.out.println("All systems nominal. Rover ready for next mission phase.");
         System.out.println("================================================");
     }
 }
 
 /*
- * SOLUTION NOTES:
+ * LÖSUNG NOTES:
  * ===============
  *
  * Nested Loop Execution Order (Part A - Grid Scan):
@@ -262,7 +262,7 @@ public class Exercise04_Extension_Solution {
  *    - Classifies each individual reading
  *    - Increments interestingFindings counter conditionally
  *
- * Common Mistakes Avoided:
+ * Häufige Fehler vermieden:
  *
  * 1. ✅ Used different variable names (row/col, sol/sensor)
  * 2. ✅ Calculated total iterations correctly (outer × inner)
@@ -274,17 +274,17 @@ public class Exercise04_Extension_Solution {
  *
  * Integration of All Three Lessons:
  *
- * Lesson 1 (Variables):
+ * Lektion 1 (Variables):
  * - int totalScans, totalReadings, interestingFindings (counters)
  * - double reading, interestingPercent (sensor data and statistics)
  * - String terrainType, classification (categorization)
  *
- * Lesson 2 (Conditionals):
+ * Lektion 2 (Conditionals):
  * - if/else-if/else to classify terrain types
  * - if/else to classify sensor readings as interesting
  * - if/else-if/else for recommendations based on percentage
  *
- * Lesson 3 (Loops):
+ * Lektion 3 (Loops):
  * - Outer and inner for loops in Part A
  * - Nested for loops with different iteration counts in Part B
  * - Accumulator pattern across multiple dimensions
@@ -296,7 +296,7 @@ public class Exercise04_Extension_Solution {
  * - Percentage calculation should be accurate
  * - All loops should terminate properly
  *
- * Alternative Approaches:
+ * Alternative Ansätze:
  * - Could use 0-based indexing (row: 0-3, col: 0-4)
  * - Could separate Parts A and B into different methods (future lesson)
  * - Could use different terrain classification logic
