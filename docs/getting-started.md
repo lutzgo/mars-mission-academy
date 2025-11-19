@@ -421,7 +421,7 @@ Once you've completed Lesson 1, you'll be ready for Lesson 2: Conditionals and D
 
 If you encounter issues not covered here:
 
-1. Check the **[Troubleshooting Guide](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)** for common problems
+1. Check the **[Troubleshooting Guide](troubleshooting.md)** for common problems
 2. Review the lesson-specific README in each lesson folder
 3. Consult the BlueJ documentation at [www.bluej.org](https://www.bluej.org)
 
@@ -429,4 +429,4 @@ If you encounter issues not covered here:
 
 **Ready to start coding? Head to Lesson 1!**
 
-[Go to Lesson 1 README](/home/lgo/Pictures/Algorithmen/lessons/lesson-01-variables-and-sensor-data/README.md)
+[Go to Lesson 1 README](../lessons/lesson-01-variables-and-sensor-data/README.md)

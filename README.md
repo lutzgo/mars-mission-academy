@@ -57,7 +57,7 @@ cd Algorithmen
 4. Click **Open**
 5. The lesson files will appear in BlueJ's class diagram
 
-For detailed setup instructions, see **[Getting Started Guide](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)**.
+For detailed setup instructions, see **[Getting Started Guide](docs/getting-started.md)**.
 
 ## Curriculum Overview
 
@@ -75,7 +75,7 @@ Learn the fundamentals of variables and data types by processing Mars rover sens
 - String concatenation and output formatting
 - Data precision in scientific computing
 
-**Start Here:** [Lesson 1 README](/home/lgo/Pictures/Algorithmen/lessons/lesson-01-variables-and-sensor-data/README.md)
+**Start Here:** [Lesson 1 README](lessons/lesson-01-variables-and-sensor-data/README.md)
 
 ### Lesson 2: Conditionals and Decision Making
 **Status:** Coming Soon
@@ -167,8 +167,8 @@ All materials are self-contained and documented for independent student use, but
 
 ## Additional Resources
 
-- **Getting Started Guide:** [docs/getting-started.md](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)
-- **Troubleshooting Guide:** [docs/troubleshooting.md](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)
+- **Getting Started Guide:** [docs/getting-started.md](docs/getting-started.md)
+- **Troubleshooting Guide:** [docs/troubleshooting.md](docs/troubleshooting.md)
 - **Algorithmen.pdf:** Reference textbook included in `assets/` folder
 - **BlueJ Documentation:** [www.bluej.org/doc/documentation.html](https://www.bluej.org/doc/documentation.html)
 - **Java Tutorials:** [Oracle Java Tutorials](https://docs.oracle.com/javase/tutorial/)
@@ -177,8 +177,8 @@ All materials are self-contained and documented for independent student use, but
 
 Encountering issues? Have suggestions for improvements?
 
-1. Check the **[Troubleshooting Guide](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)** for common issues
-2. Review the **[Getting Started Guide](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)** for setup help
+1. Check the **[Troubleshooting Guide](docs/troubleshooting.md)** for common issues
+2. Review the **[Getting Started Guide](docs/getting-started.md)** for setup help
 3. Check lesson-specific README files for lesson-related questions
 
 ## Project Status
@@ -204,9 +204,9 @@ This educational project is designed to make programming accessible and engaging
 
 ## Quick Links
 
-- [Start with Lesson 1](/home/lgo/Pictures/Algorithmen/lessons/lesson-01-variables-and-sensor-data/README.md)
-- [Getting Started Guide](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)
-- [Troubleshooting](/home/lgo/Pictures/Algorithmen/docs/troubleshooting.md)
+- [Start with Lesson 1](lessons/lesson-01-variables-and-sensor-data/README.md)
+- [Getting Started Guide](docs/getting-started.md)
+- [Troubleshooting](docs/troubleshooting.md)
 
 **Ready to begin your Mars mission? Start with Lesson 1!**
 

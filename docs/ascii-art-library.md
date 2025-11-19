@@ -740,7 +740,7 @@ Based on current usage patterns, consider adding:
 
 **End of ASCII Art Library**
 
-For style guide and implementation standards, see `/home/lgo/Pictures/Algorithmen/ASCII_ART_GUIDE.txt`
+For style guide and implementation standards, see `../ASCII_ART_GUIDE.txt`
 
 **Library Version:** 1.1
 **Last Updated:** November 12, 2025

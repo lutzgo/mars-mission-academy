@@ -566,7 +566,7 @@ public class Exercise01
 If you encounter an error that's not covered in this guide:
 
 1. **Copy the exact error message** - you can search for it online
-2. **Check the Getting Started guide** for setup-related issues: [docs/getting-started.md](/home/lgo/Pictures/Algorithmen/docs/getting-started.md)
+2. **Check the Getting Started guide** for setup-related issues: [docs/getting-started.md](getting-started.md)
 3. **Review the lesson README** for lesson-specific tips
 4. **Look at the solution file** to see the correct approach (but only after trying yourself!)
 5. **Search online:** Many Java errors have been encountered before - search engines can help!
