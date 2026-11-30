@@ -21,12 +21,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class MarsRoverSearching_Lösung {
+public class MarsRoverSearching_Solution {
 
     public static void main(String[] args) {
         System.out.println("=== MARS ROVER SEARCHING - COMPLETE SOLUTION ===\n");
 
-        MarsRoverSearching_Lösung mission = new MarsRoverSearching_Lösung();
+        MarsRoverSearching_Solution mission = new MarsRoverSearching_Solution();
         mission.demonstrateAllSearchConcepts();
 
         System.out.println("\n=== Complete Lösung Implementierung Finished ===");
@@ -204,12 +204,12 @@ public class MarsRoverSearching_Lösung {
         for (int i = 0; i < array.length; i++) {
             if (array[i] == target) {
                 // WHY return wahr: Found it, existence confirmed
-                return wahr;
+                return true;
             }
         }
 
         // WHY return falsch: Not found after checking all elements
-        return falsch;
+        return false;
     }
 
     /**
@@ -471,9 +471,9 @@ public class MarsRoverSearching_Lösung {
 
         int target = 1045;
         System.out.println("Suche for " + target + " (which IS in the array at index 3)");
-        int Ergebnis = binarySearch(unsortedData, target);
+        int result = binarySearch(unsortedData, target);
 
-        if (Ergebnis == -1) {
+        if (result == -1) {
             System.out.println("  Ergebnis: NOT FOUND (returned -1)");
             System.out.println();
             System.out.println("WHY IT FAILED:");
@@ -488,7 +488,7 @@ public class MarsRoverSearching_Lösung {
             System.out.println("  If unsorted, use linear search instead");
             System.out.println("  Or sort the data first (Lesson 7)");
         } else {
-            System.out.println("  Ergebnis: Found at index " + Ergebnis + " (got lucky this time!)");
+            System.out.println("  Ergebnis: Found at index " + result + " (got lucky this time!)");
             System.out.println("  WARNUNG: Ergebnis is unreliable on unsorted data");
             System.out.println("  Different targets may produce different (wrong) Ergebniss");
         }
@@ -532,14 +532,14 @@ public class MarsRoverSearching_Lösung {
 
         // Demonstrate smart search with sorted data
         System.out.println("Test 1: Search sorted IDs for 1067");
-        int Ergebnis1 = smartSearch(sortedEquipmentIDs, 1067, wahr);
-        System.out.println("  Ergebnis: " + (Ergebnis1 != -1 ? "Found at index " + Ergebnis1 : "Not found"));
+        int result1 = smartSearch(sortedEquipmentIDs, 1067, true);
+        System.out.println("  Ergebnis: " + (result1 != -1 ? "Found at index " + result1 : "Not found"));
         System.out.println();
 
         // Demonstrate smart search with unsorted data
         System.out.println("Test 2: Search unsorted codes for 6789");
-        int Ergebnis2 = smartSearch(unsortedEquipmentCodes, 6789, falsch);
-        System.out.println("  Ergebnis: " + (Ergebnis2 != -1 ? "Found at index " + Ergebnis2 : "Not found"));
+        int result2 = smartSearch(unsortedEquipmentCodes, 6789, false);
+        System.out.println("  Ergebnis: " + (result2 != -1 ? "Found at index " + result2 : "Not found"));
         System.out.println();
 
         // Demonstrate why index-based returns are most flexible
@@ -656,7 +656,7 @@ public class MarsRoverSearching_Lösung {
         System.out.println("  - Radiation below 0.4 mSv/h");
         System.out.println("  - Power above 600 kWh\n");
 
-        int safeSolZähle = 0;
+        int safeSolCount = 0;
 
         // WHY single loop: Efficient - check all arrays in one pass
         for (int sol = 0; sol < temperatures.length; sol++) {

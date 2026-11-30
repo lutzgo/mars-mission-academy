@@ -16,7 +16,7 @@
  * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
-public class Exercise02_Lösung {
+public class Exercise02_Solution {
 
     public static void main(String[] args) {
 
@@ -126,7 +126,7 @@ public class Exercise02_Lösung {
         // [Übung 2.7] Zähle Sols where BOTH thresholds exceeded
         // WHY standard for? Need parallel Array-Zugriff with same index!
         // Integration: ARRAYS + CONDITIONALS (Lesson 2) with && operator
-        int highReadingZähle = 0;
+        int highReadingCount = 0;
 
         for (int i = 0; i < temperatures.length; i++) {
             if (temperatures[i] > -40.0 && radiationLevels[i] > 0.30) {

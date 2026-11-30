@@ -504,10 +504,10 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         displayArray(testArray);
 
         // Verify sorted order
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -531,10 +531,10 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         displayArray(testArray);
 
         // Verify still sorted
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -558,10 +558,10 @@ public class MarsRoverSorting_REFERENCE_ONLY {
         displayArray(testArray);
 
         // Verify sorted
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }

@@ -27,11 +27,11 @@ public class MarsRoverDecisions_Solution {
         // ABSCHNITT 1: SENSOR DATA AND MISSION PARAMETERS
         // ===================================================================
 
-        double Temperatur = -45.8;
-        double Druck = 610.2;
+        double temperature = -45.8;
+        double pressure = 610.2;
         double radiation = 0.28;
 
-        int Batterie = 65;
+        int battery = 65;
         boolean isCharging = false;
 
         boolean obstacleLeft = false;
@@ -52,21 +52,21 @@ public class MarsRoverDecisions_Solution {
 
         System.out.println("--- SAFETY CHECKS (Basic If Statements) ---");
 
-        if (Temperatur < -60) {
-            System.out.println("WARNUNG: Extreme Kälte erkannt - Temperature: " + Temperatur + " C");
+        if (temperature < -60) {
+            System.out.println("WARNUNG: Extreme Kälte erkannt - Temperature: " + temperature + " C");
             System.out.println("  → Risk of equipment damage. Activating heaters.");
         }
 
-        if (Temperatur > 20) {
-            System.out.println("WARNUNG: Ungewöhnliche Hitze erkannt - Temperature: " + Temperatur + " C");
+        if (temperature > 20) {
+            System.out.println("WARNUNG: Ungewöhnliche Hitze erkannt - Temperature: " + temperature + " C");
         }
 
-        if (Batterie < 10) {
-            System.out.println("CRITICAL: Battery critically low - " + Batterie + "%");
+        if (battery < 10) {
+            System.out.println("CRITICAL: Battery critically low - " + battery + "%");
             System.out.println("  → Entering safe mode immediately");
         }
 
-        if (Batterie == 100) {
+        if (battery == 100) {
             System.out.println("STATUS: Batterie vollständig geladen - 100%");
         }
 
@@ -83,15 +83,15 @@ public class MarsRoverDecisions_Solution {
 
         System.out.println("--- POWER MANAGEMENT (if-else with &&) ---");
 
-        if (Batterie < 20 && !isCharging) {
+        if (battery < 20 && !isCharging) {
             System.out.println("Decision Log: Battery below 20% and not charging");
             System.out.println("  → ENTERING POWER CONSERVATION MODE");
         } else {
-            System.out.println("Decision Log: Power systems normal - " + Batterie + "%");
+            System.out.println("Decision Log: Power systems normal - " + battery + "%");
             System.out.println("  → Normal operations continuing");
         }
 
-        if (Batterie > 80 && Temperatur > -30) {
+        if (battery > 80 && temperature > -30) {
             System.out.println("Decision Log: Battery and Temperatur optimal");
             System.out.println("  → HIGH-ENERGY EXPERIMENTS AUTHORIZED");
         } else {
@@ -130,13 +130,13 @@ public class MarsRoverDecisions_Solution {
 
         System.out.println();
         System.out.println("Temperature Classification:");
-        if (Temperatur < -60) {
+        if (temperature < -60) {
             System.out.println("  → EXTREME COLD (< -60 C)");
-        } else if (Temperatur < -40) {
-            System.out.println("  → Very Cold (-60 to -40 C) - Current: " + Temperatur + " C");
-        } else if (Temperatur < -20) {
-            System.out.println("  → Cold (-40 to -20 C) - Current: " + Temperatur + " C");
-        } else if (Temperatur < 0) {
+        } else if (temperature < -40) {
+            System.out.println("  → Very Cold (-60 to -40 C) - Current: " + temperature + " C");
+        } else if (temperature < -20) {
+            System.out.println("  → Cold (-40 to -20 C) - Current: " + temperature + " C");
+        } else if (temperature < 0) {
             System.out.println("  → Moderate Cold (-20 to 0 C)");
         } else {
             System.out.println("  → Above Freezing (> 0 C)");
@@ -153,11 +153,11 @@ public class MarsRoverDecisions_Solution {
         System.out.println("Evaluating conditions for geological sample collection...");
         System.out.println();
 
-        if (Batterie > 50) {
-            System.out.println("✓ Battery Check: " + Batterie + "% - PASS (Sufficient for operations)");
+        if (battery > 50) {
+            System.out.println("✓ Battery Check: " + battery + "% - PASS (Sufficient for operations)");
 
-            if (Temperatur > -40 && Temperatur < 10) {
-                System.out.println("✓ Temperature Check: " + Temperatur + " C - PASS (Within operating range)");
+            if (temperature > -40 && temperature < 10) {
+                System.out.println("✓ Temperature Check: " + temperature + " C - PASS (Within operating range)");
 
                 if (terrainStable && !hazardDetected) {
                     System.out.println("✓ Terrain Stability: STABLE - PASS");
@@ -192,7 +192,7 @@ public class MarsRoverDecisions_Solution {
                 }
 
             } else {
-                System.out.println("✗ Temperature Check: " + Temperatur + " C - FAIL");
+                System.out.println("✗ Temperature Check: " + temperature + " C - FAIL");
                 System.out.println("  (Operating range: -40 to 10 C)");
                 System.out.println();
                 System.out.println("DECISION: Temperature out of safe operating range");
@@ -200,7 +200,7 @@ public class MarsRoverDecisions_Solution {
             }
 
         } else {
-            System.out.println("✗ Battery Check: " + Batterie + "% - FAIL (Minimum 50% required)");
+            System.out.println("✗ Battery Check: " + battery + "% - FAIL (Minimum 50% required)");
             System.out.println();
             System.out.println("DECISION: Insufficient Batterie for sample collection");
             System.out.println("→ Returning to charging station");
@@ -215,7 +215,7 @@ public class MarsRoverDecisions_Solution {
 
         System.out.println("--- MISSION READINESS ASSESSMENT (Complex Logic) ---");
 
-        if ((Batterie > 30 && Temperatur > -50) || (isCharging && !hazardDetected)) {
+        if ((battery > 30 && temperature > -50) || (isCharging && !hazardDetected)) {
             System.out.println("Mission Status: OPERATIONAL");
             System.out.println("  → Rover systems ready for Mission tasks");
         } else {
@@ -224,7 +224,7 @@ public class MarsRoverDecisions_Solution {
         }
 
         boolean emergencyMode = false;
-        if (Batterie < 15 || radiation > 0.5 || Temperatur < -70) {
+        if (battery < 15 || radiation > 0.5 || temperature < -70) {
             emergencyMode = true;
             System.out.println("⚠️  EMERGENCY PROTOCOLS ACTIVATED");
             System.out.println("  → Returning to safe location");

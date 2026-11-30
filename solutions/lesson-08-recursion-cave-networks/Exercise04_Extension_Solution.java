@@ -19,7 +19,7 @@
  * @author Mars Mission Programming Academy
  * @version 1.0 - LÖSUNG
  */
-public class Exercise04_Extension_Lösung {
+public class Exercise04_Extension_Solution {
 
     // Pivot strategy selection
     private String pivotStrategy = "MIDDLE";  // Options: FIRST, LAST, MIDDLE, RANDOM
@@ -28,7 +28,7 @@ public class Exercise04_Extension_Lösung {
         System.out.println("[SOL 352] RESOURCE PRIORITIZATION - Quick Sort");
         System.out.println("================================================");
 
-        Exercise04_Extension_Lösung mission = new Exercise04_Extension_Lösung();
+        Exercise04_Extension_Solution mission = new Exercise04_Extension_Solution();
 
         // Resource priorities (unsorted)
         int[] resourcePriorities = {42, 89, 15, 73, 28, 91, 55, 34, 67};
@@ -635,10 +635,10 @@ public class Exercise04_Extension_Lösung {
     private boolean checkSorted(int[] array) {
         for (int i = 0; i < array.length - 1; i++) {
             if (array[i] > array[i + 1]) {
-                return falsch;
+                return false;
             }
         }
-        return wahr;
+        return true;
     }
 
     /**

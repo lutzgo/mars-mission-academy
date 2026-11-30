@@ -11,13 +11,13 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise02_Lösung {
+public class Exercise02_Solution {
 
     public static void main(String[] args) {
         System.out.println("[SOL 179] ROVER DISTANCE ANALYSIS - INITIATED");
         System.out.println("================================================\n");
 
-        Exercise02_Lösung rover = new Exercise02_Lösung();
+        Exercise02_Solution rover = new Exercise02_Solution();
         rover.displayDistanceReport();
 
         System.out.println("\n================================================");
@@ -99,8 +99,8 @@ public class Exercise02_Lösung {
      * @param Meter Distance in Meter
      * @return Distance in kilometers
      */
-    public double convertMetersToKilometers(double Meter) {
-        return Meter / 1000.0;
+    public double convertMetersToKilometers(double meters) {
+        return meters / 1000.0;
     }
 
     /**

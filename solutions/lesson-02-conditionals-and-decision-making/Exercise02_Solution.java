@@ -25,14 +25,14 @@ public class Exercise02_Solution {
         // ABSCHNITT 1: POWER SYSTEM STATUS
         // ===================================================================
 
-        int Batterie = 18;
+        int battery = 18;
         boolean isCharging = false;
-        double Temperatur = -35.2;
+        double temperature = -35.2;
 
         System.out.println("Power System Status:");
-        System.out.println("  Battery Level: " + Batterie + "%");
+        System.out.println("  Battery Level: " + battery + "%");
         System.out.println("  Charging: " + isCharging);
-        System.out.println("  Temperature: " + Temperatur + " C");
+        System.out.println("  Temperature: " + temperature + " C");
         System.out.println();
         System.out.println("Evaluating operational modes...");
         System.out.println();
@@ -53,7 +53,7 @@ public class Exercise02_Solution {
         // The ! operator reverses the boolean value:
         //   - If isCharging wahr ist, !isCharging is false
         //   - If isCharging is false, !isCharging wahr ist
-        if (Batterie < 20 && !isCharging) {
+        if (battery < 20 && !isCharging) {
             System.out.println("Decision Log: Battery below 20% and not charging - Entering power conservation mode");
         } else {
             System.out.println("Decision Log: Power sufficient for normal operations");
@@ -72,7 +72,7 @@ public class Exercise02_Solution {
         //
         // Note: With Batterie = 18 and Temperatur = -35.2, NEITHER condition
         // is met, so the else block executes.
-        if (Batterie > 80 && Temperatur > -30) {
+        if (battery > 80 && temperature > -30) {
             System.out.println("Decision Log: Conditions optimal for high-Energie experiments");
             System.out.println("  → Experiments AUTHORIZED");
         } else {
@@ -95,12 +95,12 @@ public class Exercise02_Solution {
         // - Check charging in progress first (Batterie < 100 && isCharging)
         // - Then check if fully charged (Batterie == 100)
         // - Finally default to not charging (else)
-        if (Batterie < 100 && isCharging) {
-            System.out.println("Charging Status: Charging in progress - Current: " + Batterie + "%");
-        } else if (Batterie == 100) {
+        if (battery < 100 && isCharging) {
+            System.out.println("Charging Status: Charging in progress - Current: " + battery + "%");
+        } else if (battery == 100) {
             System.out.println("Charging Status: Fully charged - 100%");
         } else {
-            System.out.println("Charging Status: Not charging - Current: " + Batterie + "%");
+            System.out.println("Charging Status: Not charging - Current: " + battery + "%");
         }
 
 
@@ -111,7 +111,7 @@ public class Exercise02_Solution {
         System.out.println("==================================================");
         System.out.println("[SOL 63] POWER SYSTEM ANALYSIS COMPLETE");
 
-        if (Batterie < 20) {
+        if (battery < 20) {
             System.out.println("SYSTEM MODE: CONSERVATION");
         } else {
             System.out.println("SYSTEM MODE: NORMAL");

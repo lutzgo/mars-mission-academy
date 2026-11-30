@@ -338,10 +338,10 @@ public class Exercise03 {
         displayArray(testArray);
 
         // Verify sorted order
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -364,10 +364,10 @@ public class Exercise03 {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -392,11 +392,11 @@ public class Exercise03 {
 
         // Search for value
         double target = 43.6;
-        int Ergebnis = binarySearch(testArray, target);
+        int result = binarySearch(testArray, target);
 
         System.out.println("Suche for: " + target);
-        System.out.println("Ergebnis: " + (Ergebnis != -1 ? "Found at index " + Ergebnis : "Not found"));
-        System.out.println("Test: " + (Ergebnis == 4 ? "PASS - Binary search works after sorting" : "FAIL"));
+        System.out.println("Ergebnis: " + (result != -1 ? "Found at index " + result : "Not found"));
+        System.out.println("Test: " + (result == 4 ? "PASS - Binary search works after sorting" : "FAIL"));
     }
 
     /**
@@ -414,10 +414,10 @@ public class Exercise03 {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }

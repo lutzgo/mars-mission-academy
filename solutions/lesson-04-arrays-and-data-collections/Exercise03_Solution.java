@@ -14,7 +14,7 @@
  * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
-public class Exercise03_Lösung {
+public class Exercise03_Solution {
 
     public static void main(String[] args) {
 
@@ -41,7 +41,7 @@ public class Exercise03_Lösung {
 
         // [Übung 3.1] Zähle Messwerte above -35°C
         // WARUM: Demonstriert ARRAYS + CONDITIONALS integration
-        int highTempZähle = 0;
+        int highTempCount = 0;
 
         for (int i = 0; i < sensorReadings.length; i++) {
             if (sensorReadings[i] > -35.0) {
@@ -49,8 +49,8 @@ public class Exercise03_Lösung {
             }
         }
 
-        double highTempPercent = (highTempZähle * 100.0) / sensorReadings.length;
-        System.out.println("Readings above -35°C: " + highTempZähle +
+        double highTempPercent = (highTempCount * 100.0) / sensorReadings.length;
+        System.out.println("Readings above -35°C: " + highTempCount +
                            " (" + (int)highTempPercent + "%)");
 
         // ===================================================================
@@ -59,7 +59,7 @@ public class Exercise03_Lösung {
 
         // [Übung 3.2] Zähle Messwerte below -50°C
         // WARUM: Shows same pattern with different threshold
-        int extremeColdZähle = 0;
+        int extremeColdCount = 0;
 
         for (int i = 0; i < sensorReadings.length; i++) {
             if (sensorReadings[i] < -50.0) {
@@ -67,8 +67,8 @@ public class Exercise03_Lösung {
             }
         }
 
-        double extremeColdPercent = (extremeColdZähle * 100.0) / sensorReadings.length;
-        System.out.println("Readings below -50°C: " + extremeColdZähle +
+        double extremeColdPercent = (extremeColdCount * 100.0) / sensorReadings.length;
+        System.out.println("Readings below -50°C: " + extremeColdCount +
                            " (" + (int)extremeColdPercent + "%)");
 
         // ===================================================================
@@ -78,12 +78,12 @@ public class Exercise03_Lösung {
         // [Übung 3.3] Linear search for first Messwert > -33°C
         // WHY Boolean-Flag? Distinguish "found" from "not found"
         // WHY break? Efficiency - stop after first occurrence
-        boolean found = falsch;
+        boolean found = false;
         int foundIndex = -1;
 
         for (int i = 0; i < sensorReadings.length; i++) {
             if (sensorReadings[i] > -33.0) {
-                found = wahr;
+                found = true;
                 foundIndex = i;
                 break;  // CRITICAL: Stop searching after first match!
             }
@@ -106,7 +106,7 @@ public class Exercise03_Lösung {
         // WHY two variables? Need both sum AND count for filtered average!
         // Can't use total array length - we're filtering!
         double filteredSum = 0.0;
-        int filteredZähle = 0;
+        int filteredCount = 0;
 
         for (int i = 0; i < sensorReadings.length; i++) {
             if (sensorReadings[i] >= -45.0 && sensorReadings[i] <= -40.0) {
@@ -115,11 +115,11 @@ public class Exercise03_Lösung {
             }
         }
 
-        if (filteredZähle > 0) {
+        if (filteredCount > 0) {
             double filteredAvg = filteredSum / filteredCount;
             System.out.println("Average of filtered Messwerte (-45 to -40): " +
                                String.format("%.1f", filteredAvg) + " °C");
-            System.out.println("  (Based on " + filteredZähle + " Messwerte)");
+            System.out.println("  (Based on " + filteredCount + " Messwerte)");
         } else {
             System.out.println("No Messwerte in filtered range");
         }
@@ -131,7 +131,7 @@ public class Exercise03_Lösung {
         // [Übung 3.5] Multi-criteria filtering
         // WARUM: Shows combining VALUE criteria with POSITION criteria
         // Criteria: temp < -48°C AND index in first half
-        int multiCriteriaZähle = 0;
+        int multiCriteriaCount = 0;
 
         for (int i = 0; i < sensorReadings.length; i++) {
             if (sensorReadings[i] < -48.0 && i < sensorReadings.length / 2) {
@@ -140,7 +140,7 @@ public class Exercise03_Lösung {
         }
 
         System.out.println("Multi-criteria matches (< -48°C AND first half): " +
-                           multiCriteriaZähle + " Sols");
+                           multiCriteriaCount + " Sols");
 
         // ===================================================================
         // ABSCHNITT 7: COMPREHENSIVE DIAGNOSTIC REPORT
@@ -151,9 +151,9 @@ public class Exercise03_Lösung {
         System.out.println("================================================");
         System.out.println("[SOL 164] DIAGNOSTIC REPORT:");
         System.out.println("  Total Messwerte processed: " + sensorReadings.length);
-        System.out.println("  Readings above -35°C: " + highTempZähle +
+        System.out.println("  Readings above -35°C: " + highTempCount +
                            " (" + (int)highTempPercent + "%)");
-        System.out.println("  Readings below -50°C: " + extremeColdZähle +
+        System.out.println("  Readings below -50°C: " + extremeColdCount +
                            " (" + (int)extremeColdPercent + "%)");
 
         if (found) {
@@ -162,12 +162,12 @@ public class Exercise03_Lösung {
             System.out.println("  First critical Messwert: None found");
         }
 
-        if (filteredZähle > 0) {
+        if (filteredCount > 0) {
             System.out.println("  Average of filtered Messwerte (-45 to -40): " +
                                String.format("%.1f", filteredSum / filteredCount) + " °C");
         }
 
-        System.out.println("  Multi-criteria matches: " + multiCriteriaZähle + " Sols");
+        System.out.println("  Multi-criteria matches: " + multiCriteriaCount + " Sols");
         System.out.println("================================================");
         System.out.println("[SOL 164] MISSIONSSTATUS: Extended Analyse vollständig");
     }

@@ -79,7 +79,7 @@
  *   - Easy to add new equipment types without changing MissionControl
  */
 
-public class Exercise03 {
+public class Exercise03_Solution {
 
     /**
      * TODO 3.1: Make MissionEquipment abstract with abstract method

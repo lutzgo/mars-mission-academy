@@ -71,12 +71,6 @@ Teste dein konzeptionelles Verständnis mit den Reflexionsfragen am Ende dieses 
 
 /\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
 
-## Verweis auf Algorithmen.pdf
-
-> **Verweis:** Diese Lektion entspricht den Abschnitten 2.1-2.3 in Algorithmen.pdf und behandelt Variablen und grundlegende Datentypen. Verwende das PDF als ergänzende Ressource, um die hier präsentierten Konzepte zu vertiefen.
-
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-
 ## Variablen und Datentypen verstehen
 
 ### Was sind Variablen?
@@ -719,8 +713,7 @@ Diese grundlegenden Fähigkeiten sind für alle Programmierung essenziell. Jede 
 2. **Überprüfe die erwartete Ausgabe** - Vergleiche deine Ausgabe mit dem, was gezeigt wird
 3. **Überprüfe das Codebeispiel** - Schau dir an, wie MarsRoverSensors_REFERENCE_ONLY.java es macht
 4. **Experimentiere und beobachte** - Probiere verschiedene Werte aus und schau, was passiert
-5. **Konsultiere Algorithmen.pdf** - Abschnitte 2.1-2.3 bieten zusätzliche Erklärungen
-6. **Überprüfe den Fehlerbehebungsleitfaden** - Siehe `/docs/troubleshooting.md` für häufige Probleme
+5. **Überprüfe den Fehlerbehebungsleitfaden** - Siehe `/docs/troubleshooting.md` für häufige Probleme
 
 **Häufige Probleme:**
 - **Fehler "Cannot find symbol"** - Du hast vergessen, die Variable zu deklarieren, oder sie falsch geschrieben

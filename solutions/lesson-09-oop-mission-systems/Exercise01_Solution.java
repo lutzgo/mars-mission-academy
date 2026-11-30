@@ -57,7 +57,7 @@
  * [SOL 380] MISSIONSSTATUS: Rover-Klasse entworfen und getestet
  */
 
-public class Exercise01 {
+public class Exercise01_Solution {
 
     /**
      * Rover-Klasse - Repräsentiert einen Mars-Explorationsrover mit Sensordaten

@@ -23,7 +23,7 @@
  * Part 3: Testing and demonstrations
  */
 
-public class MarsRoverOOP_REFERENCE_ONLY {
+public class MarsRoverOOP_Solution {
 
     // ============================================================================
     // PART 1: MISSION EQUIPMENT HIERARCHY

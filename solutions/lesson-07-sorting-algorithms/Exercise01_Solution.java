@@ -17,12 +17,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise01_Lösung {
+public class Exercise01_Solution {
 
     public static void main(String[] args) {
         System.out.println("=== TASK PRIORITY SORTING - BUBBLE SORT ===\n");
 
-        Exercise01_Lösung mission = new Exercise01_Lösung();
+        Exercise01_Solution mission = new Exercise01_Solution();
 
         int[] taskUrgencies = {42, 89, 61, 105, 73, 58};
 
@@ -162,10 +162,10 @@ public class Exercise01_Lösung {
         bubbleSort(testArray);
         System.out.print("Sorted: ");
         displayArray(testArray);
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -194,10 +194,10 @@ public class Exercise01_Lösung {
         bubbleSort(testArray);
         System.out.print("Sorted: ");
         displayArray(testArray);
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -212,10 +212,10 @@ public class Exercise01_Lösung {
         bubbleSort(testArray);
         System.out.print("Sorted: ");
         displayArray(testArray);
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }

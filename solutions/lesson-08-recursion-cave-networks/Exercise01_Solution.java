@@ -18,7 +18,7 @@
  * @author Mars Mission Programming Academy
  * @version 1.0 - LÖSUNG
  */
-public class Exercise01_Lösung {
+public class Exercise01_Solution {
 
     // Static counter for call stack visualization depth tracking
     private static int callDepth = 0;
@@ -28,12 +28,12 @@ public class Exercise01_Lösung {
         System.out.println("================================================");
         System.out.println("Mission: Measuring cave depth using recursive layer counting\n");
 
-        Exercise01_Lösung mission = new Exercise01_Lösung();
+        Exercise01_Solution mission = new Exercise01_Solution();
 
         // Test factorial with cave layer metaphor
         System.out.println("[SOL 308] Calculating depth for 5 layers...");
-        int factorialErgebnis = mission.factorial(5);
-        System.out.println("\nFactorial(5) = " + factorialErgebnis + " total depth units\n");
+        int factorialResult = mission.factorial(5);
+        System.out.println("\nFactorial(5) = " + factorialResult + " total depth units\n");
 
         // Test Fibonacci with energy pattern metaphor
         System.out.println("[SOL 315] Calculating energy patterns (Fibonacci)...");
@@ -106,11 +106,11 @@ public class Exercise01_Lösung {
 
         // SOLUTION TODO 1.2: Recursive case Implementierung
         // Multiply current depth by Ergebnis from deeper layer
-        int Ergebnis = depth * factorial(depth - 1);
+        int result = depth * factorial(depth - 1);
 
         callDepth--;
-        displayCallStack("factorial(" + depth + "): " + Ergebnis, callDepth, "RETURNING");
-        return Ergebnis;
+        displayCallStack("factorial(" + depth + "): " + result, callDepth, "RETURNING");
+        return result;
     }
 
     /**
@@ -211,9 +211,9 @@ public class Exercise01_Lösung {
      */
     public void testFactorialZero() {
         System.out.println("\n=== TEST 1: Factorial(0) - Edge Case ===");
-        int Ergebnis = factorial(0);
-        System.out.println("Ergebnis: " + Ergebnis);
-        boolean pass = (Ergebnis == 1);
+        int result = factorial(0);
+        System.out.println("Ergebnis: " + result);
+        boolean pass = (result == 1);
         System.out.println("Status: " + (pass ? "PASS - Base case correct" : "FAIL - Expected 1"));
     }
 
@@ -222,9 +222,9 @@ public class Exercise01_Lösung {
      */
     public void testFactorialOne() {
         System.out.println("\n=== TEST 2: Factorial(1) - Edge Case ===");
-        int Ergebnis = factorial(1);
-        System.out.println("Ergebnis: " + Ergebnis);
-        boolean pass = (Ergebnis == 1);
+        int result = factorial(1);
+        System.out.println("Ergebnis: " + result);
+        boolean pass = (result == 1);
         System.out.println("Status: " + (pass ? "PASS - Base case correct" : "FAIL - Expected 1"));
     }
 
@@ -233,9 +233,9 @@ public class Exercise01_Lösung {
      */
     public void testFactorialFive() {
         System.out.println("\n=== TEST 3: Factorial(5) - Small Value ===");
-        int Ergebnis = factorial(5);
-        System.out.println("Ergebnis: " + Ergebnis);
-        boolean pass = (Ergebnis == 120);
+        int result = factorial(5);
+        System.out.println("Ergebnis: " + result);
+        boolean pass = (result == 120);
         System.out.println("Status: " + (pass ? "PASS - Correct value" : "FAIL - Expected 120"));
     }
 
@@ -244,9 +244,9 @@ public class Exercise01_Lösung {
      */
     public void testFactorialTen() {
         System.out.println("\n=== TEST 4: Factorial(10) - Medium Value ===");
-        int Ergebnis = factorial(10);
-        System.out.println("Ergebnis: " + Ergebnis);
-        boolean pass = (Ergebnis == 3628800);
+        int result = factorial(10);
+        System.out.println("Ergebnis: " + result);
+        boolean pass = (result == 3628800);
         System.out.println("Status: " + (pass ? "PASS - Correct value" : "FAIL - Expected 3628800"));
     }
 
@@ -255,9 +255,9 @@ public class Exercise01_Lösung {
      */
     public void testFibonacciZero() {
         System.out.println("\n=== TEST 5: Fibonacci(0) - Edge Case ===");
-        int Ergebnis = fibonacci(0);
-        System.out.println("Ergebnis: " + Ergebnis);
-        boolean pass = (Ergebnis == 0);
+        int result = fibonacci(0);
+        System.out.println("Ergebnis: " + result);
+        boolean pass = (result == 0);
         System.out.println("Status: " + (pass ? "PASS - Base case correct" : "FAIL - Expected 0"));
     }
 
@@ -266,9 +266,9 @@ public class Exercise01_Lösung {
      */
     public void testFibonacciOne() {
         System.out.println("\n=== TEST 6: Fibonacci(1) - Edge Case ===");
-        int Ergebnis = fibonacci(1);
-        System.out.println("Ergebnis: " + Ergebnis);
-        boolean pass = (Ergebnis == 1);
+        int result = fibonacci(1);
+        System.out.println("Ergebnis: " + result);
+        boolean pass = (result == 1);
         System.out.println("Status: " + (pass ? "PASS - Base case correct" : "FAIL - Expected 1"));
     }
 
@@ -277,9 +277,9 @@ public class Exercise01_Lösung {
      */
     public void testFibonacciSeven() {
         System.out.println("\n=== TEST 7: Fibonacci(7) - Small Value ===");
-        int Ergebnis = fibonacci(7);
-        System.out.println("Ergebnis: " + Ergebnis);
-        boolean pass = (Ergebnis == 13);
+        int result = fibonacci(7);
+        System.out.println("Ergebnis: " + result);
+        boolean pass = (result == 13);
         System.out.println("Status: " + (pass ? "PASS - Correct value" : "FAIL - Expected 13"));
     }
 
@@ -288,9 +288,9 @@ public class Exercise01_Lösung {
      */
     public void testFibonacciTen() {
         System.out.println("\n=== TEST 8: Fibonacci(10) - Medium Value ===");
-        int Ergebnis = fibonacci(10);
-        System.out.println("Ergebnis: " + Ergebnis);
-        boolean pass = (Ergebnis == 55);
+        int result = fibonacci(10);
+        System.out.println("Ergebnis: " + result);
+        boolean pass = (result == 55);
         System.out.println("Status: " + (pass ? "PASS - Correct value" : "FAIL - Expected 55"));
     }
 

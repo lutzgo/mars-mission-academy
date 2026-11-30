@@ -480,11 +480,11 @@ public class Exercise03 {
 
                 // Determine type und simulate activation
                 // In real polymorphism, we'd haben an activate() method in Basisklasse
-                if (equipment Instanzof Rover) {
+                if (equipment instanceof Rover) {
                     System.out.println(" (Rover)... Navigation system online");
-                } else if (equipment Instanzof Drill) {
+                } else if (equipment instanceof Drill) {
                     System.out.println(" (Drill)... Drill motor engaged");
-                } else if (equipment Instanzof SolarPanel) {
+                } else if (equipment instanceof SolarPanel) {
                     System.out.println(" (SolarPanel)... Panel orientation optimized");
                 }
             }

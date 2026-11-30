@@ -139,12 +139,12 @@ public class MarsRoverSearching_REFERENCE_ONLY {
         for (int i = 0; i < array.length; i++) {
             if (array[i] == target) {
                 // WHY return wahr: Found it, existence confirmed
-                return wahr;
+                return true;
             }
         }
 
         // WHY return falsch: Not found
-        return falsch;
+        return false;
     }
 
     // ======================================================================
@@ -302,15 +302,15 @@ public class MarsRoverSearching_REFERENCE_ONLY {
 
         int target = 1045;
         System.out.println("Suche for " + target + " (which IS in the array at index 3)");
-        int Ergebnis = binarySearch(unsortedData, target);
+        int result = binarySearch(unsortedData, target);
 
-        if (Ergebnis == -1) {
+        if (result == -1) {
             System.out.println("  Ergebnis: NOT FOUND (returned -1)");
             System.out.println("  WHY IT FAILED: Binary search assumes sorted order");
             System.out.println("  The comparison logic breaks down when data is unsorted");
             System.out.println("  LESSON: Always verify data is sorted before using binary search!");
         } else {
-            System.out.println("  Ergebnis: Found at index " + Ergebnis + " (got lucky this time!)");
+            System.out.println("  Ergebnis: Found at index " + result + " (got lucky this time!)");
             System.out.println("  WARNUNG: Ergebnis is unreliable on unsorted data");
         }
     }
@@ -344,14 +344,14 @@ public class MarsRoverSearching_REFERENCE_ONLY {
 
         // Demonstrate smart search with sorted data
         System.out.println("Test 1: Search sorted IDs for 1067");
-        int Ergebnis1 = smartSearch(sortedEquipmentIDs, 1067, wahr);
-        System.out.println("  Ergebnis: " + (Ergebnis1 != -1 ? "Found at index " + Ergebnis1 : "Not found"));
+        int result1 = smartSearch(sortedEquipmentIDs, 1067, true);
+        System.out.println("  Ergebnis: " + (result1 != -1 ? "Found at index " + result1 : "Not found"));
         System.out.println();
 
         // Demonstrate smart search with unsorted data
         System.out.println("Test 2: Search unsorted codes for 6789");
-        int Ergebnis2 = smartSearch(unsortedEquipmentCodes, 6789, falsch);
-        System.out.println("  Ergebnis: " + (Ergebnis2 != -1 ? "Found at index " + Ergebnis2 : "Not found"));
+        int result2 = smartSearch(unsortedEquipmentCodes, 6789, false);
+        System.out.println("  Ergebnis: " + (result2 != -1 ? "Found at index " + result2 : "Not found"));
         System.out.println();
 
         // Demonstrate why index-based returns are most flexible

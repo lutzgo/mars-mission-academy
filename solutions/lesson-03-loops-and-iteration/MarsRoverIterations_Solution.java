@@ -30,7 +30,7 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class MarsRoverIterations_REFERENCE_ONLY {
+public class MarsRoverIterations_Solution {
 
     public static void main(String[] args) {
 

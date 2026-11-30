@@ -15,7 +15,7 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise04_Extension_Lösung {
+public class Exercise04_Extension_Solution {
 
     public static void main(String[] args) {
         System.out.println("[SOL 204] MISSION DATA ANALYSIS - INITIATED");
@@ -31,7 +31,7 @@ public class Exercise04_Extension_Lösung {
         double[] pressureReadings = {98.5, 99.2, 97.8, 98.9, 99.5,
                                      98.3, 99.1, 98.7, 99.0};
 
-        Exercise04_Extension_Lösung analyzer = new Exercise04_Extension_Lösung();
+        Exercise04_Extension_Solution analyzer = new Exercise04_Extension_Solution();
         analyzer.generateAnalysisReport(temperatures, radiationLevels, pressureReadings);
 
         System.out.println("\n================================================");

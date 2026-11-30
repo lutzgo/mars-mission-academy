@@ -315,10 +315,10 @@ public class Exercise04_Extension {
         sortTimeline();
 
         // Verify Sol order
-        boolean solsCorrect = wahr;
+        boolean solsCorrect = true;
         for (int i = 0; i < eventSols.length - 1; i++) {
             if (eventSols[i] > eventSols[i + 1]) {
-                solsCorrect = falsch;
+                solsCorrect = false;
                 break;
             }
         }
@@ -340,12 +340,12 @@ public class Exercise04_Extension {
         sortTimeline();
 
         // Verify time order for same Sol
-        boolean timesCorrect = wahr;
+        boolean timesCorrect = true;
         for (int i = 0; i < eventTimes.length - 1; i++) {
             int time1 = timeToMinutes(eventTimes[i]);
             int time2 = timeToMinutes(eventTimes[i + 1]);
             if (time1 > time2) {
-                timesCorrect = falsch;
+                timesCorrect = false;
                 break;
             }
         }

@@ -11,12 +11,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise04_Extension_Lösung {
+public class Exercise04_Extension_Solution {
 
     public static void main(String[] args) {
         System.out.println("=== ENVIRONMENTAL MONITORING SYSTEM ===\n");
 
-        Exercise04_Extension_Lösung mission = new Exercise04_Extension_Lösung();
+        Exercise04_Extension_Solution mission = new Exercise04_Extension_Solution();
 
         // Environmental data (chronologically sorted by Sol number)
         // Sol 0-29: 30 Tage of Mars base environmental Messwerte
@@ -154,7 +154,7 @@ public class Exercise04_Extension_Lösung {
         System.out.println("Suche for ALL radiation spikes above " + threshold + " mSv/h...");
 
         // WHY counter: Track number of spikes for summary
-        int spikeZähle = 0;
+        int spikeCount = 0;
 
         // WHY check all elements: Need ALL matches, not just first
         for (int sol = 0; sol < rad.length; sol++) {
@@ -166,8 +166,8 @@ public class Exercise04_Extension_Lösung {
         }
 
         // WHY summary: Provide overview for mission planning
-        System.out.println("  Summary: " + spikeZähle + " radiation spike(s) detected");
-        if (spikeZähle > 0) {
+        System.out.println("  Summary: " + spikeCount + " radiation spike(s) detected");
+        if (spikeCount > 0) {
             System.out.println("  Recommendation: Limit outdoor activities on spike Tage");
         } else {
             System.out.println("  Status: All radiation levels within safe range");
@@ -199,7 +199,7 @@ public class Exercise04_Extension_Lösung {
         System.out.println("[SOL 252] POWER CONSUMPTION ANALYSIS");
         System.out.println("Suche for Sols with power below " + threshold + " kWh...");
 
-        int lowPowerZähle = 0;
+        int lowPowerCount = 0;
 
         // WHY check all: Need vollständig picture of power trends
         for (int sol = 0; sol < power.length; sol++) {
@@ -210,8 +210,8 @@ public class Exercise04_Extension_Lösung {
             }
         }
 
-        System.out.println("  Summary: " + lowPowerZähle + " low-power Sol(s) detected");
-        if (lowPowerZähle > 0) {
+        System.out.println("  Summary: " + lowPowerCount + " low-power Sol(s) detected");
+        if (lowPowerCount > 0) {
             System.out.println("  Recommendation: Investigate power systems for inefficiencies");
         } else {
             System.out.println("  Status: All power levels meet minimum threshold");
@@ -283,7 +283,7 @@ public class Exercise04_Extension_Lösung {
         double highestRad = 0;
         int highestRadSol = 0;
         double radSum = 0;
-        int spikeZähle = 0;
+        int spikeCount = 0;
         double spikeThreshold = 0.5;
 
         for (int sol = 0; sol < rad.length; sol++) {
@@ -300,7 +300,7 @@ public class Exercise04_Extension_Lösung {
 
         double radAverage = radSum / rad.length;
 
-        System.out.println("  Total radiation spikes (>" + spikeThreshold + " mSv/h): " + spikeZähle + " Sols");
+        System.out.println("  Total radiation spikes (>" + spikeThreshold + " mSv/h): " + spikeCount + " Sols");
         System.out.println("  Highest Messwert: Sol " + highestRadSol + " (" + highestRad + " mSv/h)");
         System.out.println("  Average radiation: " + String.format("%.2f", radAverage) + " mSv/h");
 
@@ -310,7 +310,7 @@ public class Exercise04_Extension_Lösung {
         double highestPower = power[0];
         int highestPowerSol = 0;
         double powerSum = 0;
-        int lowPowerZähle = 0;
+        int lowPowerCount = 0;
         double powerThreshold = 600.0;
 
         for (int sol = 0; sol < power.length; sol++) {
@@ -328,7 +328,7 @@ public class Exercise04_Extension_Lösung {
         double powerAverage = powerSum / power.length;
 
         System.out.println("  Average consumption: " + String.format("%.0f", powerAverage) + " kWh");
-        System.out.println("  Low power events (<" + powerThreshold + " kWh): " + lowPowerZähle + " Sols");
+        System.out.println("  Low power events (<" + powerThreshold + " kWh): " + lowPowerCount + " Sols");
         System.out.println("  Highest consumption: Sol " + highestPowerSol + " (" + String.format("%.0f", highestPower) + " kWh)");
 
         // OVERALL ASSESSMENT
@@ -360,10 +360,10 @@ public class Exercise04_Extension_Lösung {
         // RECOMMENDATIONS
         System.out.println("\nRecommendations:");
         System.out.println("  - Schedule EVA missions during warmer periods (Sols " + (warmestSol-2) + "-" + (warmestSol+2) + ")");
-        if (spikeZähle > 0) {
+        if (spikeCount > 0) {
             System.out.println("  - Avoid outdoor activities on high radiation Tage");
         }
-        if (lowPowerZähle > 5) {
+        if (lowPowerCount > 5) {
             System.out.println("  - Investigate power systems for potential inefficiencies");
         }
         System.out.println("  - Continue monitoring all environmental parameters");
@@ -407,7 +407,7 @@ public class Exercise04_Extension_Lösung {
         System.out.println("Safe ranges: Temp [-30, -20] C, Rad <0.4 mSv/h, Power >600 kWh");
         System.out.println("================================================");
 
-        int optimalZähle = 0;
+        int optimalCount = 0;
 
         // WHY single loop: Efficient - check all arrays in one pass
         for (int sol = 0; sol < temps.length; sol++) {
@@ -429,7 +429,7 @@ public class Exercise04_Extension_Lösung {
         System.out.println("\nSummary:");
         System.out.println("  Total optimal Sols identified: " + optimalCount);
 
-        if (optimalZähle > 0) {
+        if (optimalCount > 0) {
             System.out.println("  Recommendation: Schedule extended EVA missions on optimal Sols");
             System.out.println("  These Sols provide the best safety margin for outdoor activities");
         } else {

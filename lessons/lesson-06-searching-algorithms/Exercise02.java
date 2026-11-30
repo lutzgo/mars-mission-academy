@@ -39,10 +39,10 @@ public class Exercise02 {
 
         // Test TODO 2.1: Basic binary search
         System.out.println("[SOL 223] Test 1: Finde Resource ID 1507");
-        int Ergebnis1 = mission.findResourceID(sortedResourceIDs, 1507);
-        if (Ergebnis1 != -1) {
-            System.out.println("  Ergebnis: Found at index " + Ergebnis1);
-            System.out.println("  Resource ID: " + sortedResourceIDs[Ergebnis1]);
+        int result1 = mission.findResourceID(sortedResourceIDs, 1507);
+        if (result1 != -1) {
+            System.out.println("  Ergebnis: Found at index " + result1);
+            System.out.println("  Resource ID: " + sortedResourceIDs[result1]);
         } else {
             System.out.println("  Ergebnis: Not found");
         }
@@ -50,9 +50,9 @@ public class Exercise02 {
 
         // Test TODO 2.2: Binary search with trace
         System.out.println("[SOL 225] Test 2: Finde Resource ID 2145 (with trace)");
-        int Ergebnis2 = mission.findResourceIDWithTrace(sortedResourceIDs, 2145);
-        if (Ergebnis2 != -1) {
-            System.out.println("  Final Ergebnis: Found at index " + Ergebnis2);
+        int result2 = mission.findResourceIDWithTrace(sortedResourceIDs, 2145);
+        if (result2 != -1) {
+            System.out.println("  Final Ergebnis: Found at index " + result2);
         } else {
             System.out.println("  Final Ergebnis: Not found");
         }
@@ -60,9 +60,9 @@ public class Exercise02 {
 
         // Test not found case
         System.out.println("[SOL 227] Test 3: Finde non-existent Resource ID 1999");
-        int Ergebnis3 = mission.findResourceIDWithTrace(sortedResourceIDs, 1999);
-        if (Ergebnis3 != -1) {
-            System.out.println("  Final Ergebnis: Found at index " + Ergebnis3);
+        int result3 = mission.findResourceIDWithTrace(sortedResourceIDs, 1999);
+        if (result3 != -1) {
+            System.out.println("  Final Ergebnis: Found at index " + result3);
         } else {
             System.out.println("  Final Ergebnis: Not found (exhausted search space)");
         }
@@ -70,13 +70,13 @@ public class Exercise02 {
 
         // Test edge cases
         System.out.println("[SOL 229] Test 4: Edge case - Erstes Element (ID 1012)");
-        int Ergebnis4 = mission.findResourceID(sortedResourceIDs, 1012);
-        System.out.println("  Ergebnis: " + (Ergebnis4 != -1 ? "Found at index " + Ergebnis4 : "Not found"));
+        int result4 = mission.findResourceID(sortedResourceIDs, 1012);
+        System.out.println("  Ergebnis: " + (result4 != -1 ? "Found at index " + result4 : "Not found"));
         System.out.println();
 
         System.out.println("[SOL 231] Test 5: Edge case - Last element (ID 3001)");
-        int Ergebnis5 = mission.findResourceID(sortedResourceIDs, 3001);
-        System.out.println("  Ergebnis: " + (Ergebnis5 != -1 ? "Found at index " + Ergebnis5 : "Not found"));
+        int result5 = mission.findResourceID(sortedResourceIDs, 3001);
+        System.out.println("  Ergebnis: " + (result5 != -1 ? "Found at index " + result5 : "Not found"));
         System.out.println();
 
         // Test TODO 2.3: Demonstrate failure on unsorted data

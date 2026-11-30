@@ -132,7 +132,7 @@ public class Exercise01 {
     public static class Rover implements IMissionUnit {
 
         // Rover-specific Felds
-        private String RoverId;
+        private String roverId;
         private String position;
         private int energyLevel;
         private String zone;
@@ -157,7 +157,7 @@ public class Exercise01 {
          */
         @Override
         public void executeMission() {
-            System.out.println("Führe aus mission for " + RoverId + " (Rover)...");
+            System.out.println("Führe aus mission for " + roverId + " (Rover)...");
             System.out.println("  → Bewege zu waypoint: " + zone);
             System.out.println("  → Terrain scan initiated");
 
@@ -176,7 +176,7 @@ public class Exercise01 {
          */
         @Override
         public String sendReport() {
-            return RoverId + ": [Position: " + position + " | Energy: " + energyLevel + "% | Status: ACTIVE]";
+            return roverId + ": [Position: " + position + " | Energy: " + energyLevel + "% | Status: ACTIVE]";
         }
 
         /**
@@ -190,7 +190,7 @@ public class Exercise01 {
         }
 
         // Getters for testing
-        public String getRoverId() { return RoverId; }
+        public String getRoverId() { return roverId; }
         public int getEnergyLevel() { return energyLevel; }
     }
 
@@ -367,21 +367,21 @@ public class Exercise01 {
     /**
      * Test 1: Verify interface implementation
      */
-    public static void testInterfaceImplementierung() {
+    public static void testInterfaceImplementation() {
         System.out.println("\n\n[TEST 1] Interface Implementierung Test:");
         System.out.println("================================================");
 
         // Erstellung Instanzs
-        Rover Rover = new Rover("TEST-ROV", "Test Site", 100, "Zone Alpha");
+        Rover rover = new Rover("TEST-ROV", "Test Site", 100, "Zone Alpha");
         Orbiter orbiter = new Orbiter("TEST-ORB", 400);
         BaseStation station = new BaseStation("TEST-BASE");
 
         // Verify Instanzof checks
-        boolean RoverImplements = Rover Instanzof IMissionUnit;
-        boolean orbiterImplements = orbiter Instanzof IMissionUnit;
-        boolean stationImplements = station Instanzof IMissionUnit;
+        boolean roverImplements = rover instanceof IMissionUnit;
+        boolean orbiterImplements = orbiter instanceof IMissionUnit;
+        boolean stationImplements = station instanceof IMissionUnit;
 
-        System.out.println("Rover implements IMissionUnit: " + RoverImplements);
+        System.out.println("Rover implements IMissionUnit: " + roverImplements);
         System.out.println("Orbiter implements IMissionUnit: " + orbiterImplements);
         System.out.println("BaseStation implements IMissionUnit: " + stationImplements);
 
@@ -481,7 +481,7 @@ public class Exercise01 {
         demonstrateInterfaceProtocols();
 
         // Automated tests
-        testInterfaceImplementierung();
+        testInterfaceImplementation();
         testPolymorphicCollection();
         testInterfaceMethodInvocation();
 

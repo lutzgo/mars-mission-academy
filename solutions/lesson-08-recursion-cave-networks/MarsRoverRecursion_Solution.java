@@ -20,7 +20,7 @@ import java.util.List;
  * @author Mars Mission Programming Academy
  * @version 1.0 - COMPREHENSIVE SOLUTION
  */
-public class MarsRoverRecursion_Lösung {
+public class MarsRoverRecursion_Solution {
 
     // Tracking variables for visualizations
     private static int callDepth = 0;
@@ -34,7 +34,7 @@ public class MarsRoverRecursion_Lösung {
         System.out.println("  Sol 306-358: All Recursive Algorithms Mastered");
         System.out.println("======================================================\n");
 
-        MarsRoverRecursion_Lösung mission = new MarsRoverRecursion_Lösung();
+        MarsRoverRecursion_Solution mission = new MarsRoverRecursion_Solution();
 
         // Demonstrate all four exercise areas
         mission.demonstrateBasicRecursion();
@@ -68,8 +68,8 @@ public class MarsRoverRecursion_Lösung {
         System.out.println("\n1. FACTORIAL (Single recursive call):");
         System.out.println("Berechne 5! (5 factorial)...");
         callDepth = 0;
-        int factErgebnis = factorial(5);
-        System.out.println("\nErgebnis: 5! = " + factErgebnis);
+        int factResult = factorial(5);
+        System.out.println("\nErgebnis: 5! = " + factResult);
 
         // Fibonacci demonstration
         System.out.println("\n2. FIBONACCI (Multiple recursive calls):");
@@ -101,10 +101,10 @@ public class MarsRoverRecursion_Lösung {
             return 1;
         }
 
-        int Ergebnis = depth * factorial(depth - 1);
+        int result = depth * factorial(depth - 1);
         callDepth--;
-        displayCallStack("factorial(" + depth + ") = " + Ergebnis, callDepth, "RETURNING");
-        return Ergebnis;
+        displayCallStack("factorial(" + depth + ") = " + result, callDepth, "RETURNING");
+        return result;
     }
 
     /**
@@ -637,9 +637,9 @@ public class MarsRoverRecursion_Lösung {
 
     private boolean checkSorted(int[] array) {
         for (int i = 0; i < array.length - 1; i++) {
-            if (array[i] > array[i + 1]) return falsch;
+            if (array[i] > array[i + 1]) return false;
         }
-        return wahr;
+        return true;
     }
 
     // ======================================================================

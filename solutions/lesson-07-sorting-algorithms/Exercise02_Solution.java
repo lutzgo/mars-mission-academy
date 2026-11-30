@@ -17,12 +17,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise02_Lösung {
+public class Exercise02_Solution {
 
     public static void main(String[] args) {
         System.out.println("=== SUPPLY INVENTORY SORTING - SELECTION SORT ===\n");
 
-        Exercise02_Lösung mission = new Exercise02_Lösung();
+        Exercise02_Solution mission = new Exercise02_Solution();
 
         int[] supplyIDs = {305, 102, 458, 201, 389, 156};
 
@@ -185,10 +185,10 @@ public class Exercise02_Lösung {
         selectionSort(testArray);
         System.out.print("Sorted: ");
         displayArray(testArray);
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -218,10 +218,10 @@ public class Exercise02_Lösung {
         selectionSort(testArray);
         System.out.print("Sorted: ");
         displayArray(testArray);
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -236,10 +236,10 @@ public class Exercise02_Lösung {
         selectionSort(testArray);
         System.out.print("Sorted: ");
         displayArray(testArray);
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }

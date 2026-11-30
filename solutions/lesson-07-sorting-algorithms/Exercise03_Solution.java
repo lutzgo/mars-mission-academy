@@ -17,12 +17,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise03_Lösung {
+public class Exercise03_Solution {
 
     public static void main(String[] args) {
         System.out.println("=== SENSOR DATA SORTING - INSERTION SORT ===\n");
 
-        Exercise03_Lösung mission = new Exercise03_Lösung();
+        Exercise03_Solution mission = new Exercise03_Solution();
 
         double[] sensorReadings = {42.5, 38.1, 45.2, 39.8, 43.6, 40.2};
 
@@ -224,15 +224,15 @@ public class Exercise03_Lösung {
         System.out.println("Must use linear search (check each element)...");
 
         // Linear search simulation
-        int linearErgebnis = -1;
+        int linearResult = -1;
         for (int i = 0; i < unsortedData.length; i++) {
             if (unsortedData[i] == target) {
-                linearErgebnis = i;
+                linearResult = i;
                 break;
             }
         }
-        System.out.println("Linear search Ergebnis: Found at index " + linearErgebnis);
-        System.out.println("Comparisons needed: " + (linearErgebnis + 1) + "\n");
+        System.out.println("Linear search Ergebnis: Found at index " + linearResult);
+        System.out.println("Comparisons needed: " + (linearResult + 1) + "\n");
 
         // Sort the data
         System.out.println("SORTING data using Insertion Sort...");
@@ -243,9 +243,9 @@ public class Exercise03_Lösung {
 
         // Binary search on sorted data
         System.out.println("Now we can use BINARY SEARCH:");
-        int binaryErgebnis = binarySearch(unsortedData, target);
-        System.out.println("Binary search Ergebnis: Found at index " + binaryErgebnis);
-        System.out.println("Value: " + unsortedData[binaryErgebnis]);
+        int binaryResult = binarySearch(unsortedData, target);
+        System.out.println("Binary search Ergebnis: Found at index " + binaryResult);
+        System.out.println("Value: " + unsortedData[binaryResult]);
 
         System.out.println("\nWHY sorting matters:");
         System.out.println("- Unsorted data: Must use linear search (slow)");
@@ -344,10 +344,10 @@ public class Exercise03_Lösung {
         System.out.print("Sorted: ");
         displayArray(testArray);
 
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -367,10 +367,10 @@ public class Exercise03_Lösung {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -390,11 +390,11 @@ public class Exercise03_Lösung {
         displayArray(testArray);
 
         double target = 43.6;
-        int Ergebnis = binarySearch(testArray, target);
+        int result = binarySearch(testArray, target);
 
         System.out.println("Suche for: " + target);
-        System.out.println("Ergebnis: " + (Ergebnis != -1 ? "Found at index " + Ergebnis : "Not found"));
-        System.out.println("Test: " + (Ergebnis == 4 ? "PASS" : "FAIL"));
+        System.out.println("Ergebnis: " + (result != -1 ? "Found at index " + result : "Not found"));
+        System.out.println("Test: " + (result == 4 ? "PASS" : "FAIL"));
     }
 
     public void testReverseSorted() {
@@ -409,10 +409,10 @@ public class Exercise03_Lösung {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }

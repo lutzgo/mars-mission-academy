@@ -98,7 +98,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class Exercise04_Erweiterung {
+public class Exercise04_Extension {
 
     // ==================== HELPER CLASSES ====================
 
@@ -330,7 +330,7 @@ public class Exercise04_Erweiterung {
      * SCAFFOLDING (10%): Class structure hint
      */
     public static class Rover {
-        private String RoverId;
+        private String roverId;
         private Point position;
         private NavigationStrategy strategy; // Strategy reference
 
@@ -374,7 +374,7 @@ public class Exercise04_Erweiterung {
         }
 
         // Getters
-        public String getRoverId() { return RoverId; }
+        public String getRoverId() { return roverId; }
         public Point getPosition() { return position; }
         public NavigationStrategy getStrategy() { return strategy; }
 
@@ -396,9 +396,9 @@ public class Exercise04_Erweiterung {
             this.fleet = new ArrayList<>();
         }
 
-        public void addRover(Rover Rover) {
+        public void addRover(Rover rover) {
             fleet.add(rover);
-            System.out.println("  + Rover: " + Rover.getRoverId() + " (Strategy: " + Rover.getStrategy().getStrategyName() + ")");
+            System.out.println("  + Rover: " + rover.getRoverId() + " (Strategy: " + rover.getStrategy().getStrategyName() + ")");
         }
 
         /**
@@ -430,8 +430,8 @@ public class Exercise04_Erweiterung {
             System.out.println("\n[SOL 461] MISSION SIMULATION:");
             System.out.println("================================================");
 
-            for (Rover Rover : fleet) {
-                Rover.navigate(destination);
+            for (Rover rover : fleet) {
+                rover.navigate(destination);
                 System.out.println();
             }
         }
@@ -503,17 +503,17 @@ public class Exercise04_Erweiterung {
         public static void testStrategySwapping() {
             System.out.println("\nRunning testStrategySwapping()...");
 
-            Rover Rover = new Rover("TEST-ROV", new Point(0, 0), new AStarStrategy());
+            Rover rover = new Rover("TEST-ROV", new Point(0, 0), new AStarStrategy());
 
             // Get initial strategy
-            String initialStrategy = Rover.getStrategy().getStrategyName();
+            String initialStrategy = rover.getStrategy().getStrategyName();
             assert initialStrategy.equals("A* Pathfinding") : "Initial strategy sollte sein A*";
 
             // Swap strategy
-            Rover.setNavigationStrategy(new GreedyStrategy());
+            rover.setNavigationStrategy(new GreedyStrategy());
 
             // Verify strategy changed
-            String newStrategy = Rover.getStrategy().getStrategyName();
+            String newStrategy = rover.getStrategy().getStrategyName();
             assert newStrategy.equals("Greedy (Direct)") : "Strategy sollte sein Greedy after swap";
 
             System.out.println("  ✓ Strategy swapping funktioniert korrekt");
@@ -529,11 +529,11 @@ public class Exercise04_Erweiterung {
 
             // Test ROCKY terrain selection
             NavigationStrategy rockyStrategy = control.selectStrategyByTerrain("ROCKY");
-            assert rockyStrategy Instanzof AStarStrategy : "ROCKY terrain sollte use A*";
+            assert rockyStrategy instanceof AStarStrategy : "ROCKY terrain sollte use A*";
 
             // Test FLAT terrain selection
             NavigationStrategy flatStrategy = control.selectStrategyByTerrain("FLAT");
-            assert flatStrategy Instanzof GreedyStrategy : "FLAT terrain sollte use Greedy";
+            assert flatStrategy instanceof GreedyStrategy : "FLAT terrain sollte use Greedy";
 
             System.out.println("  ✓ Terrain-based selection correct");
         }
@@ -544,10 +544,10 @@ public class Exercise04_Erweiterung {
         public static void testNavigationDelegation() {
             System.out.println("\nRunning testNavigationDelegation()...");
 
-            Rover Rover = new Rover("TEST", new Point(0, 0), new GreedyStrategy());
+            Rover rover = new Rover("TEST", new Point(0, 0), new GreedyStrategy());
 
             // Navigate und verify path ist created
-            Path path = Rover.navigate(new Point(10, 10));
+            Path path = rover.navigate(new Point(10, 10));
 
             // Verify path war computed by strategy
             assert path != null : "Path sollte not sein null";
@@ -602,7 +602,7 @@ public class Exercise04_Erweiterung {
                 testStrategySwapping();
                 System.out.println("testStrategySwapping()... ✓ PASS");
                 passed++;
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("testStrategySwapping()... ✗ FAIL: " + e.getMessage());
                 failed++;
             }
@@ -611,7 +611,7 @@ public class Exercise04_Erweiterung {
                 testTerrainBasedSelection();
                 System.out.println("testTerrainBasedSelection()... ✓ PASS");
                 passed++;
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("testTerrainBasedSelection()... ✗ FAIL: " + e.getMessage());
                 failed++;
             }
@@ -620,7 +620,7 @@ public class Exercise04_Erweiterung {
                 testNavigationDelegation();
                 System.out.println("testNavigationDelegation()... ✓ PASS");
                 passed++;
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("testNavigationDelegation()... ✗ FAIL: " + e.getMessage());
                 failed++;
             }
@@ -629,7 +629,7 @@ public class Exercise04_Erweiterung {
                 testStrategyPerformance();
                 System.out.println("testStrategyPerformance()... ✓ PASS");
                 passed++;
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("testStrategyPerformance()... ✗ FAIL: " + e.getMessage());
                 failed++;
             }

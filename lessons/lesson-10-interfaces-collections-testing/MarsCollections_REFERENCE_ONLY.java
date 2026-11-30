@@ -173,7 +173,7 @@ public class MarsCollections_REFERENCE_ONLY {
      * - Fully testable mit JUnit
      */
     public static class Rover implements IMissionUnit, PowerConsumer {
-        private String RoverId;
+        private String roverId;
         private Point position;
         private int energyLevel;
         private String status;
@@ -190,7 +190,7 @@ public class MarsCollections_REFERENCE_ONLY {
         // IMissionUnit implementation
         @Override
         public void executeMission() {
-            System.out.println("[ROVER " + RoverId + "] Führe aus mission...");
+            System.out.println("[ROVER " + roverId + "] Führe aus mission...");
             System.out.println("  → Scanning terrain");
             consumeEnergy(15);
             System.out.println("  → Energy consumed: 15%");
@@ -198,7 +198,7 @@ public class MarsCollections_REFERENCE_ONLY {
 
         @Override
         public String sendReport() {
-            return RoverId + ": [Type: Rover | Pos: " + position + " | Energy: " + energyLevel + "% | Status: " + status + "]";
+            return roverId + ": [Type: Rover | Pos: " + position + " | Energy: " + energyLevel + "% | Status: " + status + "]";
         }
 
         @Override
@@ -239,7 +239,7 @@ public class MarsCollections_REFERENCE_ONLY {
                 return null;
             }
 
-            System.out.println("[ROVER " + RoverId + "] Navigating zu " + destination);
+            System.out.println("[ROVER " + roverId + "] Navigating zu " + destination);
             Path path = navigationStrategy.navigate(position, destination);
             consumeEnergy(20);
             position = destination; // Update position after navigation
@@ -255,7 +255,7 @@ public class MarsCollections_REFERENCE_ONLY {
         }
 
         // Getters
-        public String getRoverId() { return RoverId; }
+        public String getRoverId() { return roverId; }
         public Point getPosition() { return position; }
         public String getStatus() { return status; }
     }
@@ -422,7 +422,7 @@ public class MarsCollections_REFERENCE_ONLY {
             this.fleet = new ArrayList<>();
         }
 
-        public void addRover(Rover Rover) {
+        public void addRover(Rover rover) {
             fleet.add(rover);
         }
 
@@ -431,9 +431,9 @@ public class MarsCollections_REFERENCE_ONLY {
         }
 
         public Rover getRoverById(String id) {
-            for (Rover Rover : fleet) {
+            for (Rover rover : fleet) {
                 if (rover.getRoverId().equals(id)) {
-                    return Rover;
+                    return rover;
                 }
             }
             return null;
@@ -441,7 +441,7 @@ public class MarsCollections_REFERENCE_ONLY {
 
         public List<Rover> findRoversByStatus(String status) {
             List<Rover> matches = new ArrayList<>();
-            for (Rover Rover : fleet) {
+            for (Rover rover : fleet) {
                 if (rover.getStatus().equals(status)) {
                     matches.add(rover);
                 }
@@ -451,8 +451,8 @@ public class MarsCollections_REFERENCE_ONLY {
 
         public int getTotalEnergy() {
             int total = 0;
-            for (Rover Rover : fleet) {
-                total += Rover.getEnergyLevel();
+            for (Rover rover : fleet) {
+                total += rover.getEnergyLevel();
             }
             return total;
         }
@@ -463,11 +463,11 @@ public class MarsCollections_REFERENCE_ONLY {
             Rover nearest = fleet.get(0);
             double minDist = nearest.getPosition().distanceTo(target);
 
-            for (Rover Rover : fleet) {
-                double dist = Rover.getPosition().distanceTo(target);
+            for (Rover rover : fleet) {
+                double dist = rover.getPosition().distanceTo(target);
                 if (dist < minDist) {
                     minDist = dist;
-                    nearest = Rover;
+                    nearest = rover;
                 }
             }
             return nearest;
@@ -546,7 +546,7 @@ public class MarsCollections_REFERENCE_ONLY {
 
         public void registerUnit(IMissionUnit unit) {
             allUnits.add(unit);
-            if (unit Instanzof Rover) {
+            if (unit instanceof Rover) {
                 fleetManager.addRover((Rover) unit);
             }
         }
@@ -643,12 +643,12 @@ public class MarsCollections_REFERENCE_ONLY {
         public static void testStrategyPattern() {
             System.out.println("\n[TEST] Strategy Pattern:");
 
-            Rover Rover = new Rover("TEST", new Point(0, 0), 100, "ACTIVE", new AStarStrategy());
+            Rover rover = new Rover("TEST", new Point(0, 0), 100, "ACTIVE", new AStarStrategy());
 
-            assert Rover.getNavigationStrategy() Instanzof AStarStrategy : "Initial strategy sollte sein A*";
+            assert rover.getNavigationStrategy() instanceof AStarStrategy : "Initial strategy sollte sein A*";
 
-            Rover.setNavigationStrategy(new GreedyStrategy());
-            assert Rover.getNavigationStrategy() Instanzof GreedyStrategy : "Should swap zu Greedy";
+            rover.setNavigationStrategy(new GreedyStrategy());
+            assert rover.getNavigationStrategy() instanceof GreedyStrategy : "Should swap zu Greedy";
 
             System.out.println("  ✓ Strategy swapping works");
             System.out.println("  ✓ Delegation pattern functional");
@@ -665,7 +665,7 @@ public class MarsCollections_REFERENCE_ONLY {
                 testStrategyPattern();
 
                 System.out.println("\n✓ ALL TESTS PASSED");
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("\n✗ TEST FAILED: " + e.getMessage());
             }
         }

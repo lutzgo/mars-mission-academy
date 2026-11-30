@@ -212,10 +212,10 @@ public class Exercise01 {
         displayArray(testArray);
 
         // Verify sorted order
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -259,10 +259,10 @@ public class Exercise01 {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -285,10 +285,10 @@ public class Exercise01 {
         System.out.print("After sort: ");
         displayArray(testArray);
 
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }

@@ -49,9 +49,9 @@ public class Exercise03 {
         System.out.println("\n[SOL 347] INTEGRATION: SORT + SEARCH");
         System.out.println("================================================");
         System.out.println("Using binary search to locate sample 273...");
-        int searchErgebnis = mission.binarySearch(mineralSamples, 273);
-        if (searchErgebnis != -1) {
-            System.out.println("Found at index " + searchErgebnis + ": " + mineralSamples[searchErgebnis]);
+        int searchResult = mission.binarySearch(mineralSamples, 273);
+        if (searchResult != -1) {
+            System.out.println("Found at index " + searchResult + ": " + mineralSamples[searchResult]);
         } else {
             System.out.println("Not found");
         }
@@ -521,10 +521,10 @@ public class Exercise03 {
     private boolean checkSorted(int[] array) {
         for (int i = 0; i < array.length - 1; i++) {
             if (array[i] > array[i + 1]) {
-                return falsch;
+                return false;
             }
         }
-        return wahr;
+        return true;
     }
 
     /**

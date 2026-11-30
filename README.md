@@ -39,8 +39,8 @@ Vor Beginn der Lektionen benötigst du:
 
 #### Option 1: Mit Git klonen (Empfohlen)
 ```bash
-git clone <repository-url>
-cd Algorithmen
+git clone https://github.com/lutzgo/mars-mission-acadamy mars-mission-academy
+cd mars-mission-academy
 ```
 
 #### Option 2: ZIP herunterladen
@@ -95,33 +95,25 @@ Weitere Lektionen zu Methoden, Arrays, objektorientierter Programmierung und for
 ## Repository-Struktur
 
 ```
-Algorithmen/
-├── lessons/                          # Lektionsmaterialien für Studierende
+mars-mission-academy/
+├── lessons/                          # Lektionsmaterialien (je Lektion ein BlueJ-Projekt)
 │   └── lesson-01-variables-and-sensor-data/
 │       ├── README.md                 # Lektions-Schnellstartanleitung
 │       ├── lesson01.md               # Vollständige Lektionsdokumentation
-│       ├── MarsRoverSensors.java     # Referenzimplementierung
-│       ├── package.bluej             # BlueJ-Projektdatei
-│       └── exercises/                # Übungsaufgaben
-│           ├── Exercise01.java
-│           ├── Exercise02.java
-│           ├── Exercise03.java
-│           └── Exercise04_Extension.java
+│       ├── MarsRoverSensors_REFERENCE_ONLY.java   # Referenzimplementierung
+│       ├── Exercise01.java … Exercise03.java      # Übungsaufgaben
+│       ├── Exercise04_Extension.java              # Erweiterungsaufgabe
+│       └── package.bluej             # BlueJ-Projektdatei
 │
-├── solutions/                        # Lösungsdateien (zur Selbstüberprüfung)
+├── solutions/                        # Lösungen (je Lektion ein BlueJ-Projekt)
 │   └── lesson-01-variables-and-sensor-data/
 │       ├── MarsRoverSensors_Solution.java
-│       └── exercises/
+│       ├── Exercise01_Solution.java … Exercise04_Extension_Solution.java
+│       └── package.bluej
 │
-├── docs/                            # Unterstützende Dokumentation
-│   ├── getting-started.md           # Setup- und Installationsanleitung
-│   └── troubleshooting.md           # Häufige Probleme und Lösungen
-│
-├── assets/                          # Kursmaterialien und Ressourcen
-│   └── Algorithmen.pdf              # Referenzlehrbuch
-│
-└── agent-os/                        # Entwicklungsspezifikationen
-    └── specs/                       # Technische Spezifikationen für Lektionen
+└── docs/                             # Unterstützende Dokumentation
+    ├── getting-started.md            # Setup- und Installationsanleitung
+    └── troubleshooting.md            # Häufige Probleme und Lösungen
 ```
 
 ## Lernphilosophie
@@ -169,7 +161,6 @@ Alle Materialien sind eigenständig und für die unabhängige Nutzung durch Stud
 
 - **Einstiegsanleitung:** [docs/getting-started.md](docs/getting-started.md)
 - **Fehlerbehebungsanleitung:** [docs/troubleshooting.md](docs/troubleshooting.md)
-- **Algorithmen.pdf:** Referenzlehrbuch im `assets/`-Ordner enthalten
 - **BlueJ-Dokumentation:** [www.bluej.org/doc/documentation.html](https://www.bluej.org/doc/documentation.html)
 - **Java-Tutorials:** [Oracle Java Tutorials](https://docs.oracle.com/javase/tutorial/)
 

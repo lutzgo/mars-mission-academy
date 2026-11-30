@@ -123,7 +123,7 @@ public class Exercise03 {
      * Rover-Klasse implementing IMissionUnit
      */
     public static class Rover implements IMissionUnit {
-        private String RoverId;
+        private String roverId;
         private double x, y; // Position coordinates
         private int energyLevel;
         private String status;
@@ -143,7 +143,7 @@ public class Exercise03 {
 
         @Override
         public String sendReport() {
-            return RoverId + ": [Pos: (" + x + "," + y + ") | Energy: " + energyLevel + "% | Status: " + status + "]";
+            return roverId + ": [Pos: (" + x + "," + y + ") | Energy: " + energyLevel + "% | Status: " + status + "]";
         }
 
         @Override
@@ -152,7 +152,7 @@ public class Exercise03 {
         }
 
         // Getters
-        public String getRoverId() { return RoverId; }
+        public String getRoverId() { return roverId; }
         public double getX() { return x; }
         public double getY() { return y; }
         public int getEnergyLevel() { return energyLevel; }
@@ -204,11 +204,11 @@ public class Exercise03 {
         }
 
         // Fleet operations
-        public void addRover(Rover Rover) {
+        public void addRover(Rover rover) {
             fleet.add(rover);
         }
 
-        public boolean removeRover(String RoverId) {
+        public boolean removeRover(String roverId) {
             return fleet.removeIf(r -> r.getRoverId().equals(roverId));
         }
 
@@ -217,9 +217,9 @@ public class Exercise03 {
         }
 
         public Rover getRoverById(String id) {
-            for (Rover Rover : fleet) {
+            for (Rover rover : fleet) {
                 if (rover.getRoverId().equals(id)) {
-                    return Rover;
+                    return rover;
                 }
             }
             return null;
@@ -255,8 +255,8 @@ public class Exercise03 {
          */
         public int getTotalEnergy() {
             int total = 0;
-            for (Rover Rover : fleet) {
-                total += Rover.getEnergyLevel();
+            for (Rover rover : fleet) {
+                total += rover.getEnergyLevel();
             }
             return total;
         }
@@ -291,11 +291,11 @@ public class Exercise03 {
             double minDistance = nearest.distanceTo(targetX, targetY);
 
             for (int i = 1; i < fleet.size(); i++) {
-                Rover Rover = fleet.get(i);
-                double distance = Rover.distanceTo(targetX, targetY);
+                Rover rover = fleet.get(i);
+                double distance = rover.distanceTo(targetX, targetY);
                 if (distance < minDistance) {
                     minDistance = distance;
-                    nearest = Rover;
+                    nearest = rover;
                 }
             }
 
@@ -369,16 +369,16 @@ public class Exercise03 {
         public void testRoverImplementsIMissionUnit() {
             System.out.println("Running testRoverImplementsIMissionUnit()...");
 
-            Rover Rover = new Rover("TEST", 0, 0, 100, "ACTIVE");
+            Rover rover = new Rover("TEST", 0, 0, 100, "ACTIVE");
 
             // Assert: Rover ist Instanz of IMissionUnit
-            boolean implementsInterface = Rover Instanzof IMissionUnit;
+            boolean implementsInterface = rover instanceof IMissionUnit;
             // assertEquals(true, implementsInterface);  // JUnit version
             assert implementsInterface : "Rover sollte implement IMissionUnit";
             System.out.println("  ✓ Rover correctly implements IMissionUnit");
 
             // Assert: sendReport() returns non-null
-            String report = Rover.sendReport();
+            String report = rover.sendReport();
             // assertNotNull(report);  // JUnit version
             assert report != null : "sendReport() sollte not return null";
             System.out.println("  ✓ executeMission() invocable through interface reference");
@@ -569,7 +569,7 @@ public class Exercise03 {
                 setUp();
                 testRoverImplementsIMissionUnit();
                 passed++;
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -578,7 +578,7 @@ public class Exercise03 {
                 setUp();
                 testFleetAddRemove();
                 passed++;
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -587,7 +587,7 @@ public class Exercise03 {
                 setUp();
                 testSensorRegistryLookup();
                 passed++;
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -596,7 +596,7 @@ public class Exercise03 {
                 setUp();
                 testCalculateDistance();
                 passed++;
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -605,7 +605,7 @@ public class Exercise03 {
                 setUp();
                 testAggregateEnergy();
                 passed++;
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }
@@ -614,7 +614,7 @@ public class Exercise03 {
                 setUp();
                 testFindNearestRover();
                 passed++;
-            } catch (ZusicherungError e) {
+            } catch (AssertionError e) {
                 System.out.println("  ✗ Test failed: " + e.getMessage());
                 failed++;
             }

@@ -16,7 +16,7 @@
  * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
-public class Exercise01_Lösung {
+public class Exercise01_Solution {
 
     public static void main(String[] args) {
 

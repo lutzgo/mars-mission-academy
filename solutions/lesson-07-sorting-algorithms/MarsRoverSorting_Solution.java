@@ -20,12 +20,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class MarsRoverSorting_Lösung {
+public class MarsRoverSorting_Solution {
 
     public static void main(String[] args) {
         System.out.println("=== MARS ROVER SORTING - COMPLETE SOLUTION ===\n");
 
-        MarsRoverSorting_Lösung mission = new MarsRoverSorting_Lösung();
+        MarsRoverSorting_Solution mission = new MarsRoverSorting_Solution();
         mission.demonstrateAllSortingConcepts();
 
         System.out.println("\n=== Lösung Implementierung Complete ===");
@@ -573,10 +573,10 @@ public class MarsRoverSorting_Lösung {
         displayArray(testArray);
 
         // Verify sorted order
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -602,10 +602,10 @@ public class MarsRoverSorting_Lösung {
         displayArray(testArray);
 
         // Verify still sorted
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }
@@ -631,10 +631,10 @@ public class MarsRoverSorting_Lösung {
         displayArray(testArray);
 
         // Verify sorted
-        boolean isSorted = wahr;
+        boolean isSorted = true;
         for (int i = 0; i < testArray.length - 1; i++) {
             if (testArray[i] > testArray[i + 1]) {
-                isSorted = falsch;
+                isSorted = false;
                 break;
             }
         }

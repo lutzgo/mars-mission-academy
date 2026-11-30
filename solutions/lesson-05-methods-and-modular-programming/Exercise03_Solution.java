@@ -11,7 +11,7 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise03_Lösung {
+public class Exercise03_Solution {
 
     // System safety thresholds
     public static final double MIN_OXYGEN_PERCENT = 19.5;
@@ -27,7 +27,7 @@ public class Exercise03_Lösung {
         System.out.println("[SOL 189] LIFE SUPPORT SYSTEM CHECK - INITIATED");
         System.out.println("================================================\n");
 
-        Exercise03_Lösung lifeSupport = new Exercise03_Lösung();
+        Exercise03_Solution lifeSupport = new Exercise03_Solution();
         lifeSupport.generateLifeSupportReport();
 
         System.out.println("\n================================================");
@@ -116,13 +116,13 @@ public class Exercise03_Lösung {
      */
     public int calculateSystemHealth(boolean oxygenSafe, boolean tempSafe,
                                      boolean pressureSafe, boolean co2Safe) {
-        int safeZähle = 0;
+        int safeCount = 0;
         if (oxygenSafe) safeCount++;
         if (tempSafe) safeCount++;
         if (pressureSafe) safeCount++;
         if (co2Safe) safeCount++;
 
-        return safeZähle * 25;  // Each safe system = 25 points
+        return safeCount * 25;  // Each safe system = 25 points
     }
 
     /**

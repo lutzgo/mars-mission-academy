@@ -21,7 +21,7 @@ import java.util.List;
  * @author Mars Mission Programming Academy
  * @version 1.0 - LÖSUNG
  */
-public class Exercise02_Lösung {
+public class Exercise02_Solution {
 
     // Track maximum depth reached during exploration
     private int maxDepthReached = 0;
@@ -31,7 +31,7 @@ public class Exercise02_Lösung {
         System.out.println("================================================");
         System.out.println("Starting from Entry Chamber Alpha...\n");
 
-        Exercise02_Lösung mission = new Exercise02_Lösung();
+        Exercise02_Solution mission = new Exercise02_Solution();
 
         // Build a sample cave network
         CaveNode alpha = mission.buildSampleCaveNetwork();

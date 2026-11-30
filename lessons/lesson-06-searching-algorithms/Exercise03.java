@@ -43,11 +43,11 @@ public class Exercise03 {
         // Test TODO 3.1: Search sorted IDs using binary search
         System.out.println("[SOL 237] Test 1: Search by Equipment ID (sorted data)");
         int targetID = 1067;
-        int Ergebnis1 = mission.searchByEquipmentID(sortedEquipmentIDs, targetID);
+        int result1 = mission.searchByEquipmentID(sortedEquipmentIDs, targetID);
         System.out.println("  Searching for ID: " + targetID);
-        if (Ergebnis1 != -1) {
-            System.out.println("  Ergebnis: Found at index " + Ergebnis1);
-            System.out.println("  Equipment ID: " + sortedEquipmentIDs[Ergebnis1]);
+        if (result1 != -1) {
+            System.out.println("  Ergebnis: Found at index " + result1);
+            System.out.println("  Equipment ID: " + sortedEquipmentIDs[result1]);
         } else {
             System.out.println("  Ergebnis: Not found");
         }
@@ -56,11 +56,11 @@ public class Exercise03 {
         // Test TODO 3.2: Search unsorted codes using linear search
         System.out.println("[SOL 240] Test 2: Search by Equipment Code (unsorted data)");
         int targetCode = 6789;
-        int Ergebnis2 = mission.searchByEquipmentCode(unsortedEquipmentCodes, targetCode);
+        int result2 = mission.searchByEquipmentCode(unsortedEquipmentCodes, targetCode);
         System.out.println("  Searching for Code: " + targetCode);
-        if (Ergebnis2 != -1) {
-            System.out.println("  Ergebnis: Found at index " + Ergebnis2);
-            System.out.println("  Equipment Code: " + unsortedEquipmentCodes[Ergebnis2]);
+        if (result2 != -1) {
+            System.out.println("  Ergebnis: Found at index " + result2);
+            System.out.println("  Equipment Code: " + unsortedEquipmentCodes[result2]);
         } else {
             System.out.println("  Ergebnis: Not found");
         }
@@ -69,13 +69,13 @@ public class Exercise03 {
         // Test TODO 3.3: Smart search with conditional logic
         System.out.println("[SOL 243] Test 3: Smart Search (automatic algorithm selection)");
         System.out.println("  Test 3a: Search sorted IDs");
-        int Ergebnis3a = mission.smartSearch(sortedEquipmentIDs, 1156, wahr);
-        System.out.println("  Ergebnis: " + (Ergebnis3a != -1 ? "Found at index " + Ergebnis3a : "Not found"));
+        int result3a = mission.smartSearch(sortedEquipmentIDs, 1156, true);
+        System.out.println("  Ergebnis: " + (result3a != -1 ? "Found at index " + result3a : "Not found"));
         System.out.println();
 
         System.out.println("  Test 3b: Search unsorted codes");
-        int Ergebnis3b = mission.smartSearch(unsortedEquipmentCodes, 3421, falsch);
-        System.out.println("  Ergebnis: " + (Ergebnis3b != -1 ? "Found at index " + Ergebnis3b : "Not found"));
+        int result3b = mission.smartSearch(unsortedEquipmentCodes, 3421, false);
+        System.out.println("  Ergebnis: " + (result3b != -1 ? "Found at index " + result3b : "Not found"));
         System.out.println();
 
         // TODO 3.4: Demonstrate index return flexibility

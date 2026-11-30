@@ -77,7 +77,7 @@ public class Exercise03 {
     public boolean checkOxygenLevel(double oxygenPercent) {
         // ZU ERLEDIGEN: Gib zurück wahr if oxygen level is in safe range, falsch otherwise
 
-        return falsch;  // Replace with correct logic
+        return false;  // Replace with correct logic
     }
 
     /**
@@ -97,7 +97,7 @@ public class Exercise03 {
     public boolean checkTemperature(double tempCelsius) {
         // ZU ERLEDIGEN: Gib zurück wahr if temperature is in safe range, falsch otherwise
 
-        return falsch;  // Replace with correct logic
+        return false;  // Replace with correct logic
     }
 
     /**
@@ -117,7 +117,7 @@ public class Exercise03 {
     public boolean checkPressure(double pressureKPa) {
         // ZU ERLEDIGEN: Gib zurück wahr if pressure is in safe range, falsch otherwise
 
-        return falsch;  // Replace with correct logic
+        return false;  // Replace with correct logic
     }
 
     /**
@@ -138,7 +138,7 @@ public class Exercise03 {
     public boolean checkCO2Level(double co2PPM) {
         // ZU ERLEDIGEN: Gib zurück wahr if CO2 is below maximum safe level, falsch otherwise
 
-        return falsch;  // Replace with correct logic
+        return false;  // Replace with correct logic
     }
 
     /**
@@ -188,7 +188,7 @@ public class Exercise03 {
     public boolean isEmergencyStatus(int healthScore) {
         // ZU ERLEDIGEN: Gib zurück wahr if health score indicates emergency, falsch otherwise
 
-        return falsch;  // Replace with correct logic
+        return false;  // Replace with correct logic
     }
 
     /**

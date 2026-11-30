@@ -92,7 +92,7 @@ public class Exercise02 {
      * Rover-Klasse - Repräsentiert a Mars Rover (simplified for collections focus)
      */
     public static class Rover {
-        private String RoverId;
+        private String roverId;
         private String zone;
         private int energyLevel;
         private String status;
@@ -105,7 +105,7 @@ public class Exercise02 {
         }
 
         // Getters
-        public String getRoverId() { return RoverId; }
+        public String getRoverId() { return roverId; }
         public String getZone() { return zone; }
         public int getEnergyLevel() { return energyLevel; }
         public String getStatus() { return status; }
@@ -117,7 +117,7 @@ public class Exercise02 {
 
         @Override
         public String toString() {
-            return RoverId + " (Zone: " + zone + ", Energy: " + energyLevel + "%, Status: " + status + ")";
+            return roverId + " (Zone: " + zone + ", Energy: " + energyLevel + "%, Status: " + status + ")";
         }
     }
 
@@ -177,9 +177,9 @@ public class Exercise02 {
          *
          * SCAFFOLDING (40%): Method signature bereitgestellt
          */
-        public void addRover(Rover Rover) {
+        public void addRover(Rover rover) {
             fleet.add(rover);
-            System.out.println("  + Adding Rover: " + Rover.getRoverId() + " (Zone: " + Rover.getZone() + ")");
+            System.out.println("  + Adding Rover: " + rover.getRoverId() + " (Zone: " + rover.getZone() + ")");
         }
 
         /**
@@ -200,17 +200,17 @@ public class Exercise02 {
          *
          * SCAFFOLDING (40%): Method signature und pattern hint bereitgestellt
          */
-        public boolean removeRover(String RoverId) {
+        public boolean removeRover(String roverId) {
             Iterator<Rover> iterator = fleet.iterator();
             while (iterator.hasNext()) {
-                Rover Rover = iterator.next();
+                Rover rover = iterator.next();
                 if (rover.getRoverId().equals(roverId)) {
                     iterator.remove();
-                    System.out.println("  - Removed Rover: " + RoverId);
+                    System.out.println("  - Removed Rover: " + roverId);
                     return true;
                 }
             }
-            System.out.println("  ⚠ Rover not found: " + RoverId);
+            System.out.println("  ⚠ Rover not found: " + roverId);
             return false;
         }
 
@@ -231,7 +231,7 @@ public class Exercise02 {
         public ArrayList<Rover> findRoversByZone(String zone) {
             ArrayList<Rover> matches = new ArrayList<>();
 
-            for (Rover Rover : fleet) {
+            for (Rover rover : fleet) {
                 if (rover.getZone().equals(zone)) {
                     matches.add(rover);
                 }
@@ -251,7 +251,7 @@ public class Exercise02 {
         public int countRoversByStatus(String status) {
             int count = 0;
 
-            for (Rover Rover : fleet) {
+            for (Rover rover : fleet) {
                 if (rover.getStatus().equals(status)) {
                     count++;
                 }
@@ -265,8 +265,8 @@ public class Exercise02 {
          */
         public int getTotalEnergy() {
             int total = 0;
-            for (Rover Rover : fleet) {
-                total += Rover.getEnergyLevel();
+            for (Rover rover : fleet) {
+                total += rover.getEnergyLevel();
             }
             return total;
         }
@@ -283,8 +283,8 @@ public class Exercise02 {
          */
         public void displayFleet() {
             System.out.println("Current Fleet (" + fleet.size() + " Rovers):");
-            for (Rover Rover : fleet) {
-                System.out.println("  " + Rover);
+            for (Rover rover : fleet) {
+                System.out.println("  " + rover);
             }
         }
 
@@ -292,9 +292,9 @@ public class Exercise02 {
          * Get Rover by ID (linear search)
          */
         public Rover getRoverById(String id) {
-            for (Rover Rover : fleet) {
+            for (Rover rover : fleet) {
                 if (rover.getRoverId().equals(id)) {
-                    return Rover;
+                    return rover;
                 }
             }
             return null;
@@ -460,8 +460,8 @@ public class Exercise02 {
         System.out.println("\n[SOL 442] FLEET OPERATIONS:");
         System.out.println("Finding Rovers in Zone Alpha:");
         ArrayList<Rover> alphaRovers = fleetMgr.findRoversByZone("Alpha");
-        for (Rover Rover : alphaRovers) {
-            System.out.println("  → " + Rover.getRoverId() + " (ID: " + Rover.getRoverId() + ", Energy: " + Rover.getEnergyLevel() + "%)");
+        for (Rover rover : alphaRovers) {
+            System.out.println("  → " + rover.getRoverId() + " (ID: " + rover.getRoverId() + ", Energy: " + rover.getEnergyLevel() + "%)");
         }
         System.out.println("Found: " + alphaRovers.size() + " Rovers");
 

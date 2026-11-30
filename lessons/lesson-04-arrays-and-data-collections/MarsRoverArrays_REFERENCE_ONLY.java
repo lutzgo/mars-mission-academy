@@ -237,12 +237,12 @@ public class MarsRoverArrays_REFERENCE_ONLY {
         // WHY Boolean-Flag: Track whether we found the value
         // Pattern: Initialisiere to falsch, set to wahr when found
         double searchValue = -40.1;
-        boolean found = falsch;
+        boolean found = false;
         int foundIndex = -1;  // -1 indicates "not found"
 
         for (int i = 0; i < temperatures.length; i++) {
             if (temperatures[i] == searchValue) {
-                found = wahr;
+                found = true;
                 foundIndex = i;
                 break;  // Stop searching after first occurrence
             }
@@ -369,7 +369,7 @@ public class MarsRoverArrays_REFERENCE_ONLY {
         System.out.println("    - Below -41°C (very cold)");
         System.out.println("    - In the second half of dataset (i >= length/2)");
 
-        int matchZähle = 0;
+        int matchCount = 0;
         for (int i = 0; i < temperatures.length; i++) {
             if (temperatures[i] < -41.0 && i >= temperatures.length / 2) {
                 System.out.println("    [SOL " + (131 + i) + "] Match: " + temperatures[i] + " °C");
@@ -396,7 +396,7 @@ public class MarsRoverArrays_REFERENCE_ONLY {
         System.out.println("================================================");
 
         // 2D array: Terrain elevation Raster (4 Zeiles × 5 Spaltes)
-        int[][] terrainRaster = {
+        int[][] terrainGrid = {
             {120, 115, 110, 105, 102},
             {125, 130, 120, 115, 110},
             {135, 140, 145, 140, 135},
@@ -406,17 +406,17 @@ public class MarsRoverArrays_REFERENCE_ONLY {
         System.out.println("2D Array Concept:");
         System.out.println("  Think of it as a table or Raster");
         System.out.println("  Access: terrainRaster[Zeile][Spalte]");
-        System.out.println("  Zeiles: terrainRaster.length = " + terrainRaster.length);
-        System.out.println("  Spaltes: terrainRaster[0].length = " + terrainRaster[0].length);
+        System.out.println("  Zeiles: terrainRaster.length = " + terrainGrid.length);
+        System.out.println("  Spaltes: terrainRaster[0].length = " + terrainGrid[0].length);
         System.out.println();
 
         // Zeige an formatted Raster
         System.out.println("Terrain Elevation Raster (meters):");
         System.out.println("         Col 0  Col 1  Col 2  Col 3  Col 4");
-        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
-            System.out.print("  Zeile " + Zeile + ": ");
-            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
-                System.out.printf("%5d  ", terrainRaster[Zeile][col]);
+        for (int row = 0; row < terrainGrid.length; row++) {
+            System.out.print("  Zeile " + row + ": ");
+            for (int col = 0; col < terrainGrid[row].length; col++) {
+                System.out.printf("%5d  ", terrainGrid[row][col]);
             }
             System.out.println();
         }
@@ -424,39 +424,39 @@ public class MarsRoverArrays_REFERENCE_ONLY {
 
         // Finde maximum elevation with coordinates
         // WHY nested loops: Outer loop = Zeiles, inner loop = Spaltes
-        int maxElevation = terrainRaster[0][0];
-        int maxZeile = 0;
+        int maxElevation = terrainGrid[0][0];
+        int maxRow = 0;
         int maxCol = 0;
 
-        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
-            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
-                if (terrainRaster[Zeile][col] > maxElevation) {
-                    maxElevation = terrainRaster[Zeile][col];
-                    maxZeile = Zeile;
+        for (int row = 0; row < terrainGrid.length; row++) {
+            for (int col = 0; col < terrainGrid[row].length; col++) {
+                if (terrainGrid[row][col] > maxElevation) {
+                    maxElevation = terrainGrid[row][col];
+                    maxRow = row;
                     maxCol = col;
                 }
             }
         }
 
         System.out.println("Highest elevation: " + maxElevation + " Meter");
-        System.out.println("  Located at: [" + maxZeile + "," + maxCol + "]");
-        System.out.println("  (Zeile " + maxZeile + ", Spalte " + maxCol + ")");
+        System.out.println("  Located at: [" + maxRow + "," + maxCol + "]");
+        System.out.println("  (Zeile " + maxRow + ", Spalte " + maxCol + ")");
         System.out.println();
 
         // Berechne average elevation
         int totalElevation = 0;
-        int ZelleZähle = 0;
+        int cellCount = 0;
 
-        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
-            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
-                totalElevation += terrainRaster[Zeile][col];
-                ZelleCount++;
+        for (int row = 0; row < terrainGrid.length; row++) {
+            for (int col = 0; col < terrainGrid[row].length; col++) {
+                totalElevation += terrainGrid[row][col];
+                cellCount++;
             }
         }
 
-        double averageElevation = (double) totalElevation / ZelleCount;
+        double averageElevation = (double) totalElevation / cellCount;
         System.out.println("Average elevation: " + averageElevation + " Meter");
-        System.out.println("  Total Zelles: " + ZelleCount);
+        System.out.println("  Total Zelles: " + cellCount);
         System.out.println("  (4 Zeiles × 5 Spaltes = 20 Zelles)");
         System.out.println();
 

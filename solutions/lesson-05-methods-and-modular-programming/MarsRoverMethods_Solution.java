@@ -18,7 +18,7 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class MarsRoverMethods_Lösung {
+public class MarsRoverMethods_Solution {
 
     // ======================================================================
     // ABSCHNITT 1: VOID METHODS WITHOUT PARAMETERS
@@ -324,7 +324,7 @@ public class MarsRoverMethods_Lösung {
         // Berechne statistics using helper Methoden
         double avg = calculateArrayAverage(temperatures);
         double max = findMaximum(temperatures);
-        int warmZähle = countAboveThreshold(temperatures, -44.0);
+        int warmCount = countAboveThreshold(temperatures, -44.0);
 
         // Zeige an Ergebniss (Lesson 1: Variables, used to store calculated values)
         System.out.println("Average: " + String.format("%.1f", avg) + " °C");

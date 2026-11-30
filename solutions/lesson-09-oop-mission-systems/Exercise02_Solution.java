@@ -76,7 +76,7 @@
  * [SOL 393] MISSION STATUS: Equipment hierarchy established
  */
 
-public class Exercise02 {
+public class Exercise02_Solution {
 
     /**
      * TODO 2.1: MissionEquipment base class

@@ -11,12 +11,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise02_Lösung {
+public class Exercise02_Solution {
 
     public static void main(String[] args) {
         System.out.println("=== RESOURCE COORDINATE LOOKUP ===\n");
 
-        Exercise02_Lösung mission = new Exercise02_Lösung();
+        Exercise02_Solution mission = new Exercise02_Solution();
 
         // Test data: Resource IDs (SORTED in ascending order)
         // WHY sorted: Manifest organized by ID for efficient lookup
@@ -31,10 +31,10 @@ public class Exercise02_Lösung {
 
         // Test TODO 2.1: Basic binary search
         System.out.println("[SOL 223] Test 1: Finde Resource ID 1507");
-        int Ergebnis1 = mission.findResourceID(sortedResourceIDs, 1507);
-        if (Ergebnis1 != -1) {
-            System.out.println("  Ergebnis: Found at index " + Ergebnis1);
-            System.out.println("  Resource ID: " + sortedResourceIDs[Ergebnis1]);
+        int result1 = mission.findResourceID(sortedResourceIDs, 1507);
+        if (result1 != -1) {
+            System.out.println("  Ergebnis: Found at index " + result1);
+            System.out.println("  Resource ID: " + sortedResourceIDs[result1]);
         } else {
             System.out.println("  Ergebnis: Not found");
         }
@@ -42,9 +42,9 @@ public class Exercise02_Lösung {
 
         // Test TODO 2.2: Binary search with trace
         System.out.println("[SOL 225] Test 2: Finde Resource ID 2145 (with trace)");
-        int Ergebnis2 = mission.findResourceIDWithTrace(sortedResourceIDs, 2145);
-        if (Ergebnis2 != -1) {
-            System.out.println("  Final Ergebnis: Found at index " + Ergebnis2);
+        int result2 = mission.findResourceIDWithTrace(sortedResourceIDs, 2145);
+        if (result2 != -1) {
+            System.out.println("  Final Ergebnis: Found at index " + result2);
         } else {
             System.out.println("  Final Ergebnis: Not found");
         }
@@ -52,9 +52,9 @@ public class Exercise02_Lösung {
 
         // Test not found case
         System.out.println("[SOL 227] Test 3: Finde non-existent Resource ID 1999");
-        int Ergebnis3 = mission.findResourceIDWithTrace(sortedResourceIDs, 1999);
-        if (Ergebnis3 != -1) {
-            System.out.println("  Final Ergebnis: Found at index " + Ergebnis3);
+        int result3 = mission.findResourceIDWithTrace(sortedResourceIDs, 1999);
+        if (result3 != -1) {
+            System.out.println("  Final Ergebnis: Found at index " + result3);
         } else {
             System.out.println("  Final Ergebnis: Not found (exhausted search space)");
         }
@@ -62,13 +62,13 @@ public class Exercise02_Lösung {
 
         // Test edge cases
         System.out.println("[SOL 229] Test 4: Edge case - Erstes Element (ID 1012)");
-        int Ergebnis4 = mission.findResourceID(sortedResourceIDs, 1012);
-        System.out.println("  Ergebnis: " + (Ergebnis4 != -1 ? "Found at index " + Ergebnis4 : "Not found"));
+        int result4 = mission.findResourceID(sortedResourceIDs, 1012);
+        System.out.println("  Ergebnis: " + (result4 != -1 ? "Found at index " + result4 : "Not found"));
         System.out.println();
 
         System.out.println("[SOL 231] Test 5: Edge case - Last element (ID 3001)");
-        int Ergebnis5 = mission.findResourceID(sortedResourceIDs, 3001);
-        System.out.println("  Ergebnis: " + (Ergebnis5 != -1 ? "Found at index " + Ergebnis5 : "Not found"));
+        int result5 = mission.findResourceID(sortedResourceIDs, 3001);
+        System.out.println("  Ergebnis: " + (result5 != -1 ? "Found at index " + result5 : "Not found"));
         System.out.println();
 
         // Test TODO 2.3: Demonstrate failure on unsorted data
@@ -191,24 +191,24 @@ public class Exercise02_Lösung {
 
             if (sortedArray[mid] == target) {
                 // TRACE: Show successful completion
-                System.out.println("    � FOUND at index " + mid);
+                System.out.println("    → FOUND at index " + mid);
                 return mid;
             }
             else if (sortedArray[mid] < target) {
                 // TRACE: Show search direction
-                System.out.println("    � " + sortedArray[mid] + " < " + target + ", search UPPER half");
+                System.out.println("    → " + sortedArray[mid] + " < " + target + ", search UPPER half");
                 low = mid + 1;
             }
             else {
                 // TRACE: Show search direction
-                System.out.println("    � " + sortedArray[mid] + " > " + target + ", search LOWER half");
+                System.out.println("    → " + sortedArray[mid] + " > " + target + ", search LOWER half");
                 high = mid - 1;
             }
         }
 
         // TRACE: Show loop termination
         System.out.println("  Loop terminated: low=" + low + ", high=" + high + " (low > high)");
-        System.out.println("    � Not found in array");
+        System.out.println("    → Not found in array");
         return -1;
     }
 
@@ -251,11 +251,11 @@ public class Exercise02_Lösung {
 
         // WHY trace the search: Show step-by-step how it goes wrong
         System.out.println("Binary search execution:");
-        int Ergebnis = findResourceIDWithTrace(unsortedIDs, target);
+        int result = findResourceIDWithTrace(unsortedIDs, target);
         System.out.println();
 
         // Explain the Ergebnis
-        if (Ergebnis == -1) {
+        if (result == -1) {
             System.out.println("Ergebnis: NOT FOUND (returned -1)");
             System.out.println();
             System.out.println("WHY IT FAILED:");
@@ -270,7 +270,7 @@ public class Exercise02_Lösung {
             System.out.println("   If unsorted, use linear search instead");
             System.out.println("   Or sort the data first (Lesson 7)");
         } else {
-            System.out.println("Ergebnis: Found at index " + Ergebnis);
+            System.out.println("Ergebnis: Found at index " + result);
             System.out.println("(Got lucky this time - but Ergebnis is unreliable!)");
             System.out.println();
             System.out.println("WARNUNG:");

@@ -11,12 +11,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise01_Lösung {
+public class Exercise01_Solution {
 
     public static void main(String[] args) {
         System.out.println("=== ROVER LOG ANOMALY SEARCH ===\n");
 
-        Exercise01_Lösung mission = new Exercise01_Lösung();
+        Exercise01_Solution mission = new Exercise01_Solution();
 
         // Test data: Rover activity log codes (chronological, unsorted)
         // WHY unsorted: Recorded as events happen, not organized by type
@@ -31,10 +31,10 @@ public class Exercise01_Lösung {
 
         // Test TODO 1.1: Basic linear search
         System.out.println("[SOL 214] Test 1: Finde error code 142");
-        int Ergebnis1 = mission.findActivityCode(activityLog, 142);
-        if (Ergebnis1 != -1) {
-            System.out.println("  Ergebnis: Found at log entry " + Ergebnis1);
-            System.out.println("  Activity code: " + activityLog[Ergebnis1]);
+        int result1 = mission.findActivityCode(activityLog, 142);
+        if (result1 != -1) {
+            System.out.println("  Ergebnis: Found at log entry " + result1);
+            System.out.println("  Activity code: " + activityLog[result1]);
         } else {
             System.out.println("  Ergebnis: Not found in logs");
         }
@@ -42,9 +42,9 @@ public class Exercise01_Lösung {
 
         // Test TODO 1.2: Search with early termination demonstration
         System.out.println("[SOL 216] Test 2: Finde code 789 (demonstrating early termination)");
-        int Ergebnis2 = mission.findActivityCode(activityLog, 789);
-        if (Ergebnis2 != -1) {
-            System.out.println("  Ergebnis: Found at log entry " + Ergebnis2);
+        int result2 = mission.findActivityCode(activityLog, 789);
+        if (result2 != -1) {
+            System.out.println("  Ergebnis: Found at log entry " + result2);
             System.out.println("  Note: Stopped searching after finding match");
         } else {
             System.out.println("  Ergebnis: Not found in logs");
@@ -59,9 +59,9 @@ public class Exercise01_Lösung {
 
         // Test not found case
         System.out.println("[SOL 220] Test 4: Search for non-existent code 999");
-        int Ergebnis3 = mission.findActivityCode(activityLog, 999);
-        if (Ergebnis3 != -1) {
-            System.out.println("  Ergebnis: Found at log entry " + Ergebnis3);
+        int result3 = mission.findActivityCode(activityLog, 999);
+        if (result3 != -1) {
+            System.out.println("  Ergebnis: Found at log entry " + result3);
         } else {
             System.out.println("  Ergebnis: Not found in logs (returned -1)");
         }
@@ -169,12 +169,12 @@ public class Exercise01_Lösung {
         for (int i = 0; i < array.length; i++) {
             if (array[i] == targetCode) {
                 // WHY return wahr: Found it, existence confirmed
-                return wahr;
+                return true;
             }
         }
 
         // WHY return falsch: Loop completed, target doesn't exist
-        return falsch;
+        return false;
     }
 
     /**

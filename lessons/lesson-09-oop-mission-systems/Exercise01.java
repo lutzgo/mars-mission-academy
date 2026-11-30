@@ -75,7 +75,7 @@ public class Exercise01 {
         // Diese Felder sind PRIVATE - sie können nicht zugegriffen werden direkt von außerhalb der Klasse
         // Dies schützt die Datenintegrität und erzwingt kontrollierten Zugriff über Methoden
 
-        private String RoverId;           // Eindeutiger Bezeichner für diesen Rover
+        private String roverId;           // Eindeutiger Bezeichner für diesen Rover
         private int energyLevel;          // Aktuelles Energielevel (0-100%)
         private String location;          // Aktueller Standort Beschreibung
         private String operationalStatus; // Aktueller Betriebsstatus (ACTIVE, STANDBY, MAINTENANCE)
@@ -151,7 +151,7 @@ public class Exercise01 {
          * @return The Rover ID
          */
         public String getRoverId() {
-            return RoverId;
+            return roverId;
         }
 
         /**
@@ -304,7 +304,7 @@ public class Exercise01 {
          * Diese Methode bietet a formatted view of the Rover's current state.
          */
         public void displayStatus() {
-            System.out.println("  Rover ID: " + RoverId);
+            System.out.println("  Rover ID: " + roverId);
             System.out.println("  Energielevel: " + energyLevel + "%");
             System.out.println("  Standort: " + location);
             System.out.println("  Betriebsstatus: " + operationalStatus);

@@ -10,12 +10,12 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public class Exercise01_Lösung {
+public class Exercise01_Solution {
 
     public static void main(String[] args) {
         System.out.println("=== MISSION CONTROL COMMUNICATIONS TEST ===\n");
 
-        Exercise01_Lösung mission = new Exercise01_Lösung();
+        Exercise01_Solution mission = new Exercise01_Solution();
 
         mission.displayMissionBanner();
         mission.displaySeparator();

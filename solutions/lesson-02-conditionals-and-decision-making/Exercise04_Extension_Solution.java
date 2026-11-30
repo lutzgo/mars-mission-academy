@@ -26,16 +26,16 @@ public class Exercise04_Extension_Solution {
         // ABSCHNITT 1: MISSION PARAMETERS
         // ===================================================================
 
-        int Batterie = 65;
-        double Temperatur = -35.2;
+        int battery = 65;
+        double temperature = -35.2;
         boolean terrainStable = true;
         boolean hazardDetected = false;
         boolean sampleTargetNearby = true;
         boolean emergencyOverride = false;
 
         System.out.println("Mission Parameters:");
-        System.out.println("  Battery Level: " + Batterie + "%");
-        System.out.println("  Temperature: " + Temperatur + " C");
+        System.out.println("  Battery Level: " + battery + "%");
+        System.out.println("  Temperature: " + temperature + " C");
         System.out.println("  Terrain Stable: " + terrainStable);
         System.out.println("  Hazards Detected: " + hazardDetected);
         System.out.println("  Sample Target Nearby: " + sampleTargetNearby);
@@ -52,8 +52,8 @@ public class Exercise04_Extension_Solution {
         // WHY check Batterie first: It's the most critical resource.
         // Without sufficient Batterie, we can't even begin operations.
         // This is called "early exit" pattern - fail fast on critical requirements.
-        if (Batterie > 50) {
-            System.out.println("✓ Battery Check: " + Batterie + "% - PASS (Sufficient for operations)");
+        if (battery > 50) {
+            System.out.println("✓ Battery Check: " + battery + "% - PASS (Sufficient for operations)");
 
             // [Übung 4.2] NESTED CONDITION: Check Temperatur range
             // WHY nested: Only check if Batterie check passed (no wasted computation)
@@ -61,8 +61,8 @@ public class Exercise04_Extension_Solution {
             // - Must be > -40 (not too cold), AND
             // - Must be < 10 (not too warm)
             // Both conditions must be true for Temperatur to be in range
-            if (Temperatur > -40 && Temperatur < 10) {
-                System.out.println("✓ Temperature Check: " + Temperatur + " C - PASS (Within operating range)");
+            if (temperature > -40 && temperature < 10) {
+                System.out.println("✓ Temperature Check: " + temperature + " C - PASS (Within operating range)");
 
                 // [Übung 4.3] DEEPER NESTED: Check terrain and hazards
                 // WHY nested: Only relevant if Batterie and temp are OK
@@ -107,7 +107,7 @@ public class Exercise04_Extension_Solution {
             } else {
                 // [Übung 4.6] Temperature out of range
                 // Either too cold (< -40) or too warm (> 10)
-                System.out.println("✗ Temperature Check: " + Temperatur + " C - FAIL");
+                System.out.println("✗ Temperature Check: " + temperature + " C - FAIL");
                 System.out.println("  (Operating range: -40 to 10 C)");
                 System.out.println();
                 System.out.println("DECISION: Temperature out of safe operating range");
@@ -118,7 +118,7 @@ public class Exercise04_Extension_Solution {
             // [Übung 4.7] Battery insufficient
             // First check failed - all nested checks are skipped
             // This is "early exit" - we fail immediately on critical requirement
-            System.out.println("✗ Battery Check: " + Batterie + "% - FAIL (Minimum 50% required)");
+            System.out.println("✗ Battery Check: " + battery + "% - FAIL (Minimum 50% required)");
             System.out.println();
             System.out.println("DECISION: Insufficient Batterie for sample collection");
             System.out.println("→ Returning to charging station");
@@ -148,7 +148,7 @@ public class Exercise04_Extension_Solution {
         // - (65 > 30 && true) = (true && true) = true
         // - true || false = true
         // - Condition is TRUE → prints available message
-        if ((Batterie > 30 && sampleTargetNearby) || emergencyOverride) {
+        if ((battery > 30 && sampleTargetNearby) || emergencyOverride) {
             System.out.println("Emergency Override: Available if needed");
             System.out.println("  → Mission control can authorize risky collection");
         } else {

@@ -14,7 +14,7 @@
  * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
-public class Exercise04_Extension_Lösung {
+public class Exercise04_Extension_Solution {
 
     public static void main(String[] args) {
 
@@ -25,19 +25,19 @@ public class Exercise04_Extension_Lösung {
         System.out.println("[SOL 165] TERRAIN GRID ANALYSIS - Geological Survey");
         System.out.println("================================================");
 
-        int[][] terrainRaster = {
+        int[][] terrainGrid = {
             {120, 115, 110, 105, 102},
             {125, 130, 120, 115, 110},
             {135, 140, 145, 140, 135},
             {130, 125, 120, 118, 115}
         };
 
-        int numZeiles = terrainRaster.length;
-        int numCols = terrainRaster[0].length;
-        int totalZelles = numZeiles * numCols;
+        int numRows = terrainGrid.length;
+        int numCols = terrainGrid[0].length;
+        int totalCells = numRows * numCols;
 
-        System.out.println("[SOL 165] Verarbeite " + numZeiles + "×" + numCols +
-                           " Raster (" + totalZelles + " coordinates)...");
+        System.out.println("[SOL 165] Verarbeite " + numRows + "×" + numCols +
+                           " Raster (" + totalCells + " coordinates)...");
         System.out.println();
 
         // ===================================================================
@@ -49,10 +49,10 @@ public class Exercise04_Extension_Lösung {
         System.out.println("[SOL 165] TERRAIN ELEVATION MAP (meters):");
         System.out.println("         Col 0  Col 1  Col 2  Col 3  Col 4");
 
-        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
-            System.out.print("  Zeile " + Zeile + ": ");
-            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
-                System.out.printf("%5d  ", terrainRaster[Zeile][col]);
+        for (int row = 0; row < terrainGrid.length; row++) {
+            System.out.print("  Zeile " + row + ": ");
+            for (int col = 0; col < terrainGrid[row].length; col++) {
+                System.out.printf("%5d  ", terrainGrid[row][col]);
             }
             System.out.println();
         }
@@ -65,22 +65,22 @@ public class Exercise04_Extension_Lösung {
 
         // [Übung 4.2] Finde max elevation
         // WHY track Zeile AND col? To report exact location!
-        int maxElevation = terrainRaster[0][0];
-        int maxZeile = 0;
+        int maxElevation = terrainGrid[0][0];
+        int maxRow = 0;
         int maxCol = 0;
 
-        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
-            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
-                if (terrainRaster[Zeile][col] > maxElevation) {
-                    maxElevation = terrainRaster[Zeile][col];
-                    maxZeile = Zeile;
+        for (int row = 0; row < terrainGrid.length; row++) {
+            for (int col = 0; col < terrainGrid[row].length; col++) {
+                if (terrainGrid[row][col] > maxElevation) {
+                    maxElevation = terrainGrid[row][col];
+                    maxRow = row;
                     maxCol = col;
                 }
             }
         }
 
         System.out.println("Highest elevation: " + maxElevation + " Meter");
-        System.out.println("  Located at: [" + maxZeile + "," + maxCol + "]");
+        System.out.println("  Located at: [" + maxRow + "," + maxCol + "]");
 
         // ===================================================================
         // ABSCHNITT 4: FIND LOWEST ELEVATION WITH COORDINATES
@@ -88,22 +88,22 @@ public class Exercise04_Extension_Lösung {
 
         // [Übung 4.3] Finde min elevation
         // WARUM: Same pattern as max, but with < comparison
-        int minElevation = terrainRaster[0][0];
-        int minZeile = 0;
+        int minElevation = terrainGrid[0][0];
+        int minRow = 0;
         int minCol = 0;
 
-        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
-            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
-                if (terrainRaster[Zeile][col] < minElevation) {
-                    minElevation = terrainRaster[Zeile][col];
-                    minZeile = Zeile;
+        for (int row = 0; row < terrainGrid.length; row++) {
+            for (int col = 0; col < terrainGrid[row].length; col++) {
+                if (terrainGrid[row][col] < minElevation) {
+                    minElevation = terrainGrid[row][col];
+                    minRow = row;
                     minCol = col;
                 }
             }
         }
 
         System.out.println("Lowest elevation: " + minElevation + " Meter");
-        System.out.println("  Located at: [" + minZeile + "," + minCol + "]");
+        System.out.println("  Located at: [" + minRow + "," + minCol + "]");
 
         // ===================================================================
         // ABSCHNITT 5: CALCULATE AVERAGE ELEVATION
@@ -112,18 +112,18 @@ public class Exercise04_Extension_Lösung {
         // [Übung 4.4] Berechne Raster average
         // WHY count Zelles? Demonstriert accumulator pattern!
         int totalElevation = 0;
-        int ZelleZähle = 0;
+        int cellCount = 0;
 
-        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
-            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
-                totalElevation += terrainRaster[Zeile][col];
-                ZelleCount++;
+        for (int row = 0; row < terrainGrid.length; row++) {
+            for (int col = 0; col < terrainGrid[row].length; col++) {
+                totalElevation += terrainGrid[row][col];
+                cellCount++;
             }
         }
 
-        double averageElevation = (double) totalElevation / ZelleCount;
+        double averageElevation = (double) totalElevation / cellCount;
         System.out.println("Average elevation: " + averageElevation + " Meter");
-        System.out.println("  Total Zelles: " + ZelleCount);
+        System.out.println("  Total Zelles: " + cellCount);
 
         // ===================================================================
         // ABSCHNITT 6: COUNT CELLS MEETING CRITERIA
@@ -131,18 +131,18 @@ public class Exercise04_Extension_Lösung {
 
         // [Übung 4.5] Zähle high elevation Zelles
         // WARUM: Combines conditionals with nested loops!
-        int highElevationZähle = 0;
+        int highElevationCount = 0;
 
-        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
-            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
-                if (terrainRaster[Zeile][col] > 130) {
+        for (int row = 0; row < terrainGrid.length; row++) {
+            for (int col = 0; col < terrainGrid[row].length; col++) {
+                if (terrainGrid[row][col] > 130) {
                     highElevationCount++;
                 }
             }
         }
 
-        double percentage = (highElevationZähle * 100.0) / totalZelles;
-        System.out.println("Zelles above 130 Meter: " + highElevationZähle +
+        double percentage = (highElevationCount * 100.0) / totalCells;
+        System.out.println("Zelles above 130 Meter: " + highElevationCount +
                            " (" + (int)percentage + "%)");
 
         // ===================================================================
@@ -153,14 +153,14 @@ public class Exercise04_Extension_Lösung {
         // WARUM: Synthesizes all calculations into professional output
         System.out.println("================================================");
         System.out.println("[SOL 171] TERRAIN ANALYSIS SUMMARY:");
-        System.out.println("  Raster dimensions: " + numZeiles + " Zeiles × " + numCols +
-                           " Spaltes (" + totalZelles + " total points)");
+        System.out.println("  Raster dimensions: " + numRows + " Zeiles × " + numCols +
+                           " Spaltes (" + totalCells + " total points)");
         System.out.println("  Highest elevation: " + maxElevation +
-                           " Meter at coordinates [" + maxZeile + "," + maxCol + "]");
+                           " Meter at coordinates [" + maxRow + "," + maxCol + "]");
         System.out.println("  Lowest elevation: " + minElevation +
-                           " Meter at coordinates [" + minZeile + "," + minCol + "]");
+                           " Meter at coordinates [" + minRow + "," + minCol + "]");
         System.out.println("  Average elevation: " + averageElevation + " Meter");
-        System.out.println("  Zelles above 130 Meter: " + highElevationZähle +
+        System.out.println("  Zelles above 130 Meter: " + highElevationCount +
                            " (" + (int)percentage + "%)");
         System.out.println("  Elevation range: " + (maxElevation - minElevation) + " Meter");
         System.out.println("================================================");

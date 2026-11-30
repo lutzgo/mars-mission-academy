@@ -120,7 +120,6 @@ If you finish the core exercises and want an extra challenge, try **Exercise04_E
 
 - **Getting Started Guide:** See `/docs/getting-started.md` for detailed BlueJ setup instructions
 - **Troubleshooting Guide:** See `/docs/troubleshooting.md` for common errors and solutions
-- **Algorithmen.pdf Reference:** This lesson corresponds to Sections 2.1-2.3 (Variables and Data Types)
 
 ## What's Next?
 

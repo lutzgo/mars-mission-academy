@@ -9,7 +9,7 @@
  * @author Mars Mission Programming Academy - Lösung
  * @version 1.0
  */
-public class MarsRoverArrays_Lösung {
+public class MarsRoverArrays_Solution {
 
     // HINWEIS: This is identical to MarsRoverArrays_REFERENCE_ONLY.java
     // WHY? The reference file already contains vollständig, working Implementierungs.
@@ -140,11 +140,11 @@ public class MarsRoverArrays_Lösung {
 
         // Linear search
         double searchValue = -40.1;
-        boolean found = falsch;
+        boolean found = false;
         int foundIndex = -1;
         for (int i = 0; i < temperatures.length; i++) {
             if (temperatures[i] == searchValue) {
-                found = wahr;
+                found = true;
                 foundIndex = i;
                 break;
             }
@@ -225,38 +225,38 @@ public class MarsRoverArrays_Lösung {
         System.out.println("[REFERENCE SOLUTION] 2D-ARRAYS");
         System.out.println("================================================");
 
-        int[][] terrainRaster = {
+        int[][] terrainGrid = {
             {120, 115, 110, 105, 102},
             {125, 130, 120, 115, 110},
             {135, 140, 145, 140, 135},
             {130, 125, 120, 118, 115}
         };
 
-        System.out.println("Raster: " + terrainRaster.length + " Zeiles × " +
-                           terrainRaster[0].length + " Spaltes");
+        System.out.println("Raster: " + terrainGrid.length + " Zeiles × " +
+                           terrainGrid[0].length + " Spaltes");
 
         // Zeige an Raster
-        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
-            System.out.print("  Zeile " + Zeile + ": ");
-            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
-                System.out.printf("%5d ", terrainRaster[Zeile][col]);
+        for (int row = 0; row < terrainGrid.length; row++) {
+            System.out.print("  Zeile " + row + ": ");
+            for (int col = 0; col < terrainGrid[row].length; col++) {
+                System.out.printf("%5d ", terrainGrid[row][col]);
             }
             System.out.println();
         }
 
         // Finde maximum
-        int max = terrainRaster[0][0];
-        int maxZeile = 0, maxCol = 0;
-        for (int Zeile = 0; Zeile < terrainRaster.length; Zeile++) {
-            for (int col = 0; col < terrainRaster[Zeile].length; col++) {
-                if (terrainRaster[Zeile][col] > max) {
-                    max = terrainRaster[Zeile][col];
-                    maxZeile = Zeile;
+        int max = terrainGrid[0][0];
+        int maxRow = 0, maxCol = 0;
+        for (int row = 0; row < terrainGrid.length; row++) {
+            for (int col = 0; col < terrainGrid[row].length; col++) {
+                if (terrainGrid[row][col] > max) {
+                    max = terrainGrid[row][col];
+                    maxRow = row;
                     maxCol = col;
                 }
             }
         }
-        System.out.println("Max: " + max + " at [" + maxZeile + "," + maxCol + "]");
+        System.out.println("Max: " + max + " at [" + maxRow + "," + maxCol + "]");
 
         System.out.println("================================================");
         System.out.println();

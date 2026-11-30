@@ -84,7 +84,7 @@ public class Exercise04_Extension {
 
         // 2D Array: Terrain elevation Raster (4 Zeiles × 5 Spaltes)
         // Jeder Wert repräsentiert elevation in Meter an dieser Koordinate
-        int[][] terrainRaster = {
+        int[][] terrainGrid = {
             {120, 115, 110, 105, 102},  // Zeile 0
             {125, 130, 120, 115, 110},  // Zeile 1
             {135, 140, 145, 140, 135},  // Zeile 2
@@ -92,12 +92,12 @@ public class Exercise04_Extension {
         };
 
         // Raster dimensions
-        int numZeiles = terrainRaster.length;           // Number of Zeiles
-        int numCols = terrainRaster[0].length;        // Number of Spaltes
-        int totalZelles = numZeiles * numCols;         // Total Raster Zelles
+        int numRows = terrainGrid.length;           // Number of Zeiles
+        int numCols = terrainGrid[0].length;        // Number of Spaltes
+        int totalCells = numRows * numCols;         // Total Raster Zelles
 
-        System.out.println("[SOL 165] Verarbeite " + numZeiles + "×" + numCols +
-                           " Raster (" + totalZelles + " coordinates)...");
+        System.out.println("[SOL 165] Verarbeite " + numRows + "×" + numCols +
+                           " Raster (" + totalCells + " coordinates)...");
         System.out.println();
 
         // ===================================================================

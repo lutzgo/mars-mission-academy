@@ -19,7 +19,7 @@
  * @author Mars Mission Programming Academy
  * @version 1.0 - LÖSUNG
  */
-public class Exercise03_Lösung {
+public class Exercise03_Solution {
 
     // Track recursion depth for visualization
     private int visualizationDepth = 0;
@@ -28,7 +28,7 @@ public class Exercise03_Lösung {
         System.out.println("[SOL 342] CAVERN ARCHIVES - Merge Sort");
         System.out.println("================================================");
 
-        Exercise03_Lösung mission = new Exercise03_Lösung();
+        Exercise03_Solution mission = new Exercise03_Solution();
 
         // Original mineral sample IDs (unsorted)
         int[] mineralSamples = {305, 102, 458, 201, 389, 156, 273, 412};
@@ -49,9 +49,9 @@ public class Exercise03_Lösung {
         System.out.println("\n[SOL 347] INTEGRATION: SORT + SEARCH");
         System.out.println("================================================");
         System.out.println("Using binary search to locate sample 273...");
-        int searchErgebnis = mission.binarySearch(mineralSamples, 273);
-        if (searchErgebnis != -1) {
-            System.out.println("Found at index " + searchErgebnis + ": " + mineralSamples[searchErgebnis]);
+        int searchResult = mission.binarySearch(mineralSamples, 273);
+        if (searchResult != -1) {
+            System.out.println("Found at index " + searchResult + ": " + mineralSamples[searchResult]);
         } else {
             System.out.println("Not found");
         }
@@ -587,10 +587,10 @@ public class Exercise03_Lösung {
     private boolean checkSorted(int[] array) {
         for (int i = 0; i < array.length - 1; i++) {
             if (array[i] > array[i + 1]) {
-                return falsch;
+                return false;
             }
         }
-        return wahr;
+        return true;
     }
 
     /**

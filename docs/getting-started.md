@@ -118,8 +118,8 @@ If you have Git installed, this is the easiest way to get and update course mate
 
 4. **Clone the repository**:
    ```bash
-   git clone <repository-url>
-   cd Algorithmen
+   git clone https://github.com/lutzgo/mars-mission-acadamy mars-mission-academy
+   cd mars-mission-academy
    ```
 
 5. **Verify the files**:
@@ -127,7 +127,7 @@ If you have Git installed, this is the easiest way to get and update course mate
    ls  # macOS/Linux
    dir  # Windows
    ```
-   You should see folders: `lessons`, `solutions`, `docs`, `assets`, `agent-os`
+   You should see folders: `lessons`, `solutions`, `docs`
 
 ### Option 2: Download ZIP
 
@@ -283,47 +283,36 @@ Congratulations! You've just modified and run your first Java program!
 
 ```
 lesson-01-variables-and-sensor-data/
-├── MarsRoverSensors.java       ← Main reference code
-├── lesson01.md                 ← Lesson documentation
-├── README.md                   ← Quick start guide
-├── package.bluej               ← BlueJ project file
-└── exercises/                  ← Practice exercises
-    ├── Exercise01.java
-    ├── Exercise02.java
-    ├── Exercise03.java
-    └── Exercise04_Extension.java
+├── MarsRoverSensors_REFERENCE_ONLY.java  ← Main reference code
+├── Exercise01.java                       ← Practice exercises
+├── Exercise02.java
+├── Exercise03.java
+├── Exercise04_Extension.java             ← Extension challenge
+├── lesson01.md                           ← Lesson documentation
+├── README.md                             ← Quick start guide
+└── package.bluej                         ← BlueJ project file
 ```
 
 ### Opening Exercise Files
 
-Exercises are located in a subfolder. To work on them:
-
-**Option 1: Open Exercise Project in BlueJ**
-1. Close the current project (**Project** > **Close**)
-2. Open the exercises folder as a new project:
-   - **Project** > **Open Project...**
-   - Navigate to `lessons/lesson-01-variables-and-sensor-data/exercises/`
-   - Click **Open**
-
-**Option 2: View in External Editor**
-1. Use your file manager to browse to the `exercises/` folder
-2. Open exercise files in any text editor
-3. Copy/paste completed code into BlueJ for testing
+The exercises sit next to the reference code, so opening the lesson folder in BlueJ
+(**Project** > **Open Project...**) shows all of them in the class diagram.
+Double-click a class to edit it.
 
 ### Finding Solution Files
 
 Solutions are stored separately to avoid spoilers:
 
 ```
-Algorithmen/
+mars-mission-academy/
 └── solutions/
     └── lesson-01-variables-and-sensor-data/
         ├── MarsRoverSensors_Solution.java
-        └── exercises/
-            ├── Exercise01_Solution.java
-            ├── Exercise02_Solution.java
-            ├── Exercise03_Solution.java
-            └── Exercise04_Extension_Solution.java
+        ├── Exercise01_Solution.java
+        ├── Exercise02_Solution.java
+        ├── Exercise03_Solution.java
+        ├── Exercise04_Extension_Solution.java
+        └── package.bluej
 ```
 
 **Best Practice:** Only look at solutions AFTER you've attempted the exercise yourself!

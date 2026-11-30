@@ -113,7 +113,7 @@
  *   - Easy zu extend: future components (CO2Scrubber) fit seamlessly into hierarchy
  */
 
-public class Exercise04_Erweiterung {
+public class Exercise04_Extension {
 
     /**
      * TODO 4.1: Choose your system design

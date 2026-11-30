@@ -15,7 +15,7 @@
  * @author Mars Mission Programming Academy
  * @version 1.0
  */
-public Klasse MarsRoverSensors_Solution {
+public class MarsRoverSensors_Solution {
 
     /**
      * Main-Methode - Einstiegspunkt for the Mars Sensor monitoring program.
@@ -31,11 +31,11 @@ public Klasse MarsRoverSensors_Solution {
         // The Mission day (Sol) tells us which day of the Mission we're on.
         // Marstage werden "Sols" genannt und sind etwas länger als Erdentage.
         // We use 'int' because Mission days are whole numbers (no decimals).
-        int MissionDay = 42;
+        int missionDay = 42;
 
         // Each Sensor on the rover has a unique identifier (ID) for tracking.
         // Wir verwenden 'String', um Textdaten wie Namen und Bezeichnungen zu speichern.
-        String SensorId = "ROVER-TEMP-01";
+        String sensorId = "ROVER-TEMP-01";
 
 
         // ===================================================================
@@ -44,12 +44,12 @@ public Klasse MarsRoverSensors_Solution {
         // Mars surface Temperatur varies dramatically zwischen Tag und Nacht.
         // Die Temperatur kann zwischen -60°C to 20°C je nach Ort und Zeit liegen.
         // Wir verwenden 'double' für präzise Dezimalmessungen.
-        double TemperaturCelsius = -45.3;
+        double temperatureCelsius = -45.3;
 
         // Die Marsatmosphäre ist sehr dünn - about 0.6% of Earth's Druck.
         // Atmospheric Druck on Mars ranges from 600 to 700 Pascals (Pa).
         // Vergleich: Erde ~101.000 Pa auf Meereshöhe!
-        double DruckPascals = 650.0;
+        double pressurePascals = 650.0;
 
         // Die Marsatmosphäre besteht hauptsächlich aus Kohlendioxid (CO₂).
         // CO₂ macht etwa 95-96% der Marsatmosphäre aus.
@@ -63,7 +63,7 @@ public Klasse MarsRoverSensors_Solution {
         // We track whether each Sensor is working correctly.
         // Ein 'boolean' kann nur true oder false sein - perfect for yes/no Status.
         // true = Sensor is operational, false = Sensor is offline
-        boolean SensorOperational = true;
+        boolean sensorOperational = true;
 
 
         // ===================================================================
@@ -90,11 +90,11 @@ public Klasse MarsRoverSensors_Solution {
         // Display a comprehensive Sensor report in Mission control format.
         // This combines all our Variables into one readable Status line.
 
-        System.out.println("[SOL " + MissionDay + "] SENSOR REPORT: " +
-                           "Temperature " + TemperaturCelsius + " C | " +
-                           "Pressure " + DruckPascals + " Pa | " +
+        System.out.println("[SOL " + missionDay + "] SENSOR REPORT: " +
+                           "Temperature " + temperatureCelsius + " C | " +
+                           "Pressure " + pressurePascals + " Pa | " +
                            "CO₂ " + co2LevelPercent + "% | " +
-                           "Status: " + (SensorOperational ? "FUNKTIONSFÄHIG" : "OFFLINE"));
+                           "Status: " + (sensorOperational ? "FUNKTIONSFÄHIG" : "OFFLINE"));
 
         // Der Ternär-Operator (? :) above funktioniert so:
         // If SensorOperational is true, print "FUNKTIONSFÄHIG"

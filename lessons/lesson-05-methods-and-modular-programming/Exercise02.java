@@ -126,7 +126,7 @@ public class Exercise02 {
      * @param Meter Distance in Meter
      * @return Distance in kilometers
      */
-    public double convertMetersToKilometers(double Meter) {
+    public double convertMetersToKilometers(double meters) {
         // ZU ERLEDIGEN: Convert Meter to kilometers and return Ergebnis
 
         return 0.0;  // Replace this with correct calculation
